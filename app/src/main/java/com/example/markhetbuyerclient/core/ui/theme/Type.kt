@@ -1,4 +1,4 @@
-package com.example.markhetbuyerclient.ui.theme
+package com.example.markhetbuyerclient.core.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
