@@ -1,18 +1,56 @@
 package com.example.markhetbuyerclient
 
 import android.app.Application
+import com.example.markhetbuyerclient.authentication.domain.Farmer
 import com.example.markhetbuyerclient.core.di.appModule
+import io.getstream.log.AndroidStreamLogger
+import io.getstream.log.KotlinStreamLogger
+import io.getstream.log.Priority
+import io.getstream.log.StreamLog
+import io.getstream.video.android.core.GEO
+import io.getstream.video.android.core.StreamVideo
+import io.getstream.video.android.core.StreamVideoBuilder
+import io.getstream.video.android.core.logging.LoggingLevel
+import io.getstream.video.android.model.User
+import io.getstream.video.android.model.UserType
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
-import org.koin.core.context.startKoin
+import org.koin.core.context.GlobalContext
+import org.koin.core.logger.Level
 
 class MarkhetBuyerApp: Application() {
+	var client: StreamVideo? = null
+	
+	fun initVideoClient(user: Farmer, token: String) {
+		client = StreamVideoBuilder(
+			context = applicationContext,
+			apiKey = BuildConfig.STREAM_API_KEY,
+			user = User(
+				id = user.id!!,
+				name = user.name,
+				type = UserType.Authenticated
+			),
+			token = token,
+			loggingLevel = LoggingLevel(priority = Priority.DEBUG),
+			geo = GEO.GlobalEdgeNetwork,
+		).build()
+
+//		Log.d("GetStreamIO", "initVideoClient: $client")
+	}
+	
 	override fun onCreate() {
 		super.onCreate()
-		startKoin{
+		GlobalContext.startKoin {
 			androidContext(this@MarkhetBuyerApp)
-			androidLogger()
+			androidLogger(Level.DEBUG)
 			modules(appModule)
 		}
+		KotlinStreamLogger.installPlatformStreamLogger(minPriority = Priority.DEBUG, maxTagLength = 23)
+		AndroidStreamLogger.installOnDebuggableApp(this)
+		StreamLog.install(AndroidStreamLogger())
+		StreamLog.setValidator { priority, tag ->
+			priority.level >= Priority.DEBUG.level && tag == "TAG_NAME"
+		}
+
 	}
 }

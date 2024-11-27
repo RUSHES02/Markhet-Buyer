@@ -1,28 +1,89 @@
 package com.example.markhetbuyerclient
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import android.util.Log
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.markhetbuyerclient.core.ui.theme.MarkhetBuyerClientTheme
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.compose.rememberNavController
+import com.example.markhetbuyerclient.authentication.presentation.utils.AppSignatureHashHelper
+import com.example.markhetbuyerclient.core.data.local.TokenManager
+import com.example.markhetbuyerclient.core.domain.CoreRepository
+import com.example.markhetbuyerclient.core.presentation.navigation.RootNavigationGraph
+import com.example.markhetbuyerclient.core.presentation.utils.ChatHelper
+import com.example.markhetbuyerclient.ui.theme.MarkhetBuyerClientTheme
+import kotlinx.coroutines.launch
+import org.koin.compose.koinInject
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
+	private lateinit var tokenReceiver: BroadcastReceiver
+	
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
+		
+		val TAG = "MainActivity"
 		enableEdgeToEdge()
 		setContent {
-			MarkhetBuyerClientTheme {
+			var tokenManager: TokenManager = koinInject()
+			var coreRepository: CoreRepository = koinInject()
+			var fetchedFcmToken by remember {
+				mutableStateOf("")
+			}
+			
+			val list = AppSignatureHashHelper(this).appSignatures
+			Log.d(TAG, "onCreate: $list")
+			
+			LaunchedEffect(Unit){
+				lifecycleScope.launch {
+					try {
+						val token = ChatHelper.getFcmToken()
+						Log.d("Token", "Received token: $token")
+					} catch (e: Exception) {
+						Log.e("Token", "Error fetching token", e)
+					}
+				}
+			}
+			LaunchedEffect(fetchedFcmToken) {
+				if (tokenManager.getFcmToken() != fetchedFcmToken){
+					lifecycleScope.launch{
+						coreRepository.updateFcmToken(
+							fcmToken = fetchedFcmToken.toString(),
+							userId = ""
+						)
+					}
+				}
+			}
+			
+			tokenReceiver = object : BroadcastReceiver() {
+				override fun onReceive(context: Context, intent: Intent) {
+					if (intent.action == "NEW_TOKEN_ACTION") {
+						val token = intent.getStringExtra("token")
+						fetchedFcmToken = token.toString()
+					}
+				}
+			}
+			
+			MarkhetBuyerClientTheme() {
 				Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-					Greeting(
-						name = "Android",
-						modifier = Modifier.padding(innerPadding)
+					RootNavigationGraph(
+						navController = rememberNavController(),
+						modifier = Modifier
+							.padding(innerPadding)
 					)
 				}
 			}
@@ -30,18 +91,12 @@ class MainActivity : ComponentActivity() {
 	}
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-	Text(
-		text = "Hello $name!",
-		modifier = modifier
-	)
-}
-
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
-	MarkhetBuyerClientTheme {
-		Greeting("Android")
+	MarkhetBuyerClientTheme() {
+		RootNavigationGraph(
+			navController = rememberNavController(),
+		)
 	}
 }

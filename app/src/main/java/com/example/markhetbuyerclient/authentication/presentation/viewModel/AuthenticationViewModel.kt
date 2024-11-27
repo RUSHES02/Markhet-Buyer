@@ -1,0 +1,303 @@
+package com.example.markhetbuyerclient.authentication.presentation.viewModel
+
+import android.app.Application
+import android.content.Context
+import android.util.Log
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.markhetbuyerclient.authentication.domain.AuthenticationRepository
+import com.example.markhetbuyerclient.authentication.presentation.state.AuthenticationState
+import com.example.markhetbuyerclient.authentication.presentation.state.GetStreamTokenState
+import com.example.markhetbuyerclient.authentication.presentation.state.SendOtpState
+import com.example.markhetbuyerclient.authentication.presentation.state.OnBoardingUserSate
+import com.example.markhetbuyerclient.authentication.presentation.state.VoiceSdkConnectState
+import com.example.markhetbuyerclient.core.data.local.TokenManager
+import com.example.markhetbuyerclient.core.domain.util.ErrorEvent
+import com.example.markhetbuyerclient.core.domain.util.onError
+import com.example.markhetbuyerclient.core.domain.util.onSuccess
+import com.example.markhetbuyerclient.core.presentation.utils.ChatHelper
+import com.example.markhetbuyerclient.MarkhetBuyerApp
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+class AuthenticationViewModel(
+	private val authenticationRepository: AuthenticationRepository,
+	private val tokenManager: TokenManager,
+	private val app: Application,
+	
+): ViewModel() {
+	private val TAG = "AuthVM"
+//	private var client: StreamVideo? = null
+	
+	private val _events = Channel<ErrorEvent>()
+	val events = _events.receiveAsFlow()
+	
+	private val _sendOtpState = MutableStateFlow(SendOtpState())
+	val sendOtpState = _sendOtpState.asStateFlow()
+	fun sendOtp(
+		mobileNumber: String
+	){
+		Log.d(TAG, "SendOtp: 1")
+		viewModelScope.launch {
+			_sendOtpState.update {  it.copy(loading = true) }
+			Log.d(TAG, "SendOtp: 2")
+			authenticationRepository
+				.sendOtp(
+					mobileNumber = mobileNumber
+				)
+				.onSuccess { result ->
+					_sendOtpState.update {
+						it.copy(
+							loading = false,
+							data = result,
+							success = true
+						)
+					}
+					Log.d(TAG, "SendOtp: ${result}, ${_sendOtpState.value}")
+				}
+				.onError {
+					_sendOtpState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+					_events.send(ErrorEvent.Error(it))
+					Log.d(TAG, "SendOtp: Error")
+				}
+		}
+	}
+	
+	fun onAction(action: AuthenticationAction){
+		when(action){
+			is AuthenticationAction.Login -> {
+				updateUser()
+			}
+			is AuthenticationAction.SignUp -> {
+				 signUpUser()
+			}
+		}
+	}
+	
+	private val _onBoardingUserState = MutableStateFlow(OnBoardingUserSate())
+	fun saveLanguage(lang: String){
+		_onBoardingUserState.update {
+			it.copy(
+				user = it.user.copy(
+					language = lang,
+				)
+			)
+		}
+	}
+	
+	fun saveMobileNumber(
+		mobileNumber: String
+	){
+		_onBoardingUserState.update {
+			it.copy(
+				user = it.user.copy(
+					mobileNumber = mobileNumber
+				)
+			)
+		}
+	}
+	
+	fun saveAuthDetails(
+		name: String,
+		selectedCrop: String,
+		pincode: String,
+	){
+		Log.d(TAG, "saveRegister: $name,")
+		_onBoardingUserState.update {
+			it.copy(
+				user = it.user.copy(
+					name = name,
+					pincode = pincode,
+					crops = listOf(selectedCrop)
+				)
+			)
+		}
+		Log.d(TAG, "saveRegister: ${_onBoardingUserState.value}")
+		
+	}
+	
+	private val _authenticationState = MutableStateFlow(AuthenticationState())
+	val authenticationState = _authenticationState.asStateFlow()
+	fun checkUser(
+		context: Context,
+		otp: String
+	) {
+		viewModelScope.launch {
+			_authenticationState.update { it.copy(loading = true) }
+			
+			val fcmToken = ChatHelper.getFcmToken()
+			val deviceId = ChatHelper.getAndroidId(context)
+			Log.d(TAG, "FcmToken: $fcmToken || DeviceId: $deviceId")
+			
+			_onBoardingUserState.value.user.let { loginUser ->
+				authenticationRepository
+					.loginUser(
+						mobileNumber = loginUser.mobileNumber,
+						otp = otp,
+						deviceId = deviceId
+					)
+					.onSuccess { auth ->
+						_authenticationState.update {
+							it.copy(
+								loading = false,
+								success = true,
+								auth = auth
+							)
+						}
+						_onBoardingUserState.update {
+							it.copy(
+								user = it.user.copy(
+									deviceId = deviceId,
+								)
+							)
+						}
+						if (auth.status != 404) {
+							tokenManager.saveAccessTokens(
+								accessToken = auth.accessToken!!,
+								refreshToken = auth.refreshToken!!
+							)
+							tokenManager.saveFcmToken(
+								fcmToken = fcmToken
+							)
+							getStreamToken(context)
+							Log.d(TAG, "Login: Success")
+						}
+					}
+					.onError {
+						_authenticationState.update {
+							it.copy(
+								loading = false,
+								success = false
+							)
+						}
+						_events.send(ErrorEvent.Error(it))
+						Log.d(TAG, "Login: Error")
+					}
+			}
+		}
+	}
+	
+	private fun signUpUser() {
+		viewModelScope.launch{
+			_authenticationState.update { it.copy(loading = true) }
+			val fcmToken = ChatHelper.getFcmToken()
+			Log.d(TAG, "FcmToken: $fcmToken")
+			_onBoardingUserState.value.user.let { onBoardingUser ->
+				authenticationRepository
+					.signUpUser(
+						deviceId = onBoardingUser.deviceId,
+						fcmToken = fcmToken,
+						mobileNumber = onBoardingUser.mobileNumber,
+						name = onBoardingUser.name,
+						language = onBoardingUser.language,
+						identity = "FARMER",
+						village = "village",
+						district = "district",
+						taluk = "taluk",
+						pincode = onBoardingUser.pincode,
+						crops = onBoardingUser.crops
+					)
+					.onSuccess {auth ->
+						_authenticationState.update {
+							it.copy(
+								loading = false,
+								success = true,
+								auth = auth,
+							)
+						}
+						tokenManager.saveAccessTokens(
+							accessToken = auth.accessToken!!,
+							refreshToken = auth.refreshToken!!
+						)
+						tokenManager.saveFcmToken(
+							fcmToken = fcmToken
+						)
+						
+//						getStreamToken(context = app)
+						Log.d(TAG, "SignUp: Success")
+					}
+					.onError {
+						_authenticationState.update {
+							it.copy(
+								loading = false,
+								success = false
+							)
+						}
+						_events.send(ErrorEvent.Error(it))
+						Log.d(TAG, "SignUp: Error")
+					}
+			}
+		}
+	}
+
+	private fun updateUser(){
+	
+	}
+	
+	private val _getStreamTokenState = MutableStateFlow(GetStreamTokenState())
+	private fun getStreamToken(context: Context){
+		viewModelScope.launch{
+			_getStreamTokenState.update { it.copy(loading = true) }
+			authenticationRepository
+				.getStreamToken()
+				.onSuccess {streamToken ->
+					_getStreamTokenState.update {
+						it.copy(
+							loading = false,
+							success = true,
+							data = streamToken
+						)
+					}
+					connectToVoiceSdk(context)
+//					connectUser()
+					Log.d(TAG, streamToken.token)
+				}
+				.onError {
+					_getStreamTokenState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+					_events.send(ErrorEvent.Error(it))
+				}
+		}
+	}
+	
+	
+	
+	private val _voiceConnectState = MutableStateFlow(VoiceSdkConnectState())
+	private fun connectToVoiceSdk(context: Context){
+		(app as MarkhetBuyerApp).initVideoClient(
+			user = _authenticationState.value.auth.farmer,
+			token = _getStreamTokenState.value.data!!.token
+		)
+		Log.d("GetStreamIO", "initVideoClient:")
+//		_authenticationState.value.auth.farmer.let {user ->
+//			client = StreamVideoBuilder(
+//				context = context,
+//				apiKey = BuildConfig.STREAM_API_KEY,
+//				user = User(
+//					id = user.id!!,
+//					name = user.name,
+//					type = UserType.Authenticated
+//				),
+//				token = _getStreamTokenState.value.data!!.token,
+//				loggingLevel = LoggingLevel(priority = Priority.DEBUG),
+//				geo = GEO.GlobalEdgeNetwork,
+//			).build()
+//		}
+//		Log.d("GetStreamIO", "initVideoClient: $client")
+		
+		_voiceConnectState.update { it.copy(isConnected = true) }
+	}
+}

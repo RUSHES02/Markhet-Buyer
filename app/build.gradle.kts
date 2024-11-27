@@ -1,7 +1,11 @@
+import java.util.Properties
+
 plugins {
 	alias(libs.plugins.android.application)
 	alias(libs.plugins.kotlin.android)
 	alias(libs.plugins.kotlin.compose)
+	alias(libs.plugins.kotlin.serialization)
+	alias(libs.plugins.google.gms.google.services)
 }
 
 android {
@@ -16,6 +20,17 @@ android {
 		versionName = "1.0"
 		
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+		
+		vectorDrawables {
+			useSupportLibrary = true
+		}
+		
+		android.buildFeatures.buildConfig = true
+		val properties = Properties()
+		properties.load(project.rootProject.file("local.properties").inputStream())
+		buildConfigField("String", "STREAM_API_KEY", "\"${properties.getProperty("STREAM_API_KEY")}\"")
+		buildConfigField("String", "BASE_URL", "\"${properties.getProperty("BASE_URL")}\"")
+		
 	}
 	
 	buildTypes {
@@ -49,6 +64,8 @@ dependencies {
 	implementation(libs.androidx.ui.graphics)
 	implementation(libs.androidx.ui.tooling.preview)
 	implementation(libs.androidx.material3)
+	implementation(libs.firebase.messaging)
+	implementation(libs.androidx.runner)
 	testImplementation(libs.junit)
 	androidTestImplementation(libs.androidx.junit)
 	androidTestImplementation(libs.androidx.espresso.core)
@@ -62,5 +79,19 @@ dependencies {
 	implementation(libs.bundles.ktor)
 	//icons
 	implementation(libs.compose.material.icons.extended)
-	
+	//coil
+	implementation(libs.coil.compose)
+	implementation(libs.coil.network.okhttp)
+	//type safe navigation compose
+	implementation(libs.androidx.navigation.compose)
+	//kotlinx serialization
+	implementation(libs.kotlinx.serialization.json)
+	//stream video calling
+	implementation(libs.stream.video.android)
+	implementation(libs.stream.logger)
+	debugImplementation(libs.stream.log.debug)
+	//lifecycle viewModel
+	implementation(libs.androidx.lifecycle.viewmodel)
+	//google play
+	implementation(libs.play.services.auth)
 }

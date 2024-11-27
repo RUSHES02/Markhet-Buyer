@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">गेटस्ट्रीमआईओटेस्ट</string>
+    <string name="login">लॉगिन</string>
+    <string name="phone_number">फ़ोन नंबर</string>
+    <string name="enter_your_phone_number">अपना फ़ोन नंबर दर्ज करें</string>
+    <string name="don_t_have_an_account_sign_in">कोई खाता नहीं है? साइन इन करें।</string>
+    <string name="verify_otp">ओटीपी सत्यापित करें</string>
+    <string name="otp_code">ओटीपी कोड</string>
+    <string name="enter_otp">ओटीपी दर्ज करें</string>
+    <string name="verify">सत्यापित करें</string>
+    <string name="register">पंजीकरण</string>
+    <string name="enter_your_name">अपना नाम दर्ज करें</string>
+    <string name="already_have_an_account_login">पहले से ही खाता है? लॉगिन करें।</string>
+    <string name="mobile_number">मोबाइल नंबर</string>
+    <string name="language">भाषा</string>
+    <string name="next">अगला</string>
+    <string name="select_language">भाषा चुनें</string>
+    <string name="choose_a_language">एक भाषा चुनें</string>
+    <string name="name">नाम</string>
+    <string name="send_otp">ओटीपी भेजें</string>
+    <string name="select_a_crop">एक फसल चुनें</string>
+</resources>

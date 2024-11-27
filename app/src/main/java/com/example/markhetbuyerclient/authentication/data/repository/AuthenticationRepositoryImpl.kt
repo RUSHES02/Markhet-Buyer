@@ -1,0 +1,88 @@
+package com.example.markhetbuyerclient.authentication.data.repository
+
+import android.util.Log
+import com.example.markhetbuyerclient.authentication.data.remote.networking.AuthDataSource
+import com.example.markhetbuyerclient.authentication.data.remote.request.LoginRequest
+import com.example.markhetbuyerclient.authentication.data.remote.request.SendOtpRequest
+import com.example.markhetbuyerclient.authentication.data.remote.request.SignUpRequest
+import com.example.markhetbuyerclient.authentication.domain.Auth
+import com.example.markhetbuyerclient.authentication.domain.AuthenticationRepository
+import com.example.markhetbuyerclient.authentication.domain.SendOtp
+import com.example.markhetbuyerclient.authentication.domain.StreamToken
+import com.example.markhetbuyerclient.core.domain.util.NetworkError
+import com.example.markhetbuyerclient.core.domain.util.Result
+
+const val TAG = "AuthenticationRepository"
+
+class AuthenticationRepositoryImpl(
+	private val authDataSource: AuthDataSource
+) : AuthenticationRepository {
+	
+	val TAG = "AuthenticationRepository"
+	
+	override suspend fun sendOtp(mobileNumber: String): Result<SendOtp, NetworkError> {
+		val response = authDataSource.sendOtp(
+			SendOtpRequest(
+				mobileNumber = mobileNumber
+			)
+		)
+		Log.d(TAG, "SendOtp: $response")
+		return response
+	}
+	
+	override suspend fun loginUser(
+		mobileNumber: String,
+		otp: String,
+		deviceId: String
+	) : Result<Auth, NetworkError> {
+		val response = authDataSource.loginUser(
+			LoginRequest(
+				mobileNumber = mobileNumber,
+				otp = otp,
+				deviceId = deviceId
+			)
+		)
+		Log.d(TAG, "Login: $response")
+		
+		return response
+	}
+	
+	override suspend fun signUpUser(
+		deviceId: String,
+		district: String,
+		fcmToken: String,
+		identity: String,
+		language: String,
+		mobileNumber: String,
+		name: String,
+		taluk: String,
+		village: String,
+		pincode: String,
+		crops: List<String>
+	) : Result<Auth, NetworkError> {
+		val response = authDataSource.signUpUser(
+			SignUpRequest(
+				deviceId = deviceId,
+				district = district,
+				fcmToken = fcmToken,
+				identity = identity,
+				language = language,
+				mobileNumber = mobileNumber,
+				name = name,
+				taluk = taluk,
+				village = village,
+				pincode = pincode,
+				crops = crops
+			)
+		)
+		Log.d(TAG, "SignUp: $response")
+		
+		return response
+	}
+	
+	override suspend fun getStreamToken(): Result<StreamToken, NetworkError> {
+		val response = authDataSource.getSteamToken()
+		return response
+	}
+	
+}

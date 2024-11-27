@@ -1,0 +1,64 @@
+package com.example.markhetbuyerclient.core.data.local
+
+import android.content.Context
+import android.util.Log
+import androidx.core.content.edit
+import kotlin.apply
+
+class TokenManager(
+    private val context: Context
+) {
+    
+    val TAG = "TOKEN MANAGER"
+    private val sharedPreferences = context.getSharedPreferences(
+        TOKEN_MANAGER_NAME, Context.MODE_PRIVATE
+    )
+
+    fun getAccessToken(): String? = sharedPreferences.getString(ACCESS_TOKEN_KEY, null).apply {
+        Log.d(TAG, "getAccessToken: $this")
+    }
+    
+    fun getRefreshToken(): String? = sharedPreferences.getString(REFRESH_TOKEN_KEY, null).apply {
+        Log.d(TAG, "getRefreshToken: $this")
+    }
+    
+    fun getFcmToken(): String? = sharedPreferences.getString(FCM_TOKEN_KEY, null).apply {
+        Log.d(TAG, "getFcmToken: $this")
+    }
+
+    suspend fun saveAccessTokens(
+        accessToken: String,
+        refreshToken: String
+    ) {
+        sharedPreferences.edit {
+            putString(ACCESS_TOKEN_KEY, accessToken)
+        }
+        sharedPreferences.edit {
+            putString(REFRESH_TOKEN_KEY, refreshToken)
+        }
+    }
+    
+    suspend fun saveFcmToken(
+        fcmToken: String
+    ){
+        sharedPreferences.edit {
+            putString(FCM_TOKEN_KEY, fcmToken)
+        }
+    }
+
+    fun clearToken() {
+        sharedPreferences.edit {
+            // Changed to remove instead of putString with null
+            remove(ACCESS_TOKEN_KEY)
+            remove(REFRESH_TOKEN_KEY)
+            remove(FCM_TOKEN_KEY)
+        }
+    }
+
+    companion object {
+        const val TOKEN_MANAGER_NAME = "token_manager"
+        const val ACCESS_TOKEN_KEY = "access_token"
+        const val REFRESH_TOKEN_KEY = "refresh_token"
+        const val FCM_TOKEN_KEY = "fcm_token"
+    }
+}

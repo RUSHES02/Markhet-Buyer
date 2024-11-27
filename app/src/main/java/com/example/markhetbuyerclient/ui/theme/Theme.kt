@@ -1,4 +1,4 @@
-package com.example.markhetbuyerclient.core.ui.theme
+package com.example.markhetbuyerclient.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
