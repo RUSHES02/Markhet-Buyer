@@ -1,7 +1,8 @@
 package com.example.markhetbuyerclient
 
 import android.app.Application
-import com.example.markhetbuyerclient.authentication.domain.Farmer
+import com.example.markhetbuyerclient.authentication.di.authModule
+import com.example.markhetbuyerclient.authentication.domain.Buyer
 import com.example.markhetbuyerclient.core.di.appModule
 import io.getstream.log.AndroidStreamLogger
 import io.getstream.log.KotlinStreamLogger
@@ -21,7 +22,7 @@ import org.koin.core.logger.Level
 class MarkhetBuyerApp: Application() {
 	var client: StreamVideo? = null
 	
-	fun initVideoClient(user: Farmer, token: String) {
+	fun initVideoClient(user: Buyer, token: String) {
 		client = StreamVideoBuilder(
 			context = applicationContext,
 			apiKey = BuildConfig.STREAM_API_KEY,
@@ -43,7 +44,10 @@ class MarkhetBuyerApp: Application() {
 		GlobalContext.startKoin {
 			androidContext(this@MarkhetBuyerApp)
 			androidLogger(Level.DEBUG)
-			modules(appModule)
+			modules(
+				appModule,
+				authModule
+			)
 		}
 		KotlinStreamLogger.installPlatformStreamLogger(minPriority = Priority.DEBUG, maxTagLength = 23)
 		AndroidStreamLogger.installOnDebuggableApp(this)
@@ -51,6 +55,5 @@ class MarkhetBuyerApp: Application() {
 		StreamLog.setValidator { priority, tag ->
 			priority.level >= Priority.DEBUG.level && tag == "TAG_NAME"
 		}
-
 	}
 }

@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.core.data.networking
 
+import android.util.Log
 import com.example.markhetbuyerclient.authentication.data.remote.dto.RefreshTokenDto
 import com.example.markhetbuyerclient.authentication.data.remote.request.RefreshTokenRequest
 import com.example.markhetbuyerclient.core.data.local.TokenManager
@@ -10,9 +11,7 @@ import com.example.markhetbuyerclient.core.domain.util.onSuccess
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.auth.Auth
-import io.ktor.client.plugins.auth.providers.BasicAuthCredentials
 import io.ktor.client.plugins.auth.providers.BearerTokens
-import io.ktor.client.plugins.auth.providers.basic
 import io.ktor.client.plugins.auth.providers.bearer
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
@@ -34,6 +33,8 @@ object HttpClientFactory {
 		engine: HttpClientEngine,
 		tokenManager: TokenManager,
 	): HttpClient {
+		val TAG = "HttpClientFactory"
+		
 		val client = HttpClient(engine){
 			install(Logging){
 				level = LogLevel.ALL
@@ -55,71 +56,70 @@ object HttpClientFactory {
 			}
 			
 			install(Auth){
-				val accessToken = tokenManager.getAccessToken()
-				if (accessToken == null) {
-					basic {
-						sendWithoutRequest { true } // Always send for every request
-						credentials {
-							// Provide empty credentials or custom logic if necessary
-							BasicAuthCredentials(
-								username = "",
-								password = ""
+				bearer {
+					loadTokens {
+						val accessToken: String? = tokenManager.getAccessToken()
+						val refreshToken = tokenManager.getRefreshToken()
+						Log.d(TAG, "sendWithToken: $accessToken")
+						
+						if (accessToken != null && refreshToken != null) {
+							BearerTokens(
+								accessToken = accessToken,
+								refreshToken = refreshToken
 							)
+						} else {
+							// Handle case when tokens are not available
+							throw IllegalStateException("Tokens are null, cannot load BearerTokens")
 						}
 					}
-				}else {
-					bearer {
-						loadTokens {
-							val refreshToken = tokenManager.getRefreshToken()
-							
-							BearerTokens(
-								accessToken = accessToken!!,
-								refreshToken = refreshToken!!
-							)
-						}
-						refreshTokens {
-							val accessToken = tokenManager.getAccessToken()
-							val refreshToken = tokenManager.getRefreshToken()
-							
-							val refreshClient = HttpClient {
-								install(ContentNegotiation) {
-									json(
-										json = Json {
-											ignoreUnknownKeys = true
-										}
-									)
-								}
-							}
-							val response: Result<RefreshTokenDto, NetworkError> =
-								safeCall<RefreshTokenDto> {
-									refreshClient.post(
-										urlString = constructUrl("/auth/refresh")
-									) {
-										setBody(RefreshTokenRequest(refreshToken = refreshToken!!))
-										contentType(ContentType.Application.Json)
-										headers {
-											append("Authorization", "Bearer $accessToken")
-										}
+					refreshTokens {
+						val accessToken = tokenManager.getAccessToken()
+						val refreshToken = tokenManager.getRefreshToken()
+						
+						val refreshClient = HttpClient {
+							install(ContentNegotiation) {
+								json(
+									json = Json {
+										ignoreUnknownKeys = true
 									}
-								}.onSuccess {
-									tokenManager.saveAccessTokens(
-										accessToken = it.accessToken,
-										refreshToken = it.refreshToken
-									)
-									BearerTokens(
-										accessToken = it.accessToken,
-										refreshToken = it.refreshToken
-									)
-									refreshClient.close()
-								}.onError {
-									tokenManager.clearToken()
-									refreshClient.close()
-								}
-							BearerTokens(
-								accessToken = "",
-								refreshToken = ""
-							)
+								)
+							}
 						}
+						val response: Result<RefreshTokenDto, NetworkError> =
+							safeCall<RefreshTokenDto> {
+								refreshClient.post(
+									urlString = constructUrl("/auth/refresh")
+								) {
+									setBody(RefreshTokenRequest(refreshToken = refreshToken!!))
+									contentType(ContentType.Application.Json)
+									headers {
+										append("Authorization", "Bearer $accessToken")
+									}
+								}
+							}.onSuccess {
+								tokenManager.saveAccessTokens(
+									accessToken = it.accessToken,
+									refreshToken = it.refreshToken
+								)
+								BearerTokens(
+									accessToken = it.accessToken,
+									refreshToken = it.refreshToken
+								)
+								refreshClient.close()
+							}.onError {
+								tokenManager.clearToken()
+								refreshClient.close()
+							}
+						BearerTokens(
+							accessToken = "",
+							refreshToken = ""
+						)
+					}
+					
+					sendWithoutRequest { request ->
+						val accessToken = tokenManager.getAccessToken()
+						Log.d(TAG, "sendWithoutToken: $accessToken")
+						accessToken != null || !(request.url.host == "13.233.46.16" && request.url.port == 8000)
 					}
 				}
 			}

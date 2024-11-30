@@ -193,37 +193,53 @@ class AuthenticationViewModel(
 			Log.d(TAG, "FcmToken: $fcmToken")
 			_onBoardingUserState.value.user.let { onBoardingUser ->
 				authenticationRepository
-					.signUpUser(
-						deviceId = onBoardingUser.deviceId,
-						fcmToken = fcmToken,
-						mobileNumber = onBoardingUser.mobileNumber,
-						name = onBoardingUser.name,
-						language = onBoardingUser.language,
-						identity = "FARMER",
-						village = "village",
-						district = "district",
-						taluk = "taluk",
-						pincode = onBoardingUser.pincode,
-						crops = onBoardingUser.crops
+					.getPincodeInfo(
+						pincode = onBoardingUser.pincode
 					)
-					.onSuccess {auth ->
-						_authenticationState.update {
-							it.copy(
-								loading = false,
-								success = true,
-								auth = auth,
+					.onSuccess { buyerLocation ->
+						authenticationRepository
+							.signUpUser(
+								deviceId = onBoardingUser.deviceId,
+								fcmToken = fcmToken,
+								mobileNumber = onBoardingUser.mobileNumber,
+								name = onBoardingUser.name,
+								language = onBoardingUser.language,
+								identity = "BUYER",
+								village = "village",
+								district = buyerLocation.district,
+								taluk = buyerLocation.taluk,
+								pincode = onBoardingUser.pincode,
+								crops = onBoardingUser.crops
 							)
-						}
-						tokenManager.saveAccessTokens(
-							accessToken = auth.accessToken!!,
-							refreshToken = auth.refreshToken!!
-						)
-						tokenManager.saveFcmToken(
-							fcmToken = fcmToken
-						)
-						
-//						getStreamToken(context = app)
-						Log.d(TAG, "SignUp: Success")
+							.onSuccess { auth ->
+								_authenticationState.update {
+									it.copy(
+										loading = false,
+										success = true,
+										auth = auth,
+									)
+								}
+								tokenManager.saveAccessTokens(
+									accessToken = auth.accessToken!!,
+									refreshToken = auth.refreshToken!!
+								)
+								tokenManager.saveFcmToken(
+									fcmToken = fcmToken
+								)
+	
+							getStreamToken(context = app)
+								Log.d(TAG, "SignUp: Success")
+							}
+							.onError {
+								_authenticationState.update {
+									it.copy(
+										loading = false,
+										success = false
+									)
+								}
+								_events.send(ErrorEvent.Error(it))
+								Log.d(TAG, "SignUp: Error")
+							}
 					}
 					.onError {
 						_authenticationState.update {
@@ -233,7 +249,7 @@ class AuthenticationViewModel(
 							)
 						}
 						_events.send(ErrorEvent.Error(it))
-						Log.d(TAG, "SignUp: Error")
+						Log.d(TAG, "Pincode: Error")
 					}
 			}
 		}
@@ -257,8 +273,7 @@ class AuthenticationViewModel(
 							data = streamToken
 						)
 					}
-					connectToVoiceSdk(context)
-//					connectUser()
+//					connectToVoiceSdk(context)
 					Log.d(TAG, streamToken.token)
 				}
 				.onError {
@@ -278,26 +293,10 @@ class AuthenticationViewModel(
 	private val _voiceConnectState = MutableStateFlow(VoiceSdkConnectState())
 	private fun connectToVoiceSdk(context: Context){
 		(app as MarkhetBuyerApp).initVideoClient(
-			user = _authenticationState.value.auth.farmer,
+			user = _authenticationState.value.auth.buyer,
 			token = _getStreamTokenState.value.data!!.token
 		)
 		Log.d("GetStreamIO", "initVideoClient:")
-//		_authenticationState.value.auth.farmer.let {user ->
-//			client = StreamVideoBuilder(
-//				context = context,
-//				apiKey = BuildConfig.STREAM_API_KEY,
-//				user = User(
-//					id = user.id!!,
-//					name = user.name,
-//					type = UserType.Authenticated
-//				),
-//				token = _getStreamTokenState.value.data!!.token,
-//				loggingLevel = LoggingLevel(priority = Priority.DEBUG),
-//				geo = GEO.GlobalEdgeNetwork,
-//			).build()
-//		}
-//		Log.d("GetStreamIO", "initVideoClient: $client")
-		
 		_voiceConnectState.update { it.copy(isConnected = true) }
 	}
 }

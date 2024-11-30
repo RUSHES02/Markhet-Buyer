@@ -5,5 +5,5 @@ data class Auth(
 	val message: String = "",
 	val refreshToken: String? = "",
 	val status: Int = 0,
-	val farmer: Farmer = Farmer()
+	val buyer: Buyer = Buyer()
 )

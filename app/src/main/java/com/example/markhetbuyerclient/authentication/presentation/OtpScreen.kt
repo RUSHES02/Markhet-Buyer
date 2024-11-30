@@ -4,18 +4,21 @@ import android.content.Context
 import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetbuyerclient.R
+import com.example.markhetbuyerclient.authentication.presentation.components.OtpTextBox
 import com.example.markhetbuyerclient.authentication.presentation.state.AuthenticationState
 import com.example.markhetbuyerclient.authentication.presentation.state.SendOtpState
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
-import com.example.markhetbuyerclient.core.presentation.components.CustomTextField
 import com.example.markhetbuyerclient.core.presentation.components.ScreenTitle
 import com.example.markhetbuyerclient.ui.theme.colorSurface
 
@@ -80,16 +83,37 @@ fun OtpScreen(
 	) {
 		ScreenTitle(text = stringResource(R.string.verify_otp))
 		
-		CustomTextField(
-			modifier = Modifier
-				.fillMaxWidth(),
+		BasicTextField(
 			value = otpCode,
-			onValueChange = { otpCode = it },
-			label = stringResource(R.string.otp_code),
-			placeholder = stringResource(R.string.enter_otp),
-		)
+			onValueChange = {
+				if (it.length <= 4) {
+					otpCode = it
+				}
+			},
+			keyboardOptions = KeyboardOptions.Default.copy(
+				keyboardType = KeyboardType.Number
+			),
+		) {
+			Row(
+				horizontalArrangement = Arrangement.SpaceEvenly,
+				modifier = Modifier
+					.fillMaxWidth()
+			) {
+				repeat(4) { index ->
+					val char = when {
+						index >= otpCode.length -> ""
+						else -> otpCode[index].toString()
+					}
+					
+					OtpTextBox(
+						value = char
+					)
+				}
+				
+			}
+		}
 		
-		Spacer(modifier = Modifier.height(16.dp))
+		Spacer(modifier = Modifier.weight(1f))
 		
 		CustomButton(
 			text = stringResource(R.string.verify),

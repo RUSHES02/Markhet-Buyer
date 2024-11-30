@@ -1,6 +1,6 @@
 package com.example.markhetbuyerclient.core.domain
 
-import com.example.markhetbuyerclient.authentication.data.remote.dto.FarmerDto
+import com.example.markhetbuyerclient.authentication.data.remote.dto.BuyerDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.RefreshTokenDto
 import com.example.markhetbuyerclient.core.domain.util.NetworkError
 import com.example.markhetbuyerclient.core.domain.util.Result
@@ -16,5 +16,5 @@ interface CoreRepository{
 		deviceId: String? = null,
 		fcmToken: String,
 		userId: String
-	): Result<FarmerDto, NetworkError>
+	): Result<BuyerDto, NetworkError>
 }

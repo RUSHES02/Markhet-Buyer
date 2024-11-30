@@ -1,12 +1,14 @@
 package com.example.markhetbuyerclient.authentication.data.remote.mapper
 
 import com.example.markhetbuyerclient.authentication.data.remote.dto.AuthenticateDto
-import com.example.markhetbuyerclient.authentication.data.remote.dto.FarmerDto
+import com.example.markhetbuyerclient.authentication.data.remote.dto.BuyerDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.GetStreamTokenDto
+import com.example.markhetbuyerclient.authentication.data.remote.dto.PinCodeResponseDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.RefreshTokenDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.SendOtpDto
 import com.example.markhetbuyerclient.authentication.domain.Auth
-import com.example.markhetbuyerclient.authentication.domain.Farmer
+import com.example.markhetbuyerclient.authentication.domain.Buyer
+import com.example.markhetbuyerclient.authentication.domain.BuyerLocation
 import com.example.markhetbuyerclient.authentication.domain.RefreshToken
 import com.example.markhetbuyerclient.authentication.domain.SendOtp
 import com.example.markhetbuyerclient.authentication.domain.StreamToken
@@ -18,20 +20,30 @@ fun SendOtpDto.toSendOtp(): SendOtp {
 	)
 }
 
+fun PinCodeResponseDto.toPinCodeResponse(): BuyerLocation {
+	PostOffice[0].let {
+		return BuyerLocation(
+			district = it.District,
+			taluk = it.Region,
+			state = it.State,
+			pincode = it.Pincode
+		)
+	}
+}
 fun AuthenticateDto.toAuth(): Auth {
 	return Auth(
 		accessToken = data.accessToken,
 		message = message,
 		refreshToken = data.refreshToken,
-		farmer = data.user?.toFarmer() ?: Farmer(),
+		buyer = data.user?.toBuyer() ?: Buyer(),
 		status = status
 	)
 }
 
 
-fun FarmerDto?.toFarmer(): Farmer {
+fun BuyerDto?.toBuyer(): Buyer {
 	this?.let {
-		return Farmer(
+		return Buyer(
 			id = it.id,
 			name = it.name,
 			mobileNumber = it.mobileNumber,
@@ -44,7 +56,7 @@ fun FarmerDto?.toFarmer(): Farmer {
 			pincode = it.pincode,
 		)
 	}
-	return Farmer()
+	return Buyer()
 }
 
 fun RefreshTokenDto.toRefreshToken(): RefreshToken {

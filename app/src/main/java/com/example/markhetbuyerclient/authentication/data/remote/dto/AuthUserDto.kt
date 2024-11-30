@@ -6,5 +6,5 @@ import kotlinx.serialization.Serializable
 data class AuthUserDto(
     val accessToken: String?,
     val refreshToken: String?,
-    val user: FarmerDto?
+    val user: BuyerDto?
 )

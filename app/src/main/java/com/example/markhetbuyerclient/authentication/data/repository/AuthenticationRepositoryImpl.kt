@@ -7,6 +7,7 @@ import com.example.markhetbuyerclient.authentication.data.remote.request.SendOtp
 import com.example.markhetbuyerclient.authentication.data.remote.request.SignUpRequest
 import com.example.markhetbuyerclient.authentication.domain.Auth
 import com.example.markhetbuyerclient.authentication.domain.AuthenticationRepository
+import com.example.markhetbuyerclient.authentication.domain.BuyerLocation
 import com.example.markhetbuyerclient.authentication.domain.SendOtp
 import com.example.markhetbuyerclient.authentication.domain.StreamToken
 import com.example.markhetbuyerclient.core.domain.util.NetworkError
@@ -78,6 +79,11 @@ class AuthenticationRepositoryImpl(
 		Log.d(TAG, "SignUp: $response")
 		
 		return response
+	}
+	
+	override suspend fun getPincodeInfo(pincode: String): Result<BuyerLocation, NetworkError> {
+		val response = authDataSource.getPincodeInfo(pincode)
+		return  response
 	}
 	
 	override suspend fun getStreamToken(): Result<StreamToken, NetworkError> {

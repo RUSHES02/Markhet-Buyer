@@ -1,6 +1,6 @@
 package com.example.markhetbuyerclient.authentication.domain
 
-data class Farmer(
+data class Buyer(
 //	val deviceId: String,
 //	val fcmToken: String,
 	val id: String? = "",

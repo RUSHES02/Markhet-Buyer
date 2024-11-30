@@ -3,7 +3,7 @@ package com.example.markhetbuyerclient.authentication.data.remote.dto
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class FarmerDto(
+data class BuyerDto(
     val crops: List<String>,
     val deviceId: String,
     val district: String,

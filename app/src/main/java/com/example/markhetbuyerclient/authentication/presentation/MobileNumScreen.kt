@@ -2,12 +2,15 @@ package com.example.markhetbuyerclient.authentication.presentation
 
 import android.app.Activity
 import android.app.PendingIntent
+import android.net.Uri
 import android.util.Log
+import android.widget.VideoView
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -21,13 +24,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import com.example.markhetbuyerclient.MainActivity
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.authentication.presentation.state.SendOtpState
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.core.presentation.components.CustomTextField
 import com.example.markhetbuyerclient.core.presentation.components.ScreenTitle
 import com.example.markhetbuyerclient.ui.theme.colorSurface
-import com.example.markhetbuyerclient.MainActivity
 import com.google.android.gms.auth.api.identity.GetPhoneNumberHintIntentRequest
 import com.google.android.gms.auth.api.identity.Identity
 
@@ -95,47 +99,65 @@ fun MobileNumScreen(
 			.padding(16.dp),
 		horizontalAlignment = Alignment.CenterHorizontally
 	) {
-		ScreenTitle(
-			text = stringResource(R.string.mobile_number)
-		)
-		
-		CustomTextField(
+		AndroidView(
 			modifier = Modifier
 				.fillMaxWidth()
-				.focusRequester(focusRequester)
-				.onFocusChanged { newFocusState ->
-					if (newFocusState.isFocused) {
-						keyboardController?.hide()
-						getPhoneNumberHint()
-					} else {
+				.weight(3f),
+			factory = { context ->
+				VideoView(context).apply {
+					val videoUri = Uri.parse("android.resource://${context.packageName}/${R.raw.intro_video}")
+					setVideoURI(videoUri)
+					
+					setOnPreparedListener { mediaPlayer ->
+						mediaPlayer.isLooping = true
 					}
-				},
-			value = mobileNumber,
-			onValueChange = { mobileNumber = it },
-			label = stringResource(R.string.phone_number),
-			placeholder = stringResource(R.string.enter_your_phone_number),
-			keyboardOptions = KeyboardOptions.Default.copy(
-				keyboardType = KeyboardType.Phone
-			),
-		)
-		
-		Spacer(modifier = Modifier.height(16.dp))
-		
-		CustomButton(
-			text = stringResource(R.string.send_otp),
-			onClick = {
-				onSendOtp(mobileNumber)
+					
+					start()
+				}
+			},
+			update = { videoView ->
+				if (!videoView.isPlaying) {
+					videoView.start()
+				}
 			}
 		)
-		
-//		Text(
-//			text = stringResource(R.string.don_t_have_an_account_sign_in),
-//			modifier = Modifier
-//				.clickable {
-//					Log.d(TAG, "click register")
-//				},
-//			color = colorHeading
-//		)
+		Column(
+			modifier = Modifier
+				.fillMaxWidth()
+				.weight(2f),
+			verticalArrangement = Arrangement.SpaceEvenly
+		) {
+			ScreenTitle(
+				text = stringResource(R.string.welcome_to_markhet_buyer_app)
+			)
+			
+			CustomTextField(
+				modifier = Modifier
+					.fillMaxWidth()
+					.focusRequester(focusRequester)
+					.onFocusChanged { newFocusState ->
+						if (newFocusState.isFocused) {
+							keyboardController?.hide()
+							getPhoneNumberHint()
+						} else {
+						}
+					},
+				value = mobileNumber,
+				onValueChange = { mobileNumber = it },
+				label = stringResource(R.string.phone_number),
+				placeholder = stringResource(R.string.enter_your_phone_number),
+				keyboardOptions = KeyboardOptions.Default.copy(
+					keyboardType = KeyboardType.Phone
+				),
+			)
+			
+			CustomButton(
+				text = stringResource(R.string.submit),
+				onClick = {
+					onSendOtp(mobileNumber)
+				}
+			)
+		}
 	}
 }
 
@@ -143,8 +165,8 @@ fun MobileNumScreen(
 @Composable
 private fun MobileNumScreenPreview() {
 	MobileNumScreen(
-		onSendOtp = {},
-		onSuccess = {},
+		onSendOtp = { },
+		onSuccess = { },
 		sendOtpState =  SendOtpState()
 	)
 }

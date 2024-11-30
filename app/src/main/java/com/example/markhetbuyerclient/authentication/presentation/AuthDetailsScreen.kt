@@ -1,6 +1,7 @@
 package com.example.markhetbuyerclient.authentication.presentation
 
 import android.util.Log
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
@@ -12,14 +13,15 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetbuyerclient.R
-import com.example.markhetbuyerclient.core.presentation.components.CustomButton
-import com.example.markhetbuyerclient.core.presentation.components.CustomDropDown
-import com.example.markhetbuyerclient.core.presentation.components.CustomTextField
-import com.example.markhetbuyerclient.core.presentation.components.ScreenTitle
+import com.example.markhetbuyerclient.authentication.presentation.components.CropTile
 import com.example.markhetbuyerclient.authentication.presentation.navigation.AuthActionType
 import com.example.markhetbuyerclient.authentication.presentation.state.AuthenticationState
+import com.example.markhetbuyerclient.core.presentation.components.CustomButton
+import com.example.markhetbuyerclient.core.presentation.components.CustomTextField
+import com.example.markhetbuyerclient.core.presentation.components.ScreenTitle
 import com.example.markhetbuyerclient.ui.theme.colorSurface
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AuthDetailsScreen(
 	onNextClick: (String, String, String, AuthActionType) -> Unit,
@@ -29,16 +31,26 @@ fun AuthDetailsScreen(
 	val TAG = "UserDetailsScreen"
 	var authActionType: AuthActionType = if (authState.auth.status == 404) AuthActionType.SIGN_UP else AuthActionType.LOGIN
 	
-	var name by remember { mutableStateOf(authState.auth.farmer.name ?: "") }
-	var pincode by remember { mutableStateOf(authState.auth.farmer.pincode ?: "") }
+	var name by remember { mutableStateOf(authState.auth.buyer.name ?: "") }
+	var pincode by remember { mutableStateOf(authState.auth.buyer.pincode ?: "") }
 	
-	var cropList = mapOf(
-		"Tender Coconut" to "Tender Coconut",
-		"Turmeric" to "Turmeric",
-		"Banana" to "Banana",
-		"Dry Coconut" to "Dry Coconut"
+	var cropList = listOf(
+		"Tender Coconut",
+		"Turmeric",
+		"Banana",
+		"Dry Coconut"
 	)
-	var selectedCrop by remember { mutableStateOf(if(authState.auth.farmer.crops != emptyList<String>()) authState.auth.farmer.crops[0] else cropList.values.first()) }
+	var selectedCrop by remember {
+		mutableStateOf(
+			if(authState.auth.buyer.crops != emptyList<String>())
+				authState.auth.buyer.crops[0]
+			else
+				cropList.first()
+		)
+	}
+	var selectCropIndex by remember {
+		mutableIntStateOf(0)
+	}
 	
 	LaunchedEffect(authState) {
 		if (authState.success) {
@@ -53,7 +65,7 @@ fun AuthDetailsScreen(
 			.padding(16.dp),
 		horizontalAlignment = Alignment.CenterHorizontally
 	) {
-		ScreenTitle(text = "User Details")
+		ScreenTitle(text = stringResource(R.string.let_s_get_to_know_you))
 		
 		CustomTextField(
 			modifier = Modifier
@@ -71,24 +83,36 @@ fun AuthDetailsScreen(
 				.fillMaxWidth(),
 			value = pincode,
 			onValueChange = { pincode = it },
-			label = stringResource(R.string.phone_number),
-			placeholder = stringResource(R.string.enter_your_phone_number),
+			label = stringResource(R.string.pin_code),
+			placeholder = stringResource(R.string.pin_code),
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),
 		)
 		
 		Spacer(modifier = Modifier.height(16.dp))
-		
-		CustomDropDown(
+
+		FlowRow (
 			modifier = Modifier
 				.fillMaxWidth(),
-			label = stringResource(R.string.select_a_crop),
-			placeholder = stringResource(R.string.select_a_crop),
-			menuList = cropList,
-			value = cropList.entries.find { it.value == selectedCrop }?.key,
-			onValueChange = { selectedCrop = it },
-		)
+			maxItemsInEachRow = 2,
+			horizontalArrangement = Arrangement.SpaceAround,
+			verticalArrangement = Arrangement.spacedBy(20.dp)
+		){
+			cropList.forEachIndexed { i, crop ->
+				Log.d(TAG, "Language: ${(AppCompatDelegate.getApplicationLocales())}")
+				CropTile(
+					onClick = {
+						selectedCrop = crop
+						selectCropIndex = i
+					},
+					isSelected = i == selectCropIndex,
+					name = crop,
+				)
+			}
+		}
+		
+		Spacer(modifier = Modifier.weight(1f))
 		
 		CustomButton(
 			text = stringResource(R.string.register),
@@ -96,15 +120,6 @@ fun AuthDetailsScreen(
 				onNextClick(name, pincode, selectedCrop, authActionType)
 			}
 		)
-		
-//		Text(
-//			text = stringResource(R.string.already_have_an_account_login),
-//			modifier = Modifier
-//				.clickable {
-//					onLoginClick()
-//				},
-//			color = colorHeading
-//		)
 	}
 }
 

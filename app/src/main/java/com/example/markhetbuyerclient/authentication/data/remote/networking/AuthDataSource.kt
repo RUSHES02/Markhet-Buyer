@@ -1,10 +1,13 @@
 package com.example.markhetbuyerclient.authentication.data.remote.networking
 
+import com.example.markhetbuyerclient.BuildConfig
 import com.example.markhetbuyerclient.authentication.data.remote.dto.AuthenticateDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.GetStreamTokenDto
+import com.example.markhetbuyerclient.authentication.data.remote.dto.PinCodeResponseDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.RefreshTokenDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.SendOtpDto
 import com.example.markhetbuyerclient.authentication.data.remote.mapper.toAuth
+import com.example.markhetbuyerclient.authentication.data.remote.mapper.toPinCodeResponse
 import com.example.markhetbuyerclient.authentication.data.remote.mapper.toRefreshToken
 import com.example.markhetbuyerclient.authentication.data.remote.mapper.toSendOtp
 import com.example.markhetbuyerclient.authentication.data.remote.mapper.toStreamToken
@@ -13,6 +16,7 @@ import com.example.markhetbuyerclient.authentication.data.remote.request.Refresh
 import com.example.markhetbuyerclient.authentication.data.remote.request.SendOtpRequest
 import com.example.markhetbuyerclient.authentication.data.remote.request.SignUpRequest
 import com.example.markhetbuyerclient.authentication.domain.Auth
+import com.example.markhetbuyerclient.authentication.domain.BuyerLocation
 import com.example.markhetbuyerclient.authentication.domain.RefreshToken
 import com.example.markhetbuyerclient.authentication.domain.SendOtp
 import com.example.markhetbuyerclient.authentication.domain.StreamToken
@@ -54,6 +58,14 @@ class AuthDataSource(
 		}.map { it.toAuth() }
 	}
 	
+	suspend fun getPincodeInfo(pincode: String): Result<BuyerLocation, NetworkError> {
+		return safeCall<PinCodeResponseDto> {
+			httpClient.get(
+				urlString = BuildConfig.PINCODE_URL + pincode
+			){
+			}
+		}.map { it.toPinCodeResponse() }
+	}
 	suspend fun signUpUser(request: SignUpRequest): Result<Auth, NetworkError> {
 		return safeCall<AuthenticateDto> {
 			httpClient.post(

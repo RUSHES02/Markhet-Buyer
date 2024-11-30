@@ -1,6 +1,6 @@
 package com.example.markhetbuyerclient.core.data.repository
 
-import com.example.markhetbuyerclient.authentication.data.remote.dto.FarmerDto
+import com.example.markhetbuyerclient.authentication.data.remote.dto.BuyerDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.RefreshTokenDto
 import com.example.markhetbuyerclient.authentication.data.remote.request.RefreshTokenRequest
 import com.example.markhetbuyerclient.authentication.data.remote.request.UpdateFcmTokenRequest
@@ -30,7 +30,7 @@ class CoreRepositoryImpl(
 		deviceId: String?,
 		fcmToken: String,
 		userId: String,
-	): Result<FarmerDto, NetworkError> {
+	): Result<BuyerDto, NetworkError> {
 		val response = coreDataSource.updateFcmToken(
 			request = UpdateFcmTokenRequest(
 				fcmToken = fcmToken

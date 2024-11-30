@@ -29,5 +29,9 @@ interface AuthenticationRepository {
 		crops: List<String>
 	): Result<Auth, NetworkError>
 	
+	suspend fun getPincodeInfo(
+		pincode: String
+	): Result<BuyerLocation, NetworkError>
+	
 	suspend fun getStreamToken(): Result<StreamToken, NetworkError>
 }
