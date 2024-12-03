@@ -1,0 +1,119 @@
+package com.example.markhetbuyerclient.mainContainer
+
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.example.markhetbuyerclient.home.presentation.HomeScreen
+import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BookingsScreen
+import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BottomNavGraph
+import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BottomNavScreens
+import com.example.markhetbuyerclient.mainContainer.presentation.navigation.CallLogScreen
+import com.example.markhetbuyerclient.mainContainer.presentation.navigation.HomeScreen
+import com.example.markhetbuyerclient.mainContainer.presentation.navigation.ProfileScreen
+import com.example.markhetbuyerclient.mainContainer.presentation.navigation.bottomNavGraph
+
+@Composable
+fun BottomNavContainer(it: NavHostController){
+	
+	val bottomNavScreenList = listOf(
+		BottomNavScreens.Home,
+		BottomNavScreens.Calls,
+		BottomNavScreens.Bookings,
+		BottomNavScreens.Profile
+	)
+	val navController = rememberNavController()
+	
+	Scaffold(
+		bottomBar = {
+			NavigationBar(
+				modifier = Modifier
+					.fillMaxWidth(),
+			) {
+				val entry by navController.currentBackStackEntryAsState()
+				val currentDestination = entry?.destination
+				bottomNavScreenList.forEachIndexed { index, screen ->
+					val isSelected = currentDestination?.hierarchy?.any { it.route == screen.route::class.qualifiedName } == true
+					NavigationBarItem(
+						selected = isSelected,
+						onClick = {
+							navController.navigate(screen.route) {
+								popUpTo(navController.graph.findStartDestination().id) {
+									saveState = true
+								}
+								launchSingleTop = true
+								restoreState = true
+							}
+						},
+						icon = {
+							Icon(
+								imageVector = ImageVector.vectorResource(screen.icon),
+								contentDescription = screen.name
+							)
+						},
+						label = {
+							Text(
+								text = screen.name,
+								style = MaterialTheme.typography.bodyMedium,
+								fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+								color = if (isSelected) MaterialTheme.colorScheme.primary else Color.Gray
+							)
+						},
+						colors = NavigationBarItemDefaults.colors(
+							selectedIconColor = MaterialTheme.colorScheme.primary,
+							unselectedIconColor = Color.Gray,
+							selectedTextColor = MaterialTheme.colorScheme.primary,
+							unselectedTextColor = Color.Gray,
+							indicatorColor = Color.White
+						)
+					)
+				}
+			}
+		}
+	){ innerPadding ->
+		NavHost(
+			modifier = Modifier
+				.padding(innerPadding),
+			navController = navController,
+			startDestination = HomeScreen
+		){
+			composable<HomeScreen> {
+				HomeScreen(
+					modifier = Modifier
+						.padding(innerPadding)
+				)
+			}
+			
+			composable<CallLogScreen> {
+				Text(text = "Call Log")
+			}
+			
+			composable<BookingsScreen> {
+				Text(text = "Bookings")
+			}
+			
+			composable<ProfileScreen> {
+				Text(text = "Profile")
+			}
+		}
+	}
+}

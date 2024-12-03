@@ -1,36 +1,80 @@
 package com.example.markhetbuyerclient.home.presentation
 
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.markhetbuyerclient.home.presentation.components.CustomMarker
+import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.LatLngBounds
+import com.google.maps.android.compose.CameraPositionState
 import com.google.maps.android.compose.ComposeMapColorScheme
 import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.MapProperties
 import com.google.maps.android.compose.MapType
 import com.google.maps.android.compose.MapUiSettings
+import com.google.maps.android.compose.rememberCameraPositionState
+import androidx.compose.runtime.getValue
 
+@OptIn(ExperimentalPermissionsApi::class)
 @Composable
 fun MapsScreen(
-
+	modifier: Modifier = Modifier,
+	cameraPositionState: CameraPositionState,
+	isPermissionGranted: Boolean
 ) {
-	GoogleMap(
-		modifier = Modifier
-			.fillMaxSize(),
-		properties = MapProperties(
-			isMyLocationEnabled = true,
-			mapType = MapType.NORMAL,
-		),
-		uiSettings = MapUiSettings(
-			myLocationButtonEnabled = true,
-			zoomControlsEnabled = false
-		),
-		mapColorScheme = ComposeMapColorScheme.LIGHT
-	)
+	val context = LocalContext.current
+	val mapUiSettings by remember {
+		mutableStateOf(MapUiSettings(
+			zoomControlsEnabled = false,
+			rotationGesturesEnabled = false,
+			zoomGesturesEnabled = true,
+			scrollGesturesEnabled = true,
+			scrollGesturesEnabledDuringRotateOrZoom = false,
+			mapToolbarEnabled = false,
+			myLocationButtonEnabled = false,
+			tiltGesturesEnabled = false
+		))
+	}
+
+	Scaffold(
+		modifier = modifier,
+	) { innerPadding ->
+		GoogleMap(
+			modifier = Modifier
+				.fillMaxSize()
+				.padding(innerPadding),
+			cameraPositionState = cameraPositionState,
+			properties = MapProperties(
+				isMyLocationEnabled = isPermissionGranted,
+				mapType = MapType.NORMAL,
+//				mapStyleOptions = MapStyleOptions(MapStyle.json)
+				latLngBoundsForCameraTarget = LatLngBounds(
+					LatLng(8.07, 68.12),
+					LatLng(37.1, 97.42)
+				),
+				maxZoomPreference = 21f,
+				minZoomPreference = 5f
+			),
+			uiSettings = mapUiSettings,
+			mapColorScheme = ComposeMapColorScheme.LIGHT
+		){
+			CustomMarker()
+		}
+	}
 }
 
 @Preview
 @Composable
 private fun MapScreenPreview() {
-	MapsScreen()
+	MapsScreen(
+		cameraPositionState = rememberCameraPositionState(),
+		isPermissionGranted = true
+	)
 }

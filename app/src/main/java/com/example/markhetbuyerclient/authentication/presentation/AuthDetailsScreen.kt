@@ -25,7 +25,7 @@ import com.example.markhetbuyerclient.ui.theme.colorSurface
 @Composable
 fun AuthDetailsScreen(
 	onNextClick: (String, String, String, AuthActionType) -> Unit,
-	onSuccess: (String, String) -> Unit,
+	onSuccess: () -> Unit,
 	authState: AuthenticationState,
 	) {
 	val TAG = "UserDetailsScreen"
@@ -55,6 +55,7 @@ fun AuthDetailsScreen(
 	LaunchedEffect(authState) {
 		if (authState.success) {
 			Log.d(TAG, "signUpUserState: $authState")
+			onSuccess()
 		}
 	}
 	
@@ -128,7 +129,7 @@ fun AuthDetailsScreen(
 private fun AuthDetailsScreenPreview() {
 	AuthDetailsScreen(
 		onNextClick = {a, b, c, d -> },
-		onSuccess = {a, b -> },
+		onSuccess = { },
 		authState = AuthenticationState()
 	)
 }

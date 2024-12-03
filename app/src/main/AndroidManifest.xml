@@ -38,6 +38,7 @@
             </intent-filter>
         </receiver>
 
+        <meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyAmZBLNB7AbEz-JAOR_Dn7xK4O1IVyaUmw"/>
     </application>
 
 </manifest>

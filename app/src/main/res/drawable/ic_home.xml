@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="21dp"
+    android:height="24dp"
+    android:viewportWidth="21"
+    android:viewportHeight="24">
+
+    <path
+        android:strokeColor="#757575"
+        android:strokeWidth="2.5"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round"
+        android:pathData="M7.5 22V12H13.5V22M1.5 9L10.5 2L19.5 9V20C19.5 20.5304 19.2893 21.0391 18.9142 21.4142C18.5391 21.7893 18.0304 22 17.5 22H3.5C2.96957 22 2.46086 21.7893 2.08579 21.4142C1.71071 21.0391 1.5 20.5304 1.5 20V9Z" />
+</vector>

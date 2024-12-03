@@ -59,13 +59,14 @@ class AuthDataSource(
 	}
 	
 	suspend fun getPincodeInfo(pincode: String): Result<BuyerLocation, NetworkError> {
-		return safeCall<PinCodeResponseDto> {
+		return safeCall<List<PinCodeResponseDto>> {
 			httpClient.get(
 				urlString = BuildConfig.PINCODE_URL + pincode
 			){
 			}
-		}.map { it.toPinCodeResponse() }
+		}.map { it[0].toPinCodeResponse() }
 	}
+	
 	suspend fun signUpUser(request: SignUpRequest): Result<Auth, NetworkError> {
 		return safeCall<AuthenticateDto> {
 			httpClient.post(
@@ -95,5 +96,4 @@ class AuthDataSource(
 			)
 		}.map { it.toStreamToken() }
 	}
-	
 }

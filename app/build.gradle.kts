@@ -100,4 +100,11 @@ dependencies {
 	//maps
 	implementation(libs.play.services.maps)
 	implementation(libs.maps.compose)
+	//pagination
+	implementation(libs.androidx.paging.runtime)
+	implementation(libs.paging.compose)
+	//acomponist
+	implementation(libs.accompanist.permissions)
+	implementation(libs.play.services.location)
+	
 }

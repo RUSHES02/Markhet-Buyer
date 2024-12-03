@@ -1,0 +1,45 @@
+package com.example.markhetbuyerclient.mainContainer.presentation.navigation
+
+import androidx.compose.material3.Text
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.composable
+import androidx.navigation.navigation
+import kotlinx.serialization.Serializable
+
+fun NavGraphBuilder.bottomNavGraph(
+	navHostController: NavHostController,
+){
+	navigation<BottomNavGraph>(
+		startDestination = HomeScreen,
+	) {
+	}
+	
+	composable<HomeScreen> {
+		Text(text = "Home")
+	}
+	
+	composable<CallLogScreen> {
+		Text(text = "Call Log")
+	}
+	
+	composable<BookingsScreen> {
+		Text(text = "Bookings")
+	}
+	
+	composable<ProfileScreen> {
+		Text(text = "Profile")
+	}
+}
+
+@Serializable
+object HomeScreen
+
+@Serializable
+object CallLogScreen
+
+@Serializable
+object BookingsScreen
+
+@Serializable
+object ProfileScreen

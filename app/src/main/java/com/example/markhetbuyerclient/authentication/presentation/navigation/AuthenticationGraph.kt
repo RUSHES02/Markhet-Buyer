@@ -1,6 +1,5 @@
 package com.example.markhetbuyerclient.authentication.presentation.navigation
 
-import android.util.Log
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.navigation.NavGraphBuilder
@@ -14,6 +13,7 @@ import com.example.markhetbuyerclient.authentication.presentation.OtpScreen
 import com.example.markhetbuyerclient.authentication.presentation.viewModel.AuthenticationAction
 import com.example.markhetbuyerclient.authentication.presentation.viewModel.AuthenticationViewModel
 import com.example.markhetbuyerclient.core.presentation.navigation.AuthenticationGraph
+import com.example.markhetbuyerclient.core.presentation.navigation.AppNavGraph
 import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
 import kotlinx.serialization.Serializable
 
@@ -89,12 +89,9 @@ fun NavGraphBuilder.authenticationGraph(
 							authenticationViewModel.onAction(AuthenticationAction.SignUp)
 						}
 					}
-					
 				},
-				onSuccess = { mobileNumber, name ->
-					Log.d(TAG, "onSuccess: $mobileNumber")
-					
-					navController.navigate(OtpScreen)
+				onSuccess = {
+					navController.navigate(AppNavGraph)
 				},
 				authState = authState,
 			)

@@ -1,5 +1,5 @@
 [versions]
-agp = "8.7.2"
+agp = "8.7.3"
 coilCompose = "3.0.2"
 kotlin = "2.0.20"
 coreKtx = "1.15.0"
@@ -15,6 +15,7 @@ compose-material-icons-extended = "1.7.5"
 mapsCompose = "6.2.1"
 navigationCompose = "2.8.4"
 kotlinxSerializationJson = "2.0.20"
+pagingRuntime = "3.3.4"
 playServicesAuth = "21.2.0"
 playServicesMaps = "19.0.0"
 serialization = "1.7.3"
@@ -25,10 +26,13 @@ firebaseMessaging = "24.1.0"
 lifecycleViewmodel = "2.8.2"
 runner = "1.6.2"
 exo_player = "1.5.0"
+playServicesLocation = "21.3.0"
+accompanistPermissions = "0.36.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
+androidx-paging-runtime = { module = "androidx.paging:paging-runtime", version.ref = "pagingRuntime" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coilCompose" }
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coilCompose" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -59,6 +63,7 @@ ktor-auth = { module = "io.ktor:ktor-client-auth", version.ref = "ktor" }
 compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended", version.ref = "compose-material-icons-extended" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
 maps-compose = { module = "com.google.maps.android:maps-compose", version.ref = "mapsCompose" }
+paging-compose = { module = "androidx.paging:paging-compose", version.ref = "pagingRuntime" }
 play-services-auth = { module = "com.google.android.gms:play-services-auth", version.ref = "playServicesAuth" }
 play-services-maps = { module = "com.google.android.gms:play-services-maps", version.ref = "playServicesMaps" }
 stream-video_android = { module = "io.getstream:stream-video-android-core", version.ref = "stream_version" }
@@ -70,6 +75,8 @@ androidx-runner = { group = "androidx.test", name = "runner", version.ref = "run
 exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "exo_player" }
 exoplayer-ui = { module = "androidx.media3:media3-ui", version.ref = "exo_player" }
 media = { module = "androidx.media3:media3-common", version.ref = "exo_player"}
+accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanistPermissions" }
+play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "playServicesLocation" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

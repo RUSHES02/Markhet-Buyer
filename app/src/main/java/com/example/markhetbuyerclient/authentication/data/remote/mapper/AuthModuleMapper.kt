@@ -30,6 +30,7 @@ fun PinCodeResponseDto.toPinCodeResponse(): BuyerLocation {
 		)
 	}
 }
+
 fun AuthenticateDto.toAuth(): Auth {
 	return Auth(
 		accessToken = data.accessToken,
