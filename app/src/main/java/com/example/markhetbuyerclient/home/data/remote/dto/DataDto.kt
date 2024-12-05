@@ -4,6 +4,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class DataDto(
-    val crops: List<CropDto>,
-    val priorityConfig: List<PriorityConfigDto>
+    val crops: List<CropDto>?,
+    val priorityConfig: List<PriorityConfigDto>?
 )

@@ -91,8 +91,7 @@ fun BottomNavContainer(it: NavHostController){
 		}
 	){ innerPadding ->
 		NavHost(
-			modifier = Modifier
-				.padding(innerPadding),
+			modifier = Modifier,
 			navController = navController,
 			startDestination = HomeScreen
 		){

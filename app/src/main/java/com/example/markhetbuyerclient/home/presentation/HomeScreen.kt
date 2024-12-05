@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.LocationSearching
@@ -38,6 +37,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import com.example.markhetbuyerclient.home.presentation.components.HomeAppbar
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.google.android.gms.location.LocationServices
@@ -120,15 +120,15 @@ fun HomeScreen(
 	}
 	
 	BottomSheetScaffold(
-		modifier = modifier
+		modifier = Modifier
 			.fillMaxSize(),
 		scaffoldState = scaffoldState,
-		sheetPeekHeight = screenHeight * 0.15f,
+		sheetPeekHeight = screenHeight * 0.20f,
 		sheetContent = {
 			Box(
 				modifier = Modifier
 					.fillMaxWidth()
-					.fillMaxHeight(0.72f),
+					.fillMaxHeight(0.76f),
 				contentAlignment = Alignment.Center
 			) {
 				Text(
@@ -136,10 +136,17 @@ fun HomeScreen(
 				)
 			}
 		},
+		topBar = {
+			HomeAppbar(
+				modifier = Modifier
+					.fillMaxWidth(),
+			)
+		}
 	) {innerPadding ->
 		Box(
 			modifier = Modifier
 				.fillMaxSize()
+				.padding(innerPadding)
 		){
 			MapsScreen(
 				cameraPositionState = cameraPositionState,
@@ -149,7 +156,7 @@ fun HomeScreen(
 			Row(
 				modifier = Modifier
 					.fillMaxWidth()
-					.offset(y = (bottomSheetHeight - 100.dp))
+					.offset(y = (bottomSheetHeight - 170.dp))
 					.padding(horizontal = 16.dp),
 				horizontalArrangement = Arrangement.End,
 				verticalAlignment = Alignment.Bottom

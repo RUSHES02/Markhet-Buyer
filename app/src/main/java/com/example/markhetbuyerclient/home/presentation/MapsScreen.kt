@@ -42,32 +42,28 @@ fun MapsScreen(
 			tiltGesturesEnabled = false
 		))
 	}
-
-	Scaffold(
-		modifier = modifier,
-	) { innerPadding ->
-		GoogleMap(
-			modifier = Modifier
-				.fillMaxSize()
-				.padding(innerPadding),
-			cameraPositionState = cameraPositionState,
-			properties = MapProperties(
-				isMyLocationEnabled = isPermissionGranted,
-				mapType = MapType.NORMAL,
+	
+	GoogleMap(
+		modifier = Modifier
+			.fillMaxSize(),
+		cameraPositionState = cameraPositionState,
+		properties = MapProperties(
+			isMyLocationEnabled = isPermissionGranted,
+			mapType = MapType.NORMAL,
 //				mapStyleOptions = MapStyleOptions(MapStyle.json)
-				latLngBoundsForCameraTarget = LatLngBounds(
-					LatLng(8.07, 68.12),
-					LatLng(37.1, 97.42)
-				),
-				maxZoomPreference = 21f,
-				minZoomPreference = 5f
+			latLngBoundsForCameraTarget = LatLngBounds(
+				LatLng(8.07, 68.12),
+				LatLng(37.1, 97.42)
 			),
-			uiSettings = mapUiSettings,
-			mapColorScheme = ComposeMapColorScheme.LIGHT
-		){
-			CustomMarker()
-		}
+			maxZoomPreference = 21f,
+			minZoomPreference = 5f
+		),
+		uiSettings = mapUiSettings,
+		mapColorScheme = ComposeMapColorScheme.LIGHT
+	){
+		CustomMarker()
 	}
+	
 }
 
 @Preview

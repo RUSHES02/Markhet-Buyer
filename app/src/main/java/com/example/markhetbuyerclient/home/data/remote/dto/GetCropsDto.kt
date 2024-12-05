@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class GetCropsDto(
-    val data: DataDto,
+    val data: DataDto?,
     val message: String,
     val status: Int
 )
