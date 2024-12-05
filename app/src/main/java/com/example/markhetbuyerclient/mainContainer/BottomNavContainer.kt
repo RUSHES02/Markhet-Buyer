@@ -23,6 +23,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.markhetbuyerclient.bookings.presentation.BookingsScreen
 import com.example.markhetbuyerclient.home.presentation.HomeScreen
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BookingsScreen
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BottomNavGraph
@@ -103,7 +104,10 @@ fun BottomNavContainer(it: NavHostController){
 			}
 			
 			composable<CallLogScreen> {
-				Text(text = "Call Log")
+				BookingsScreen(
+					modifier = Modifier
+						.padding(innerPadding)
+				)
 			}
 			
 			composable<BookingsScreen> {

@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.example.markhetbuyerclient.home.presentation.components.HomeAppbar
@@ -206,4 +207,10 @@ fun HomeScreen(
 private fun isLocationClose(loc1: LatLng, loc2: LatLng, tolerance: Double = 0.0001): Boolean {
 	return kotlin.math.abs(loc1.latitude - loc2.latitude) < tolerance &&
 		kotlin.math.abs(loc1.longitude - loc2.longitude) < tolerance
+}
+
+@Preview
+@Composable
+private fun HomeScreenPreview() {
+	HomeScreen()
 }

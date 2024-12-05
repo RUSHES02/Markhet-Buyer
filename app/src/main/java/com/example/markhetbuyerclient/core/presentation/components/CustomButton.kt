@@ -28,7 +28,7 @@ fun CustomButton(
 	Button(
 		onClick = onClick,
 		modifier = modifier
-			.fillMaxWidth()
+			
 			.padding(vertical = 8.dp),
 		shape = RoundedCornerShape(20f),
 		colors = ButtonDefaults.buttonColors(

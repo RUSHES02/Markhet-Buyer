@@ -21,7 +21,7 @@ import com.example.markhetbuyerclient.ui.theme.neutral5
 fun Tag(
 	bgColor: Color = backgroundDefault,
 	textColor: Color = neutral5,
-	textSize: Int,
+	textSize: Int = 16,
 	text: String
 ) {
 	Box(
