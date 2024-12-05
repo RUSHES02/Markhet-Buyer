@@ -1,4 +1,4 @@
-package com.example.markhetbuyerclient.home.presentation.components
+package com.example.markhetbuyerclient.core.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
