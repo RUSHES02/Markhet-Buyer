@@ -17,7 +17,9 @@ import com.example.markhetbuyerclient.core.domain.util.onError
 import com.example.markhetbuyerclient.core.domain.util.onSuccess
 import com.example.markhetbuyerclient.core.presentation.utils.ChatHelper
 import com.example.markhetbuyerclient.MarkhetBuyerApp
+import com.example.markhetbuyerclient.authentication.presentation.state.UpdateUserState
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -28,7 +30,6 @@ class AuthenticationViewModel(
 	private val authenticationRepository: AuthenticationRepository,
 	private val tokenManager: TokenManager,
 	private val app: Application,
-	
 ): ViewModel() {
 	private val TAG = "AuthVM"
 //	private var client: StreamVideo? = null
@@ -169,6 +170,7 @@ class AuthenticationViewModel(
 								fcmToken = fcmToken
 							)
 							getStreamToken(context)
+							saveUser()
 							Log.d(TAG, "Login: Success")
 						}
 					}
@@ -226,10 +228,11 @@ class AuthenticationViewModel(
 								tokenManager.saveFcmToken(
 									fcmToken = fcmToken
 								)
-	
-							getStreamToken(context = app)
-								Log.d(TAG, "SignUp: Success")
-							}
+								
+								saveUser()
+								getStreamToken(context = app)
+									Log.d(TAG, "SignUp: Success")
+								}
 							.onError {
 								_authenticationState.update {
 									it.copy(
@@ -255,8 +258,20 @@ class AuthenticationViewModel(
 		}
 	}
 
+	private val _updateUserState = MutableStateFlow(UpdateUserState())
+	val updateUserState = _updateUserState.asStateFlow()
 	private fun updateUser(){
-	
+		viewModelScope.launch{
+			_updateUserState.update { it.copy(loading = true) }
+			saveUser()
+			delay(2000)
+			_updateUserState.update {
+				it.copy(
+					success = true,
+					loading = false
+				)
+			}
+		}
 	}
 	
 	private val _getStreamTokenState = MutableStateFlow(GetStreamTokenState())
@@ -288,8 +303,13 @@ class AuthenticationViewModel(
 		}
 	}
 	
-	
-	
+	private fun saveUser(){
+		viewModelScope.launch{
+			authenticationRepository.saveUser(
+				buyer = _authenticationState.value.auth.buyer
+			)
+		}
+	}
 	private val _voiceConnectState = MutableStateFlow(VoiceSdkConnectState())
 	private fun connectToVoiceSdk(context: Context){
 		(app as MarkhetBuyerApp).initVideoClient(

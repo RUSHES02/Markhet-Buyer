@@ -15,7 +15,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.markhetbuyerclient.authentication.presentation.modals.Language
+import com.example.markhetbuyerclient.authentication.presentation.modal.Language
 import com.example.markhetbuyerclient.authentication.presentation.utils.getLanguagePic
 import com.example.markhetbuyerclient.ui.theme.primaryColor
 
@@ -23,11 +23,12 @@ import com.example.markhetbuyerclient.ui.theme.primaryColor
 fun LanguageHolder(
 	onClick: () -> Unit,
 	isSelected: Boolean = false,
-	language: Language
+	language: Language,
+	width: Int = 150
 ) {
 	Box(
 		modifier = Modifier
-			.width(150.dp)
+			.width(width.dp)
 			.aspectRatio(1.5f)
 			.clip(RoundedCornerShape(20f))
 			.border(

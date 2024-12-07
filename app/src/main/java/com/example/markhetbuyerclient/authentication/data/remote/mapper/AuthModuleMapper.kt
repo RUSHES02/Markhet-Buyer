@@ -6,12 +6,12 @@ import com.example.markhetbuyerclient.authentication.data.remote.dto.GetStreamTo
 import com.example.markhetbuyerclient.authentication.data.remote.dto.PinCodeResponseDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.RefreshTokenDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.SendOtpDto
-import com.example.markhetbuyerclient.authentication.domain.Auth
-import com.example.markhetbuyerclient.authentication.domain.Buyer
-import com.example.markhetbuyerclient.authentication.domain.BuyerLocation
-import com.example.markhetbuyerclient.authentication.domain.RefreshToken
-import com.example.markhetbuyerclient.authentication.domain.SendOtp
-import com.example.markhetbuyerclient.authentication.domain.StreamToken
+import com.example.markhetbuyerclient.authentication.domain.modal.Auth
+import com.example.markhetbuyerclient.core.domain.modal.Buyer
+import com.example.markhetbuyerclient.authentication.domain.modal.BuyerLocation
+import com.example.markhetbuyerclient.authentication.domain.modal.RefreshToken
+import com.example.markhetbuyerclient.authentication.domain.modal.SendOtp
+import com.example.markhetbuyerclient.authentication.domain.modal.StreamToken
 
 fun SendOtpDto.toSendOtp(): SendOtp {
 	return SendOtp(
@@ -51,10 +51,10 @@ fun BuyerDto?.toBuyer(): Buyer {
 			district = it.district,
 			taluk = it.taluk,
 			village = it.village,
-			identity = it.identity,
 			isVerified = it.isVerified,
 			language = it.language,
 			pincode = it.pincode,
+			crops = it.crops[0]
 		)
 	}
 	return Buyer()

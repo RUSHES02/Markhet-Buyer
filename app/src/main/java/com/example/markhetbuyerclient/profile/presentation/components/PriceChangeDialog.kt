@@ -1,4 +1,4 @@
-package com.example.markhetbuyerclient.home.presentation.components
+package com.example.markhetbuyerclient.profile.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -20,11 +20,10 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -42,20 +41,30 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
+import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import com.example.markhetbuyerclient.ui.theme.backgroundDefault
 import com.example.markhetbuyerclient.ui.theme.neutral4
 
 @Composable
 fun PriceChangeDialog(
 	onDismiss: () -> Unit,
-	onConfirm: (Int) -> Unit
+	updatePrice: (Double) -> Unit,
+	priceState: UpdateDetailState,
+	price: Double
 ) {
+	val floatRegex = remember { Regex("^\\d*(\\.\\d{0,2})?\$") }
 	
 	var priceValue by remember {
-		mutableIntStateOf(26)
+		mutableStateOf(price.toString())
 	}
 	var isFocused by remember { mutableStateOf(false) }
 	val focusRequester = remember { FocusRequester() }
+	
+	LaunchedEffect(priceState) {
+		if (priceState.success){
+			onDismiss()
+		}
+	}
 	
 	Dialog(
 		onDismissRequest = {
@@ -77,6 +86,10 @@ fun PriceChangeDialog(
 				Spacer(modifier = Modifier.weight(1f))
 				
 				Icon(
+					modifier = Modifier
+						.clickable{
+							onDismiss()
+						},
 					imageVector = Icons.Default.Close,
 					contentDescription = "Close"
 				)
@@ -115,14 +128,16 @@ fun PriceChangeDialog(
 					contentDescription = "Decrease",
 					modifier = Modifier
 						.clickable{
-							--priceValue
+							priceValue = { priceValue.toDouble() - 0.5 }.toString()
 						}
 				)
 				
 				BasicTextField(
 					value = priceValue.toString(),
 					onValueChange = {
-						priceValue = it.toIntOrNull() ?: 0
+						if (it.isEmpty() || it.matches(floatRegex)) {
+							priceValue = it
+						}
 					},
 					keyboardOptions = KeyboardOptions.Default.copy(
 						keyboardType = KeyboardType.Number
@@ -161,15 +176,17 @@ fun PriceChangeDialog(
 					contentDescription = "Increase",
 					modifier = Modifier
 						.clickable{
-							++priceValue
+							priceValue = { priceValue.toDouble() + 0.5 }.toString()
 						}
 				)
 			}
 			
 			CustomButton(
+				modifier = Modifier
+					.fillMaxWidth(),
 				text = "Done",
 				onClick = {
-					onConfirm(priceValue)
+					updatePrice(priceValue.toDouble())
 					onDismiss()
 				}
 			)
@@ -182,6 +199,8 @@ fun PriceChangeDialog(
 private fun PriceChangeDialogPreview() {
 	PriceChangeDialog(
 		onDismiss = {  },
-		onConfirm = {  }
+		updatePrice = {  },
+		priceState = UpdateDetailState(),
+		price = 26.3
 	)
 }

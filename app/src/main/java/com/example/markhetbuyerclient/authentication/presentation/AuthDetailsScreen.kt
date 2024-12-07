@@ -16,6 +16,7 @@ import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.authentication.presentation.components.CropTile
 import com.example.markhetbuyerclient.authentication.presentation.navigation.AuthActionType
 import com.example.markhetbuyerclient.authentication.presentation.state.AuthenticationState
+import com.example.markhetbuyerclient.authentication.presentation.state.UpdateUserState
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.core.presentation.components.CustomTextField
 import com.example.markhetbuyerclient.core.presentation.components.ScreenTitle
@@ -27,7 +28,8 @@ fun AuthDetailsScreen(
 	onNextClick: (String, String, String, AuthActionType) -> Unit,
 	onSuccess: () -> Unit,
 	authState: AuthenticationState,
-	) {
+	updateUserState: UpdateUserState
+) {
 	val TAG = "UserDetailsScreen"
 	var authActionType: AuthActionType = if (authState.auth.status == 404) AuthActionType.SIGN_UP else AuthActionType.LOGIN
 	
@@ -42,10 +44,7 @@ fun AuthDetailsScreen(
 	)
 	var selectedCrop by remember {
 		mutableStateOf(
-			if(authState.auth.buyer.crops != emptyList<String>())
-				authState.auth.buyer.crops[0]
-			else
-				cropList.first()
+			cropList.first()
 		)
 	}
 	var selectCropIndex by remember {
@@ -53,18 +52,25 @@ fun AuthDetailsScreen(
 	}
 	
 	LaunchedEffect(authState) {
-		if (authState.success) {
+		if (authActionType == AuthActionType.SIGN_UP && authState.success) {
 			Log.d(TAG, "signUpUserState: $authState")
 			onSuccess()
 		}
 	}
 	
+	LaunchedEffect(updateUserState) {
+		if (authActionType == AuthActionType.SIGN_UP && updateUserState.success){
+			Log.d(TAG, "updateUserUserState: $updateUserState")
+			onSuccess()
+		}
+	}
 	Column(
 		modifier = Modifier
 			.fillMaxSize()
 			.background(colorSurface)
 			.padding(16.dp),
-		horizontalAlignment = Alignment.CenterHorizontally
+		horizontalAlignment = Alignment.CenterHorizontally,
+		verticalArrangement = Arrangement.spacedBy(16.dp)
 	) {
 		ScreenTitle(text = stringResource(R.string.let_s_get_to_know_you))
 		
@@ -76,8 +82,6 @@ fun AuthDetailsScreen(
 			label = stringResource(R.string.name),
 			placeholder = stringResource(R.string.enter_your_name)
 		)
-		
-		Spacer(modifier = Modifier.height(16.dp))
 		
 		CustomTextField(
 			modifier = Modifier
@@ -91,8 +95,6 @@ fun AuthDetailsScreen(
 			),
 		)
 		
-		Spacer(modifier = Modifier.height(16.dp))
-
 		FlowRow (
 			modifier = Modifier
 				.fillMaxWidth(),
@@ -116,6 +118,8 @@ fun AuthDetailsScreen(
 		Spacer(modifier = Modifier.weight(1f))
 		
 		CustomButton(
+			modifier = Modifier
+				.fillMaxWidth(),
 			text = stringResource(R.string.register),
 			onClick = {
 				onNextClick(name, pincode, selectedCrop, authActionType)
@@ -130,6 +134,7 @@ private fun AuthDetailsScreenPreview() {
 	AuthDetailsScreen(
 		onNextClick = {a, b, c, d -> },
 		onSuccess = { },
-		authState = AuthenticationState()
+		authState = AuthenticationState(),
+		updateUserState = UpdateUserState()
 	)
 }

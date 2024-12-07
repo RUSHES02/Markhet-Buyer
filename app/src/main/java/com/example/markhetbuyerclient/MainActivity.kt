@@ -68,7 +68,7 @@ class MainActivity : AppCompatActivity() {
 					}
 				}
 			}
-			
+			Log.d(TAG, "onCreate: ${tokenManager.getAccessToken()}")
 			tokenReceiver = object : BroadcastReceiver() {
 				override fun onReceive(context: Context, intent: Intent) {
 					if (intent.action == "NEW_TOKEN_ACTION") {

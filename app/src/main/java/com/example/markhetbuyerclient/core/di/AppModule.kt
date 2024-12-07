@@ -1,7 +1,10 @@
 package com.example.markhetbuyerclient.core.di
 
+import androidx.room.Room
 import com.example.markhetbuyerclient.MarkhetBuyerApp
 import com.example.markhetbuyerclient.core.data.local.TokenManager
+import com.example.markhetbuyerclient.core.data.local.dao.BuyerDao
+import com.example.markhetbuyerclient.core.data.local.database.AppDatabase
 import com.example.markhetbuyerclient.core.data.networking.CoreDataSource
 import com.example.markhetbuyerclient.core.data.networking.HttpClientFactory
 import com.example.markhetbuyerclient.core.data.repository.CoreRepositoryImpl
@@ -21,4 +24,14 @@ val appModule = module {
 	single { HttpClientFactory.create(CIO.create(), get()) }
 	single { CoreDataSource(get()) }
 	singleOf(::CoreRepositoryImpl).bind<CoreRepository>()
+	
+	single<AppDatabase>{
+		Room.databaseBuilder(
+			get(),
+			AppDatabase::class.java,
+			"app_database"
+		).build()
+	}
+	
+	single<BuyerDao> { get<AppDatabase>().buyerDao }
 }

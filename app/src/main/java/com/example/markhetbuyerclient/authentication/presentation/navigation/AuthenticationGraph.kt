@@ -63,7 +63,10 @@ fun NavGraphBuilder.authenticationGraph(
 						otp = otpCode
 					)
 				},
-				onSuccess = {
+				onLoginSuccess = {
+					navController.navigate(AppNavGraph)
+				},
+				onVerifyOtpSuccess = {
 					navController.navigate(AuthDetailsScreen)
 				},
 				sendOtpState = sendOtpState,
@@ -74,6 +77,7 @@ fun NavGraphBuilder.authenticationGraph(
 		composable<AuthDetailsScreen> { entry ->
 			val authenticationViewModel: AuthenticationViewModel = entry.sharedViewModel<AuthenticationViewModel>(navController)
 			val authState by authenticationViewModel.authenticationState.collectAsState()
+			val updateUserState by authenticationViewModel.updateUserState.collectAsState()
 			AuthDetailsScreen(
 				onNextClick = { name, pincode, selectedCrop, authActionType ->
 					authenticationViewModel.saveAuthDetails(
@@ -94,6 +98,7 @@ fun NavGraphBuilder.authenticationGraph(
 					navController.navigate(AppNavGraph)
 				},
 				authState = authState,
+				updateUserState = updateUserState
 			)
 		}
 		

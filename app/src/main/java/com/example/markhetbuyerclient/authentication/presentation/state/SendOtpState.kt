@@ -1,6 +1,6 @@
 package com.example.markhetbuyerclient.authentication.presentation.state
 
-import com.example.markhetbuyerclient.authentication.domain.SendOtp
+import com.example.markhetbuyerclient.authentication.domain.modal.SendOtp
 
 data class SendOtpState(
 	val loading: Boolean = false,

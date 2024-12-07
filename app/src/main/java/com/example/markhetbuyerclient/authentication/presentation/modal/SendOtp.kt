@@ -1,4 +1,4 @@
-package com.example.markhetbuyerclient.authentication.presentation.modals
+package com.example.markhetbuyerclient.authentication.presentation.modal
 
 data class SendOtp(
 	val message: String? = null,

@@ -15,11 +15,11 @@ import com.example.markhetbuyerclient.authentication.data.remote.request.LoginRe
 import com.example.markhetbuyerclient.authentication.data.remote.request.RefreshTokenRequest
 import com.example.markhetbuyerclient.authentication.data.remote.request.SendOtpRequest
 import com.example.markhetbuyerclient.authentication.data.remote.request.SignUpRequest
-import com.example.markhetbuyerclient.authentication.domain.Auth
-import com.example.markhetbuyerclient.authentication.domain.BuyerLocation
-import com.example.markhetbuyerclient.authentication.domain.RefreshToken
-import com.example.markhetbuyerclient.authentication.domain.SendOtp
-import com.example.markhetbuyerclient.authentication.domain.StreamToken
+import com.example.markhetbuyerclient.authentication.domain.modal.Auth
+import com.example.markhetbuyerclient.authentication.domain.modal.BuyerLocation
+import com.example.markhetbuyerclient.authentication.domain.modal.RefreshToken
+import com.example.markhetbuyerclient.authentication.domain.modal.SendOtp
+import com.example.markhetbuyerclient.authentication.domain.modal.StreamToken
 import com.example.markhetbuyerclient.core.data.networking.constructUrl
 import com.example.markhetbuyerclient.core.data.networking.safeCall
 import com.example.markhetbuyerclient.core.domain.util.NetworkError

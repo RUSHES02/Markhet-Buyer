@@ -1,4 +1,5 @@
 import java.util.Properties
+import org.gradle.kotlin.dsl.android
 
 plugins {
 	alias(libs.plugins.android.application)
@@ -6,6 +7,8 @@ plugins {
 	alias(libs.plugins.kotlin.compose)
 	alias(libs.plugins.kotlin.serialization)
 	alias(libs.plugins.google.gms.google.services)
+//	alias(libs.plugins.androidx.room)
+	id("kotlin-kapt")
 }
 
 android {
@@ -95,6 +98,7 @@ dependencies {
 	implementation(libs.androidx.lifecycle.viewmodel)
 	//google play
 	implementation(libs.play.services.auth)
+	implementation(libs.play.services.location)
 	//exo player
 	implementation(libs.bundles.exoplayer)
 	//maps
@@ -105,6 +109,7 @@ dependencies {
 	implementation(libs.paging.compose)
 	//acomponist
 	implementation(libs.accompanist.permissions)
-	implementation(libs.play.services.location)
-	
+	//room
+	implementation(libs.bundles.room)
+	kapt(libs.androidx.room.compiler)
 }

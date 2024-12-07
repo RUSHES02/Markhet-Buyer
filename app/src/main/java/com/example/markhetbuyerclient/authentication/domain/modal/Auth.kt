@@ -1,4 +1,6 @@
-package com.example.markhetbuyerclient.authentication.domain
+package com.example.markhetbuyerclient.authentication.domain.modal
+
+import com.example.markhetbuyerclient.core.domain.modal.Buyer
 
 data class Auth(
 	val accessToken: String? = "",

@@ -1,11 +1,8 @@
-package com.example.markhetbuyerclient.authentication.domain
+package com.example.markhetbuyerclient.core.domain.modal
 
 data class Buyer(
-//	val deviceId: String,
-//	val fcmToken: String,
 	val id: String? = "",
-	val identity: String? = "",
-	val isVerified: Boolean? = false,
+	val isVerified: Boolean = false,
 	val language: String? = "",
 	val mobileNumber: String? = "",
 	val name: String? = "",
@@ -13,5 +10,5 @@ data class Buyer(
 	val taluk: String? = "",
 	val village: String? = "",
 	val district: String?= "",
-	val crops: List<String> = emptyList<String>(),
+	val crops: String? = "",
 )

@@ -25,7 +25,8 @@ import com.example.markhetbuyerclient.ui.theme.colorSurface
 @Composable
 fun OtpScreen(
 	onVerifyClick: (Context, String) -> Unit,
-	onSuccess: () -> Unit,
+	onLoginSuccess: () -> Unit,
+	onVerifyOtpSuccess: () -> Unit,
 	sendOtpState: SendOtpState,
 	authenticationState: AuthenticationState,
 ) {
@@ -43,8 +44,10 @@ fun OtpScreen(
 //	}
 	
 	LaunchedEffect(authenticationState) {
-		if (authenticationState.success){
-			onSuccess()
+		if (authenticationState.success && authenticationState.state == 404){
+			onVerifyOtpSuccess()
+		}else{
+			onLoginSuccess()
 		}
 	}
 	
@@ -130,7 +133,8 @@ private fun OtpScreenPreview() {
 	OtpScreen(
 		authenticationState = AuthenticationState(),
 		onVerifyClick = {a, b -> },
-		onSuccess = {},
+		onLoginSuccess = {},
+		onVerifyOtpSuccess = {},
 		sendOtpState = SendOtpState()
 	)
 }

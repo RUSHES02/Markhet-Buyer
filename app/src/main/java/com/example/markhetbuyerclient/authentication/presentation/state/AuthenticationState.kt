@@ -1,6 +1,6 @@
 package com.example.markhetbuyerclient.authentication.presentation.state
 
-import com.example.markhetbuyerclient.authentication.domain.Auth
+import com.example.markhetbuyerclient.authentication.domain.modal.Auth
 
 data class AuthenticationState (
 	val loading: Boolean = false,

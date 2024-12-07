@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.authentication.presentation.components.LanguageHolder
-import com.example.markhetbuyerclient.authentication.presentation.modals.Language
+import com.example.markhetbuyerclient.authentication.presentation.modal.Language
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.core.presentation.components.ScreenTitle
 import com.example.markhetbuyerclient.ui.theme.colorSurface
@@ -84,6 +84,8 @@ fun LanguageScreen(
 		}
 		
 		CustomButton(
+			modifier = Modifier
+				.fillMaxWidth(),
 			text = stringResource(R.string.next),
 			onClick = {
 				onNextClick(languageList[selected].code)

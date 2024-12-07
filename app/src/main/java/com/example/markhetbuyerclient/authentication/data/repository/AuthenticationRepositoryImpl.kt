@@ -5,18 +5,22 @@ import com.example.markhetbuyerclient.authentication.data.remote.networking.Auth
 import com.example.markhetbuyerclient.authentication.data.remote.request.LoginRequest
 import com.example.markhetbuyerclient.authentication.data.remote.request.SendOtpRequest
 import com.example.markhetbuyerclient.authentication.data.remote.request.SignUpRequest
-import com.example.markhetbuyerclient.authentication.domain.Auth
+import com.example.markhetbuyerclient.authentication.domain.modal.Auth
 import com.example.markhetbuyerclient.authentication.domain.AuthenticationRepository
-import com.example.markhetbuyerclient.authentication.domain.BuyerLocation
-import com.example.markhetbuyerclient.authentication.domain.SendOtp
-import com.example.markhetbuyerclient.authentication.domain.StreamToken
+import com.example.markhetbuyerclient.core.domain.modal.Buyer
+import com.example.markhetbuyerclient.authentication.domain.modal.BuyerLocation
+import com.example.markhetbuyerclient.authentication.domain.modal.SendOtp
+import com.example.markhetbuyerclient.authentication.domain.modal.StreamToken
+import com.example.markhetbuyerclient.core.data.local.dao.BuyerDao
+import com.example.markhetbuyerclient.core.data.local.mapper.toBuyerEntity
 import com.example.markhetbuyerclient.core.domain.util.NetworkError
 import com.example.markhetbuyerclient.core.domain.util.Result
 
 const val TAG = "AuthenticationRepository"
 
 class AuthenticationRepositoryImpl(
-	private val authDataSource: AuthDataSource
+	private val authDataSource: AuthDataSource,
+	private val buyerDao: BuyerDao
 ) : AuthenticationRepository {
 	
 	val TAG = "AuthenticationRepository"
@@ -91,4 +95,7 @@ class AuthenticationRepositoryImpl(
 		return response
 	}
 	
+	override suspend fun saveUser(buyer: Buyer) {
+		buyerDao.updateBuyer(buyer.toBuyerEntity())
+	}
 }

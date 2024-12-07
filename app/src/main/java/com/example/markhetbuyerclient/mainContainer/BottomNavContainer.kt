@@ -10,6 +10,7 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -24,14 +25,16 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.markhetbuyerclient.bookings.presentation.BookingsScreen
+import com.example.markhetbuyerclient.calls.presentation.CallLogScreen
+import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
 import com.example.markhetbuyerclient.home.presentation.HomeScreen
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BookingsScreen
-import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BottomNavGraph
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BottomNavScreens
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.CallLogScreen
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.HomeScreen
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.ProfileScreen
-import com.example.markhetbuyerclient.mainContainer.presentation.navigation.bottomNavGraph
+import com.example.markhetbuyerclient.profile.presentation.ProfileScreen
+import com.example.markhetbuyerclient.profile.presentation.viewModel.ProfileViewModel
 
 @Composable
 fun BottomNavContainer(it: NavHostController){
@@ -104,18 +107,32 @@ fun BottomNavContainer(it: NavHostController){
 			}
 			
 			composable<CallLogScreen> {
+				CallLogScreen()
+			}
+			
+			composable<BookingsScreen> {
 				BookingsScreen(
 					modifier = Modifier
 						.padding(innerPadding)
 				)
 			}
 			
-			composable<BookingsScreen> {
-				Text(text = "Bookings")
-			}
-			
-			composable<ProfileScreen> {
-				Text(text = "Profile")
+			composable<ProfileScreen> {entry ->
+				val profileViewModel: ProfileViewModel = entry.sharedViewModel<ProfileViewModel>(navController)
+				val mobileState = profileViewModel.updatePhoneNumber.collectAsState()
+				val priceState = profileViewModel.updatePrice.collectAsState()
+				val languageState = profileViewModel.updateLanguage.collectAsState()
+				val buyerDetails = profileViewModel.buyerFlow.value
+				ProfileScreen(
+					updateMobileNumber = profileViewModel::updateMobileNumber,
+					mobileState = mobileState.value,
+					updatePrice = profileViewModel::updatePrice,
+					priceState = priceState.value,
+					updateLanguage = profileViewModel::updateLanguage,
+					languageState = languageState.value,
+					buyerDetails = buyerDetails,
+					logout = profileViewModel::logout
+				)
 			}
 		}
 	}

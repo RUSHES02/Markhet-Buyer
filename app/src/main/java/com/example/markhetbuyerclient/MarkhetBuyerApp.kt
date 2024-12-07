@@ -2,8 +2,9 @@ package com.example.markhetbuyerclient
 
 import android.app.Application
 import com.example.markhetbuyerclient.authentication.di.authModule
-import com.example.markhetbuyerclient.authentication.domain.Buyer
+import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.core.di.appModule
+import com.example.markhetbuyerclient.profile.di.profileModule
 import io.getstream.log.AndroidStreamLogger
 import io.getstream.log.KotlinStreamLogger
 import io.getstream.log.Priority
@@ -46,7 +47,8 @@ class MarkhetBuyerApp: Application() {
 			androidLogger(Level.DEBUG)
 			modules(
 				appModule,
-				authModule
+				authModule,
+				profileModule
 			)
 		}
 		KotlinStreamLogger.installPlatformStreamLogger(minPriority = Priority.DEBUG, maxTagLength = 23)
