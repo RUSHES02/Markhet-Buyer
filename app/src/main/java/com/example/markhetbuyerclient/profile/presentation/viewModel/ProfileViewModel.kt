@@ -31,44 +31,47 @@ class ProfileViewModel(
 	var buyerFlow = mutableStateOf<Buyer?>(null)
 		private set
 	
-	init {
-		// Collect the flow from repository and update the state
-		getBuyerDetails()
-	}
+//	init {
+//		// Collect the flow from repository and update the state
+//		getBuyerDetails()
+//	}
 	
-	private fun getBuyerDetails(){
+	fun getBuyerDetails(){
 		viewModelScope.launch {
 			profileRepository.getBuyerDetails().collect { buyer ->
 				buyerFlow.value = buyer
 			}
+			Log.d(TAG, "getBuyerDetails: ${buyerFlow.value}")
 		}
 	}
 	
 	private val _updatePhoneNumber = MutableStateFlow(UpdateDetailState())
 	val updatePhoneNumber = _updatePhoneNumber.asStateFlow()
 	fun updateMobileNumber(mobileNumber: String){
-		viewModelScope.launch{
-			_updatePhoneNumber.update { it.copy(loading = true) }
-			profileRepository
-				.updateMobileNumber(mobileNumber)
-				.onSuccess {
-					_updatePhoneNumber.update {
-						it.copy(
-							success = true,
-							loading = false
-						)
+		if (buyerFlow.value?.mobileNumber != mobileNumber) {
+			viewModelScope.launch {
+				_updatePhoneNumber.update { it.copy(loading = true) }
+				profileRepository
+					.updateMobileNumber(mobileNumber)
+					.onSuccess {
+						_updatePhoneNumber.update {
+							it.copy(
+								success = true,
+								loading = false
+							)
+						}
 					}
-				}
-				.onError {
-					_updatePhoneNumber.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
+					.onError {
+						_updatePhoneNumber.update {
+							it.copy(
+								loading = false,
+								success = false
+							)
+						}
+						_events.send(ErrorEvent.Error(it))
+						Log.d(TAG, "SendOtp: Error")
 					}
-					_events.send(ErrorEvent.Error(it))
-					Log.d(TAG, "SendOtp: Error")
-				}
+			}
 		}
 	}
 	
@@ -103,28 +106,30 @@ class ProfileViewModel(
 	private val _updateLanguage = MutableStateFlow(UpdateDetailState())
 	val updateLanguage = _updateLanguage.asStateFlow()
 	fun updateLanguage(language: String){
-		viewModelScope.launch {
-			_updateLanguage.update { it.copy(loading = true) }
-			profileRepository
-				.updateLanguage(language)
-				.onSuccess {
-					_updatePhoneNumber.update {
-						it.copy(
-							success = true,
-							loading = false
-						)
+		if (buyerFlow.value?.language != language) {
+			viewModelScope.launch {
+				_updateLanguage.update { it.copy(loading = true) }
+				profileRepository
+					.updateLanguage(language)
+					.onSuccess {
+						_updatePhoneNumber.update {
+							it.copy(
+								success = true,
+								loading = false
+							)
+						}
 					}
-				}
-				.onError {
-					_updateLanguage.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
+					.onError {
+						_updateLanguage.update {
+							it.copy(
+								loading = false,
+								success = false
+							)
+						}
+						_events.send(ErrorEvent.Error(it))
+						Log.d(TAG, "SendOtp: Error")
 					}
-					_events.send(ErrorEvent.Error(it))
-					Log.d(TAG, "SendOtp: Error")
-				}
+			}
 		}
 	}
 	

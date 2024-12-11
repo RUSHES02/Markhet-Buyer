@@ -44,10 +44,12 @@ fun OtpScreen(
 //	}
 	
 	LaunchedEffect(authenticationState) {
-		if (authenticationState.success && authenticationState.state == 404){
-			onVerifyOtpSuccess()
-		}else{
+		if (authenticationState.success){
+			Log.d(TAG, "login process${authenticationState.state}")
 			onLoginSuccess()
+		}else if (authenticationState.state == 404){
+			Log.d(TAG, "signup process")
+			onVerifyOtpSuccess()
 		}
 	}
 	

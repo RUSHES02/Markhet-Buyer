@@ -1,5 +1,11 @@
 package com.example.markhetbuyerclient.core.presentation.components
 
+import android.util.Log
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
@@ -13,10 +19,12 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
@@ -42,13 +50,27 @@ fun CustomTextField(
 	onValueChange: (String) -> Unit,
 	keyboardOptions: KeyboardOptions? = null,
 	actions: ImeActions = ImeActions.NEXT,
+	onClick: () -> Unit = {}
 ) {
+	
+	val source = remember {
+		MutableInteractionSource()
+	}
+	if ( source.collectIsPressedAsState().value) {
+		Log.d("OutlinedTextField", "interaction")
+		onClick()
+	}
 	Column(
+		modifier = Modifier
+			.clickable{
+				onClick()
+			}
 	) {
 		if (annotatedLabel != null) {
 			Text(
 				modifier = Modifier
-					.padding(),
+					.padding()
+					,
 				text = annotatedLabel,
 				fontSize = 14.sp,
 				style = MaterialTheme.typography.bodySmall,
@@ -70,7 +92,17 @@ fun CustomTextField(
 		OutlinedTextField(
 			modifier = modifier
 				.wrapContentHeight()
-				.pointerHoverIcon(icon = PointerIcon.Companion.Default),
+//				.pointerHoverIcon(icon = PointerIcon.Companion.Default)
+//				.pointerInput(Unit) {
+//					detectTapGestures(onTap = {
+//						Log.d("OutlinedTextField", "Tap detected!")
+//					})
+//				}
+				.clickable {
+					Log.d("OutlinedTextField", "Clickable triggered!")
+					onClick()
+				},
+			interactionSource = source,
 			shape = RoundedCornerShape(30.dp),
 			minLines = maxLines,
 			maxLines = maxLines,

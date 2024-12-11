@@ -28,6 +28,7 @@ import com.example.markhetbuyerclient.bookings.presentation.BookingsScreen
 import com.example.markhetbuyerclient.calls.presentation.CallLogScreen
 import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
 import com.example.markhetbuyerclient.home.presentation.HomeScreen
+import com.example.markhetbuyerclient.home.presentation.viewModel.HomeViewModel
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BookingsScreen
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BottomNavScreens
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.CallLogScreen
@@ -99,10 +100,14 @@ fun BottomNavContainer(it: NavHostController){
 			navController = navController,
 			startDestination = HomeScreen
 		){
-			composable<HomeScreen> {
+			composable<HomeScreen> {entry ->
+				val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
+				val cropState = homeViewModel.cropState.collectAsState()
 				HomeScreen(
 					modifier = Modifier
-						.padding(innerPadding)
+						.padding(innerPadding),
+					getFarms = homeViewModel::getCrops,
+					cropState = cropState.value,
 				)
 			}
 			
@@ -131,7 +136,8 @@ fun BottomNavContainer(it: NavHostController){
 					updateLanguage = profileViewModel::updateLanguage,
 					languageState = languageState.value,
 					buyerDetails = buyerDetails,
-					logout = profileViewModel::logout
+					logout = profileViewModel::logout,
+					getBuyerDetails = profileViewModel::getBuyerDetails
 				)
 			}
 		}

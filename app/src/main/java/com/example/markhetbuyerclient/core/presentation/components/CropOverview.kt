@@ -1,6 +1,6 @@
 package com.example.markhetbuyerclient.core.presentation.components
 
-import androidx.compose.foundation.background
+	import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -26,13 +25,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.markhetbuyerclient.R
-import com.example.markhetbuyerclient.ui.theme.greyDark
+	import com.example.markhetbuyerclient.core.presentation.modal.CropOverviewUi
+	import com.example.markhetbuyerclient.ui.theme.greyDark
 import com.example.markhetbuyerclient.ui.theme.neutral5
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CropOverview(
-	modifier: Modifier = Modifier
+	modifier: Modifier = Modifier,
+	cropOverviewUi: CropOverviewUi
 ) {
 	Column (
 		modifier = modifier,
@@ -43,42 +44,52 @@ fun CropOverview(
 			verticalAlignment = Alignment.CenterVertically
 		) {
 			Text(
-				text = "Manish",
+				text = cropOverviewUi.name,
 				lineHeight = 24.sp,
 				fontSize = 16.sp,
 				color = neutral5
 			)
-			
-			Icon(
-				imageVector = ImageVector.vectorResource(id = R.drawable.ic_verify),
-				contentDescription = "Verified Farmer"
-			)
+			if (cropOverviewUi.isFarmerVerified) {
+				Icon(
+					imageVector = ImageVector.vectorResource(id = R.drawable.ic_verify),
+					contentDescription = "Verified Farmer"
+				)
+			}
 		}
 		
-		Row(
+		FlowRow  (
 			modifier = Modifier
 				.height(IntrinsicSize.Min),
 			horizontalArrangement = Arrangement.spacedBy(4.dp),
-			verticalAlignment = Alignment.CenterVertically
+			verticalArrangement = Arrangement.spacedBy(4.dp)
 		) {
 			Text(
-				text = "50000 Trees",
+				text = cropOverviewUi.qty,
 				lineHeight = 24.sp,
 				fontSize = 24.sp,
 				color = neutral5
 			)
+			if (cropOverviewUi.subHeading.isNotEmpty()) {
+				VerticalDivider(
+					thickness = 2.dp,
+					color = Color.Black,
+				)
+			}
 			
-			VerticalDivider(
-				thickness = 2.dp,
-				color = Color.Black,
-			)
-			
-			Text(
-				text = "Ht. 20 ft",
-				lineHeight = 24.sp,
-				fontSize = 16.sp,
-				color = neutral5
-			)
+			cropOverviewUi.subHeading.forEachIndexed { i, subHeading ->
+				Text(
+					text = subHeading,
+					lineHeight = 24.sp,
+					fontSize = 16.sp,
+					color = neutral5
+				)
+				 if (i != cropOverviewUi.subHeading.lastIndex) {
+					 VerticalDivider(
+						 thickness = 2.dp,
+						 color = Color.Black,
+					 )
+				 }
+			}
 		}
 		
 		Row(
@@ -88,7 +99,7 @@ fun CropOverview(
 			verticalAlignment = Alignment.CenterVertically
 		) {
 			Text(
-				text = "Village",
+				text = cropOverviewUi.village,
 				lineHeight = 24.sp,
 				fontSize = 16.sp,
 				color = greyDark
@@ -102,7 +113,7 @@ fun CropOverview(
 			)
 			
 			Text(
-				text = "0.3 km Away",
+				text = cropOverviewUi.distance + " km Away",
 				lineHeight = 24.sp,
 				fontSize = 16.sp,
 				color = greyDark
@@ -116,14 +127,17 @@ fun CropOverview(
 			verticalArrangement = Arrangement.spacedBy(2.dp),
 			horizontalArrangement = Arrangement.spacedBy(4.dp)
 		) {
-			Text(
-				text = "Info1",
-				lineHeight = 20 .sp,
-				fontSize = 12.sp,
-				color = neutral5
-			)
-			
-			VerticalDivider(color = neutral5)
+			cropOverviewUi.info.forEachIndexed { i, info ->
+				Text(
+					text = info,
+					lineHeight = 20 .sp,
+					fontSize = 12.sp,
+					color = neutral5
+				)
+				if (i != cropOverviewUi.subHeading.lastIndex) {
+					VerticalDivider(color = neutral5)
+				}
+			}
 		}
 	}
 }
@@ -131,5 +145,18 @@ fun CropOverview(
 @Preview
 @Composable
 private fun CropOverviewPreview() {
-	CropOverview()
+	CropOverview(
+		cropOverviewUi = CropOverviewUi(
+			name = "Abhijaan",
+			qty = "5000 Nuts",
+			subHeading = listOf(
+				"Info1",
+				"Info2",
+				"Info3"
+			),
+			cropId = "",
+			distance = "0.3",
+			village = "Allahabad"
+		)
+	)
 }

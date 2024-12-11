@@ -1,0 +1,23 @@
+package com.example.markhetbuyerclient.home.domain.modal
+
+import com.example.markhetbuyerclient.core.presentation.mapper.CropTransformer
+import com.example.markhetbuyerclient.core.presentation.modal.CropOverviewUi
+import com.example.markhetbuyerclient.home.presentation.modals.FarmOptHolderUi
+
+sealed class Crop
+
+fun Crop.toCropOverviewUi(): CropOverviewUi {
+	if (this is CropTransformer) {
+		return this.toCropOverviewUi()
+	} else {
+		throw UnsupportedOperationException("Transformation not implemented for ${this::class.simpleName}")
+	}
+}
+
+fun Crop.toCropHolderUi(): FarmOptHolderUi {
+	if (this is CropTransformer) {
+		return this.toCropHolderUi()
+	} else {
+		throw UnsupportedOperationException("Transformation not implemented for ${this::class.simpleName}")
+	}
+}

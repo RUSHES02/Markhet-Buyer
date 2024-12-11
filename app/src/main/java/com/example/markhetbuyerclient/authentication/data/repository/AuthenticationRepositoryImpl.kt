@@ -77,7 +77,7 @@ class AuthenticationRepositoryImpl(
 				taluk = taluk,
 				village = village,
 				pincode = pincode,
-				crops = crops
+				cropNames = crops
 			)
 		)
 		Log.d(TAG, "SignUp: $response")
@@ -97,5 +97,6 @@ class AuthenticationRepositoryImpl(
 	
 	override suspend fun saveUser(buyer: Buyer) {
 		buyerDao.updateBuyer(buyer.toBuyerEntity())
+		Log.d(TAG, "saveUser: $buyer")
 	}
 }

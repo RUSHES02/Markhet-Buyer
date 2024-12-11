@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class BuyerDto(
-    val crops: List<String>,
+    val cropNames: List<String>,
     val deviceId: String,
     val district: String,
     val fcmToken: String,

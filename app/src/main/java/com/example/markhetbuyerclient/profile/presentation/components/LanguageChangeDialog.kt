@@ -57,7 +57,10 @@ fun LanguageChangeDialog(
 	}
 	
 	LaunchedEffect(languageState) {
-		onDismiss()
+		if (languageState.success) {
+			Log.d(TAG, "dismiss on success")
+			onDismiss()
+		}
 	}
 	
 	Dialog(

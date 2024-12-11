@@ -14,9 +14,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.authentication.presentation.components.CropTile
-import com.example.markhetbuyerclient.authentication.presentation.navigation.AuthActionType
 import com.example.markhetbuyerclient.authentication.presentation.state.AuthenticationState
-import com.example.markhetbuyerclient.authentication.presentation.state.UpdateUserState
+import com.example.markhetbuyerclient.authentication.presentation.state.GetStreamTokenState
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.core.presentation.components.CustomTextField
 import com.example.markhetbuyerclient.core.presentation.components.ScreenTitle
@@ -25,13 +24,13 @@ import com.example.markhetbuyerclient.ui.theme.colorSurface
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AuthDetailsScreen(
-	onNextClick: (String, String, String, AuthActionType) -> Unit,
+	onNextClick: (String, String, String) -> Unit,
 	onSuccess: () -> Unit,
 	authState: AuthenticationState,
-	updateUserState: UpdateUserState
+	getStreamTokenState: GetStreamTokenState
 ) {
 	val TAG = "UserDetailsScreen"
-	var authActionType: AuthActionType = if (authState.auth.status == 404) AuthActionType.SIGN_UP else AuthActionType.LOGIN
+//	var authActionType: AuthActionType = if (authState.auth.status == 404) AuthActionType.SIGN_UP else AuthActionType.LOGIN
 	
 	var name by remember { mutableStateOf(authState.auth.buyer.name ?: "") }
 	var pincode by remember { mutableStateOf(authState.auth.buyer.pincode ?: "") }
@@ -51,19 +50,19 @@ fun AuthDetailsScreen(
 		mutableIntStateOf(0)
 	}
 	
-	LaunchedEffect(authState) {
-		if (authActionType == AuthActionType.SIGN_UP && authState.success) {
+	LaunchedEffect(getStreamTokenState) {
+		if (getStreamTokenState.success) {
 			Log.d(TAG, "signUpUserState: $authState")
 			onSuccess()
 		}
 	}
 	
-	LaunchedEffect(updateUserState) {
-		if (authActionType == AuthActionType.SIGN_UP && updateUserState.success){
-			Log.d(TAG, "updateUserUserState: $updateUserState")
-			onSuccess()
-		}
-	}
+//	LaunchedEffect(updateUserState) {
+//		if (authActionType == AuthActionType.SIGN_UP && updateUserState.success){
+//			Log.d(TAG, "updateUserUserState: $updateUserState")
+//			onSuccess()
+//		}
+//	}
 	Column(
 		modifier = Modifier
 			.fillMaxSize()
@@ -122,7 +121,7 @@ fun AuthDetailsScreen(
 				.fillMaxWidth(),
 			text = stringResource(R.string.register),
 			onClick = {
-				onNextClick(name, pincode, selectedCrop, authActionType)
+				onNextClick(name, pincode, selectedCrop)
 			}
 		)
 	}
@@ -132,9 +131,9 @@ fun AuthDetailsScreen(
 @Composable
 private fun AuthDetailsScreenPreview() {
 	AuthDetailsScreen(
-		onNextClick = {a, b, c, d -> },
+		onNextClick = {a, b, c -> },
 		onSuccess = { },
 		authState = AuthenticationState(),
-		updateUserState = UpdateUserState()
+		getStreamTokenState = GetStreamTokenState()
 	)
 }

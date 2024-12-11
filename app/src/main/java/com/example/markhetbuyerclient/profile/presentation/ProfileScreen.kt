@@ -1,6 +1,7 @@
 package com.example.markhetbuyerclient.profile.presentation
 
 import android.net.Uri
+import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -23,6 +24,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -30,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
@@ -63,8 +66,17 @@ fun ProfileScreen(
 	updateLanguage: (String) -> Unit = {},
 	languageState: UpdateDetailState,
 	buyerDetails: Buyer?,
-	logout: () -> Unit
+	logout: () -> Unit,
+	getBuyerDetails: () -> Unit
 ) {
+	val TAG = "ProfileScreen"
+	val focusRequester = remember { FocusRequester() }
+	
+	LaunchedEffect(Unit) {
+		getBuyerDetails()
+	}
+	
+	Log.d(TAG, "ProfileScreen: $buyerDetails")
 	var imageUri by remember {
 		mutableStateOf<Uri?>(null)
 	}
@@ -184,7 +196,7 @@ fun ProfileScreen(
 					color = neutral5
 				)
 				
-				if (buyerDetails!!.isVerified) {
+				if (buyerDetails?.isVerified ?: false) {
 					Row(
 						verticalAlignment = Alignment.CenterVertically,
 						horizontalArrangement = Arrangement.spacedBy(2.dp)
@@ -218,11 +230,15 @@ fun ProfileScreen(
 				)
 				ProfileOptions(
 					name = "Change Language",
-					onClick = {}
+					onClick = {
+						languageEditDialog = true
+					}
 				)
 				ProfileOptions(
 					name = "Change Price",
-					onClick = {}
+					onClick = {
+						priceEditDialog = true
+					}
 				)
 				ProfileOptions(
 					name = "Your Bookings",
@@ -271,6 +287,7 @@ private fun ProfileScreenPreview() {
 			name = "Abhijaan",
 			isVerified = true
 		),
-		logout = {}
+		logout = {},
+		getBuyerDetails = {}
 	)
 }

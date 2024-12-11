@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.authentication.presentation.navigation
 
+import android.util.Log
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.navigation.NavGraphBuilder
@@ -10,7 +11,6 @@ import com.example.markhetbuyerclient.authentication.presentation.AuthDetailsScr
 import com.example.markhetbuyerclient.authentication.presentation.LanguageScreen
 import com.example.markhetbuyerclient.authentication.presentation.MobileNumScreen
 import com.example.markhetbuyerclient.authentication.presentation.OtpScreen
-import com.example.markhetbuyerclient.authentication.presentation.viewModel.AuthenticationAction
 import com.example.markhetbuyerclient.authentication.presentation.viewModel.AuthenticationViewModel
 import com.example.markhetbuyerclient.core.presentation.navigation.AuthenticationGraph
 import com.example.markhetbuyerclient.core.presentation.navigation.AppNavGraph
@@ -64,9 +64,11 @@ fun NavGraphBuilder.authenticationGraph(
 					)
 				},
 				onLoginSuccess = {
+					Log.d(TAG, "login process")
 					navController.navigate(AppNavGraph)
 				},
 				onVerifyOtpSuccess = {
+					Log.d(TAG, "signup process")
 					navController.navigate(AuthDetailsScreen)
 				},
 				sendOtpState = sendOtpState,
@@ -77,28 +79,29 @@ fun NavGraphBuilder.authenticationGraph(
 		composable<AuthDetailsScreen> { entry ->
 			val authenticationViewModel: AuthenticationViewModel = entry.sharedViewModel<AuthenticationViewModel>(navController)
 			val authState by authenticationViewModel.authenticationState.collectAsState()
-			val updateUserState by authenticationViewModel.updateUserState.collectAsState()
+			val getStreamTokenState by authenticationViewModel.getStreamTokenState.collectAsState()
 			AuthDetailsScreen(
-				onNextClick = { name, pincode, selectedCrop, authActionType ->
+				onNextClick = { name, pincode, selectedCrop ->
 					authenticationViewModel.saveAuthDetails(
 						name = name,
 						selectedCrop = selectedCrop,
 						pincode = pincode,
 					)
-					when (authActionType) {
-						AuthActionType.LOGIN -> {
-							authenticationViewModel.onAction(AuthenticationAction.Login)
-						}
-						AuthActionType.SIGN_UP -> {
-							authenticationViewModel.onAction(AuthenticationAction.SignUp)
-						}
-					}
+//					when (authActionType) {
+//						AuthActionType.LOGIN -> {
+//							authenticationViewModel.onAction(AuthenticationAction.Login)
+//						}
+//						AuthActionType.SIGN_UP -> {
+//							authenticationViewModel.onAction(AuthenticationAction.SignUp)
+//						}
+//					}
+					authenticationViewModel.signUpUser()
 				},
 				onSuccess = {
 					navController.navigate(AppNavGraph)
 				},
 				authState = authState,
-				updateUserState = updateUserState
+				getStreamTokenState = getStreamTokenState
 			)
 		}
 		

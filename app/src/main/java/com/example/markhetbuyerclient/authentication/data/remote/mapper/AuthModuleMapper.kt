@@ -12,6 +12,7 @@ import com.example.markhetbuyerclient.authentication.domain.modal.BuyerLocation
 import com.example.markhetbuyerclient.authentication.domain.modal.RefreshToken
 import com.example.markhetbuyerclient.authentication.domain.modal.SendOtp
 import com.example.markhetbuyerclient.authentication.domain.modal.StreamToken
+import com.example.markhetbuyerclient.core.data.local.mapper.getCropType
 
 fun SendOtpDto.toSendOtp(): SendOtp {
 	return SendOtp(
@@ -54,7 +55,7 @@ fun BuyerDto?.toBuyer(): Buyer {
 			isVerified = it.isVerified,
 			language = it.language,
 			pincode = it.pincode,
-			crops = it.crops[0]
+			crops = getCropType(it.cropNames[0])
 		)
 	}
 	return Buyer()

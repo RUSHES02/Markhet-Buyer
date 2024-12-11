@@ -1,6 +1,8 @@
 package com.example.markhetbuyerclient.home.presentation
 
+import android.Manifest
 import android.content.pm.PackageManager
+import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -18,7 +20,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SheetValue
-import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetScaffoldState
 import androidx.compose.material3.rememberStandardBottomSheetState
 import androidx.compose.runtime.Composable
@@ -38,7 +39,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.presentation.components.HomeAppbar
+import com.example.markhetbuyerclient.home.presentation.state.GetCropsState
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.google.android.gms.location.LocationServices
@@ -48,12 +51,16 @@ import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.rememberCameraPositionState
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalPermissionsApi::class)
 @Composable
 fun HomeScreen(
-	modifier: Modifier = Modifier
+	modifier: Modifier = Modifier,
+	getFarms: () -> Unit,
+	cropState: GetCropsState<Crop>
 ) {
+	val TAG = "HomeScreen"
 	val context = LocalContext.current
 	
 	val sheetState = rememberStandardBottomSheetState(initialValue = SheetValue.Expanded)
@@ -71,8 +78,8 @@ fun HomeScreen(
 	}
 	val screenHeight = LocalConfiguration.current.screenHeightDp.dp
 	
-	val permissionFineLocation = android.Manifest.permission.ACCESS_FINE_LOCATION
-	val permissionCoarseLocation = android.Manifest.permission.ACCESS_FINE_LOCATION
+	val permissionFineLocation = Manifest.permission.ACCESS_FINE_LOCATION
+	val permissionCoarseLocation = Manifest.permission.ACCESS_FINE_LOCATION
 	
 	var isFineLocationGranted by remember {
 		mutableStateOf(
@@ -86,8 +93,8 @@ fun HomeScreen(
 	}
 	val locationPermission = rememberMultiplePermissionsState(
 		listOf(
-			android.Manifest.permission.ACCESS_FINE_LOCATION,
-			android.Manifest.permission.ACCESS_COARSE_LOCATION
+			Manifest.permission.ACCESS_FINE_LOCATION,
+			Manifest.permission.ACCESS_COARSE_LOCATION
 		)
 	)
 	val fusedLocationClient = LocationServices.getFusedLocationProviderClient(context)
@@ -120,6 +127,16 @@ fun HomeScreen(
 		}
 	}
 	
+	LaunchedEffect(Unit) {
+		getFarms()
+	}
+	
+	LaunchedEffect(cropState) {
+		if (cropState.success){
+			Log.d(TAG, "cropState: ${cropState.crops}")
+		}
+	}
+	
 	BottomSheetScaffold(
 		modifier = Modifier
 			.fillMaxSize(),
@@ -130,10 +147,11 @@ fun HomeScreen(
 				modifier = Modifier
 					.fillMaxWidth()
 					.fillMaxHeight(0.76f),
-				contentAlignment = Alignment.Center
+				contentAlignment = Alignment.TopEnd
 			) {
-				Text(
-					text = "bottom Sheet"
+				FarmsList(
+					loadNextCrops = getFarms,
+					cropsState = cropState
 				)
 			}
 		},
@@ -205,12 +223,15 @@ fun HomeScreen(
 }
 
 private fun isLocationClose(loc1: LatLng, loc2: LatLng, tolerance: Double = 0.0001): Boolean {
-	return kotlin.math.abs(loc1.latitude - loc2.latitude) < tolerance &&
-		kotlin.math.abs(loc1.longitude - loc2.longitude) < tolerance
+	return abs(loc1.latitude - loc2.latitude) < tolerance &&
+		abs(loc1.longitude - loc2.longitude) < tolerance
 }
 
 @Preview
 @Composable
 private fun HomeScreenPreview() {
-	HomeScreen()
+	HomeScreen(
+		getFarms = {},
+		cropState = TODO(),
+	)
 }

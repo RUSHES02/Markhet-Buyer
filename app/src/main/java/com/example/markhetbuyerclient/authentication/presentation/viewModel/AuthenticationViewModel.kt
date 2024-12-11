@@ -147,11 +147,13 @@ class AuthenticationViewModel(
 						deviceId = deviceId
 					)
 					.onSuccess { auth ->
+						Log.d(TAG, "checkUser $auth")
 						_authenticationState.update {
 							it.copy(
 								loading = false,
 								success = true,
-								auth = auth
+								auth = auth,
+								state = auth.status
 							)
 						}
 						_onBoardingUserState.update {
@@ -169,9 +171,15 @@ class AuthenticationViewModel(
 							tokenManager.saveFcmToken(
 								fcmToken = fcmToken
 							)
-							getStreamToken(context)
+							getStreamToken()
 							saveUser()
 							Log.d(TAG, "Login: Success")
+						}else{
+							_authenticationState.update {
+								it.copy(
+									success = false,
+								)
+							}
 						}
 					}
 					.onError {
@@ -188,17 +196,17 @@ class AuthenticationViewModel(
 		}
 	}
 	
-	private fun signUpUser() {
+	fun signUpUser() {
 		viewModelScope.launch{
 			_authenticationState.update { it.copy(loading = true) }
 			val fcmToken = ChatHelper.getFcmToken()
 			Log.d(TAG, "FcmToken: $fcmToken")
 			_onBoardingUserState.value.user.let { onBoardingUser ->
 				authenticationRepository
-					.getPincodeInfo(
-						pincode = onBoardingUser.pincode
-					)
-					.onSuccess { buyerLocation ->
+//					.getPincodeInfo(
+//						pincode = onBoardingUser.pincode
+//					)
+//					.onSuccess { buyerLocation ->
 						authenticationRepository
 							.signUpUser(
 								deviceId = onBoardingUser.deviceId,
@@ -208,8 +216,8 @@ class AuthenticationViewModel(
 								language = onBoardingUser.language,
 								identity = "BUYER",
 								village = "village",
-								district = buyerLocation.district,
-								taluk = buyerLocation.taluk,
+								district = "district",
+								taluk = "taluk",
 								pincode = onBoardingUser.pincode,
 								crops = onBoardingUser.crops
 							)
@@ -230,7 +238,7 @@ class AuthenticationViewModel(
 								)
 								
 								saveUser()
-								getStreamToken(context = app)
+								getStreamToken()
 									Log.d(TAG, "SignUp: Success")
 								}
 							.onError {
@@ -243,17 +251,17 @@ class AuthenticationViewModel(
 								_events.send(ErrorEvent.Error(it))
 								Log.d(TAG, "SignUp: Error")
 							}
-					}
-					.onError {
-						_authenticationState.update {
-							it.copy(
-								loading = false,
-								success = false
-							)
-						}
-						_events.send(ErrorEvent.Error(it))
-						Log.d(TAG, "Pincode: Error")
-					}
+//					}
+//					.onError {
+//						_authenticationState.update {
+//							it.copy(
+//								loading = false,
+//								success = false
+//							)
+//						}
+//						_events.send(ErrorEvent.Error(it))
+//						Log.d(TAG, "Pincode: Error")
+//					}
 			}
 		}
 	}
@@ -275,7 +283,8 @@ class AuthenticationViewModel(
 	}
 	
 	private val _getStreamTokenState = MutableStateFlow(GetStreamTokenState())
-	private fun getStreamToken(context: Context){
+	val getStreamTokenState = _getStreamTokenState.asStateFlow()
+	private fun getStreamToken(){
 		viewModelScope.launch{
 			_getStreamTokenState.update { it.copy(loading = true) }
 			authenticationRepository
@@ -288,7 +297,7 @@ class AuthenticationViewModel(
 							data = streamToken
 						)
 					}
-//					connectToVoiceSdk(context)
+//					connectToVoiceSdk()
 					Log.d(TAG, streamToken.token)
 				}
 				.onError {
@@ -299,6 +308,7 @@ class AuthenticationViewModel(
 						)
 					}
 					_events.send(ErrorEvent.Error(it))
+					Log.d(TAG, "StreamToken: Error ${it.message}")
 				}
 		}
 	}
@@ -311,7 +321,7 @@ class AuthenticationViewModel(
 		}
 	}
 	private val _voiceConnectState = MutableStateFlow(VoiceSdkConnectState())
-	private fun connectToVoiceSdk(context: Context){
+	private fun connectToVoiceSdk(){
 		(app as MarkhetBuyerApp).initVideoClient(
 			user = _authenticationState.value.auth.buyer,
 			token = _getStreamTokenState.value.data!!.token

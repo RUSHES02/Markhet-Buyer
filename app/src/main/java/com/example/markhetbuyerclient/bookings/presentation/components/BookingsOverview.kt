@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.markhetbuyerclient.core.presentation.components.CropOverview
 import com.example.markhetbuyerclient.core.presentation.components.Tag
+import com.example.markhetbuyerclient.core.presentation.modal.CropOverviewUi
 import com.example.markhetbuyerclient.ui.theme.greyDark
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -61,8 +62,12 @@ fun BookingsOverview(
 		}
 		
 		CropOverview(
-			modifier = Modifier
-				.fillMaxWidth()
+			cropOverviewUi = CropOverviewUi(
+				name = "",
+				qty = "",
+				subHeading = emptyList(),
+				cropId = ""
+			)
 		)
 	}
 }

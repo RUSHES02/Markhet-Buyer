@@ -39,6 +39,8 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import com.example.markhetbuyerclient.MainActivity
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import com.google.android.gms.auth.api.identity.GetPhoneNumberHintIntentRequest
 import com.google.android.gms.auth.api.identity.Identity
@@ -51,7 +53,7 @@ fun ChangeNumberDialog(
 	mobileNumber: String
 ) {
 	val TAG = "ChangeNumberDialog"
-	val context = LocalContext.current
+	val context = LocalContext.current as MainActivity
 	var mobileNumber by remember {
 		mutableStateOf(mobileNumber)
 	}
@@ -62,6 +64,7 @@ fun ChangeNumberDialog(
 			onDismissRequest()
 		}
 	}
+	val keyboardController = LocalSoftwareKeyboardController.current
 	
 	val phoneNumberHintIntentResultLauncher =
 		rememberLauncherForActivityResult(
@@ -100,6 +103,10 @@ fun ChangeNumberDialog(
 		}
 	}
 	
+	LaunchedEffect(Unit) {
+		focusRequester.requestFocus()
+		getPhoneNumberHint()
+	}
 	Dialog(
 		onDismissRequest = {
 			onDismissRequest()
@@ -162,17 +169,18 @@ fun ChangeNumberDialog(
 							getPhoneNumberHint()
 						} else {
 						}
-					}
-					.clickable{
-						getPhoneNumberHint()
 					},
 				label = "Mobile No.",
 				placeholder = "Enter your number here",
 				value = mobileNumber,
 				onValueChange = {
-					mobileNumber = it
+				
 				},
-				readOnly = true
+				readOnly = true,
+				onClick = {
+					keyboardController?.hide()
+					getPhoneNumberHint()
+				}
 			)
 			
 			Row(

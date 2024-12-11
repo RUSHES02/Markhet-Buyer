@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.profile.presentation.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,6 +25,9 @@ fun ProfileOptions(
 	Row (
 		modifier = Modifier
 			.fillMaxWidth()
+			.clickable {
+				onClick()
+			}
 			.padding(4.dp),
 		horizontalArrangement = Arrangement.SpaceBetween,
 		verticalAlignment = Alignment.CenterVertically
