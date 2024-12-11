@@ -92,16 +92,7 @@ fun CustomTextField(
 		OutlinedTextField(
 			modifier = modifier
 				.wrapContentHeight()
-//				.pointerHoverIcon(icon = PointerIcon.Companion.Default)
-//				.pointerInput(Unit) {
-//					detectTapGestures(onTap = {
-//						Log.d("OutlinedTextField", "Tap detected!")
-//					})
-//				}
-				.clickable {
-					Log.d("OutlinedTextField", "Clickable triggered!")
-					onClick()
-				},
+				.pointerHoverIcon(icon = PointerIcon.Companion.Default),
 			interactionSource = source,
 			shape = RoundedCornerShape(30.dp),
 			minLines = maxLines,
