@@ -12,7 +12,7 @@ data class TenderCoconutDto(
     val generalHarvestCycleInDays: Int? = null,
     val heightOfTree: Int? = null,
     val id: String,
-    val images: List<String>? = emptyList<String>(),
+    val images: List<String> = emptyList<String>(),
     val isOrganic: Boolean? = null,
     val isReadyToHarvest: Boolean? = false,
     val isVerified: Boolean? = null,

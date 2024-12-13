@@ -3,6 +3,7 @@ package com.example.markhetbuyerclient.home.presentation
 import android.Manifest
 import android.content.pm.PackageManager
 import android.util.Log
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.LocationSearching
 import androidx.compose.material.icons.outlined.MyLocation
@@ -32,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -39,9 +42,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.paging.compose.LazyPagingItems
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.presentation.components.HomeAppbar
-import com.example.markhetbuyerclient.home.presentation.state.GetCropsState
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.google.android.gms.location.LocationServices
@@ -58,12 +61,15 @@ import kotlin.math.abs
 fun HomeScreen(
 	modifier: Modifier = Modifier,
 	getFarms: () -> Unit,
-	cropState: GetCropsState<Crop>
+	cropState: LazyPagingItems<Crop>?
 ) {
 	val TAG = "HomeScreen"
 	val context = LocalContext.current
 	
-	val sheetState = rememberStandardBottomSheetState(initialValue = SheetValue.Expanded)
+	val sheetState = rememberStandardBottomSheetState(
+		initialValue = SheetValue.Expanded,
+		skipHiddenState = false
+	)
 	val scaffoldState = rememberBottomSheetScaffoldState(
 		bottomSheetState = sheetState
 	)
@@ -128,12 +134,13 @@ fun HomeScreen(
 	}
 	
 	LaunchedEffect(Unit) {
+		Log.d(TAG, "LaunchedEffect: ${cropState.toString()}")
 		getFarms()
 	}
 	
 	LaunchedEffect(cropState) {
-		if (cropState.success){
-			Log.d(TAG, "cropState: ${cropState.crops}")
+		if (cropState?.loadState?.append?.endOfPaginationReached ?: false){
+			Log.d(TAG, "cropState: ${cropState}")
 		}
 	}
 	
@@ -146,13 +153,17 @@ fun HomeScreen(
 			Box(
 				modifier = Modifier
 					.fillMaxWidth()
-					.fillMaxHeight(0.76f),
+					.fillMaxHeight(0.76f)
+					.clip(RoundedCornerShape(20f)),
 				contentAlignment = Alignment.TopEnd
 			) {
-				FarmsList(
-					loadNextCrops = getFarms,
-					cropsState = cropState
-				)
+				if (cropState != null) {
+					FarmsList(
+						sheetState = sheetState,
+						loadNextCrops = getFarms,
+						cropsState = cropState
+					)
+				}
 			}
 		},
 		topBar = {
@@ -168,8 +179,10 @@ fun HomeScreen(
 				.padding(innerPadding)
 		){
 			MapsScreen(
+				modifier = Modifier,
 				cameraPositionState = cameraPositionState,
 				isPermissionGranted = locationPermission.allPermissionsGranted,
+				cropsState = cropState,
 			)
 			
 			Row(
@@ -182,6 +195,9 @@ fun HomeScreen(
 			) {
 				FloatingActionButton(
 					onClick = {
+						coroutineScope.launch {
+							sheetState.partialExpand()
+						}
 						if (locationPermission.allPermissionsGranted) {
 							if (isFineLocationGranted && isCoarseLocationGranted){
 								fusedLocationClient.getCurrentLocation(

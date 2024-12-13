@@ -1,14 +1,16 @@
 package com.example.markhetbuyerclient.home.presentation
 
+import android.util.Log
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.paging.compose.LazyPagingItems
+import com.example.markhetbuyerclient.home.domain.modal.Crop
+import com.example.markhetbuyerclient.home.domain.modal.toMapMarkerUi
 import com.example.markhetbuyerclient.home.presentation.components.CustomMarker
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.android.gms.maps.model.LatLng
@@ -19,16 +21,17 @@ import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.MapProperties
 import com.google.maps.android.compose.MapType
 import com.google.maps.android.compose.MapUiSettings
-import com.google.maps.android.compose.rememberCameraPositionState
-import androidx.compose.runtime.getValue
 
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
 fun MapsScreen(
 	modifier: Modifier = Modifier,
 	cameraPositionState: CameraPositionState,
-	isPermissionGranted: Boolean
+	isPermissionGranted: Boolean,
+	cropsState: LazyPagingItems<Crop>?
 ) {
+	
+	val TAG = "MapsScreen"
 	val context = LocalContext.current
 	val mapUiSettings by remember {
 		mutableStateOf(MapUiSettings(
@@ -42,6 +45,13 @@ fun MapsScreen(
 			tiltGesturesEnabled = false
 		))
 	}
+	
+	val cropList: List<Crop> = cropsState?.itemSnapshotList?.items ?: emptyList()
+	val mapMarkers = cropList.map { crop ->
+		crop.toMapMarkerUi()
+		}
+
+	Log.d(TAG, "mapMarkers: $mapMarkers")
 	
 	GoogleMap(
 		modifier = Modifier
@@ -61,16 +71,11 @@ fun MapsScreen(
 		uiSettings = mapUiSettings,
 		mapColorScheme = ComposeMapColorScheme.LIGHT
 	){
-		CustomMarker()
+		mapMarkers.forEach { mapMarker ->
+			CustomMarker(
+				mapMarker = mapMarker
+			)
+		}
 	}
 	
-}
-
-@Preview
-@Composable
-private fun MapScreenPreview() {
-	MapsScreen(
-		cameraPositionState = rememberCameraPositionState(),
-		isPermissionGranted = true
-	)
 }

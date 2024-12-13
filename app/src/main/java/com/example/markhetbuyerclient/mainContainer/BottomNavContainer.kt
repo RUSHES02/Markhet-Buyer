@@ -24,6 +24,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.paging.compose.collectAsLazyPagingItems
 import com.example.markhetbuyerclient.bookings.presentation.BookingsScreen
 import com.example.markhetbuyerclient.calls.presentation.CallLogScreen
 import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
@@ -102,12 +103,13 @@ fun BottomNavContainer(it: NavHostController){
 		){
 			composable<HomeScreen> {entry ->
 				val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
-				val cropState = homeViewModel.cropState.collectAsState()
+				val cropsFlow = homeViewModel.crops.collectAsState(initial = null).value // Observe the StateFlow
+				val cropsPageList = cropsFlow?.collectAsLazyPagingItems()
 				HomeScreen(
 					modifier = Modifier
 						.padding(innerPadding),
 					getFarms = homeViewModel::getCrops,
-					cropState = cropState.value,
+					cropState = cropsPageList,
 				)
 			}
 			

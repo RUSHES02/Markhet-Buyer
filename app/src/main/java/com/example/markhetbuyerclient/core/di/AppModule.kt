@@ -2,6 +2,7 @@ package com.example.markhetbuyerclient.core.di
 
 import androidx.room.Room
 import com.example.markhetbuyerclient.MarkhetBuyerApp
+import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import com.example.markhetbuyerclient.core.data.local.TokenManager
 import com.example.markhetbuyerclient.core.data.local.dao.BuyerDao
 import com.example.markhetbuyerclient.core.data.local.database.AppDatabase
@@ -14,13 +15,15 @@ import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
+import kotlin.math.sin
 
 val appModule = module {
 	factory {
 		val app = androidContext().applicationContext as MarkhetBuyerApp
 		app.client
 	}
-	single { TokenManager(androidContext()) }
+	singleOf(::TokenManager)
+	singleOf(::CropTypeManager)
 	single { HttpClientFactory.create(CIO.create(), get()) }
 	single { CoreDataSource(get()) }
 	singleOf(::CoreRepositoryImpl).bind<CoreRepository>()
@@ -30,7 +33,9 @@ val appModule = module {
 			get(),
 			AppDatabase::class.java,
 			"app_database"
-		).build()
+		)
+		.fallbackToDestructiveMigration()
+		.build()
 	}
 	
 	single<BuyerDao> { get<AppDatabase>().buyerDao }

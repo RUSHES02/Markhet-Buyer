@@ -1,5 +1,4 @@
 import java.util.Properties
-import org.gradle.kotlin.dsl.android
 
 plugins {
 	alias(libs.plugins.android.application)
@@ -112,4 +111,6 @@ dependencies {
 	//room
 	implementation(libs.bundles.room)
 	kapt(libs.androidx.room.compiler)
+	//gson
+	implementation(libs.gson)
 }

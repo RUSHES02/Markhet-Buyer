@@ -1,48 +1,113 @@
 package com.example.markhetbuyerclient.home.presentation
 
+import android.util.Log
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.SheetState
+import androidx.compose.material3.SheetValue
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.paging.LoadState
+import androidx.paging.compose.LazyPagingItems
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.domain.modal.toCropHolderUi
 import com.example.markhetbuyerclient.home.presentation.components.FarmOptHolder
-import com.example.markhetbuyerclient.home.presentation.state.GetCropsState
+import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FarmsList(
 	loadNextCrops: () -> Unit,
-	cropsState : GetCropsState<Crop>,
+	sheetState: SheetState,
+	cropsState: LazyPagingItems<Crop>,
 ) {
-	LazyColumn(
+	
+	val lazyListState = rememberLazyListState()
+	val TAG = "FarmsList"
+	val coroutineScope = rememberCoroutineScope()
+	
+	val context = LocalContext.current
+	LaunchedEffect(key1 = cropsState.loadState) {
+		if(cropsState.loadState.refresh is LoadState.Error) {
+			Toast.makeText(
+				context,
+				"Error: " + (cropsState.loadState.refresh as LoadState.Error).error.message,
+				Toast.LENGTH_LONG
+			).show()
+			
+			Log.d(TAG, "Error: " + (cropsState.loadState.refresh as LoadState.Error).error.message)
+		}
+		
+		Log.d(TAG, "loadState: ${cropsState.loadState}")
+	}
+	
+	
+	LaunchedEffect(Unit) {
+		snapshotFlow { lazyListState.firstVisibleItemIndex == 0 && lazyListState.firstVisibleItemScrollOffset == 0 }
+			.collect { isScrolledToTop ->
+				if (!isScrolledToTop && sheetState.currentValue == SheetValue.Hidden) {
+					coroutineScope.launch {
+						sheetState.expand() // Prevent closing if not at the top
+					}
+				}
+			}
+	}
+	Box(
 		modifier = Modifier
 			.fillMaxWidth()
-			.padding(8.dp),
-		verticalArrangement = Arrangement.spacedBy(4.dp),
 	) {
-		items(cropsState.crops.size) { i ->
-			val item = cropsState.crops[i].toCropHolderUi()
-			if (i >= cropsState.crops.size - 1 && !cropsState.endReached && !cropsState.isLoading) {
-				loadNextCrops()
-			}
-			FarmOptHolder(
-				farmOptHolderUi = item
+		if (cropsState.loadState.refresh is LoadState.Loading) {
+			CircularProgressIndicator(
+				modifier = Modifier.align(Alignment.Center)
 			)
-		}
-		item {
-			if (cropsState.isLoading) {
-				Row(
-					modifier = Modifier
-						.fillMaxWidth()
-						.padding(8.dp),
-					horizontalArrangement = Arrangement.Center
-				) {
-					CircularProgressIndicator()
+		} else {
+			LazyColumn(
+				state = lazyListState,
+				modifier = Modifier
+					.fillMaxWidth()
+					.padding(horizontal = 16.dp),
+				verticalArrangement = Arrangement.spacedBy(4.dp),
+			) {
+				items(cropsState.itemCount) { i ->
+					val crop = cropsState[i]?.toCropHolderUi()
+					if (crop != null) {
+						FarmOptHolder(
+							farmOptHolderUi = crop
+						)
+					}
+				}
+				
+				item {
+					if(cropsState.loadState.append is LoadState.Loading) {
+						Row(
+							modifier = Modifier
+								.fillMaxWidth()
+								.padding(8.dp),
+							horizontalArrangement = Arrangement.Center
+						) {
+							CircularProgressIndicator()
+						}
+					}
+				}
+				
+				item{
+					Spacer(modifier = Modifier.size(100.dp))
 				}
 			}
 		}

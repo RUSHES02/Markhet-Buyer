@@ -1,7 +1,10 @@
 package com.example.markhetbuyerclient.home.data.remote.mapper
 
+import com.example.markhetbuyerclient.home.data.local.entity.CoordinatesEntity
+import com.example.markhetbuyerclient.home.data.remote.dto.CoordinatesDto
 import com.example.markhetbuyerclient.home.data.remote.dto.FarmDto
 import com.example.markhetbuyerclient.home.data.remote.dto.TenderCoconutDto
+import com.example.markhetbuyerclient.home.domain.modal.Coordinates
 import com.example.markhetbuyerclient.home.domain.modal.Farmer
 import com.example.markhetbuyerclient.home.domain.modal.TenderCoconut
 
@@ -29,7 +32,7 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 fun FarmDto.toFarmer(): Farmer{
 	return Farmer(
 		farmId = id,
-		coordinates = coordinates.coordinates,
+		coordinates = coordinates.toCoordinates(),
 		village = village ?: "",
 		taluk = taluk ?: "",
 		district = district ?: "",
@@ -39,5 +42,12 @@ fun FarmDto.toFarmer(): Farmer{
 		isFarmerVerified = user.isVerified == true,
 		language = user.language,
 		farmerName = user.name ?: ""
+	)
+}
+
+fun CoordinatesDto.toCoordinates(): Coordinates{
+	return Coordinates(
+		latitude = coordinates[0],
+		longitude = coordinates[1]
 	)
 }

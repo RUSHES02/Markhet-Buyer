@@ -12,4 +12,5 @@ import com.example.markhetbuyerclient.core.data.local.entity.BuyerEntity
 abstract class AppDatabase: RoomDatabase() {
 	
 	abstract val buyerDao: BuyerDao
+	
 }

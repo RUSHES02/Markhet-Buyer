@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.home.presentation.components
 
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -20,6 +21,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetbuyerclient.R
+import com.example.markhetbuyerclient.home.presentation.modals.MapMarkerUi
 import com.example.markhetbuyerclient.ui.theme.greyLight
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.GoogleMapComposable
@@ -29,8 +31,12 @@ import com.google.maps.android.compose.MarkerState.Companion.invoke
 
 @Composable
 @GoogleMapComposable
-fun CustomMarker(){
-	val markerState = remember { MarkerState(position = LatLng(12.8303, 77.7014)) }
+fun CustomMarker(
+	mapMarker: MapMarkerUi
+){
+//	val markerState = remember { MarkerState(position = LatLng(12.82880670120039, 77.70202420234358)) }
+	val markerState = remember { MarkerState(position = LatLng(mapMarker.latitude, mapMarker.longitude)) }
+	Log.d("CustomMarker", "CustomMarker: ${mapMarker}")
 	MarkerComposable(
 		state = markerState
 	) {
@@ -47,13 +53,13 @@ fun CustomMarker(){
 				Text(
 					modifier = Modifier
 						.background(greyLight),
-					text = "26 km",
+					text = mapMarker.distance,
 					color = Color.Companion.White
 				)
 				Text(
 					modifier = Modifier
 						.background(Color.Companion.White),
-					text = "4000 nuts",
+					text = mapMarker.qty,
 					color = Color.Companion.Black
 				)
 			}
@@ -71,5 +77,12 @@ fun CustomMarker(){
 @Preview
 @Composable
 private fun CustomMarkerPreview() {
-	CustomMarker()
+	CustomMarker(
+		mapMarker = MapMarkerUi(
+			latitude = 0.0,
+			longitude = 0.0,
+			distance = "0.0",
+			qty = "856"
+		)
+	)
 }

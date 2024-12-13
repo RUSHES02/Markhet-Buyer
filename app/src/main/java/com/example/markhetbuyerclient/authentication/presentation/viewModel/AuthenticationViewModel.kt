@@ -18,6 +18,7 @@ import com.example.markhetbuyerclient.core.domain.util.onSuccess
 import com.example.markhetbuyerclient.core.presentation.utils.ChatHelper
 import com.example.markhetbuyerclient.MarkhetBuyerApp
 import com.example.markhetbuyerclient.authentication.presentation.state.UpdateUserState
+import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,6 +31,7 @@ class AuthenticationViewModel(
 	private val authenticationRepository: AuthenticationRepository,
 	private val tokenManager: TokenManager,
 	private val app: Application,
+	private val cropTypeManager: CropTypeManager
 ): ViewModel() {
 	private val TAG = "AuthVM"
 //	private var client: StreamVideo? = null
@@ -171,6 +173,7 @@ class AuthenticationViewModel(
 							tokenManager.saveFcmToken(
 								fcmToken = fcmToken
 							)
+							cropTypeManager.saveCropType(auth.buyer.crops)
 							getStreamToken()
 							saveUser()
 							Log.d(TAG, "Login: Success")
@@ -236,7 +239,7 @@ class AuthenticationViewModel(
 								tokenManager.saveFcmToken(
 									fcmToken = fcmToken
 								)
-								
+								cropTypeManager.saveCropType(auth.buyer.crops)
 								saveUser()
 								getStreamToken()
 									Log.d(TAG, "SignUp: Success")

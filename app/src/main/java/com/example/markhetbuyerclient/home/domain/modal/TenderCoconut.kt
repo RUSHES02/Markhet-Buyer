@@ -3,6 +3,7 @@ package com.example.markhetbuyerclient.home.domain.modal
 import com.example.markhetbuyerclient.core.presentation.mapper.CropTransformer
 import com.example.markhetbuyerclient.core.presentation.modal.CropOverviewUi
 import com.example.markhetbuyerclient.home.presentation.modals.FarmOptHolderUi
+import com.example.markhetbuyerclient.home.presentation.modals.MapMarkerUi
 
 data class TenderCoconut(
 	val cropId: String,
@@ -32,7 +33,7 @@ data class TenderCoconut(
 			} else if (numberOfNuts != null)  {
 				"$numberOfNuts Nuts"
 			} else {
-				""
+				"--"
 			},
 			subHeading = subHeadingList(heightOfTree),
 			village = farmer.village,
@@ -64,6 +65,21 @@ data class TenderCoconut(
 			distress = true,
 			crop = toCropOverviewUi(),
 			farmerId = farmer.farmerId
+		)
+	}
+	
+	override fun toMapMarkerUi(): MapMarkerUi {
+		return MapMarkerUi(
+			latitude = farmer.coordinates.latitude,
+			longitude = farmer.coordinates.longitude,
+			distance = "2.6 km",
+			qty = if (numberOfTrees != null) {
+				"$numberOfTrees Trees"
+			} else if (numberOfNuts != null)  {
+				"$numberOfNuts Nuts"
+			} else{
+				"----"
+			}
 		)
 	}
 }

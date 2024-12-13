@@ -9,7 +9,7 @@ class TokenManager(
     private val context: Context
 ) {
     
-    val TAG = "TOKEN MANAGER"
+    private val TAG = "TOKEN MANAGER"
     private val sharedPreferences = context.getSharedPreferences(
         TOKEN_MANAGER_NAME, Context.MODE_PRIVATE
     )
