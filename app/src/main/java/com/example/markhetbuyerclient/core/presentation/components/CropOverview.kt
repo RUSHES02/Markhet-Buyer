@@ -1,6 +1,6 @@
 package com.example.markhetbuyerclient.core.presentation.components
 
-	import androidx.compose.foundation.background
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -127,7 +127,7 @@ fun CropOverview(
 			verticalArrangement = Arrangement.spacedBy(2.dp),
 			horizontalArrangement = Arrangement.spacedBy(4.dp)
 		) {
-			cropOverviewUi.info.forEachIndexed { i, info ->
+			cropOverviewUi.info?.forEachIndexed { i, info ->
 				Text(
 					text = info,
 					lineHeight = 20 .sp,
@@ -156,7 +156,12 @@ private fun CropOverviewPreview() {
 			),
 			cropId = "",
 			distance = "0.3",
-			village = "Allahabad"
+			village = "Allahabad",
+			info = listOf(
+				"Info1",
+				"Info2",
+				"Info3"
+			),
 		)
 	)
 }

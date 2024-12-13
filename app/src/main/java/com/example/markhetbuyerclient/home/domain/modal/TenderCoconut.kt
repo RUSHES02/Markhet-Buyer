@@ -19,7 +19,7 @@ data class TenderCoconut(
 	val numberOfNuts: Int? = null,
 	val numberOfTrees: Int? = null,
 	val nutsFromLastHarvest: Int? = null,
-	val infoTags: List<String> = emptyList<String>(),
+	val infoTags: List<String>? = emptyList<String>(),
 	val score: Int = 0,
 	val tenderCoconutVariety: String? = null,
 	val farmer: Farmer,

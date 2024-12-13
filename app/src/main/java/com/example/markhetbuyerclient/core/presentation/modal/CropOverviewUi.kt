@@ -7,6 +7,6 @@ data class CropOverviewUi(
 	val subHeading: List<String> = emptyList<String>(),
 	val village: String = "",
 	val distance: String = "",
-	val info: List<String> = emptyList<String>(),
+	val info: List<String>? = emptyList<String>(),
 	val cropId: String
 )

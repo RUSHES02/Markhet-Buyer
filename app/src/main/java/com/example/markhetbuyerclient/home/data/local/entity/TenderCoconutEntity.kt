@@ -26,4 +26,5 @@ data class TenderCoconutEntity(
 	val nutsFromLastHarvest: Int? = null,
 	val score: Int,
 	val tenderCoconutVariety: String? = null,
+	val meta: List<String>? = null
 ): CropEntity()

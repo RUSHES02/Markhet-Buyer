@@ -3,10 +3,12 @@ package com.example.markhetbuyerclient.home.data.local.mapper
 import com.example.markhetbuyerclient.home.data.local.entity.CoordinatesEntity
 import com.example.markhetbuyerclient.home.data.local.entity.FarmEntity
 import com.example.markhetbuyerclient.home.data.local.entity.FarmerEntity
+import com.example.markhetbuyerclient.home.data.local.entity.MetaTagsEntity
 import com.example.markhetbuyerclient.home.data.local.entity.TenderCoconutEntity
 import com.example.markhetbuyerclient.home.data.remote.dto.CoordinatesDto
 import com.example.markhetbuyerclient.home.data.remote.dto.FarmDto
 import com.example.markhetbuyerclient.home.data.remote.dto.FarmerDto
+import com.example.markhetbuyerclient.home.data.remote.dto.MetaTagsDto
 import com.example.markhetbuyerclient.home.data.remote.dto.TenderCoconutDto
 import com.example.markhetbuyerclient.home.domain.modal.Coordinates
 import com.example.markhetbuyerclient.home.domain.modal.Farmer
@@ -32,6 +34,7 @@ fun TenderCoconutDto.toTenderCoconutEntity(): TenderCoconutEntity {
 		nutsFromLastHarvest = nutsFromLastHarvest,
 		score = score,
 		tenderCoconutVariety = tenderCoconutVariety,
+		meta = meta?.map { it.value }
 	)
 }
 
@@ -76,6 +79,15 @@ fun FarmerDto.toFarmerEntity(): FarmerEntity{
 	)
 }
 
+fun MetaTagsDto.toMetaTagsEntity(): MetaTagsEntity{
+	return MetaTagsEntity(
+		key = key,
+		value = value
+	)
+}
+
+
+
 fun TenderCoconutEntity.toTenderCoconut(): TenderCoconut{
 	return TenderCoconut(
 		cropId = id,
@@ -93,7 +105,8 @@ fun TenderCoconutEntity.toTenderCoconut(): TenderCoconut{
 		nutsFromLastHarvest = nutsFromLastHarvest,
 		score = score,
 		tenderCoconutVariety = tenderCoconutVariety,
-		farmer = farm.toFarmer()
+		farmer = farm.toFarmer(),
+		infoTags = meta
 	)
 }
 

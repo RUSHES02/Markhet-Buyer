@@ -1,6 +1,5 @@
 package com.example.markhetbuyerclient.home.data.remote.mapper
 
-import com.example.markhetbuyerclient.home.data.local.entity.CoordinatesEntity
 import com.example.markhetbuyerclient.home.data.remote.dto.CoordinatesDto
 import com.example.markhetbuyerclient.home.data.remote.dto.FarmDto
 import com.example.markhetbuyerclient.home.data.remote.dto.TenderCoconutDto
@@ -25,7 +24,7 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 		nutsFromLastHarvest = nutsFromLastHarvest,
 		score = score,
 		tenderCoconutVariety = tenderCoconutVariety,
-		farmer = farm.toFarmer()
+		farmer = farm.toFarmer(),
 	)
 }
 
