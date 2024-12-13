@@ -10,6 +10,8 @@ import com.example.markhetbuyerclient.core.data.networking.CoreDataSource
 import com.example.markhetbuyerclient.core.data.networking.HttpClientFactory
 import com.example.markhetbuyerclient.core.data.repository.CoreRepositoryImpl
 import com.example.markhetbuyerclient.core.domain.CoreRepository
+import com.example.markhetbuyerclient.core.presentation.utils.NetworkMonitor
+import com.example.markhetbuyerclient.priceControl.data.local.dao.PriceDao
 import io.ktor.client.engine.cio.CIO
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.singleOf
@@ -27,7 +29,7 @@ val appModule = module {
 	single { HttpClientFactory.create(CIO.create(), get()) }
 	single { CoreDataSource(get()) }
 	singleOf(::CoreRepositoryImpl).bind<CoreRepository>()
-	
+	singleOf(::NetworkMonitor)
 	single<AppDatabase>{
 		Room.databaseBuilder(
 			get(),
