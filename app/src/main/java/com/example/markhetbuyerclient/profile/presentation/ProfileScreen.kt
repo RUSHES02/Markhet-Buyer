@@ -49,7 +49,7 @@ import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.profile.presentation.components.ChangeNumberDialog
 import com.example.markhetbuyerclient.profile.presentation.components.LanguageChangeDialog
-import com.example.markhetbuyerclient.profile.presentation.components.PriceChangeDialog
+import com.example.markhetbuyerclient.priceControl.presentation.components.PriceChangeDialog
 import com.example.markhetbuyerclient.profile.presentation.components.ProfileOptions
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import com.example.markhetbuyerclient.ui.theme.neutral1

@@ -36,6 +36,7 @@ import com.example.markhetbuyerclient.mainContainer.presentation.navigation.Call
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.HomeScreen
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.ProfileScreen
 import com.example.markhetbuyerclient.profile.presentation.ProfileScreen
+import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import com.example.markhetbuyerclient.profile.presentation.viewModel.ProfileViewModel
 
 @Composable
@@ -105,11 +106,16 @@ fun BottomNavContainer(it: NavHostController){
 				val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
 				val cropsFlow = homeViewModel.crops.collectAsState(initial = null).value // Observe the StateFlow
 				val cropsPageList = cropsFlow?.collectAsLazyPagingItems()
+				val isFirstSession = homeViewModel.isFirstSession.collectAsState().value
 				HomeScreen(
 					modifier = Modifier
 						.padding(innerPadding),
 					getFarms = homeViewModel::getCrops,
 					cropState = cropsPageList,
+					checkFirstSession = homeViewModel::isFirstSession,
+					isFirstSession = isFirstSession,
+					updatePrice = {},
+					priceState = UpdateDetailState(),
 				)
 			}
 			

@@ -3,7 +3,6 @@ package com.example.markhetbuyerclient.home.presentation
 import android.Manifest
 import android.content.pm.PackageManager
 import android.util.Log
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -27,6 +26,7 @@ import androidx.compose.material3.rememberStandardBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -45,6 +45,8 @@ import androidx.core.content.ContextCompat
 import androidx.paging.compose.LazyPagingItems
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.presentation.components.HomeAppbar
+import com.example.markhetbuyerclient.priceControl.presentation.components.PriceChangeDialog
+import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.google.android.gms.location.LocationServices
@@ -61,7 +63,11 @@ import kotlin.math.abs
 fun HomeScreen(
 	modifier: Modifier = Modifier,
 	getFarms: () -> Unit,
-	cropState: LazyPagingItems<Crop>?
+	cropState: LazyPagingItems<Crop>?,
+	checkFirstSession: () -> Unit,
+	isFirstSession: Boolean,
+	updatePrice: (Double) -> Unit = {},
+	priceState: UpdateDetailState,
 ) {
 	val TAG = "HomeScreen"
 	val context = LocalContext.current
@@ -73,13 +79,29 @@ fun HomeScreen(
 	val scaffoldState = rememberBottomSheetScaffoldState(
 		bottomSheetState = sheetState
 	)
-	val bottomSheetOffset = remember { mutableStateOf(0f) }
-	val bottomSheetHeight = with(LocalDensity.current) { bottomSheetOffset.value.toDp() }
+	var bottomSheetOffset by remember { mutableFloatStateOf(0f) }
+	val bottomSheetHeight = with(LocalDensity.current) { bottomSheetOffset.toDp() }
+	
+	var priceEditDialog by remember {
+		mutableStateOf(false)
+	}
+	if(priceEditDialog){
+		PriceChangeDialog(
+			onDismiss = {
+				priceEditDialog = false
+			},
+			updatePrice = {
+				updatePrice(it)
+			},
+			priceState = priceState,
+			price = 26.3
+		)
+	}
 	
 	LaunchedEffect(scaffoldState.bottomSheetState) {
 		snapshotFlow { scaffoldState.bottomSheetState.requireOffset() }
 			.collect { offset ->
-				bottomSheetOffset.value = offset
+				bottomSheetOffset = offset
 			}
 	}
 	val screenHeight = LocalConfiguration.current.screenHeightDp.dp
@@ -136,11 +158,18 @@ fun HomeScreen(
 	LaunchedEffect(Unit) {
 		Log.d(TAG, "LaunchedEffect: ${cropState.toString()}")
 		getFarms()
+		checkFirstSession()
 	}
 	
 	LaunchedEffect(cropState) {
-		if (cropState?.loadState?.append?.endOfPaginationReached ?: false){
-			Log.d(TAG, "cropState: ${cropState}")
+		if (cropState?.loadState?.append?.endOfPaginationReached == true){
+			Log.d(TAG, "cropState: $cropState")
+		}
+	}
+	
+	LaunchedEffect(isFirstSession) {
+		if(isFirstSession){
+			priceEditDialog = true
 		}
 	}
 	
@@ -170,6 +199,9 @@ fun HomeScreen(
 			HomeAppbar(
 				modifier = Modifier
 					.fillMaxWidth(),
+				priceChange = {
+					priceEditDialog = true
+				},
 			)
 		}
 	) {innerPadding ->
@@ -249,5 +281,10 @@ private fun HomeScreenPreview() {
 	HomeScreen(
 		getFarms = {},
 		cropState = TODO(),
+		modifier = TODO(),
+		checkFirstSession = TODO(),
+		isFirstSession = TODO(),
+		updatePrice = TODO(),
+		priceState = TODO(),
 	)
 }

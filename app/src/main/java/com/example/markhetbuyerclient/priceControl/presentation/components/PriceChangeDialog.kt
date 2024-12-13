@@ -1,5 +1,6 @@
-package com.example.markhetbuyerclient.profile.presentation.components
+package com.example.markhetbuyerclient.priceControl.presentation.components
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -52,6 +53,8 @@ fun PriceChangeDialog(
 	priceState: UpdateDetailState,
 	price: Double
 ) {
+	
+	val TAG = "PriceChangeDialog"
 	val floatRegex = remember { Regex("^\\d*(\\.\\d{0,2})?\$") }
 	
 	var priceValue by remember {
@@ -128,7 +131,7 @@ fun PriceChangeDialog(
 					contentDescription = "Decrease",
 					modifier = Modifier
 						.clickable{
-							priceValue = { priceValue.toDouble() - 0.5 }.toString()
+							priceValue = (priceValue.toDoubleOrNull()?.minus(0.5) ?: 0.0).toString()
 						}
 				)
 				
@@ -176,7 +179,8 @@ fun PriceChangeDialog(
 					contentDescription = "Increase",
 					modifier = Modifier
 						.clickable{
-							priceValue = { priceValue.toDouble() + 0.5 }.toString()
+							priceValue = (priceValue.toDoubleOrNull()?.plus(0.5) ?: 0.0).toString()
+							Log.d(TAG, "Price Increment: ${priceValue}")
 						}
 				)
 			}

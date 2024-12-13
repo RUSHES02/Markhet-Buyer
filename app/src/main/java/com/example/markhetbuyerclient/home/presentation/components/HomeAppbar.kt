@@ -27,9 +27,11 @@ import com.example.markhetbuyerclient.ui.theme.neutral3
 import com.example.markhetbuyerclient.ui.theme.neutral4
 import com.example.markhetbuyerclient.ui.theme.neutral5
 import com.example.markhetbuyerclient.R
+
 @Composable
 fun HomeAppbar(
 	modifier: Modifier = Modifier,
+	priceChange: () -> Unit
 ) {
 	Column(
 		modifier = modifier
@@ -47,7 +49,10 @@ fun HomeAppbar(
 		) {
 			Row(
 				modifier = Modifier
-					.wrapContentHeight(),
+					.wrapContentHeight()
+					.clickable{
+						priceChange()
+					},
 				verticalAlignment = Alignment.CenterVertically,
 				horizontalArrangement = Arrangement.spacedBy(2.dp)
 			) {
@@ -138,5 +143,7 @@ fun HomeAppbar(
 @Preview
 @Composable
 private fun HomeAppbarPreview() {
-	HomeAppbar()
+	HomeAppbar(
+		priceChange = { }
+	)
 }

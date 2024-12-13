@@ -2,6 +2,7 @@ package com.example.markhetbuyerclient.core.di
 
 import androidx.room.Room
 import com.example.markhetbuyerclient.MarkhetBuyerApp
+import com.example.markhetbuyerclient.core.data.local.LastSessionManager
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import com.example.markhetbuyerclient.core.data.local.TokenManager
 import com.example.markhetbuyerclient.core.data.local.dao.BuyerDao
@@ -11,13 +12,11 @@ import com.example.markhetbuyerclient.core.data.networking.HttpClientFactory
 import com.example.markhetbuyerclient.core.data.repository.CoreRepositoryImpl
 import com.example.markhetbuyerclient.core.domain.CoreRepository
 import com.example.markhetbuyerclient.core.presentation.utils.NetworkMonitor
-import com.example.markhetbuyerclient.priceControl.data.local.dao.PriceDao
 import io.ktor.client.engine.cio.CIO
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
-import kotlin.math.sin
 
 val appModule = module {
 	factory {
@@ -26,6 +25,7 @@ val appModule = module {
 	}
 	singleOf(::TokenManager)
 	singleOf(::CropTypeManager)
+	singleOf(::LastSessionManager)
 	single { HttpClientFactory.create(CIO.create(), get()) }
 	single { CoreDataSource(get()) }
 	singleOf(::CoreRepositoryImpl).bind<CoreRepository>()
@@ -39,6 +39,5 @@ val appModule = module {
 		.fallbackToDestructiveMigration()
 		.build()
 	}
-	
 	single<BuyerDao> { get<AppDatabase>().buyerDao }
 }
