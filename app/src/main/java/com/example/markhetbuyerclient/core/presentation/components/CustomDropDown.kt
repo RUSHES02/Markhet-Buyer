@@ -17,6 +17,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -44,29 +45,28 @@ import kotlin.toString
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomDropDown(
-    modifier: Modifier = Modifier,
-    label: String? = null,
-    placeholder: String? = null,
-    menuList: Map<String, String>,
-    readOnly: Boolean = false,
-    value: String? = null,
-    defaultSelection: String? = null,
-    onValueChange: (String) -> Unit,
+	modifier: Modifier = Modifier,
+	label: String? = null,
+	placeholder: String? = null,
+	menuList: List<String>,
+	readOnly: Boolean = false,
+	value: String = "",
+	onValueChange: (String) -> Unit,
 ) {
-    var menuExpanded by remember {
-	    mutableStateOf(false)
-    }
-
-    Log.d("value", value.toString())
+	var menuExpanded by remember { mutableStateOf(false) }
+	var textFieldValue by remember { mutableStateOf(value) } // Manage user input locally
 	
-	Column(
-	) {
-		
+	val filteredMenuList = menuList.filter {
+		it.contains(textFieldValue, ignoreCase = true) // Filter based on user input
+	}
+	
+	Log.d("CustomDropDown", "completeList: $menuList")
+	Column(modifier = modifier) {
 		if (label != null) {
 			Text(
-				modifier = Modifier
-					.padding(),
+				modifier = Modifier.padding(),
 				text = label,
+				style = MaterialTheme.typography.bodySmall,
 				fontSize = 14.sp,
 				color = colorText
 			)
@@ -82,84 +82,86 @@ fun CustomDropDown(
 				}
 			},
 			modifier = Modifier
+				.fillMaxWidth()
 				.wrapContentHeight()
 		) {
 			OutlinedTextField(
-				readOnly = true,
-				modifier = modifier
+				readOnly = readOnly,
+				modifier = Modifier
 					.menuAnchor()
+					.fillMaxWidth()
 					.wrapContentHeight(),
 				shape = RoundedCornerShape(30.dp),
 				maxLines = 1,
 				singleLine = true,
-				value = value ?: "",
-				onValueChange = {},
-				textStyle = TextStyle(
-					fontSize = 14.sp,
-					color = colorText
-				),
+				value = textFieldValue, // Bind to local state
+				onValueChange = { newValue ->
+					textFieldValue = newValue
+					onValueChange(newValue) // Send value to parent composable
+					menuExpanded = true // Open the dropdown while typing
+				},
+				textStyle = TextStyle(fontSize = 14.sp, color = colorText),
 				placeholder = {
 					if (placeholder != null) {
 						Text(
 							text = placeholder,
 							maxLines = 1,
-							overflow = TextOverflow.Companion.Ellipsis,
+							overflow = TextOverflow.Ellipsis,
 							fontSize = 14.sp,
 							color = colorLabel
 						)
 					}
 				},
 				colors = OutlinedTextFieldDefaults.colors(
-					unfocusedContainerColor = Color.Companion.White,
+					unfocusedContainerColor = Color.White,
 					unfocusedBorderColor = greyLight,
 					unfocusedPlaceholderColor = greyLight,
-					focusedContainerColor = Color.Companion.White,
+					focusedContainerColor = Color.White,
 					focusedBorderColor = greyLight,
 				),
 				trailingIcon = {
 					IconButton(
 						modifier = Modifier
 							.padding(end = 5.dp)
-							.clip(androidx.compose.foundation.shape.RoundedCornerShape(30.dp))
+							.clip(RoundedCornerShape(30.dp))
 							.background(colorSurface),
 						onClick = {
-							Log.d("trailing Icon1", "$menuExpanded")
-							if (readOnly) {
+							if (!readOnly) {
 								menuExpanded = !menuExpanded
 							}
 						}
 					) {
 						Icon(
-							modifier = Modifier
-								.scale(0.7f),
+							modifier = Modifier.scale(0.7f),
 							imageVector = if (menuExpanded) Icons.Outlined.KeyboardArrowUp else Icons.Outlined.KeyboardArrowDown,
-							contentDescription = "Back",
-							tint = Color.Companion.Black
+							contentDescription = "Toggle Dropdown",
+							tint = Color.Black
 						)
 					}
 				}
 			)
 			
 			ExposedDropdownMenu(
-				modifier = modifier
-					.background(Color.Companion.White),
+				modifier = Modifier.background(Color.White),
 				expanded = menuExpanded,
 				onDismissRequest = { menuExpanded = false }
 			) {
-				menuList.forEach { (key, value) -> // Iterate over key-value pairs
+				filteredMenuList.forEach { option ->
 					DropdownMenuItem(
 						text = {
 							Text(
-								text = key, // Display only the key
+								text = option,
 								color = Color.Black,
+								style = MaterialTheme.typography.bodySmall,
 								maxLines = 1,
 								fontSize = 14.sp,
 								overflow = TextOverflow.Ellipsis
 							)
 						},
 						onClick = {
-							menuExpanded = false
-							onValueChange(value) // Return the value
+							textFieldValue = option // Set the selected value
+							menuExpanded = false // Close dropdown
+							onValueChange(option) // Notify parent
 						},
 						modifier = Modifier
 							.background(Color.White)
@@ -174,15 +176,10 @@ fun CustomDropDown(
 @Preview
 @Composable
 private fun CustomDropDownPreview(){
-    CustomDropDown(
-        label = "Gender",
-        placeholder = "username",
-        value = "",
-        menuList = mapOf(
-	        "USA" to "United States",
-			"IND" to "India",
-			"UK" to "United Kingdom",
-			"AUS" to "Australia"
-		)
-    ) {}
+	CustomDropDown(
+		label = "Gender",
+		placeholder = "Name",
+		value = "",
+		menuList = listOf("Male", "Female")
+	) {}
 }

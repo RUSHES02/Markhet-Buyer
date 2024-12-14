@@ -1,7 +1,7 @@
 package com.example.markhetbuyerclient.authentication.domain
 
 import com.example.markhetbuyerclient.authentication.domain.modal.Auth
-import com.example.markhetbuyerclient.authentication.domain.modal.BuyerLocation
+import com.example.markhetbuyerclient.authentication.domain.modal.PincodeInfoList
 import com.example.markhetbuyerclient.authentication.domain.modal.SendOtp
 import com.example.markhetbuyerclient.authentication.domain.modal.StreamToken
 import com.example.markhetbuyerclient.core.domain.modal.Buyer
@@ -36,7 +36,7 @@ interface AuthenticationRepository {
 	
 	suspend fun getPincodeInfo(
 		pincode: String
-	): Result<BuyerLocation, NetworkError>
+	): Result<PincodeInfoList, NetworkError>
 	
 	suspend fun getStreamToken(): Result<StreamToken, NetworkError>
 	

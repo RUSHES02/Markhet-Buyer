@@ -21,7 +21,7 @@ fun NavGraphBuilder.authenticationGraph(
 	navController: NavHostController,
 )  {
 	navigation<AuthenticationGraph>(
-		startDestination = LanguageScreen,
+		startDestination = AuthDetailsScreen,
 	){
 		val TAG = "AuthGraph"
 		
@@ -80,31 +80,28 @@ fun NavGraphBuilder.authenticationGraph(
 			val authenticationViewModel: AuthenticationViewModel = entry.sharedViewModel<AuthenticationViewModel>(navController)
 			val authState by authenticationViewModel.authenticationState.collectAsState()
 			val getStreamTokenState by authenticationViewModel.getStreamTokenState.collectAsState()
+			val filteredVillages by authenticationViewModel.pincodeInfoList.collectAsState()
 			AuthDetailsScreen(
-				onNextClick = { name, pincode, selectedCrop ->
+				onNextClick = { name, pincode, selectedCrop, village ->
 					authenticationViewModel.saveAuthDetails(
 						name = name,
 						selectedCrop = selectedCrop,
 						pincode = pincode,
+						village = village
 					)
-//					when (authActionType) {
-//						AuthActionType.LOGIN -> {
-//							authenticationViewModel.onAction(AuthenticationAction.Login)
-//						}
-//						AuthActionType.SIGN_UP -> {
-//							authenticationViewModel.onAction(AuthenticationAction.SignUp)
-//						}
-//					}
 					authenticationViewModel.signUpUser()
 				},
 				onSuccess = {
 					navController.navigate(AppNavGraph)
 				},
 				authState = authState,
-				getStreamTokenState = getStreamTokenState
+				getStreamTokenState = getStreamTokenState,
+				getPincodeInfo = {
+					authenticationViewModel.getPincodeInfoList(it)
+				},
+				filteredVillageList = filteredVillages,
 			)
 		}
-		
 	}
 }
 

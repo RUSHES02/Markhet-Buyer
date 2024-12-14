@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.core.data.networking
 
+import android.util.Log
 import com.example.markhetbuyerclient.BuildConfig
 //
 fun constructUrl(url: String): String {

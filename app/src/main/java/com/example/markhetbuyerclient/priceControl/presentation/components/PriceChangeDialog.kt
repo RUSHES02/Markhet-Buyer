@@ -60,7 +60,7 @@ fun PriceChangeDialog(
 	var priceValue by remember {
 		mutableStateOf(price.toString())
 	}
-	var isFocused by remember { mutableStateOf(false) }
+	var isFocused by remember { mutableStateOf(true) }
 	val focusRequester = remember { FocusRequester() }
 	
 	LaunchedEffect(priceState) {

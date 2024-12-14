@@ -13,10 +13,12 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetbuyerclient.R
+import com.example.markhetbuyerclient.authentication.domain.modal.PincodeInfo
 import com.example.markhetbuyerclient.authentication.presentation.components.CropTile
 import com.example.markhetbuyerclient.authentication.presentation.state.AuthenticationState
 import com.example.markhetbuyerclient.authentication.presentation.state.GetStreamTokenState
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
+import com.example.markhetbuyerclient.core.presentation.components.CustomDropDown
 import com.example.markhetbuyerclient.core.presentation.components.CustomTextField
 import com.example.markhetbuyerclient.core.presentation.components.ScreenTitle
 import com.example.markhetbuyerclient.ui.theme.colorSurface
@@ -24,17 +26,19 @@ import com.example.markhetbuyerclient.ui.theme.colorSurface
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AuthDetailsScreen(
-	onNextClick: (String, String, String) -> Unit,
+	onNextClick: (String, String, String, String) -> Unit,
 	onSuccess: () -> Unit,
 	authState: AuthenticationState,
-	getStreamTokenState: GetStreamTokenState
+	getStreamTokenState: GetStreamTokenState,
+	getPincodeInfo: (String) -> Unit,
+	filteredVillageList: List<PincodeInfo> = emptyList(),
 ) {
 	val TAG = "UserDetailsScreen"
 //	var authActionType: AuthActionType = if (authState.auth.status == 404) AuthActionType.SIGN_UP else AuthActionType.LOGIN
 	
-	var name by remember { mutableStateOf(authState.auth.buyer.name ?: "") }
-	var pincode by remember { mutableStateOf(authState.auth.buyer.pincode ?: "") }
-	
+	var name by remember { mutableStateOf("") }
+	var pincode by remember { mutableStateOf("") }
+	var village by remember { mutableStateOf("") }
 	var cropList = listOf(
 		"Tender Coconut",
 		"Turmeric",
@@ -57,12 +61,14 @@ fun AuthDetailsScreen(
 		}
 	}
 	
-//	LaunchedEffect(updateUserState) {
-//		if (authActionType == AuthActionType.SIGN_UP && updateUserState.success){
-//			Log.d(TAG, "updateUserUserState: $updateUserState")
-//			onSuccess()
-//		}
-//	}
+	LaunchedEffect(pincode) {
+		Log.d(TAG, "Pincode: $pincode")
+		if (pincode.length == 6) {
+			getPincodeInfo(pincode)
+			Log.d(TAG, "Pincode: $pincode fetched")
+		}
+	}
+	
 	Column(
 		modifier = Modifier
 			.fillMaxSize()
@@ -86,12 +92,22 @@ fun AuthDetailsScreen(
 			modifier = Modifier
 				.fillMaxWidth(),
 			value = pincode,
-			onValueChange = { pincode = it },
+			onValueChange = {
+				if (it.length <= 6)
+					pincode = it
+			},
 			label = stringResource(R.string.pin_code),
 			placeholder = stringResource(R.string.pin_code),
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),
+		)
+		
+		CustomDropDown(
+			menuList = filteredVillageList.map { it.village.toString() },
+			onValueChange = {
+				village = it
+			}
 		)
 		
 		FlowRow (
@@ -121,7 +137,7 @@ fun AuthDetailsScreen(
 				.fillMaxWidth(),
 			text = stringResource(R.string.register),
 			onClick = {
-				onNextClick(name, pincode, selectedCrop)
+				onNextClick(name, pincode, selectedCrop, village)
 			}
 		)
 	}
@@ -131,9 +147,11 @@ fun AuthDetailsScreen(
 @Composable
 private fun AuthDetailsScreenPreview() {
 	AuthDetailsScreen(
-		onNextClick = {a, b, c -> },
+		onNextClick = { a, b, c, d -> },
 		onSuccess = { },
 		authState = AuthenticationState(),
-		getStreamTokenState = GetStreamTokenState()
+		getStreamTokenState = GetStreamTokenState(),
+		getPincodeInfo = {  },
+		filteredVillageList = emptyList(),
 	)
 }

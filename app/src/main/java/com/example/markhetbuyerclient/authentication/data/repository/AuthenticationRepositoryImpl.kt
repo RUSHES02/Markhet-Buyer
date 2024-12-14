@@ -8,7 +8,8 @@ import com.example.markhetbuyerclient.authentication.data.remote.request.SignUpR
 import com.example.markhetbuyerclient.authentication.domain.modal.Auth
 import com.example.markhetbuyerclient.authentication.domain.AuthenticationRepository
 import com.example.markhetbuyerclient.core.domain.modal.Buyer
-import com.example.markhetbuyerclient.authentication.domain.modal.BuyerLocation
+import com.example.markhetbuyerclient.authentication.domain.modal.PincodeInfo
+import com.example.markhetbuyerclient.authentication.domain.modal.PincodeInfoList
 import com.example.markhetbuyerclient.authentication.domain.modal.SendOtp
 import com.example.markhetbuyerclient.authentication.domain.modal.StreamToken
 import com.example.markhetbuyerclient.core.data.local.dao.BuyerDao
@@ -85,7 +86,7 @@ class AuthenticationRepositoryImpl(
 		return response
 	}
 	
-	override suspend fun getPincodeInfo(pincode: String): Result<BuyerLocation, NetworkError> {
+	override suspend fun getPincodeInfo(pincode: String): Result<PincodeInfoList, NetworkError> {
 		val response = authDataSource.getPincodeInfo(pincode)
 		return  response
 	}

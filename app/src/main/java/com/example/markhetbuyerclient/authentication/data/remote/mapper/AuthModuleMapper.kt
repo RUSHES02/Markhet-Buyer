@@ -4,11 +4,13 @@ import com.example.markhetbuyerclient.authentication.data.remote.dto.Authenticat
 import com.example.markhetbuyerclient.authentication.data.remote.dto.BuyerDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.GetStreamTokenDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.PinCodeResponseDto
+import com.example.markhetbuyerclient.authentication.data.remote.dto.PincodeDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.RefreshTokenDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.SendOtpDto
 import com.example.markhetbuyerclient.authentication.domain.modal.Auth
 import com.example.markhetbuyerclient.core.domain.modal.Buyer
-import com.example.markhetbuyerclient.authentication.domain.modal.BuyerLocation
+import com.example.markhetbuyerclient.authentication.domain.modal.PincodeInfo
+import com.example.markhetbuyerclient.authentication.domain.modal.PincodeInfoList
 import com.example.markhetbuyerclient.authentication.domain.modal.RefreshToken
 import com.example.markhetbuyerclient.authentication.domain.modal.SendOtp
 import com.example.markhetbuyerclient.authentication.domain.modal.StreamToken
@@ -21,15 +23,22 @@ fun SendOtpDto.toSendOtp(): SendOtp {
 	)
 }
 
-fun PinCodeResponseDto.toPinCodeResponse(): BuyerLocation {
-	PostOffice[0].let {
-		return BuyerLocation(
-			district = it.District,
-			taluk = it.Region,
-			state = it.State,
-			pincode = it.Pincode
-		)
-	}
+fun PinCodeResponseDto.toPinCodeResponse(): PincodeInfoList {
+	return PincodeInfoList(
+		message = message,
+		data = data.map { it.toPincodeInfo() },
+		status = status
+	)
+}
+
+fun PincodeDto.toPincodeInfo(): PincodeInfo {
+	return PincodeInfo(
+		district = district,
+		taluk = taluk,
+		state = state,
+		pincode = pincode,
+		village = village
+	)
 }
 
 fun AuthenticateDto.toAuth(): Auth {

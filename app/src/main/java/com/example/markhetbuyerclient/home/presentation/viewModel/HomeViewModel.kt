@@ -45,6 +45,7 @@ class HomeViewModel (
 			homeRepository.getBuyerDetails().collect { buyer ->
 				buyerFlow.value = buyer
 			}
+			Log.d(TAG, "getBuyerDetails: ${buyerFlow.value}")
 		}
 	}
 	
@@ -75,56 +76,3 @@ class HomeViewModel (
 		}
 	}
 }
-
-
-//	private val paginator: GetCropsPaginator<Int, Crop> = GetCropsPaginator(
-//		initialKey = _cropsState.value.page,
-//		onLoadUpdated = { loading ->
-//			_cropsState.update { it.copy(isLoading = loading)}
-//		},
-//		onRequest = { nextPage ->
-//			when(buyerFlow.value?.crops){
-//				CropTypes.TENDER_COCONUT -> {
-//					homeRepository.getTenderCoconuts(nextPage, 10)
-//				}
-//				CropTypes.DRY_COCONUT -> {
-//					homeRepository.getDryCoconuts(nextPage, 10)
-//				}
-//				CropTypes.TURMERIC -> {
-//					homeRepository.getTurmeric(nextPage, 10)
-//				}
-//				CropTypes.BANANA -> {
-//					homeRepository.getBanana(nextPage, 10)
-//				}
-//				null -> {}
-//			}
-//			homeRepository.getTenderCoconuts(nextPage, 10)
-//		},
-//		getNextKey = {
-//			_cropsState.value.page + 1
-//		},
-//		onResult = { result ->
-//			result
-//				.onSuccess { items ->
-//					_cropsState.update {
-//						it.copy(
-//							crops = _cropsState.value.crops + items,
-//							page = _cropsState.value.page + 1,
-//							endReached = items.isEmpty(),
-//							isLoading = false,
-//							success = true
-//						)
-//					}
-//				}
-//				.onError { error ->
-//					_cropsState.update {
-//						it.copy(
-//							error = error.message,
-//							isLoading = false,
-//							success = false
-//						)
-//					}
-//					_events.send(ErrorEvent.Error(error))
-//				}
-//		}
-//	)

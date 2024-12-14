@@ -17,12 +17,15 @@ import com.example.markhetbuyerclient.core.domain.util.onError
 import com.example.markhetbuyerclient.core.domain.util.onSuccess
 import com.example.markhetbuyerclient.core.presentation.utils.ChatHelper
 import com.example.markhetbuyerclient.MarkhetBuyerApp
+import com.example.markhetbuyerclient.authentication.domain.modal.PincodeInfo
 import com.example.markhetbuyerclient.authentication.presentation.state.UpdateUserState
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -85,6 +88,31 @@ class AuthenticationViewModel(
 			}
 		}
 	}
+	private val _pincodeInfoList = MutableStateFlow<List<PincodeInfo>>(emptyList())
+	val pincodeInfoList: StateFlow<List<PincodeInfo>> = _pincodeInfoList
+	
+	fun getPincodeInfoList(pincode: String){
+		viewModelScope.launch {
+			authenticationRepository
+				.getPincodeInfo(
+					pincode = pincode
+				)
+				.onSuccess { pincodeInfoList ->
+					_pincodeInfoList.value = pincodeInfoList.data
+					Log.d(TAG, "Pincode: ${pincodeInfoList.data}")
+				}
+				.onError {
+					_authenticationState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+					_events.send(ErrorEvent.Error(it))
+					Log.d(TAG, "Pincode: Error")
+				}
+		}
+	}
 	
 	private val _onBoardingUserState = MutableStateFlow(OnBoardingUserSate())
 	fun saveLanguage(lang: String){
@@ -113,13 +141,20 @@ class AuthenticationViewModel(
 		name: String,
 		selectedCrop: String,
 		pincode: String,
+		village: String
 	){
 		Log.d(TAG, "saveRegister: $name,")
+		val locationDetails = _pincodeInfoList.value.find {
+			it.village == village
+		}
 		_onBoardingUserState.update {
 			it.copy(
 				user = it.user.copy(
 					name = name,
-					pincode = pincode,
+					pincode = locationDetails!!.pincode,
+					village = locationDetails.village,
+					district = locationDetails.district,
+					taluk = locationDetails.taluk,
 					crops = listOf(selectedCrop)
 				)
 			)
@@ -206,65 +241,49 @@ class AuthenticationViewModel(
 			Log.d(TAG, "FcmToken: $fcmToken")
 			_onBoardingUserState.value.user.let { onBoardingUser ->
 				authenticationRepository
-//					.getPincodeInfo(
-//						pincode = onBoardingUser.pincode
-//					)
-//					.onSuccess { buyerLocation ->
-						authenticationRepository
-							.signUpUser(
-								deviceId = onBoardingUser.deviceId,
-								fcmToken = fcmToken,
-								mobileNumber = onBoardingUser.mobileNumber,
-								name = onBoardingUser.name,
-								language = onBoardingUser.language,
-								identity = "BUYER",
-								village = "village",
-								district = "district",
-								taluk = "taluk",
-								pincode = onBoardingUser.pincode,
-								crops = onBoardingUser.crops
+					.signUpUser(
+						deviceId = onBoardingUser.deviceId,
+						fcmToken = fcmToken,
+						mobileNumber = onBoardingUser.mobileNumber,
+						name = onBoardingUser.name,
+						language = onBoardingUser.language,
+						identity = "BUYER",
+						village = onBoardingUser.village,
+						district = onBoardingUser.district,
+						taluk = onBoardingUser.taluk,
+						pincode = onBoardingUser.pincode,
+						crops = onBoardingUser.crops
+					)
+					.onSuccess { auth ->
+						_authenticationState.update {
+							it.copy(
+								loading = false,
+								success = true,
+								auth = auth,
 							)
-							.onSuccess { auth ->
-								_authenticationState.update {
-									it.copy(
-										loading = false,
-										success = true,
-										auth = auth,
-									)
-								}
-								tokenManager.saveAccessTokens(
-									accessToken = auth.accessToken!!,
-									refreshToken = auth.refreshToken!!
-								)
-								tokenManager.saveFcmToken(
-									fcmToken = fcmToken
-								)
-								cropTypeManager.saveCropType(auth.buyer.crops)
-								saveUser()
-								getStreamToken()
-									Log.d(TAG, "SignUp: Success")
-								}
-							.onError {
-								_authenticationState.update {
-									it.copy(
-										loading = false,
-										success = false
-									)
-								}
-								_events.send(ErrorEvent.Error(it))
-								Log.d(TAG, "SignUp: Error")
-							}
-//					}
-//					.onError {
-//						_authenticationState.update {
-//							it.copy(
-//								loading = false,
-//								success = false
-//							)
-//						}
-//						_events.send(ErrorEvent.Error(it))
-//						Log.d(TAG, "Pincode: Error")
-//					}
+						}
+						tokenManager.saveAccessTokens(
+							accessToken = auth.accessToken!!,
+							refreshToken = auth.refreshToken!!
+						)
+						tokenManager.saveFcmToken(
+							fcmToken = fcmToken
+						)
+						cropTypeManager.saveCropType(auth.buyer.crops)
+						saveUser()
+						getStreamToken()
+							Log.d(TAG, "SignUp: Success")
+						}
+					.onError {
+						_authenticationState.update {
+							it.copy(
+								loading = false,
+								success = false
+							)
+						}
+						_events.send(ErrorEvent.Error(it))
+						Log.d(TAG, "SignUp: Error")
+					}
 			}
 		}
 	}
