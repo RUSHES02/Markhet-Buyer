@@ -61,7 +61,7 @@ import com.example.markhetbuyerclient.ui.theme.neutral5
 fun ProfileScreen(
 	updateMobileNumber: (String) -> Unit = {},
 	mobileState: UpdateDetailState,
-	updatePrice: (Double) -> Unit = {},
+	updatePrice: (String, Double) -> Unit,
 	priceState: UpdateDetailState,
 	updateLanguage: (String) -> Unit = {},
 	languageState: UpdateDetailState,
@@ -111,8 +111,8 @@ fun ProfileScreen(
 			onDismiss = {
 				priceEditDialog = false
 			},
-			updatePrice = {
-				updatePrice(it)
+			updatePrice = {variety, price ->
+				updatePrice(variety, price)
 			},
 			priceState = priceState,
 			price = 26.3
@@ -279,7 +279,7 @@ private fun ProfileScreenPreview() {
 	ProfileScreen(
 		updateMobileNumber = { },
 		mobileState = UpdateDetailState(),
-		updatePrice = { },
+		updatePrice = {a, b -> },
 		priceState = UpdateDetailState(),
 		updateLanguage = { },
 		languageState = UpdateDetailState(),

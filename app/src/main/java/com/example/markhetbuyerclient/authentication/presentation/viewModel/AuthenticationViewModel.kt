@@ -20,6 +20,7 @@ import com.example.markhetbuyerclient.MarkhetBuyerApp
 import com.example.markhetbuyerclient.authentication.domain.modal.PincodeInfo
 import com.example.markhetbuyerclient.authentication.presentation.state.UpdateUserState
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
+import com.example.markhetbuyerclient.priceControl.domain.PriceRepository
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,6 +33,7 @@ import kotlinx.coroutines.launch
 
 class AuthenticationViewModel(
 	private val authenticationRepository: AuthenticationRepository,
+	private val priceRepository: PriceRepository,
 	private val tokenManager: TokenManager,
 	private val app: Application,
 	private val cropTypeManager: CropTypeManager
@@ -211,7 +213,9 @@ class AuthenticationViewModel(
 							cropTypeManager.saveCropType(auth.buyer.crops)
 							getStreamToken()
 							saveUser()
+							priceRepository.getDailyPrice()
 							Log.d(TAG, "Login: Success")
+							
 						}else{
 							_authenticationState.update {
 								it.copy(

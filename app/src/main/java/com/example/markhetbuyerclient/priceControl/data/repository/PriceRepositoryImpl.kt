@@ -33,6 +33,15 @@ class PriceRepositoryImpl(
 				price = price
 			)
 		)
+		
+		when(response){
+			is Result.Error -> {
+			}
+			is Result.Success -> {
+				upsertPriceLocal(response.data.price)
+			}
+		}
+		
 		return response
 	}
 	
@@ -58,7 +67,7 @@ class PriceRepositoryImpl(
 	
 	
 	override suspend fun getDailyPriceFromLocal(): Result<PriceList, NetworkError> {
-		val priceList = priceDao.getAllPrice().map { it.toPrice() }
+		val priceList = priceDao.getAllPrice()?.map { it.toPrice() } ?: emptyList()
 		
 		return if (priceList.isNotEmpty()) {
 			Result.Success(
@@ -71,6 +80,10 @@ class PriceRepositoryImpl(
 		} else {
 			Result.Error(NetworkError.UnknownError)
 		}
+	}
+	
+	override suspend fun getPriceByVariety(variety: String): Price? {
+		return priceDao.getPriceByVariety(variety)?.toPrice()
 	}
 	
 	override suspend fun updatePrice(

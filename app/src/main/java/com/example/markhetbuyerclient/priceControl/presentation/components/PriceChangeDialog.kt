@@ -49,7 +49,7 @@ import com.example.markhetbuyerclient.ui.theme.neutral4
 @Composable
 fun PriceChangeDialog(
 	onDismiss: () -> Unit,
-	updatePrice: (Double) -> Unit,
+	updatePrice: (String, Double) -> Unit,
 	priceState: UpdateDetailState,
 	price: Double
 ) {
@@ -190,7 +190,7 @@ fun PriceChangeDialog(
 					.fillMaxWidth(),
 				text = "Done",
 				onClick = {
-					updatePrice(priceValue.toDouble())
+					updatePrice("Naati", priceValue.toDouble())
 					onDismiss()
 				}
 			)
@@ -203,7 +203,7 @@ fun PriceChangeDialog(
 private fun PriceChangeDialogPreview() {
 	PriceChangeDialog(
 		onDismiss = {  },
-		updatePrice = {  },
+		updatePrice = {a, b ->  },
 		priceState = UpdateDetailState(),
 		price = 26.3
 	)

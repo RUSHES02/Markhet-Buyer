@@ -21,7 +21,7 @@ fun NavGraphBuilder.authenticationGraph(
 	navController: NavHostController,
 )  {
 	navigation<AuthenticationGraph>(
-		startDestination = AuthDetailsScreen,
+		startDestination = LanguageScreen,
 	){
 		val TAG = "AuthGraph"
 		

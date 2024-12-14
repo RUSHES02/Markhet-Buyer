@@ -9,12 +9,17 @@ import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import com.example.markhetbuyerclient.core.data.local.LastSessionManager
 import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.core.domain.util.ErrorEvent
+import com.example.markhetbuyerclient.core.domain.util.onError
+import com.example.markhetbuyerclient.core.domain.util.onSuccess
 import com.example.markhetbuyerclient.home.domain.HomeRepository
 import com.example.markhetbuyerclient.home.domain.modal.Crop
+import com.example.markhetbuyerclient.priceControl.domain.PriceRepository
+import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -25,7 +30,8 @@ import java.util.Locale
 class HomeViewModel (
 	private val homeRepository: HomeRepository,
 	private val cropTypeManager: CropTypeManager,
-	private val lastSessionManager: LastSessionManager
+	private val lastSessionManager: LastSessionManager,
+	private val priceRepository: PriceRepository
 ): ViewModel() {
 	
 	private val TAG = "HOME VIEW MODEL"
@@ -72,7 +78,58 @@ class HomeViewModel (
 	fun getCrops(){
 		viewModelScope.launch{
 			_crops.value = homeRepository.getTenderCoconuts()
-			Log.d(TAG, "getCrops: ${crops.toString()}")
+			Log.d(TAG, "getCrops: ${crops}")
+		}
+	}
+	
+	private val _updatePrice = MutableStateFlow(UpdateDetailState())
+	val updatePrice = _updatePrice.asStateFlow()
+	fun updatePrice(price: Double, variety: String){
+		viewModelScope.launch {
+			val storedPrice = priceRepository.getPriceByVariety(variety)
+			if (storedPrice == null){
+				priceRepository
+					.createDailyPrice(variety, variety, price)
+					.onSuccess {
+						_updatePrice.update {
+							it.copy(
+								success = true,
+								loading = false
+							)
+						}
+					}
+					.onError {
+						_updatePrice.update {
+							it.copy(
+								loading = false,
+								success = false
+							)
+						}
+						_events.send(ErrorEvent.Error(it))
+						Log.d(TAG, "SendOtp: Error")
+					}
+			} else {
+				priceRepository
+					.updatePrice(storedPrice.id, price)
+					.onSuccess {
+						_updatePrice.update {
+							it.copy(
+								success = true,
+								loading = false
+							)
+						}
+					}
+					.onError {
+						_updatePrice.update {
+							it.copy(
+								loading = false,
+								success = false
+							)
+						}
+						_events.send(ErrorEvent.Error(it))
+						Log.d(TAG, "SendOtp: Error")
+					}
+			}
 		}
 	}
 }

@@ -9,6 +9,7 @@ import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.core.domain.util.ErrorEvent
 import com.example.markhetbuyerclient.core.domain.util.onError
 import com.example.markhetbuyerclient.core.domain.util.onSuccess
+import com.example.markhetbuyerclient.priceControl.domain.PriceRepository
 import com.example.markhetbuyerclient.profile.domain.ProfileRepository
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import kotlinx.coroutines.channels.Channel
@@ -20,7 +21,8 @@ import kotlinx.coroutines.launch
 
 class ProfileViewModel(
 	private val profileRepository: ProfileRepository,
-	private val tokenManager: TokenManager
+	private val tokenManager: TokenManager,
+	private val priceRepository: PriceRepository
 ): ViewModel() {
 	
 	private val TAG = "ProfileVM"
@@ -77,29 +79,52 @@ class ProfileViewModel(
 	
 	private val _updatePrice = MutableStateFlow(UpdateDetailState())
 	val updatePrice = _updatePrice.asStateFlow()
-	fun updatePrice(price: Double){
+	fun updatePrice(price: Double, variety: String){
 		viewModelScope.launch {
-			_updatePrice.update { it.copy(loading = true) }
-			profileRepository
-				.updatePrice(price)
-				.onSuccess {
-					_updatePhoneNumber.update {
-						it.copy(
-							success = true,
-							loading = false
-						)
+			val storedPrice = priceRepository.getPriceByVariety(variety)
+			if (storedPrice == null){
+				priceRepository
+					.createDailyPrice(variety, variety, price)
+					.onSuccess {
+						_updatePrice.update {
+							it.copy(
+								success = true,
+								loading = false
+							)
+						}
 					}
-				}
-				.onError {
-					_updatePrice.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
+					.onError {
+						_updatePrice.update {
+							it.copy(
+								loading = false,
+								success = false
+							)
+						}
+						_events.send(ErrorEvent.Error(it))
+						Log.d(TAG, "SendOtp: Error")
 					}
-					_events.send(ErrorEvent.Error(it))
-					Log.d(TAG, "SendOtp: Error")
-				}
+			} else {
+				priceRepository
+					.updatePrice(storedPrice.id, price)
+					.onSuccess {
+						_updatePrice.update {
+							it.copy(
+								success = true,
+								loading = false
+							)
+						}
+					}
+					.onError {
+						_updatePrice.update {
+							it.copy(
+								loading = false,
+								success = false
+							)
+						}
+						_events.send(ErrorEvent.Error(it))
+						Log.d(TAG, "SendOtp: Error")
+					}
+			}
 		}
 	}
 	

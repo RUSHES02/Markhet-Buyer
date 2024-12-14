@@ -114,8 +114,11 @@ fun BottomNavContainer(it: NavHostController){
 					cropState = cropsPageList,
 					checkFirstSession = homeViewModel::isFirstSession,
 					isFirstSession = isFirstSession,
-					updatePrice = {},
+					updatePrice = { variety, price ->
+						homeViewModel.updatePrice(price = price, variety = variety)
+					},
 					priceState = UpdateDetailState(),
+					cropType = homeViewModel.cropType,
 				)
 			}
 			
@@ -139,7 +142,9 @@ fun BottomNavContainer(it: NavHostController){
 				ProfileScreen(
 					updateMobileNumber = profileViewModel::updateMobileNumber,
 					mobileState = mobileState.value,
-					updatePrice = profileViewModel::updatePrice,
+					updatePrice = { variety, price ->
+						profileViewModel.updatePrice(variety = variety, price = price)
+				    },
 					priceState = priceState.value,
 					updateLanguage = profileViewModel::updateLanguage,
 					languageState = languageState.value,

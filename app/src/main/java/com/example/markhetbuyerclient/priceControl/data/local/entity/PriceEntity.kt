@@ -6,8 +6,8 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "price")
 data class PriceEntity(
 	@PrimaryKey
+	val cropVariety: String,
 	val id: String,
 	val cropName: String,
-	val cropVariety: String,
 	val price: Double,
 )

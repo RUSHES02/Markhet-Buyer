@@ -43,6 +43,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.paging.compose.LazyPagingItems
+import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.presentation.components.HomeAppbar
 import com.example.markhetbuyerclient.priceControl.presentation.components.PriceChangeDialog
@@ -66,8 +67,9 @@ fun HomeScreen(
 	cropState: LazyPagingItems<Crop>?,
 	checkFirstSession: () -> Unit,
 	isFirstSession: Boolean,
-	updatePrice: (Double) -> Unit = {},
+	updatePrice: (String, Double) -> Unit,
 	priceState: UpdateDetailState,
+	cropType: CropTypes
 ) {
 	val TAG = "HomeScreen"
 	val context = LocalContext.current
@@ -90,8 +92,8 @@ fun HomeScreen(
 			onDismiss = {
 				priceEditDialog = false
 			},
-			updatePrice = {
-				updatePrice(it)
+			updatePrice = {variety, price ->
+				updatePrice(variety, price)
 			},
 			priceState = priceState,
 			price = 26.3
@@ -286,5 +288,6 @@ private fun HomeScreenPreview() {
 		isFirstSession = TODO(),
 		updatePrice = TODO(),
 		priceState = TODO(),
+		cropType = TODO(),
 	)
 }

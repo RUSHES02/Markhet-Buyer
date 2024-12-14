@@ -13,4 +13,5 @@ interface PriceRepository {
 	suspend fun updatePrice(id: String, price: Double): Result<PriceUpdate, NetworkError>
 	suspend fun upsertPriceLocal(price: Price)
 	suspend fun getDailyPriceFromLocal(): Result<PriceList, NetworkError>
+	suspend fun getPriceByVariety(variety: String): Price?
 }
