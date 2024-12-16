@@ -99,7 +99,7 @@ fun NavGraphBuilder.authenticationGraph(
 				getPincodeInfo = {
 					authenticationViewModel.getPincodeInfoList(it)
 				},
-				filteredVillageList = filteredVillages,
+				villageList = filteredVillages,
 			)
 		}
 	}

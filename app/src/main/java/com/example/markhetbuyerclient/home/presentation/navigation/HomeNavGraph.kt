@@ -1,0 +1,94 @@
+package com.example.markhetbuyerclient.home.presentation.navigation
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.composable
+import androidx.navigation.navigation
+import androidx.paging.compose.collectAsLazyPagingItems
+import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
+import com.example.markhetbuyerclient.home.presentation.FiltersScreen
+import com.example.markhetbuyerclient.home.presentation.HomeScreen
+import com.example.markhetbuyerclient.home.presentation.viewModel.HomeViewModel
+import com.example.markhetbuyerclient.mainContainer.presentation.navigation.HomeNavGraph
+import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
+import kotlinx.serialization.Serializable
+
+fun NavGraphBuilder.homeNavGraph(
+	navController: NavHostController
+)  {
+	navigation<HomeNavGraph>(
+		startDestination = HomeScreen,
+	){
+		composable<HomeScreen> { entry ->
+			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
+			val filteredCropFlow = homeViewModel.filteredCrops.collectAsState(initial = null).value
+			val filteredCropList = filteredCropFlow?.collectAsLazyPagingItems()
+			val isFirstSession = homeViewModel.isFirstSession.collectAsState().value
+			val filtersState = homeViewModel.filtersState.collectAsState().value
+			HomeScreen(
+				modifier = Modifier
+					.padding(),
+				getFarms = homeViewModel::getCrops,
+				cropState = filteredCropList,
+				checkFirstSession = homeViewModel::isFirstSession,
+				isFirstSession = isFirstSession,
+				updatePrice = { variety, price ->
+					homeViewModel.updatePrice(price = price, variety = variety)
+				},
+				priceState = UpdateDetailState(),
+				cropType = homeViewModel.cropType,
+				setHarvestedFilter = { selected ->
+					homeViewModel.setHarvestedFilter(selected)
+				},
+				setVerifiedFilter = { selected ->
+					homeViewModel.setVerifiedFarmFilter(selected)
+				},
+				applyFilters = homeViewModel::applyFilters,
+				filtersState = filtersState,
+				toFilterPage = {
+					navController.navigate(FilterScreen)
+				},
+			)
+		}
+		
+		composable<FilterScreen>{entry ->
+			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
+			val filtersState = homeViewModel.filtersState.collectAsState().value
+			FiltersScreen(
+				cropType = homeViewModel.cropType,
+				setHarvestedFilter = { selected ->
+					homeViewModel.setHarvestedFilter(selected)
+				},
+				setVerifiedFilter = { selected ->
+					homeViewModel.setVerifiedFarmFilter(selected)
+				},
+				setLocationFilter = { districtList, talukList ->
+					homeViewModel.setLocationsFilter(districtList, talukList)
+				},
+				setVarietyFilter = {varietyList ->
+					homeViewModel.setVarietyFilter(varietyList)
+				},
+				applyFilters = homeViewModel::applyFilters,
+				filtersState = filtersState,
+			)
+		}
+//
+//		composable<FarmDetailsScreen>{
+//
+//		}
+	}
+}
+
+@Serializable
+object HomeScreen
+
+@Serializable
+object FilterScreen
+
+@Serializable
+data class FarmDetailsScreen(
+	val cropId: String
+)

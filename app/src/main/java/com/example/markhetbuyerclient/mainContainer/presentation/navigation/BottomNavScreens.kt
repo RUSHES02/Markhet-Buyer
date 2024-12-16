@@ -10,7 +10,7 @@ sealed class BottomNavScreens<T>(
 	val route: T
 ) {
 	@Serializable
-	data object Home: BottomNavScreens<HomeScreen>(name = "Home", icon = R.drawable.ic_home, route = HomeScreen)
+	data object Home: BottomNavScreens<HomeNavGraph>(name = "Home", icon = R.drawable.ic_home, route = HomeNavGraph)
 	
 	@Serializable
 	data object Calls: BottomNavScreens<CallLogScreen>(name = "Calls", icon = R.drawable.ic_call, route = CallLogScreen)

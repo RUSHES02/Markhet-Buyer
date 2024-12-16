@@ -49,7 +49,7 @@ fun CropOverview(
 				fontSize = 16.sp,
 				color = neutral5
 			)
-			if (cropOverviewUi.isFarmerVerified) {
+			if (cropOverviewUi.isFarmVerified) {
 				Icon(
 					imageVector = ImageVector.vectorResource(id = R.drawable.ic_verify),
 					contentDescription = "Verified Farmer"

@@ -104,7 +104,7 @@ fun TenderCoconutEntity.toTenderCoconut(): TenderCoconut{
 		numberOfTrees = numberOfTrees,
 		nutsFromLastHarvest = nutsFromLastHarvest,
 		score = score,
-		tenderCoconutVariety = tenderCoconutVariety,
+		variety = tenderCoconutVariety,
 		farmer = farm.toFarmer(),
 		infoTags = meta
 	)

@@ -31,7 +31,7 @@ fun AuthDetailsScreen(
 	authState: AuthenticationState,
 	getStreamTokenState: GetStreamTokenState,
 	getPincodeInfo: (String) -> Unit,
-	filteredVillageList: List<PincodeInfo> = emptyList(),
+	villageList: List<PincodeInfo> = emptyList(),
 ) {
 	val TAG = "UserDetailsScreen"
 //	var authActionType: AuthActionType = if (authState.auth.status == 404) AuthActionType.SIGN_UP else AuthActionType.LOGIN
@@ -104,7 +104,7 @@ fun AuthDetailsScreen(
 		)
 		
 		CustomDropDown(
-			menuList = filteredVillageList.map { it.village.toString() },
+			menuList = villageList.map { it.village.toString() },
 			onValueChange = {
 				village = it
 			}
@@ -152,6 +152,6 @@ private fun AuthDetailsScreenPreview() {
 		authState = AuthenticationState(),
 		getStreamTokenState = GetStreamTokenState(),
 		getPincodeInfo = {  },
-		filteredVillageList = emptyList(),
+		villageList = emptyList(),
 	)
 }

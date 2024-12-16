@@ -11,11 +11,11 @@ fun NavGraphBuilder.bottomNavGraph(
 	navHostController: NavHostController,
 ){
 	navigation<BottomNavGraph>(
-		startDestination = HomeScreen,
+		startDestination = HomeNavGraph,
 	) {
 	}
 	
-	composable<HomeScreen> {
+	composable<HomeNavGraph> {
 		Text(text = "Home")
 	}
 	
@@ -33,7 +33,7 @@ fun NavGraphBuilder.bottomNavGraph(
 }
 
 @Serializable
-object HomeScreen
+object HomeNavGraph
 
 @Serializable
 object CallLogScreen

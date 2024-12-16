@@ -23,7 +23,7 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 		numberOfTrees = numberOfTrees,
 		nutsFromLastHarvest = nutsFromLastHarvest,
 		score = score,
-		tenderCoconutVariety = tenderCoconutVariety,
+		variety = tenderCoconutVariety,
 		farmer = farm.toFarmer(),
 	)
 }

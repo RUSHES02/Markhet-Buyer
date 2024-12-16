@@ -6,13 +6,13 @@ import com.example.markhetbuyerclient.home.presentation.modals.FarmOptHolderUi
 import com.example.markhetbuyerclient.home.presentation.modals.MapMarkerUi
 
 data class TenderCoconut(
-	val cropId: String,
+	override val cropId: String,
 	val ageOfTree: Int? = null,
 	val chutePercentage: Int? = null,
 	val generalHarvestCycleInDays: Int? = null,
 	val heightOfTree: Int? = null,
 	val images: List<String>? = emptyList<String>(),
-	val isReadyToHarvest: Boolean = false,
+	override val isReadyToHarvest: Boolean = false,
 	val isCropVerified: Boolean = false,
 	val lastHarvestDate: String? = null,
 	val nextHarvestDate: String? = null,
@@ -21,13 +21,13 @@ data class TenderCoconut(
 	val nutsFromLastHarvest: Int? = null,
 	val infoTags: List<String>? = emptyList<String>(),
 	val score: Int = 0,
-	val tenderCoconutVariety: String? = null,
-	val farmer: Farmer,
+	override val variety: String? = null,
+	override val farmer: Farmer,
 ): Crop(), CropTransformer {
 	override fun toCropOverviewUi(): CropOverviewUi {
 		return CropOverviewUi(
 			name = extractName(farmer.farmerName),
-			isFarmerVerified = farmer.isFarmerVerified,
+			isFarmVerified = farmer.isFarmVerified,
 			qty = if (numberOfTrees != null) {
 				"$numberOfTrees Trees"
 			} else if (numberOfNuts != null)  {

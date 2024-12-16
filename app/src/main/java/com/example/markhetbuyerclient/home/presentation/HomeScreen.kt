@@ -46,6 +46,7 @@ import androidx.paging.compose.LazyPagingItems
 import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.presentation.components.HomeAppbar
+import com.example.markhetbuyerclient.home.presentation.state.FiltersState
 import com.example.markhetbuyerclient.priceControl.presentation.components.PriceChangeDialog
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
@@ -69,7 +70,12 @@ fun HomeScreen(
 	isFirstSession: Boolean,
 	updatePrice: (String, Double) -> Unit,
 	priceState: UpdateDetailState,
-	cropType: CropTypes
+	cropType: CropTypes,
+	setHarvestedFilter: (Boolean) -> Unit,
+	setVerifiedFilter: (Boolean) -> Unit,
+	applyFilters: () -> Unit,
+	filtersState: FiltersState,
+	toFilterPage: () -> Unit
 ) {
 	val TAG = "HomeScreen"
 	val context = LocalContext.current
@@ -204,6 +210,18 @@ fun HomeScreen(
 				priceChange = {
 					priceEditDialog = true
 				},
+				onHarvestFilter = { selected ->
+					setHarvestedFilter(selected)
+					applyFilters()
+				},
+				onVerifiedFilter = { selected ->
+					setVerifiedFilter(selected)
+					applyFilters()
+				},
+				toFilterPage = {
+					toFilterPage()
+				},
+				filterState = filtersState,
 			)
 		}
 	) {innerPadding ->
@@ -289,5 +307,10 @@ private fun HomeScreenPreview() {
 		updatePrice = TODO(),
 		priceState = TODO(),
 		cropType = TODO(),
+		setHarvestedFilter = { },
+		setVerifiedFilter = { },
+		filtersState = TODO(),
+		applyFilters = { },
+		toFilterPage = {  },
 	)
 }

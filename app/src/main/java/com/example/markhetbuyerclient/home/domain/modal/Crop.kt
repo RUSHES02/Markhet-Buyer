@@ -5,7 +5,12 @@ import com.example.markhetbuyerclient.core.presentation.modal.CropOverviewUi
 import com.example.markhetbuyerclient.home.presentation.modals.FarmOptHolderUi
 import com.example.markhetbuyerclient.home.presentation.modals.MapMarkerUi
 
-sealed class Crop
+sealed class Crop{
+	abstract val cropId: String
+	abstract val farmer: Farmer
+	abstract val variety: String?
+	abstract val isReadyToHarvest: Boolean
+}
 
 fun Crop.toCropOverviewUi(): CropOverviewUi {
 	if (this is CropTransformer) {

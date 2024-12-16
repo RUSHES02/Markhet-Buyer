@@ -20,13 +20,35 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
+import com.example.markhetbuyerclient.home.domain.modal.FilterCategory
 import com.example.markhetbuyerclient.home.presentation.components.FilterTag
+import com.example.markhetbuyerclient.home.domain.BananaFilters
+import com.example.markhetbuyerclient.home.domain.DryCoconutFilters
+import com.example.markhetbuyerclient.home.presentation.modals.FilterTagUi
+import com.example.markhetbuyerclient.home.domain.TenderCocFilters
+import com.example.markhetbuyerclient.home.domain.TurmericFilters
+import com.example.markhetbuyerclient.home.presentation.state.FiltersState
 import com.example.markhetbuyerclient.ui.theme.greyDark
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FiltersScreen() {
+fun FiltersScreen(
+	cropType: CropTypes,
+	setHarvestedFilter: (Boolean) -> Unit,
+	setVerifiedFilter: (Boolean) -> Unit,
+	setLocationFilter: (List<FilterTagUi>, List<FilterTagUi>) -> Unit,
+	setVarietyFilter: (List<FilterTagUi>) -> Unit,
+	applyFilters: () -> Unit,
+	filtersState: FiltersState,
+) {
+	val districtList: MutableList<FilterTagUi> = filtersState.districts.toMutableList()
+	val talukList: MutableList<FilterTagUi> = filtersState.taluks.toMutableList()
+	val varietyFilterList: MutableList<FilterTagUi> = filtersState.varieties.toMutableList()
+	var harvestFilter = filtersState.harvested
+	var verifiedFilter = filtersState.verified
+	
 	Scaffold(
 		modifier = Modifier,
 		topBar = {
@@ -55,21 +77,191 @@ fun FiltersScreen() {
 				.padding(16.dp),
 			verticalArrangement = Arrangement.spacedBy(25.dp)
 		){
+			val locationList: MutableList<FilterTagUi> = when (cropType) {
+				CropTypes.TENDER_COCONUT -> {
+					val list = TenderCocFilters.districtList.map {
+						FilterTagUi(
+							name = it,
+							category = FilterCategory.DISTRICT,
+							isSelected = false
+						)
+					}.toMutableList()
+					list.addAll(
+						TenderCocFilters.talukList.map {
+							FilterTagUi(
+								name = it,
+								category = FilterCategory.TALUK,
+								isSelected = false
+							)
+						}
+					)
+					list
+				}
+				
+				CropTypes.DRY_COCONUT -> {
+					val list = DryCoconutFilters.districtList.map {
+						FilterTagUi(
+							name = it,
+							category = FilterCategory.DISTRICT,
+							isSelected = false
+						)
+					}.toMutableList()
+					list.addAll(
+						TenderCocFilters.talukList.map {
+							FilterTagUi(
+								name = it,
+								category = FilterCategory.TALUK,
+								isSelected = false
+							)
+						}
+					)
+					list
+				}
+				
+				CropTypes.TURMERIC -> {
+					val list = TurmericFilters.districtList.map {
+						FilterTagUi(
+							name = it,
+							category = FilterCategory.DISTRICT,
+							isSelected = false
+						)
+					}.toMutableList()
+					list.addAll(
+						TurmericFilters.talukList.map {
+							FilterTagUi(
+								name = it,
+								category = FilterCategory.TALUK,
+								isSelected = false
+							)
+						}
+					)
+					list
+				}
+				
+				CropTypes.BANANA -> {
+					val list = BananaFilters.districtList.map {
+						FilterTagUi(
+							name = it,
+							category = FilterCategory.DISTRICT,
+							isSelected = false
+						)
+					}.toMutableList()
+					list.addAll(
+						BananaFilters.talukList.map {
+							FilterTagUi(
+								name = it,
+								category = FilterCategory.TALUK,
+								isSelected = false
+							)
+						}
+					)
+					list
+				}
+			}
 			CategoryFilter(
 				category = "Location",
-				list = listOf("Chamrasnagar", "Hassur")
+				list = locationList,
+				onAddFilter = { tag, selected ->
+					if(tag.category == FilterCategory.DISTRICT){
+						if (selected){
+							districtList.add(tag.copy(isSelected = true))
+						}else{
+							districtList.removeAll { it.name == tag.name }
+						}
+					}else {
+						if (selected){
+							talukList.add(tag.copy(isSelected = true))
+						}else{
+							talukList.removeAll { it.name == tag.name }
+						}
+					}
+				},
+			)
+			
+			val varietyList: MutableList<FilterTagUi> = when (cropType) {
+				CropTypes.TENDER_COCONUT -> {
+					TenderCocFilters.varietyList.map {
+						FilterTagUi(
+							name = it,
+							category = FilterCategory.VARIETY,
+							isSelected = false
+						)
+					}.toMutableList()
+				}
+				CropTypes.DRY_COCONUT -> {
+					DryCoconutFilters.varietyList.map {
+						FilterTagUi(
+							name = it,
+							category = FilterCategory.VARIETY,
+							isSelected = false
+						)
+					}.toMutableList()
+				}
+				CropTypes.TURMERIC -> {
+					TurmericFilters.varietyList.map {
+						FilterTagUi(
+							name = it,
+							category = FilterCategory.VARIETY,
+							isSelected = false
+						)
+					}.toMutableList()
+				}
+				CropTypes.BANANA -> {
+					BananaFilters.varietyList.map {
+						FilterTagUi(
+							name = it,
+							category = FilterCategory.VARIETY,
+							isSelected = false
+						)
+					}.toMutableList()
+				}
+			}
+			if (varietyList.size > 1) {
+				CategoryFilter(
+					category = "Crop Variety",
+					list = varietyList,
+					onAddFilter = { tag, selected ->
+						if (selected) {
+							varietyList.add(tag.copy(isSelected = true))
+						} else {
+							varietyList.remove(tag.copy(isSelected = false))
+						}
+					},
+				)
+			}
+			
+			CategoryFilter(
+				category = "Is Farm Verified",
+				list = mutableListOf(verifiedFilter),
+				onAddFilter = { tag, selected ->
+					verifiedFilter = verifiedFilter.copy(isSelected = selected)
+				},
 			)
 			
 			CategoryFilter(
-				category = "Crop Type",
-				list = listOf("Chamrasnagar", "Hassur")
+				category = "Is Crop ready to Harvest",
+				list = mutableListOf(harvestFilter),
+				onAddFilter = { tag, selected ->
+					harvestFilter = harvestFilter.copy(isSelected = selected)
+				},
 			)
 			
 			Spacer(modifier = Modifier.weight(1f))
 			
 			CustomButton(
+				modifier = Modifier
+					.fillMaxWidth(),
 				text = "Apply Filters",
-				onClick = {}
+				onClick = {
+					setHarvestedFilter(harvestFilter.isSelected)
+					setVerifiedFilter(verifiedFilter.isSelected)
+					setLocationFilter(
+						districtList,
+						talukList
+					)
+					setVarietyFilter(varietyFilterList)
+					applyFilters()
+				}
 			)
 		}
 	}
@@ -79,7 +271,8 @@ fun FiltersScreen() {
 @Composable
 private fun CategoryFilter(
 	category: String,
-	list: List<String>
+	list: MutableList<FilterTagUi>,
+	onAddFilter: (FilterTagUi, Boolean) -> Unit,
 ) {
 	Column(
 		modifier = Modifier
@@ -98,10 +291,12 @@ private fun CategoryFilter(
 			horizontalArrangement = Arrangement.spacedBy(8.dp),
 			verticalArrangement = Arrangement.spacedBy(8.dp)
 		){
-			list.forEach {
+			list.forEach { tag ->
 				FilterTag(
-					text = it,
-					active = false
+					filterTag = tag,
+					onClick = { selected ->
+						onAddFilter(tag, selected)
+					}
 				)
 			}
 		}
@@ -111,5 +306,13 @@ private fun CategoryFilter(
 @Preview
 @Composable
 private fun FiltersScreenPreview() {
-	FiltersScreen()
+	FiltersScreen(
+		cropType = CropTypes.BANANA,
+		setHarvestedFilter = { },
+		setVerifiedFilter = { },
+		setLocationFilter = {a, b -> },
+		setVarietyFilter = { },
+		applyFilters = { },
+		filtersState = FiltersState(),
+	)
 }
