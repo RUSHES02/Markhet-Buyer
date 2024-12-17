@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -48,7 +49,7 @@ class HomeViewModel (
 	
 	init {
 		getBuyerDetails()
-//		getCrops()
+		getCrops()
 	}
 	
 	fun getBuyerDetails(){
@@ -129,18 +130,23 @@ class HomeViewModel (
 		}
 	}
 	
-	private val _filteredCrops = MutableStateFlow<Flow<PagingData<Crop>>?>(null)
+	private val _filteredCrops = MutableStateFlow<Flow<PagingData<Crop>>>(emptyFlow())
 	val filteredCrops: StateFlow<Flow<PagingData<Crop>>?> = _filteredCrops
 	
 	private val _filtersState = MutableStateFlow(FiltersState())
 	val filtersState = _filtersState.asStateFlow()
 	
 	fun getCrops(){
-		if (_filteredCrops.value == null) {
+//		if (_filteredCrops.value == null) {
 			viewModelScope.launch {
-				_filteredCrops.value = homeRepository.getTenderCoconuts()
+				try {
+					val cropsFlow = homeRepository.getTenderCoconuts()
+					_filteredCrops.value = cropsFlow
+				} catch (e: Exception) {
+					Log.e(TAG, "Error fetching crops: ${e.message}", e)
+				}
 			}
-		}
+//		}
 	}
 	
 	fun applyFilters() {

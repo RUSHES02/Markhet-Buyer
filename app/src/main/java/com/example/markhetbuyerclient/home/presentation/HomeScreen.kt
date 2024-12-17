@@ -165,7 +165,7 @@ fun HomeScreen(
 	
 	LaunchedEffect(Unit) {
 		Log.d(TAG, "LaunchedEffect: ${cropState.toString()}")
-		getFarms()
+//		getFarms()
 		checkFirstSession()
 	}
 	

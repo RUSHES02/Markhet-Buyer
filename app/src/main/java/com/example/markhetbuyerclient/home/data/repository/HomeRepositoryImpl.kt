@@ -47,8 +47,8 @@ class HomeRepositoryImpl(
 	@OptIn(ExperimentalPagingApi::class, ExperimentalCoroutinesApi::class, FlowPreview::class)
 	override suspend fun getTenderCoconuts(): Flow<PagingData<Crop>> {
 		return filtersFlow
-			.debounce(300) // Prevent rapid state emissions
-			.distinctUntilChanged() // Avoid duplicate emissions
+//			.debounce(300) // Prevent rapid state emissions
+//			.distinctUntilChanged() // Avoid duplicate emissions
 			.flatMapLatest { filterParams ->
 				Log.d(TAG, "Fetching tender coconuts with filters: $filterParams")
 				Pager(
