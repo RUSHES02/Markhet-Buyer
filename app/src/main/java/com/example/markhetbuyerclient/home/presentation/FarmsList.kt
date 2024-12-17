@@ -86,6 +86,7 @@ fun FarmsList(
 			) {
 				items(cropsState.itemCount) { i ->
 					val crop = cropsState[i]?.toCropHolderUi()
+					Log.d(TAG, "FarmsList: $crop")
 					if (crop != null) {
 						FarmOptHolder(
 							farmOptHolderUi = crop

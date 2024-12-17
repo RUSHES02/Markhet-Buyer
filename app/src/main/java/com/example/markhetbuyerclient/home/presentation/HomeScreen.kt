@@ -79,7 +79,7 @@ fun HomeScreen(
 ) {
 	val TAG = "HomeScreen"
 	val context = LocalContext.current
-	
+
 	val sheetState = rememberStandardBottomSheetState(
 		initialValue = SheetValue.Expanded,
 		skipHiddenState = false

@@ -5,7 +5,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
-import androidx.paging.filter
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import com.example.markhetbuyerclient.core.data.local.LastSessionManager
 import com.example.markhetbuyerclient.core.data.local.mapper.getCropName
@@ -25,7 +24,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -50,6 +48,7 @@ class HomeViewModel (
 	
 	init {
 		getBuyerDetails()
+//		getCrops()
 	}
 	
 	fun getBuyerDetails(){
@@ -130,38 +129,22 @@ class HomeViewModel (
 		}
 	}
 	
-	private val _crops = MutableStateFlow<Flow<PagingData<Crop>>?>(null)
-//	val crops: StateFlow<Flow<PagingData<Crop>>?> = _crops
+	private val _filteredCrops = MutableStateFlow<Flow<PagingData<Crop>>?>(null)
+	val filteredCrops: StateFlow<Flow<PagingData<Crop>>?> = _filteredCrops
+	
 	private val _filtersState = MutableStateFlow(FiltersState())
 	val filtersState = _filtersState.asStateFlow()
 	
 	fun getCrops(){
-		viewModelScope.launch(Dispatchers.IO) {
-			_crops.value = homeRepository.getTenderCoconuts()
+		if (_filteredCrops.value == null) {
+			viewModelScope.launch {
+				_filteredCrops.value = homeRepository.getTenderCoconuts()
+			}
 		}
 	}
 	
-	private val _filteredCrops = MutableStateFlow<Flow<PagingData<Crop>>?>(null)
-	val filteredCrops: StateFlow<Flow<PagingData<Crop>>?> = _filteredCrops
 	fun applyFilters() {
-		val districts = _filtersState.value.districts.filter { it.isSelected }.map { it.name }
-		val taluks = _filtersState.value.taluks.filter { it.isSelected }.map { it.name }
-		val varieties = _filtersState.value.varieties.filter { it.isSelected }.map { it.name }
-		viewModelScope.launch {
-			_crops.value?.let { pagingFlow ->
-				_filteredCrops.value = pagingFlow.map { pagingData ->
-					pagingData.filter { crop ->
-						_filtersState.value.let {filters ->
-							(districts.isEmpty() || districts.contains(crop.farmer.district))
-								|| (taluks.isEmpty() || taluks.contains(crop.farmer.taluk))
-								&& (filters.verified.isSelected || crop.farmer.isFarmVerified)
-								&& (filters.harvested.isSelected || crop.isReadyToHarvest)
-								&& (filters.varieties.isEmpty() || varieties.contains(crop.variety))
-						}
-					}
-				}
-			}
-		}
+		homeRepository.setFilterState(_filtersState)
 	}
 	
 	fun setHarvestedFilter(isSelected: Boolean){
@@ -197,3 +180,34 @@ class HomeViewModel (
 		}
 	}
 }
+
+//	fun applyFilters() {
+//		val districts = _filtersState.value.districts.filter { it.isSelected }.map { it.name }
+//		val taluks = _filtersState.value.taluks.filter { it.isSelected }.map { it.name }
+//		val varieties = _filtersState.value.varieties.filter { it.isSelected }.map { it.name }
+//		viewModelScope.launch {
+//			_crops.value?.let { pagingFlow ->
+//				_filteredCrops.value = pagingFlow.map { pagingData ->
+//					Log.d(TAG, "Crop in filter, ${pagingData.map { it.farmer }}")
+//					pagingData.filter { crop ->
+//						_filtersState.value.let {filters ->
+//
+//							val locationMatch =
+//								districts.isEmpty() || districts.contains(crop.farmer.district) ||
+//									taluks.isEmpty() || taluks.contains(crop.farmer.taluk)
+//
+//							// Other filter conditions
+//							val verifiedMatch = !filters.verified.isSelected || crop.farmer.isFarmVerified
+//							val harvestedMatch = !filters.harvested.isSelected || crop.isReadyToHarvest
+//							val varietyMatch = varieties.isEmpty() || varieties.contains(crop.variety)
+//
+//							locationMatch &&
+//								verifiedMatch &&
+//								harvestedMatch &&
+//								varietyMatch
+//						}
+//					}
+//				}
+//			}
+//		}
+//	}

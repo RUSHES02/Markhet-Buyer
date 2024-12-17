@@ -1,13 +1,20 @@
 package com.example.markhetbuyerclient.home.presentation
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeContent
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -15,6 +22,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -31,6 +39,7 @@ import com.example.markhetbuyerclient.home.domain.TenderCocFilters
 import com.example.markhetbuyerclient.home.domain.TurmericFilters
 import com.example.markhetbuyerclient.home.presentation.state.FiltersState
 import com.example.markhetbuyerclient.ui.theme.greyDark
+import com.example.markhetbuyerclient.ui.theme.primaryColor
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -50,15 +59,19 @@ fun FiltersScreen(
 	var verifiedFilter = filtersState.verified
 	
 	Scaffold(
-		modifier = Modifier,
+		modifier = Modifier
+			.fillMaxSize(),
 		topBar = {
 			TopAppBar(
-				modifier = Modifier
-					.padding(16.dp),
+//				modifier = Modifier
+//					.background(primaryColor)
+//					.padding(0.dp),
 				title = {
 					Text(
+						modifier = Modifier
+							.background(primaryColor),
 						text = "Filters",
-						fontSize = 18.sp
+						fontSize = 21.sp
 					)
 				},
 				navigationIcon = {
@@ -66,7 +79,11 @@ fun FiltersScreen(
 						imageVector = Icons.Default.ArrowBackIosNew,
 						contentDescription = "Back"
 					)
-				}
+				},
+				colors = TopAppBarDefaults.topAppBarColors(
+					containerColor = primaryColor
+				),
+				expandedHeight = TopAppBarDefaults.TopAppBarExpandedHeight
 			)
 		}
 	) { innerPadding ->
@@ -263,6 +280,8 @@ fun FiltersScreen(
 					applyFilters()
 				}
 			)
+			
+			Spacer(modifier = Modifier.size(10.dp))
 		}
 	}
 }
