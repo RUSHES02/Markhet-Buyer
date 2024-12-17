@@ -1,6 +1,7 @@
 package com.example.markhetbuyerclient.home.data.repository
 
 import android.os.Build
+import android.util.Log
 import androidx.annotation.RequiresExtension
 import androidx.paging.ExperimentalPagingApi
 import androidx.paging.LoadType
@@ -21,7 +22,7 @@ class CropsRemoteMediator(
 	private val cropsDatabase: CropDatabase,
 	private val homeDataSource: HomeDataSource
 ): RemoteMediator<Int, CropEntity>() {
-	
+	private val TAG = "CROP REMOTE MEDIATOR"
 	@RequiresExtension(extension = Build.VERSION_CODES.S, version = 7)
 	override suspend fun load(
 		loadType: LoadType,
@@ -54,6 +55,7 @@ class CropsRemoteMediator(
 						if (loadType == LoadType.REFRESH) {
 							cropsDatabase.tenderCoconutDao.clearAll()
 						}
+						Log.d(TAG, "load: $crops")
 						cropsDatabase.tenderCoconutDao.upsertAll(crops)
 						
 					}

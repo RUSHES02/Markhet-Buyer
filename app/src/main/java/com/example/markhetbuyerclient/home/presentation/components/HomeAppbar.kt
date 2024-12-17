@@ -3,7 +3,6 @@ package com.example.markhetbuyerclient.home.presentation.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -12,8 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
@@ -41,7 +38,6 @@ import com.example.markhetbuyerclient.ui.theme.neutral2
 import com.example.markhetbuyerclient.ui.theme.neutral3
 import com.example.markhetbuyerclient.ui.theme.neutral4
 import com.example.markhetbuyerclient.ui.theme.neutral5
-import com.example.markhetbuyerclient.ui.theme.primaryColor
 
 @Composable
 fun HomeAppbar(
@@ -165,20 +161,26 @@ fun HomeAppbar(
 			)
 			
 			Spacer(modifier = Modifier.weight(1f))
-		
-			Text(
-				modifier = Modifier
+			
+			Row(
+				modifier = modifier
 					.clip(RoundedCornerShape(20f))
 					.background(neutral2)
 					.clickable{
 						toFilterPage()
 					}
 					.padding(8.dp),
-				text = "More",
-				fontSize = 16.sp,
-				lineHeight = 16.sp,
-				color = Color.White
-			)
+				horizontalArrangement = Arrangement.spacedBy(4.dp),
+				verticalAlignment = Alignment.CenterVertically
+			) {
+				
+				Text(
+					text = "More",
+					fontSize = 16.sp,
+					lineHeight = 16.sp,
+					color = Color.White
+				)
+			}
 		}
 	}
 }

@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
+import androidx.paging.filter
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import com.example.markhetbuyerclient.core.data.local.LastSessionManager
 import com.example.markhetbuyerclient.core.data.local.mapper.getCropName
@@ -24,7 +25,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -130,27 +131,41 @@ class HomeViewModel (
 		}
 	}
 	
-	private val _filteredCrops = MutableStateFlow<Flow<PagingData<Crop>>>(emptyFlow())
-	val filteredCrops: StateFlow<Flow<PagingData<Crop>>?> = _filteredCrops
-	
+	private val _crops = MutableStateFlow<Flow<PagingData<Crop>>?>(null)
+	val crops: StateFlow<Flow<PagingData<Crop>>?> = _crops
 	private val _filtersState = MutableStateFlow(FiltersState())
 	val filtersState = _filtersState.asStateFlow()
 	
 	fun getCrops(){
-//		if (_filteredCrops.value == null) {
-			viewModelScope.launch {
-				try {
-					val cropsFlow = homeRepository.getTenderCoconuts()
-					_filteredCrops.value = cropsFlow
-				} catch (e: Exception) {
-					Log.e(TAG, "Error fetching crops: ${e.message}", e)
-				}
-			}
-//		}
+		viewModelScope.launch(Dispatchers.IO) {
+			_crops.value = homeRepository.getTenderCoconuts()
+			Log.d(TAG, "getCrops: ${_crops.value}")
+		}
 	}
 	
+	private val _filteredCrops = _crops
+	val filteredCrops: StateFlow<Flow<PagingData<Crop>>?> = _filteredCrops
 	fun applyFilters() {
-		homeRepository.setFilterState(_filtersState)
+		val districts = _filtersState.value.districts.filter { it.isSelected }.map { it.name }
+		val taluks = _filtersState.value.taluks.filter { it.isSelected }.map { it.name }
+		val varieties = _filtersState.value.varieties.filter { it.isSelected }.map { it.name }
+		viewModelScope.launch {
+			_crops.value?.let { pagingFlow ->
+				_filteredCrops.value = pagingFlow.map { pagingData ->
+					pagingData.filter { crop ->
+						_filtersState.value.let {filters ->
+							val locationFilter = (districts.isEmpty() || districts.contains(crop.farmer.district))
+								|| (taluks.isEmpty() || taluks.contains(crop.farmer.taluk))
+							val verifiedFilter = (filters.verified.isSelected || crop.farmer.isFarmVerified)
+							val harvestedFilter = (filters.harvested.isSelected || crop.isReadyToHarvest)
+							val varietyFilter = (varieties.isEmpty() || varieties.contains(crop.variety))
+							
+							locationFilter && verifiedFilter && harvestedFilter && varietyFilter
+						}
+					}
+				}
+			}
+		}
 	}
 	
 	fun setHarvestedFilter(isSelected: Boolean){
@@ -186,34 +201,3 @@ class HomeViewModel (
 		}
 	}
 }
-
-//	fun applyFilters() {
-//		val districts = _filtersState.value.districts.filter { it.isSelected }.map { it.name }
-//		val taluks = _filtersState.value.taluks.filter { it.isSelected }.map { it.name }
-//		val varieties = _filtersState.value.varieties.filter { it.isSelected }.map { it.name }
-//		viewModelScope.launch {
-//			_crops.value?.let { pagingFlow ->
-//				_filteredCrops.value = pagingFlow.map { pagingData ->
-//					Log.d(TAG, "Crop in filter, ${pagingData.map { it.farmer }}")
-//					pagingData.filter { crop ->
-//						_filtersState.value.let {filters ->
-//
-//							val locationMatch =
-//								districts.isEmpty() || districts.contains(crop.farmer.district) ||
-//									taluks.isEmpty() || taluks.contains(crop.farmer.taluk)
-//
-//							// Other filter conditions
-//							val verifiedMatch = !filters.verified.isSelected || crop.farmer.isFarmVerified
-//							val harvestedMatch = !filters.harvested.isSelected || crop.isReadyToHarvest
-//							val varietyMatch = varieties.isEmpty() || varieties.contains(crop.variety)
-//
-//							locationMatch &&
-//								verifiedMatch &&
-//								harvestedMatch &&
-//								varietyMatch
-//						}
-//					}
-//				}
-//			}
-//		}
-//	}
