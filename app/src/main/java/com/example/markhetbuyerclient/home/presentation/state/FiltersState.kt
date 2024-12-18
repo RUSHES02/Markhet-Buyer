@@ -14,7 +14,7 @@ data class FiltersState(
 		category = FilterCategory.VERIFIED,
 		isSelected = false
 	),
-	val districts: List<FilterTagUi> = emptyList(),
-	val taluks: List<FilterTagUi> = emptyList(),
-	val varieties: List<FilterTagUi> = emptyList()
+	val districts: List<FilterTagUi> = emptyList<FilterTagUi>(),
+	val taluks: List<FilterTagUi> = emptyList<FilterTagUi>(),
+	val varieties: List<FilterTagUi> = emptyList<FilterTagUi>()
 )

@@ -136,37 +136,40 @@ class HomeViewModel (
 	private val _filtersState = MutableStateFlow(FiltersState())
 	val filtersState = _filtersState.asStateFlow()
 	
+	private val _filteredCrops = MutableStateFlow<Flow<PagingData<Crop>>?>(null)
 	fun getCrops(){
 		viewModelScope.launch(Dispatchers.IO) {
-			_crops.value = homeRepository.getTenderCoconuts()
+			_filteredCrops.value = homeRepository.getTenderCoconuts()
 			Log.d(TAG, "getCrops: ${_crops.value}")
 		}
 	}
-	
-	private val _filteredCrops = _crops
 	val filteredCrops: StateFlow<Flow<PagingData<Crop>>?> = _filteredCrops
 	fun applyFilters() {
-		val districts = _filtersState.value.districts.filter { it.isSelected }.map { it.name }
-		val taluks = _filtersState.value.taluks.filter { it.isSelected }.map { it.name }
-		val varieties = _filtersState.value.varieties.filter { it.isSelected }.map { it.name }
-		viewModelScope.launch {
-			_crops.value?.let { pagingFlow ->
-				_filteredCrops.value = pagingFlow.map { pagingData ->
-					pagingData.filter { crop ->
-						_filtersState.value.let {filters ->
-							val locationFilter = (districts.isEmpty() || districts.contains(crop.farmer.district))
-								|| (taluks.isEmpty() || taluks.contains(crop.farmer.taluk))
-							val verifiedFilter = (filters.verified.isSelected || crop.farmer.isFarmVerified)
-							val harvestedFilter = (filters.harvested.isSelected || crop.isReadyToHarvest)
-							val varietyFilter = (varieties.isEmpty() || varieties.contains(crop.variety))
-							
-							locationFilter && verifiedFilter && harvestedFilter && varietyFilter
-						}
-					}
-				}
-			}
-		}
+		homeRepository.setFilterState(_filtersState)
 	}
+
+//	fun applyFilters() {
+//		val districts = _filtersState.value.districts.filter { it.isSelected }.map { it.name }
+//		val taluks = _filtersState.value.taluks.filter { it.isSelected }.map { it.name }
+//		val varieties = _filtersState.value.varieties.filter { it.isSelected }.map { it.name }
+//		viewModelScope.launch {
+//			_crops.value?.let { pagingFlow ->
+//				_filteredCrops.value = pagingFlow.map { pagingData ->
+//					pagingData.filter { crop ->
+//						_filtersState.value.let {filters ->
+//							val locationFilter = (districts.isEmpty() || districts.contains(crop.farmer.district))
+//								|| (taluks.isEmpty() || taluks.contains(crop.farmer.taluk))
+//							val verifiedFilter = (filters.verified.isSelected || crop.farmer.isFarmVerified)
+//							val harvestedFilter = (filters.harvested.isSelected || crop.isReadyToHarvest)
+//							val varietyFilter = (varieties.isEmpty() || varieties.contains(crop.variety))
+//
+//							locationFilter && verifiedFilter && harvestedFilter && varietyFilter
+//						}
+//					}
+//				}
+//			}
+//		}
+//	}
 	
 	fun setHarvestedFilter(isSelected: Boolean){
 		_filtersState.update {

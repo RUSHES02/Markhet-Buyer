@@ -23,8 +23,13 @@ import com.example.markhetbuyerclient.home.domain.HomeRepository
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.domain.modal.TenderCoconut
 import com.example.markhetbuyerclient.home.presentation.state.FiltersState
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 
 class HomeRepositoryImpl(
@@ -36,64 +41,65 @@ class HomeRepositoryImpl(
 ): HomeRepository {
 	
 	private val TAG = "HOME REPO"
+	private val filtersFlow = MutableStateFlow(FiltersState())
 	
-	@OptIn(ExperimentalPagingApi::class)
+	@OptIn(ExperimentalPagingApi::class, FlowPreview::class, ExperimentalCoroutinesApi::class)
 	override suspend fun getTenderCoconuts(): Flow<PagingData<Crop>> {
-		val response = Pager(
-			config = PagingConfig(pageSize = 10),
-			remoteMediator = CropsRemoteMediator(
-				cropsDatabase = cropDatabase,
-				homeDataSource = homeDataSource
-			),
-			pagingSourceFactory = {
-				val cropType = cropTypeManager.getCropType()
-				when (cropType){
-					CropTypes.TENDER_COCONUT -> {
-						Log.d("CROP PAGER", "cropsPager: tender coconut")
-						cropDatabase.tenderCoconutDao.pagingSource()
+		return filtersFlow
+			.debounce(300) // Prevent rapid state emissions
+			.distinctUntilChanged()
+			.flatMapLatest { filterParams ->
+				Pager(
+					config = PagingConfig(pageSize = 10),
+					remoteMediator = CropsRemoteMediator(
+						cropsDatabase = cropDatabase,
+						homeDataSource = homeDataSource
+					),
+					pagingSourceFactory = {
+						val cropType = cropTypeManager.getCropType()
+						when (cropType) {
+							CropTypes.TENDER_COCONUT -> {
+								Log.d("CROP PAGER", "cropsPager: tender coconut")
+								cropDatabase.tenderCoconutDao.getFilteredTenderCoconuts(
+									districts = filterParams.districts.map { it.name },
+									taluks = filterParams.taluks.map { it.name },
+									verified = filterParams.verified.isSelected,
+									harvested = filterParams.harvested.isSelected,
+									varieties = filterParams.varieties.map { it.name }
+								)
+							}
+							
+							CropTypes.DRY_COCONUT -> TODO()
+							CropTypes.TURMERIC -> TODO()
+							CropTypes.BANANA -> TODO()
+						} as PagingSource<Int, CropEntity>
 					}
-					
-					CropTypes.DRY_COCONUT -> TODO()
-					CropTypes.TURMERIC -> TODO()
-					CropTypes.BANANA -> TODO()
-				} as PagingSource<Int, CropEntity>
-			}
-		)
-			.flow
-			.map { pagingData ->
-				pagingData.map { cropEntity ->
-					when (cropEntity) {
-						is TenderCoconutEntity -> {
-							Log.d(TAG, "getTenderCoconuts: $cropEntity")
-							cropEntity.toTenderCoconut() as Crop
+				)
+					.flow
+					.map { pagingData ->
+						pagingData.map { cropEntity ->
+							when (cropEntity) {
+								is TenderCoconutEntity -> {
+									Log.d(TAG, "getTenderCoconuts: $cropEntity")
+									cropEntity.toTenderCoconut() as Crop
+								}
+								
+								else -> throw IllegalArgumentException("Unsupported crop entity type: ${cropEntity::class.simpleName}")
+							}
 						}
-						else -> throw IllegalArgumentException("Unsupported crop entity type: ${cropEntity::class.simpleName}")
 					}
-				}
 			}
-		Log.d(TAG, "getTenderCoconuts: $response")
-		return response
-	}
-	
-	//	override suspend fun getTenderCoconuts(
-//		page: Int,
-//		limit: Int
-//	): Result<List<TenderCoconut>, NetworkError> {
-//		val response = homeDataSource.getTenderCoconut(
-//			page = page,
-//			limit = limit
-//		)
-//
+//		Log.d(TAG, "getTenderCoconuts: $response")
 //		return response
-//	}
-//
-	
-	
+	}
+
 	override suspend fun getBuyerDetails(): Flow<Buyer> {
 		return buyerDao.getBuyerDetails().map { it.toBuyer() }
 	}
 	
 	override fun setFilterState(filters: MutableStateFlow<FiltersState>) {
-		TODO("Not yet implemented")
+		if (filtersFlow.value != filters.value) {
+			filtersFlow.value = filters.value
+		}
 	}
 }
