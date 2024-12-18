@@ -1,16 +1,14 @@
 package com.example.markhetbuyerclient
 
 import android.app.Application
+import android.util.Log
 import com.example.markhetbuyerclient.authentication.di.authModule
-import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.core.di.appModule
+import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.home.di.homeModule
 import com.example.markhetbuyerclient.priceControl.di.priceModule
 import com.example.markhetbuyerclient.profile.di.profileModule
-import io.getstream.log.AndroidStreamLogger
-import io.getstream.log.KotlinStreamLogger
 import io.getstream.log.Priority
-import io.getstream.log.StreamLog
 import io.getstream.video.android.core.GEO
 import io.getstream.video.android.core.StreamVideo
 import io.getstream.video.android.core.StreamVideoBuilder
@@ -39,7 +37,7 @@ class MarkhetBuyerApp: Application() {
 			geo = GEO.GlobalEdgeNetwork,
 		).build()
 
-//		Log.d("GetStreamIO", "initVideoClient: $client")
+		Log.d("GetStreamIO", "initVideoClient: $client")
 	}
 	
 	override fun onCreate() {
@@ -55,11 +53,11 @@ class MarkhetBuyerApp: Application() {
 				priceModule
 			)
 		}
-		KotlinStreamLogger.installPlatformStreamLogger(minPriority = Priority.DEBUG, maxTagLength = 23)
-		AndroidStreamLogger.installOnDebuggableApp(this)
-		StreamLog.install(AndroidStreamLogger())
-		StreamLog.setValidator { priority, tag ->
-			priority.level >= Priority.DEBUG.level && tag == "TAG_NAME"
-		}
+//		KotlinStreamLogger.installPlatformStreamLogger(minPriority = Priority.DEBUG, maxTagLength = 23)
+//		AndroidStreamLogger.installOnDebuggableApp(this)
+//		StreamLog.install(AndroidStreamLogger())
+//		StreamLog.setValidator { priority, tag ->
+//			priority.level >= Priority.DEBUG.level && tag == "TAG_NAME"
+//		}
 	}
 }

@@ -91,8 +91,8 @@ dependencies {
 	implementation(libs.kotlinx.serialization.json)
 	//stream video calling
 	implementation(libs.stream.video.android)
-	implementation(libs.stream.logger)
-	debugImplementation(libs.stream.log.debug)
+//	implementation(libs.stream.logger)
+//	debugImplementation(libs.stream.log.debug)
 	//lifecycle viewModel
 	implementation(libs.androidx.lifecycle.viewmodel)
 	//google play

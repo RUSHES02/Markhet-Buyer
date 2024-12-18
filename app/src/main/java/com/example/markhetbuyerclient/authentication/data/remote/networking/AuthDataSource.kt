@@ -1,6 +1,5 @@
 package com.example.markhetbuyerclient.authentication.data.remote.networking
 
-import android.util.Log
 import com.example.markhetbuyerclient.authentication.data.remote.dto.AuthenticateDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.GetStreamTokenDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.PinCodeResponseDto
@@ -16,7 +15,6 @@ import com.example.markhetbuyerclient.authentication.data.remote.request.Refresh
 import com.example.markhetbuyerclient.authentication.data.remote.request.SendOtpRequest
 import com.example.markhetbuyerclient.authentication.data.remote.request.SignUpRequest
 import com.example.markhetbuyerclient.authentication.domain.modal.Auth
-import com.example.markhetbuyerclient.authentication.domain.modal.PincodeInfo
 import com.example.markhetbuyerclient.authentication.domain.modal.PincodeInfoList
 import com.example.markhetbuyerclient.authentication.domain.modal.RefreshToken
 import com.example.markhetbuyerclient.authentication.domain.modal.SendOtp
@@ -28,8 +26,6 @@ import com.example.markhetbuyerclient.core.domain.util.Result
 import com.example.markhetbuyerclient.core.domain.util.map
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
-import io.ktor.client.request.headers
-import io.ktor.client.request.parameter
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType

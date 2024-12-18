@@ -323,7 +323,7 @@ class AuthenticationViewModel(
 							data = streamToken
 						)
 					}
-//					connectToVoiceSdk()
+					connectToVoiceSdk()
 					Log.d(TAG, streamToken.token)
 				}
 				.onError {
