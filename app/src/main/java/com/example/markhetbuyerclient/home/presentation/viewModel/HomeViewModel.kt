@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.filter
+import androidx.paging.map
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import com.example.markhetbuyerclient.core.data.local.LastSessionManager
 import com.example.markhetbuyerclient.core.data.local.mapper.getCropName
@@ -140,6 +141,11 @@ class HomeViewModel (
 	fun getCrops(){
 		viewModelScope.launch(Dispatchers.IO) {
 			_filteredCrops.value = homeRepository.getTenderCoconuts()
+//				.collect{ pagingData ->
+//					pagingData.map {  cropList ->
+//						cropList
+//					}.
+//				}
 			Log.d(TAG, "getCrops: ${_crops.value}")
 		}
 	}
