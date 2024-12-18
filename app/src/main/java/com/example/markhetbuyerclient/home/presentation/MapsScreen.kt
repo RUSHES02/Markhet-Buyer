@@ -8,10 +8,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.paging.compose.LazyPagingItems
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.domain.modal.toMapMarkerUi
 import com.example.markhetbuyerclient.home.presentation.components.CustomMarker
+import com.example.markhetbuyerclient.home.presentation.state.GetCropsState
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.LatLngBounds
@@ -28,7 +28,7 @@ fun MapsScreen(
 	modifier: Modifier = Modifier,
 	cameraPositionState: CameraPositionState,
 	isPermissionGranted: Boolean,
-	cropsState: LazyPagingItems<Crop>?
+	cropsState: GetCropsState<Crop>?
 ) {
 	
 	val TAG = "MapsScreen"
@@ -46,7 +46,7 @@ fun MapsScreen(
 		))
 	}
 	
-	val cropList: List<Crop> = cropsState?.itemSnapshotList?.items ?: emptyList()
+	val cropList: List<Crop> = cropsState?.crops ?: emptyList()
 	val mapMarkers = cropList.map { crop ->
 		crop.toMapMarkerUi()
 		}

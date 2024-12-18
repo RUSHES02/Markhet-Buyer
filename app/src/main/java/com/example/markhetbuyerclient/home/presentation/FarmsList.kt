@@ -1,7 +1,6 @@
 package com.example.markhetbuyerclient.home.presentation
 
 import android.util.Log
-import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -17,17 +16,18 @@ import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.paging.LoadState
-import androidx.paging.compose.LazyPagingItems
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.domain.modal.toCropHolderUi
 import com.example.markhetbuyerclient.home.presentation.components.FarmOptHolder
+import com.example.markhetbuyerclient.home.presentation.state.GetCropsState
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -35,29 +35,24 @@ import kotlinx.coroutines.launch
 fun FarmsList(
 	loadNextCrops: () -> Unit,
 	sheetState: SheetState,
-	cropsState: LazyPagingItems<Crop>,
+	cropsState: GetCropsState<Crop>,
+	filteredCropsState: GetCropsState<Crop>,
 ) {
 	
 	val lazyListState = rememberLazyListState()
 	val TAG = "FarmsList"
 	val coroutineScope = rememberCoroutineScope()
-	
+	val crops = remember { mutableStateListOf<Crop>() }
 	val context = LocalContext.current
-	LaunchedEffect(key1 = cropsState.loadState) {
-		if(cropsState.loadState.refresh is LoadState.Error) {
-			Toast.makeText(
-				context,
-				"Error: " + (cropsState.loadState.refresh as LoadState.Error).error.message,
-				Toast.LENGTH_LONG
-			).show()
-			
-			Log.d(TAG, "Error: " + (cropsState.loadState.refresh as LoadState.Error).error.message)
-		}
-		
-		Log.d(TAG, "loadState: ${cropsState.loadState}")
+	LaunchedEffect(filteredCropsState) {
+		crops.clear() // Clear the previous list
+		crops.addAll(
+			filteredCropsState.crops
+//				.distinctBy { it.cropId }
+		)
+		Log.d(TAG, "loadState: $crops")
 	}
-	
-	
+
 	LaunchedEffect(Unit) {
 		snapshotFlow { lazyListState.firstVisibleItemIndex == 0 && lazyListState.firstVisibleItemScrollOffset == 0 }
 			.collect { isScrolledToTop ->
@@ -72,7 +67,7 @@ fun FarmsList(
 		modifier = Modifier
 			.fillMaxWidth()
 	) {
-		if (cropsState.loadState.refresh is LoadState.Loading) {
+		if (filteredCropsState.isLoading) {
 			CircularProgressIndicator(
 				modifier = Modifier.align(Alignment.Center)
 			)
@@ -84,8 +79,11 @@ fun FarmsList(
 					.padding(horizontal = 16.dp),
 				verticalArrangement = Arrangement.spacedBy(4.dp),
 			) {
-				items(cropsState.itemCount) { i ->
-					val crop = cropsState[i]?.toCropHolderUi()
+				items(crops.size) { i ->
+					val crop = crops[i].toCropHolderUi()
+					if (i >= filteredCropsState.crops.size - 1 && !filteredCropsState.endReached && !filteredCropsState.isLoading) {
+						loadNextCrops()
+					}
 					Log.d(TAG, "FarmsList: $crop")
 					if (crop != null) {
 						FarmOptHolder(
@@ -95,7 +93,7 @@ fun FarmsList(
 				}
 				
 				item {
-					if(cropsState.loadState.append is LoadState.Loading) {
+					if(filteredCropsState.isLoading) {
 						Row(
 							modifier = Modifier
 								.fillMaxWidth()
@@ -114,3 +112,17 @@ fun FarmsList(
 		}
 	}
 }
+
+
+//	LaunchedEffect(key1 = cropsState.loadState) {
+//		if(cropsState.loadState.refresh is LoadState.Error) {
+//			Toast.makeText(
+//				context,
+//				"Error: " + (cropsState.loadState.refresh as LoadState.Error).error.message,
+//				Toast.LENGTH_LONG
+//			).show()
+//
+//			Log.d(TAG, "Error: " + (cropsState.loadState.refresh as LoadState.Error).error.message)
+//		}
+//	}
+

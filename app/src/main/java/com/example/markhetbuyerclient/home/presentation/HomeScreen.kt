@@ -42,11 +42,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import androidx.paging.compose.LazyPagingItems
 import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.presentation.components.HomeAppbar
 import com.example.markhetbuyerclient.home.presentation.state.FiltersState
+import com.example.markhetbuyerclient.home.presentation.state.GetCropsState
 import com.example.markhetbuyerclient.priceControl.presentation.components.PriceChangeDialog
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
@@ -65,7 +65,8 @@ import kotlin.math.abs
 fun HomeScreen(
 	modifier: Modifier = Modifier,
 	getFarms: () -> Unit,
-	cropState: LazyPagingItems<Crop>?,
+	cropsState: GetCropsState<Crop>,
+	filteredCropsState: GetCropsState<Crop>,
 	checkFirstSession: () -> Unit,
 	isFirstSession: Boolean,
 	updatePrice: (String, Double) -> Unit,
@@ -164,15 +165,9 @@ fun HomeScreen(
 	}
 	
 	LaunchedEffect(Unit) {
-		Log.d(TAG, "LaunchedEffect: ${cropState.toString()}")
-//		getFarms()
+		Log.d(TAG, "LaunchedEffect: ${cropsState.toString()}")
+		getFarms()
 		checkFirstSession()
-	}
-	
-	LaunchedEffect(cropState) {
-		if (cropState?.loadState?.append?.endOfPaginationReached == true){
-			Log.d(TAG, "cropState: $cropState")
-		}
 	}
 	
 	LaunchedEffect(isFirstSession) {
@@ -194,11 +189,12 @@ fun HomeScreen(
 					.clip(RoundedCornerShape(20f)),
 				contentAlignment = Alignment.TopEnd
 			) {
-				if (cropState != null) {
+				if (cropsState != null) {
 					FarmsList(
 						sheetState = sheetState,
 						loadNextCrops = getFarms,
-						cropsState = cropState
+						cropsState = cropsState,
+						filteredCropsState = filteredCropsState,
 					)
 				}
 			}
@@ -234,7 +230,7 @@ fun HomeScreen(
 				modifier = Modifier,
 				cameraPositionState = cameraPositionState,
 				isPermissionGranted = locationPermission.allPermissionsGranted,
-				cropsState = cropState,
+				cropsState = cropsState,
 			)
 			
 			Row(
@@ -300,7 +296,6 @@ private fun isLocationClose(loc1: LatLng, loc2: LatLng, tolerance: Double = 0.00
 private fun HomeScreenPreview() {
 	HomeScreen(
 		getFarms = {},
-		cropState = TODO(),
 		modifier = TODO(),
 		checkFirstSession = TODO(),
 		isFirstSession = TODO(),
@@ -311,6 +306,8 @@ private fun HomeScreenPreview() {
 		setVerifiedFilter = { },
 		filtersState = TODO(),
 		applyFilters = { },
-		toFilterPage = {  },
+		toFilterPage = { },
+		cropsState = TODO(),
+		filteredCropsState = TODO(),
 	)
 }
