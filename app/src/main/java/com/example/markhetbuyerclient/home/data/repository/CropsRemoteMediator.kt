@@ -56,7 +56,7 @@ class CropsRemoteMediator(
 							cropsDatabase.tenderCoconutDao.clearAll()
 						}
 						Log.d(TAG, "load: $crops")
-						cropsDatabase.tenderCoconutDao.upsertAll(crops)
+//						cropsDatabase.tenderCoconutDao.upsertAll(crops)
 						
 					}
 				}

@@ -7,7 +7,6 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
-import androidx.paging.compose.collectAsLazyPagingItems
 import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
 import com.example.markhetbuyerclient.home.presentation.FiltersScreen
 import com.example.markhetbuyerclient.home.presentation.HomeScreen
@@ -24,15 +23,15 @@ fun NavGraphBuilder.homeNavGraph(
 	){
 		composable<HomeScreen> { entry ->
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
-			val filteredCropFlow = homeViewModel.filteredCrops.collectAsState(initial = null).value
-			val filteredCropList = filteredCropFlow?.collectAsLazyPagingItems()
+			val cropsState = homeViewModel.cropState.collectAsState().value
+			val filteredCropsState = homeViewModel.filterCrops.collectAsState().value
+//			val filteredCropList = filteredCropFlow?.collectAsLazyPagingItems()
 			val isFirstSession = homeViewModel.isFirstSession.collectAsState().value
 			val filtersState = homeViewModel.filtersState.collectAsState().value
 			HomeScreen(
 				modifier = Modifier
 					.padding(),
 				getFarms = homeViewModel::getCrops,
-				cropState = filteredCropList,
 				checkFirstSession = homeViewModel::isFirstSession,
 				isFirstSession = isFirstSession,
 				updatePrice = { variety, price ->
@@ -51,6 +50,8 @@ fun NavGraphBuilder.homeNavGraph(
 				toFilterPage = {
 					navController.navigate(FilterScreen)
 				},
+				cropsState = cropsState,
+				filteredCropsState = filteredCropsState,
 			)
 		}
 		

@@ -20,7 +20,7 @@ data class TenderCoconut(
 	val numberOfTrees: Int? = null,
 	val nutsFromLastHarvest: Int? = null,
 	val infoTags: List<String>? = emptyList<String>(),
-	val score: Int = 0,
+	override val score: Int = 0,
 	override val variety: String? = null,
 	override val farmer: Farmer,
 ): Crop(), CropTransformer {

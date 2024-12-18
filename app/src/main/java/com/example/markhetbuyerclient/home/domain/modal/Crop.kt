@@ -10,6 +10,7 @@ sealed class Crop{
 	abstract val farmer: Farmer
 	abstract val variety: String?
 	abstract val isReadyToHarvest: Boolean
+	abstract val score: Int
 }
 
 fun Crop.toCropOverviewUi(): CropOverviewUi {

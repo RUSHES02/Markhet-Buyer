@@ -29,5 +29,5 @@ val homeModule = module{
 	}
 	
 	single<TenderCoconutDao> { get<CropDatabase>().tenderCoconutDao }
-	singleOf(::cropsPager)
+//	singleOf(::cropsPager)
 }
