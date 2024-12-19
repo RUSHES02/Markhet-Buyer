@@ -280,8 +280,6 @@ fun FiltersScreen(
 					applyFilters()
 				}
 			)
-			
-			Spacer(modifier = Modifier.size(10.dp))
 		}
 	}
 }
