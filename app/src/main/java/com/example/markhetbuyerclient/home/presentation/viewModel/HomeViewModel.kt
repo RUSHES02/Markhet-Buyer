@@ -52,11 +52,6 @@ class HomeViewModel (
 	var buyerFlow = mutableStateOf<Buyer?>(null)
 		private set
 	
-	init {
-		getBuyerDetails()
-//		getCrops()
-	}
-	
 	fun getBuyerDetails(){
 		viewModelScope.launch {
 			homeRepository.getBuyerDetails().collect { buyer ->
@@ -193,6 +188,11 @@ class HomeViewModel (
 		viewModelScope.launch{
 			paginator.loadNextItems()
 		}
+	}
+	
+	init {
+		getBuyerDetails()
+		getCrops()
 	}
 	
 	fun applyFilters() {

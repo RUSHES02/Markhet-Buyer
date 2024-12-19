@@ -6,19 +6,17 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeContent
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -28,15 +26,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
-import com.example.markhetbuyerclient.home.domain.modal.FilterCategory
-import com.example.markhetbuyerclient.home.presentation.components.FilterTag
 import com.example.markhetbuyerclient.home.domain.BananaFilters
 import com.example.markhetbuyerclient.home.domain.DryCoconutFilters
-import com.example.markhetbuyerclient.home.presentation.modals.FilterTagUi
 import com.example.markhetbuyerclient.home.domain.TenderCocFilters
 import com.example.markhetbuyerclient.home.domain.TurmericFilters
+import com.example.markhetbuyerclient.home.domain.modal.FilterCategory
+import com.example.markhetbuyerclient.home.presentation.components.FilterTag
+import com.example.markhetbuyerclient.home.presentation.modals.FilterTagUi
 import com.example.markhetbuyerclient.home.presentation.state.FiltersState
 import com.example.markhetbuyerclient.ui.theme.greyDark
 import com.example.markhetbuyerclient.ui.theme.primaryColor
@@ -44,6 +44,7 @@ import com.example.markhetbuyerclient.ui.theme.primaryColor
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FiltersScreen(
+	navController: NavController,
 	cropType: CropTypes,
 	setHarvestedFilter: (Boolean) -> Unit,
 	setVerifiedFilter: (Boolean) -> Unit,
@@ -63,9 +64,6 @@ fun FiltersScreen(
 			.fillMaxSize(),
 		topBar = {
 			TopAppBar(
-//				modifier = Modifier
-//					.background(primaryColor)
-//					.padding(0.dp),
 				title = {
 					Text(
 						modifier = Modifier
@@ -75,15 +73,18 @@ fun FiltersScreen(
 					)
 				},
 				navigationIcon = {
-					Icon(
-						imageVector = Icons.Default.ArrowBackIosNew,
-						contentDescription = "Back"
-					)
+					IconButton(
+						onClick = {
+							navController.popBackStack()
+						}
+					) {
+						Icon(
+							imageVector = Icons.Default.ArrowBackIosNew,
+							contentDescription = "Back"
+						)
+					}
 				},
-				colors = TopAppBarDefaults.topAppBarColors(
-					containerColor = primaryColor
-				),
-				expandedHeight = TopAppBarDefaults.TopAppBarExpandedHeight
+				expandedHeight = 50.dp
 			)
 		}
 	) { innerPadding ->
@@ -91,7 +92,8 @@ fun FiltersScreen(
 			modifier = Modifier
 				.fillMaxSize()
 				.padding(innerPadding)
-				.padding(16.dp),
+				.padding(16.dp)
+				.verticalScroll(rememberScrollState()),
 			verticalArrangement = Arrangement.spacedBy(25.dp)
 		){
 			val locationList: MutableList<FilterTagUi> = when (cropType) {
@@ -278,6 +280,7 @@ fun FiltersScreen(
 					)
 					setVarietyFilter(varietyFilterList)
 					applyFilters()
+					navController.popBackStack()
 				}
 			)
 		}
@@ -327,9 +330,10 @@ private fun FiltersScreenPreview() {
 		cropType = CropTypes.BANANA,
 		setHarvestedFilter = { },
 		setVerifiedFilter = { },
-		setLocationFilter = {a, b -> },
+		setLocationFilter = { a, b -> },
 		setVarietyFilter = { },
 		applyFilters = { },
 		filtersState = FiltersState(),
+		navController = rememberNavController(),
 	)
 }

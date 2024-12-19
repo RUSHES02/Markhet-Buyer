@@ -46,7 +46,7 @@ fun FarmDto.toFarmer(): Farmer{
 
 fun CoordinatesDto.toCoordinates(): Coordinates{
 	return Coordinates(
-		latitude = coordinates[0],
-		longitude = coordinates[1]
+		latitude = coordinates[1],
+		longitude = coordinates[0]
 	)
 }

@@ -17,6 +17,7 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
@@ -42,16 +43,18 @@ fun FarmsList(
 	val lazyListState = rememberLazyListState()
 	val TAG = "FarmsList"
 	val coroutineScope = rememberCoroutineScope()
-	val crops = remember { mutableStateListOf<Crop>() }
-	val context = LocalContext.current
-	LaunchedEffect(filteredCropsState) {
-		crops.clear() // Clear the previous list
-		crops.addAll(
-			filteredCropsState.crops
-//				.distinctBy { it.cropId }
-		)
-		Log.d(TAG, "loadState: $crops")
+	val crops = remember(filteredCropsState.crops) {
+		mutableStateOf(filteredCropsState.crops.distinctBy { it.cropId })
 	}
+	val context = LocalContext.current
+//	LaunchedEffect(filteredCropsState.crops) {
+//		crops.clear() // Clear the previous list
+//		crops.addAll(
+//			filteredCropsState.crops
+////				.distinctBy { it.cropId }
+//		)
+//		Log.d(TAG, "loadState: $crops")
+//	}
 
 	LaunchedEffect(Unit) {
 		snapshotFlow { lazyListState.firstVisibleItemIndex == 0 && lazyListState.firstVisibleItemScrollOffset == 0 }
@@ -79,8 +82,8 @@ fun FarmsList(
 					.padding(horizontal = 16.dp),
 				verticalArrangement = Arrangement.spacedBy(4.dp),
 			) {
-				items(crops.size) { i ->
-					val crop = crops[i].toCropHolderUi()
+				items(crops.value.size) { i ->
+					val crop = crops.value[i].toCropHolderUi()
 					if (i >= filteredCropsState.crops.size - 1 && !filteredCropsState.endReached && !filteredCropsState.isLoading) {
 						loadNextCrops()
 					}

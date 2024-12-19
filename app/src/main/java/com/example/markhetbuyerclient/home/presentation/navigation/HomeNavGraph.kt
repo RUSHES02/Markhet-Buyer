@@ -59,6 +59,7 @@ fun NavGraphBuilder.homeNavGraph(
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
 			val filtersState = homeViewModel.filtersState.collectAsState().value
 			FiltersScreen(
+				navController = navController,
 				cropType = homeViewModel.cropType,
 				setHarvestedFilter = { selected ->
 					homeViewModel.setHarvestedFilter(selected)

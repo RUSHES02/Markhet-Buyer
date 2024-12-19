@@ -2,6 +2,7 @@ package com.example.markhetbuyerclient.home.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -11,11 +12,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -64,10 +67,12 @@ fun HomeAppbar(
 	
 	Column(
 		modifier = modifier
+			.fillMaxWidth()
 			.padding(
 				horizontal = 16.dp,
 				vertical = 8.dp
 			),
+		
 		verticalArrangement = Arrangement.spacedBy(16.dp)
 	) {
 		Row(
@@ -146,41 +151,41 @@ fun HomeAppbar(
 				)
 			}
 			
-			FilterTag(
-				filterTag = harvestFilter,
-				onClick = { applied ->
-					onHarvestFilter(applied)
-				},
-			)
-			
-			FilterTag(
-				filterTag = verifiedFilter,
-				onClick = { applied ->
-					onVerifiedFilter(applied)
-				},
-			)
-			
-			Spacer(modifier = Modifier.weight(1f))
-			
 			Row(
-				modifier = modifier
+				modifier = Modifier
+					.weight(1f)
+					.horizontalScroll(rememberScrollState()),
+				horizontalArrangement = Arrangement.spacedBy(8.dp),
+			) {
+				FilterTag(
+					filterTag = harvestFilter,
+					onClick = { applied ->
+						onHarvestFilter(applied)
+					},
+				)
+				
+				FilterTag(
+					filterTag = verifiedFilter,
+					onClick = { applied ->
+						onVerifiedFilter(applied)
+					},
+				)
+			}
+			
+			VerticalDivider(color = neutral2)
+			Text(
+				modifier = Modifier
 					.clip(RoundedCornerShape(20f))
 					.background(neutral2)
-					.clickable{
+					.clickable {
 						toFilterPage()
 					}
 					.padding(8.dp),
-				horizontalArrangement = Arrangement.spacedBy(4.dp),
-				verticalAlignment = Alignment.CenterVertically
-			) {
-				
-				Text(
-					text = "More",
-					fontSize = 16.sp,
-					lineHeight = 16.sp,
-					color = Color.White
-				)
-			}
+				text = "More",
+				fontSize = 16.sp,
+				lineHeight = 16.sp,
+				color = Color.White
+			)
 		}
 	}
 }
