@@ -48,16 +48,16 @@ class MainActivity : AppCompatActivity() {
 			val list = AppSignatureHashHelper(this).appSignatures
 			Log.d(TAG, "onCreate: $list")
 			
-			LaunchedEffect(Unit){
-				lifecycleScope.launch {
-					try {
-						val token = ChatHelper.getFcmToken()
-						Log.d("Token", "Received token: $token")
-					} catch (e: Exception) {
-						Log.e("Token", "Error fetching token", e)
-					}
-				}
-			}
+//			LaunchedEffect(Unit){
+//				lifecycleScope.launch {
+//					try {
+//						val token = ChatHelper.getFcmToken()
+//						Log.d("Token", "Received token: $token")
+//					} catch (e: Exception) {
+//						Log.e("Token", "Error fetching token", e)
+//					}
+//				}
+//			}
 			LaunchedEffect(fetchedFcmToken) {
 				if (tokenManager.getFcmToken() != fetchedFcmToken){
 					lifecycleScope.launch{
@@ -65,6 +65,8 @@ class MainActivity : AppCompatActivity() {
 							fcmToken = fetchedFcmToken.toString(),
 							userId = ""
 						)
+						
+						tokenManager.saveFcmToken(fetchedFcmToken.toString())
 					}
 				}
 			}

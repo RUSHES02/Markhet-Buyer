@@ -36,11 +36,8 @@ class CoreDataSource(
 	): Result<BuyerDto, NetworkError> {
 		return safeCall<BuyerDto> {
 			httpClient.patch(
-				urlString = constructUrl("/user")
+				urlString = constructUrl("/user/${userId}/fcm-token")
 			) {
-				headers {
-					append("userId", userId)
-				}
 				contentType(ContentType.Application.Json)
 				setBody(request)
 			}

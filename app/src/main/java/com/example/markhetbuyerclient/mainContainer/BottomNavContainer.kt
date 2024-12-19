@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.mainContainer
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -98,43 +99,49 @@ fun BottomNavContainer(it: NavHostController){
 			}
 		}
 	){ innerPadding ->
-		NavHost(
-			modifier = Modifier,
-			navController = navController,
-			startDestination = HomeNavGraph
+		Box (
+			modifier = Modifier
+				.padding(bottom = innerPadding.calculateBottomPadding())
 		){
-			homeNavGraph(navController)
-			
-			composable<CallLogScreen> {
-				CallLogScreen()
-			}
-			
-			composable<BookingsScreen> {
-				BookingsScreen(
-					modifier = Modifier
-						.padding(innerPadding)
-				)
-			}
-			
-			composable<ProfileScreen> {entry ->
-				val profileViewModel: ProfileViewModel = entry.sharedViewModel<ProfileViewModel>(navController)
-				val mobileState = profileViewModel.updatePhoneNumber.collectAsState()
-				val priceState = profileViewModel.updatePrice.collectAsState()
-				val languageState = profileViewModel.updateLanguage.collectAsState()
-				val buyerDetails = profileViewModel.buyerFlow.value
-				ProfileScreen(
-					updateMobileNumber = profileViewModel::updateMobileNumber,
-					mobileState = mobileState.value,
-					updatePrice = { variety, price ->
-						profileViewModel.updatePrice(variety = variety, price = price)
-				    },
-					priceState = priceState.value,
-					updateLanguage = profileViewModel::updateLanguage,
-					languageState = languageState.value,
-					buyerDetails = buyerDetails,
-					logout = profileViewModel::logout,
-					getBuyerDetails = profileViewModel::getBuyerDetails
-				)
+			NavHost(
+				modifier = Modifier,
+				navController = navController,
+				startDestination = HomeNavGraph
+			) {
+				homeNavGraph(navController)
+				
+				composable<CallLogScreen> {
+					CallLogScreen()
+				}
+				
+				composable<BookingsScreen> {
+					BookingsScreen(
+						modifier = Modifier
+							.padding(innerPadding)
+					)
+				}
+				
+				composable<ProfileScreen> { entry ->
+					val profileViewModel: ProfileViewModel =
+						entry.sharedViewModel<ProfileViewModel>(navController)
+					val mobileState = profileViewModel.updatePhoneNumber.collectAsState()
+					val priceState = profileViewModel.updatePrice.collectAsState()
+					val languageState = profileViewModel.updateLanguage.collectAsState()
+					val buyerDetails = profileViewModel.buyerFlow.value
+					ProfileScreen(
+						updateMobileNumber = profileViewModel::updateMobileNumber,
+						mobileState = mobileState.value,
+						updatePrice = { variety, price ->
+							profileViewModel.updatePrice(variety = variety, price = price)
+						},
+						priceState = priceState.value,
+						updateLanguage = profileViewModel::updateLanguage,
+						languageState = languageState.value,
+						buyerDetails = buyerDetails,
+						logout = profileViewModel::logout,
+						getBuyerDetails = profileViewModel::getBuyerDetails
+					)
+				}
 			}
 		}
 	}

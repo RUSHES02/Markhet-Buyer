@@ -159,7 +159,7 @@ class HomeViewModel (
 				.onSuccess { items ->
 					_cropsState.update {
 						it.copy(
-							crops = _cropsState.value.crops + items,
+							crops = (_cropsState.value.crops + items).distinctBy { it.cropId },
 							page = _cropsState.value.page + 1,
 							endReached = items.isEmpty(),
 							isLoading = false,
