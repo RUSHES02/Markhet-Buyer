@@ -16,7 +16,7 @@ class BananaFilters {
 			"G9",
 			"Yelakki",
 			"Nendra",
-			"Red Banana"
+			"Red"
 		)
 	}
 }

@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.domain.modal.toMapMarkerUi
 import com.example.markhetbuyerclient.home.presentation.components.CustomMarker
@@ -28,7 +29,9 @@ fun MapsScreen(
 	modifier: Modifier = Modifier,
 	cameraPositionState: CameraPositionState,
 	isPermissionGranted: Boolean,
-	cropsState: GetCropsState<Crop>?
+	cropsState: GetCropsState<Crop>?,
+	onMarkerSelected: (String) -> Unit,
+	cropType: CropTypes
 ) {
 	
 	val TAG = "MapsScreen"
@@ -73,9 +76,12 @@ fun MapsScreen(
 	){
 		mapMarkers.forEach { mapMarker ->
 			CustomMarker(
-				mapMarker = mapMarker
+				mapMarker = mapMarker,
+				onMarkerClick = { cropId ->
+					onMarkerSelected(cropId)
+				},
+				cropType = cropType,
 			)
 		}
 	}
-	
 }

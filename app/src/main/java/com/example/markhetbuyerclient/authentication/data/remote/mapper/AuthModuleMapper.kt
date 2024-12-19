@@ -14,7 +14,7 @@ import com.example.markhetbuyerclient.authentication.domain.modal.PincodeInfoLis
 import com.example.markhetbuyerclient.authentication.domain.modal.RefreshToken
 import com.example.markhetbuyerclient.authentication.domain.modal.SendOtp
 import com.example.markhetbuyerclient.authentication.domain.modal.StreamToken
-import com.example.markhetbuyerclient.core.data.local.mapper.getCropType
+import com.example.markhetbuyerclient.core.presentation.utils.getCropType
 
 fun SendOtpDto.toSendOtp(): SendOtp {
 	return SendOtp(

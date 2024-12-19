@@ -45,6 +45,7 @@ import androidx.core.content.ContextCompat
 import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.presentation.components.HomeAppbar
+import com.example.markhetbuyerclient.home.presentation.state.BottomSheetType
 import com.example.markhetbuyerclient.home.presentation.state.FiltersState
 import com.example.markhetbuyerclient.home.presentation.state.GetCropsState
 import com.example.markhetbuyerclient.priceControl.presentation.components.PriceChangeDialog
@@ -91,6 +92,21 @@ fun HomeScreen(
 	var bottomSheetOffset by remember { mutableFloatStateOf(0f) }
 	val bottomSheetHeight = with(LocalDensity.current) { bottomSheetOffset.toDp() }
 	
+	LaunchedEffect(scaffoldState.bottomSheetState) {
+		snapshotFlow { scaffoldState.bottomSheetState.requireOffset() }
+			.collect { offset ->
+				bottomSheetOffset = offset
+				
+			}
+//		Log.d(TAG, "sheetOffset: ${scaffoldState.bottomSheetState.currentValue}")
+		snapshotFlow { scaffoldState.bottomSheetState }
+			.collect{ value ->
+				Log.d(TAG, "sheetOffset: ${value}")
+			}
+	}
+	
+	val screenHeight = LocalConfiguration.current.screenHeightDp.dp
+	
 	var priceEditDialog by remember {
 		mutableStateOf(false)
 	}
@@ -106,14 +122,6 @@ fun HomeScreen(
 			price = 26.3
 		)
 	}
-	
-	LaunchedEffect(scaffoldState.bottomSheetState) {
-		snapshotFlow { scaffoldState.bottomSheetState.requireOffset() }
-			.collect { offset ->
-				bottomSheetOffset = offset
-			}
-	}
-	val screenHeight = LocalConfiguration.current.screenHeightDp.dp
 	
 	val permissionFineLocation = Manifest.permission.ACCESS_FINE_LOCATION
 	val permissionCoarseLocation = Manifest.permission.ACCESS_FINE_LOCATION
@@ -176,6 +184,28 @@ fun HomeScreen(
 		}
 	}
 	
+	var bottomSheetType by remember {
+		mutableStateOf(BottomSheetType.FARM_LIST)
+	}
+	var selectedCropId by remember {
+		mutableStateOf("")
+	}
+	LaunchedEffect(selectedCropId) {
+		if (selectedCropId == ""){
+			bottomSheetType = BottomSheetType.FARM_LIST
+		}else{
+			bottomSheetType = BottomSheetType.FARM_DETAILS
+		}
+	}
+	LaunchedEffect(Unit) {
+		snapshotFlow { scaffoldState.bottomSheetState.currentValue }
+			.collect{ value ->
+				Log.d(TAG, "sheetOffset: ${value}")
+				if (value == SheetValue.PartiallyExpanded){
+					selectedCropId = ""
+				}
+			}
+	}
 	BottomSheetScaffold(
 		modifier = Modifier
 			.fillMaxSize(),
@@ -190,12 +220,16 @@ fun HomeScreen(
 				contentAlignment = Alignment.TopEnd
 			) {
 				if (cropsState != null) {
-					FarmsList(
-						sheetState = sheetState,
-						loadNextCrops = getFarms,
-						cropsState = cropsState,
-						filteredCropsState = filteredCropsState,
-					)
+					if (bottomSheetType == BottomSheetType.FARM_LIST) {
+						FarmsList(
+							sheetState = sheetState,
+							loadNextCrops = getFarms,
+							cropsState = cropsState,
+							filteredCropsState = filteredCropsState,
+						)
+					}else {
+						FarmPage()
+					}
 				}
 			}
 		},
@@ -231,6 +265,16 @@ fun HomeScreen(
 				cameraPositionState = cameraPositionState,
 				isPermissionGranted = locationPermission.allPermissionsGranted,
 				cropsState = cropsState,
+				onMarkerSelected = { selectedCrop ->
+					Log.d(TAG, "onMarkerSelected: ${scaffoldState.bottomSheetState.currentValue}")
+					selectedCropId = selectedCrop
+					coroutineScope.launch {
+						sheetState.expand()
+						Log.d(TAG, "onMarkerSelected: ${scaffoldState.bottomSheetState.currentValue}")
+					}
+					Log.d(TAG, "onMarkerSelected: $selectedCrop")
+				},
+				cropType = cropType
 			)
 			
 			Row(

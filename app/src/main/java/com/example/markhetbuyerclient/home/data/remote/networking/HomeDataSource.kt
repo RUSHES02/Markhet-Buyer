@@ -20,7 +20,7 @@ class HomeDataSource(
 	suspend fun getTenderCoconut(
 		page: Int,
 		limit: Int
-	): Result<List<TenderCoconut>, NetworkError>{
+	): Result<GetTenCoDto, NetworkError>{
 		return safeCall<GetTenCoDto> {
 			httpClient.get(
 				urlString = constructUrl("/crops")
@@ -29,6 +29,8 @@ class HomeDataSource(
 				parameter("page", page)
 				parameter("limit", limit)
 			}
-		}.map { it.data.map { it.toTenderCoconut() } }
+		}
 	}
+	
+//	suspend fun getCropById(id: String, )
 }

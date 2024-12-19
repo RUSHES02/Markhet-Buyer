@@ -70,7 +70,7 @@ class CropsRemoteMediator(
 				}
 			
 			MediatorResult.Success(
-				endOfPaginationReached = cropsResponse is Result.Success && cropsResponse.data.isEmpty()
+				endOfPaginationReached = cropsResponse is Result.Success && cropsResponse.data.data.isEmpty()
 			)
 		} catch (e: Exception) {
 			MediatorResult.Error(e)

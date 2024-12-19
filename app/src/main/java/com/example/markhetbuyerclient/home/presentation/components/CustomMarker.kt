@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,10 +16,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.markhetbuyerclient.R
+import com.example.markhetbuyerclient.core.domain.CropTypes
+import com.example.markhetbuyerclient.core.presentation.utils.getCropsPic
 import com.example.markhetbuyerclient.home.presentation.modals.MapMarkerUi
 import com.example.markhetbuyerclient.ui.theme.greyLight
 import com.google.android.gms.maps.model.LatLng
@@ -32,17 +33,24 @@ import com.google.maps.android.compose.MarkerState.Companion.invoke
 @Composable
 @GoogleMapComposable
 fun CustomMarker(
-	mapMarker: MapMarkerUi
+	mapMarker: MapMarkerUi,
+	onMarkerClick: (String) -> Unit,
+	cropType: CropTypes
 ){
 //	val markerState = remember { MarkerState(position = LatLng(12.82880670120039, 77.70202420234358)) }
 	val markerState = remember { MarkerState(position = LatLng(mapMarker.latitude, mapMarker.longitude)) }
 	Log.d("CustomMarker", "CustomMarker: ${mapMarker}")
+	
+	val cropImage = getCropsPic(cropType)
 	MarkerComposable(
-		state = markerState
+		state = markerState,
+		onClick = {
+			onMarkerClick(mapMarker.cropId)
+			Log.d("CustomMarker", "isClicked: ${mapMarker.cropId}")
+			true
+		}
 	) {
 		Column(
-			modifier = Modifier
-				.wrapContentWidth(),
 			horizontalAlignment = Alignment.Companion.CenterHorizontally
 		) {
 			Row(
@@ -67,7 +75,10 @@ fun CustomMarker(
 			Spacer(modifier = Modifier.size(5.dp))
 			
 			Image(
-				painter = painterResource(R.drawable.ic_coconut),
+				modifier = Modifier
+					.size(50.dp),
+				contentScale = ContentScale.Fit,
+				painter = painterResource(cropImage),
 				contentDescription = ""
 			)
 		}
@@ -82,7 +93,10 @@ private fun CustomMarkerPreview() {
 			latitude = 0.0,
 			longitude = 0.0,
 			distance = "0.0",
-			qty = "856"
-		)
+			qty = "856",
+			cropId = "0010100000030303"
+		),
+		onMarkerClick = { },
+		cropType = CropTypes.BANANA,
 	)
 }

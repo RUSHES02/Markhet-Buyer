@@ -66,8 +66,6 @@ fun FiltersScreen(
 			TopAppBar(
 				title = {
 					Text(
-						modifier = Modifier
-							.background(primaryColor),
 						text = "Filters",
 						fontSize = 21.sp
 					)

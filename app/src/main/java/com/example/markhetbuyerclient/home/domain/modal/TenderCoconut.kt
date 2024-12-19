@@ -75,11 +75,12 @@ data class TenderCoconut(
 			distance = "2.6 km",
 			qty = if (numberOfTrees != null) {
 				"$numberOfTrees Trees"
-			} else if (numberOfNuts != null)  {
+			} else if (numberOfNuts != null) {
 				"$numberOfNuts Nuts"
-			} else{
+			} else {
 				"----"
-			}
+			},
+			cropId = cropId
 		)
 	}
 }
