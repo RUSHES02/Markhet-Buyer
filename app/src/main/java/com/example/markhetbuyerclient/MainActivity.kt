@@ -22,6 +22,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.rememberNavController
 import com.example.markhetbuyerclient.authentication.presentation.utils.AppSignatureHashHelper
+import com.example.markhetbuyerclient.core.data.fcm.createNotificationChannel
 import com.example.markhetbuyerclient.core.data.local.TokenManager
 import com.example.markhetbuyerclient.core.domain.CoreRepository
 import com.example.markhetbuyerclient.core.presentation.navigation.RootNavigationGraph
@@ -37,6 +38,8 @@ class MainActivity : AppCompatActivity() {
 		super.onCreate(savedInstanceState)
 		
 		val TAG = "MainActivity"
+		
+		createNotificationChannel()
 		enableEdgeToEdge()
 		setContent {
 			var tokenManager: TokenManager = koinInject()

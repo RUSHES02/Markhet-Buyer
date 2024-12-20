@@ -2,7 +2,9 @@ package com.example.markhetbuyerclient.home.presentation
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.os.Build
 import android.util.Log
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -62,6 +64,7 @@ import com.google.maps.android.compose.rememberCameraPositionState
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalPermissionsApi::class)
 @Composable
 fun HomeScreen(
@@ -129,6 +132,7 @@ fun HomeScreen(
 	
 	val permissionFineLocation = Manifest.permission.ACCESS_FINE_LOCATION
 	val permissionCoarseLocation = Manifest.permission.ACCESS_FINE_LOCATION
+	val permissionNotification = Manifest.permission.POST_NOTIFICATIONS
 	
 	var isFineLocationGranted by remember {
 		mutableStateOf(
@@ -140,10 +144,20 @@ fun HomeScreen(
 			ContextCompat.checkSelfPermission(context, permissionCoarseLocation) == PackageManager.PERMISSION_GRANTED
 		)
 	}
+	var isPostNotificationGranted by remember {
+		mutableStateOf(
+			ContextCompat.checkSelfPermission(context, permissionNotification) == PackageManager.PERMISSION_GRANTED
+		)
+	}
 	val locationPermission = rememberMultiplePermissionsState(
 		listOf(
 			Manifest.permission.ACCESS_FINE_LOCATION,
 			Manifest.permission.ACCESS_COARSE_LOCATION
+		)
+	)
+	val notificationPermission = rememberMultiplePermissionsState(
+		listOf(
+			Manifest.permission.POST_NOTIFICATIONS
 		)
 	)
 	val fusedLocationClient = LocationServices.getFusedLocationProviderClient(context)
@@ -180,6 +194,11 @@ fun HomeScreen(
 		Log.d(TAG, "LaunchedEffect: ${cropsState.toString()}")
 //		getFarms()
 		checkFirstSession()
+		if (notificationPermission.allPermissionsGranted) {
+			if (!isPostNotificationGranted){
+				notificationPermission.launchMultiplePermissionRequest()
+			}
+		}
 	}
 	
 	LaunchedEffect(isFirstSession) {

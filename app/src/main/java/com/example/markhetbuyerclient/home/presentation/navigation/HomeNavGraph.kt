@@ -1,11 +1,14 @@
 package com.example.markhetbuyerclient.home.presentation.navigation
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
+import androidx.navigation.navDeepLink
 import androidx.navigation.navigation
 import androidx.navigation.toRoute
 import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
@@ -15,8 +18,10 @@ import com.example.markhetbuyerclient.home.presentation.HomeScreen
 import com.example.markhetbuyerclient.home.presentation.viewModel.HomeViewModel
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.HomeNavGraph
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 fun NavGraphBuilder.homeNavGraph(
 	navController: NavHostController
 )  {
@@ -87,7 +92,13 @@ fun NavGraphBuilder.homeNavGraph(
 			)
 		}
 
-		composable<FarmDetails>{ entry ->
+		composable<FarmDetails>(
+			deepLinks = listOf(
+				navDeepLink<FarmDetails>(
+					basePath = "https://oneroot.farm/{crop_id}"
+				)
+			)
+		){ entry ->
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
 			val cropState = homeViewModel.getCropState.collectAsState().value
 			val args = entry.toRoute<FarmDetails>()
@@ -112,5 +123,6 @@ object FilterScreen
 
 @Serializable
 data class FarmDetails(
+	@SerialName("crop_id")
 	val cropId: String
 )
