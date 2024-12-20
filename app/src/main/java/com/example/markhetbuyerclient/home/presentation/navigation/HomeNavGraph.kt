@@ -7,7 +7,9 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
+import androidx.navigation.toRoute
 import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
+import com.example.markhetbuyerclient.home.presentation.FarmDetailsScreen
 import com.example.markhetbuyerclient.home.presentation.FiltersScreen
 import com.example.markhetbuyerclient.home.presentation.HomeScreen
 import com.example.markhetbuyerclient.home.presentation.viewModel.HomeViewModel
@@ -25,9 +27,9 @@ fun NavGraphBuilder.homeNavGraph(
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
 			val cropsState = homeViewModel.cropState.collectAsState().value
 			val filteredCropsState = homeViewModel.filterCrops.collectAsState().value
-//			val filteredCropList = filteredCropFlow?.collectAsLazyPagingItems()
 			val isFirstSession = homeViewModel.isFirstSession.collectAsState().value
 			val filtersState = homeViewModel.filtersState.collectAsState().value
+			val cropState = homeViewModel.getCropState.collectAsState().value
 			HomeScreen(
 				modifier = Modifier
 					.padding(),
@@ -52,6 +54,13 @@ fun NavGraphBuilder.homeNavGraph(
 				},
 				cropsState = cropsState,
 				filteredCropsState = filteredCropsState,
+				getCropById = { id ->
+					homeViewModel.getCropById(id)
+				},
+				selectedCropState = cropState,
+				onCropClick = { cropId ->
+					navController.navigate(FarmDetails(cropId = cropId))
+				}
 			)
 		}
 		
@@ -77,10 +86,21 @@ fun NavGraphBuilder.homeNavGraph(
 				filtersState = filtersState,
 			)
 		}
-//
-//		composable<FarmDetailsScreen>{
-//
-//		}
+
+		composable<FarmDetails>{ entry ->
+			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
+			val cropState = homeViewModel.getCropState.collectAsState().value
+			val args = entry.toRoute<FarmDetails>()
+			FarmDetailsScreen(
+				cropId = args.cropId,
+				cropType = homeViewModel.cropType,
+				getCropById = { id ->
+					homeViewModel.getCropById(id)
+				},
+				cropState = cropState,
+				navController = navController
+			)
+		}
 	}
 }
 
@@ -91,6 +111,6 @@ object HomeScreen
 object FilterScreen
 
 @Serializable
-data class FarmDetailsScreen(
+data class FarmDetails(
 	val cropId: String
 )

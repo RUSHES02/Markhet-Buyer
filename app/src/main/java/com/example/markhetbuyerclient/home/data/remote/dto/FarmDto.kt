@@ -12,7 +12,7 @@ data class FarmDto(
     val lastWeatherUpdateAt: String? = null,
     val taluk: String? = null,
     val updatedAt: String? = null,
-    val user: FarmerDto,
+    val user: FarmerDto? = null,
     val village: String? = null,
     val weather: String? = null
 )

@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class GetTenCoDto(
-    val data: List<TenderCoconutDto> = emptyList<TenderCoconutDto>(),
-    val message: String? = null,
-    val status: Int
+	val data: TenderCoconutDto,
+	val message: String? = null,
+	val status: Int
 )

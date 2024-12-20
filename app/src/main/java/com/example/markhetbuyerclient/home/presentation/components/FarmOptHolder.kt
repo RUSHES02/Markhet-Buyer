@@ -2,6 +2,7 @@ package com.example.markhetbuyerclient.home.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -40,12 +41,16 @@ import com.example.markhetbuyerclient.ui.theme.neutral3
 @Composable
 fun FarmOptHolder(
 	modifier: Modifier = Modifier,
-	farmOptHolderUi: FarmOptHolderUi
+	farmOptHolderUi: FarmOptHolderUi,
+	onClick: (String) -> Unit
 ) {
 	Column (
 		modifier = modifier
 			.clip(RoundedCornerShape(20f))
 			.border(1.dp, neutral3, RoundedCornerShape(20f))
+			.clickable {
+				onClick(farmOptHolderUi.crop.cropId)
+			}
 			.padding(
 				horizontal = 16.dp,
 				vertical = 8.dp
@@ -130,6 +135,7 @@ private fun FarmOptHolderPreview() {
 			distress = TODO(),
 			crop = TODO(),
 			farmerId = TODO()
-		)
+		),
+		onClick = { },
 	)
 }

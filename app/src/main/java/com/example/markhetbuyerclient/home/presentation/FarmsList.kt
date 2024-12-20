@@ -16,7 +16,6 @@ import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -28,7 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.domain.modal.toCropHolderUi
 import com.example.markhetbuyerclient.home.presentation.components.FarmOptHolder
-import com.example.markhetbuyerclient.home.presentation.state.GetCropsState
+import com.example.markhetbuyerclient.home.presentation.state.GetCropListState
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -36,8 +35,9 @@ import kotlinx.coroutines.launch
 fun FarmsList(
 	loadNextCrops: () -> Unit,
 	sheetState: SheetState,
-	cropsState: GetCropsState<Crop>,
-	filteredCropsState: GetCropsState<Crop>,
+	cropsState: GetCropListState<Crop>,
+	filteredCropsState: GetCropListState<Crop>,
+	onFarmClick: (String) -> Unit
 ) {
 	
 	val lazyListState = rememberLazyListState()
@@ -47,14 +47,6 @@ fun FarmsList(
 		mutableStateOf(filteredCropsState.crops.distinctBy { it.cropId })
 	}
 	val context = LocalContext.current
-//	LaunchedEffect(filteredCropsState.crops) {
-//		crops.clear() // Clear the previous list
-//		crops.addAll(
-//			filteredCropsState.crops
-////				.distinctBy { it.cropId }
-//		)
-//		Log.d(TAG, "loadState: $crops")
-//	}
 
 	LaunchedEffect(Unit) {
 		snapshotFlow { lazyListState.firstVisibleItemIndex == 0 && lazyListState.firstVisibleItemScrollOffset == 0 }
@@ -90,7 +82,12 @@ fun FarmsList(
 					Log.d(TAG, "FarmsList: $crop")
 					if (crop != null) {
 						FarmOptHolder(
-							farmOptHolderUi = crop
+							farmOptHolderUi = crop,
+							modifier = Modifier
+								.fillMaxWidth(),
+							onClick = { cropId ->
+								onFarmClick(cropId)
+							},
 						)
 					}
 				}

@@ -16,7 +16,8 @@ import com.example.markhetbuyerclient.home.domain.HomeRepository
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.presentation.modals.FilterTagUi
 import com.example.markhetbuyerclient.home.presentation.state.FiltersState
-import com.example.markhetbuyerclient.home.presentation.state.GetCropsState
+import com.example.markhetbuyerclient.home.presentation.state.GetCropListState
+import com.example.markhetbuyerclient.home.presentation.state.GetCropState
 import com.example.markhetbuyerclient.priceControl.domain.PriceRepository
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import kotlinx.coroutines.Dispatchers
@@ -127,10 +128,10 @@ class HomeViewModel (
 	private val _filtersState = MutableStateFlow(FiltersState())
 	val filtersState = _filtersState.asStateFlow()
 
-	private val _cropsState = MutableStateFlow(GetCropsState<Crop>())
+	private val _cropsState = MutableStateFlow(GetCropListState<Crop>())
 	val cropState = _cropsState.asStateFlow()
-	private val _filterCrops = MutableStateFlow(GetCropsState<Crop>())
-	val filterCrops: StateFlow<GetCropsState<Crop>> = _filterCrops
+	private val _filterCrops = MutableStateFlow(GetCropListState<Crop>())
+	val filterCrops: StateFlow<GetCropListState<Crop>> = _filterCrops
 	
 	private val paginator: GetCropsPaginator<Int, Crop> = GetCropsPaginator(
 		initialKey = _cropsState.value.page,
@@ -241,6 +242,34 @@ class HomeViewModel (
 			it.copy(
 				varieties = varieties
 			)
+		}
+	}
+	
+	private val _getCropState = MutableStateFlow(GetCropState<Crop>())
+	val getCropState = _getCropState.asStateFlow()
+	fun getCropById(id: String){
+		viewModelScope.launch(Dispatchers.IO){
+			_getCropState.update { it.copy( loading = true) }
+			homeRepository
+				.getCropById(id)
+				.onSuccess { crop ->
+					_getCropState.update {
+						it.copy(
+							loading = false,
+							success = true,
+							crop = crop
+						)
+					}
+				}
+				.onError {
+					_getCropState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+					_events.send(ErrorEvent.Error(it))
+				}
 		}
 	}
 }

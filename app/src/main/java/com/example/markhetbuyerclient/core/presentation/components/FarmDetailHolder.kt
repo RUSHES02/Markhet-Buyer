@@ -24,7 +24,6 @@ import com.example.markhetbuyerclient.R
 fun FarmDetailHolder(
 	farmDetail: FarmDetail
 ){
-	
 	Row(
 		modifier = Modifier
 			.fillMaxWidth()
@@ -35,12 +34,6 @@ fun FarmDetailHolder(
 		verticalAlignment = Alignment.CenterVertically,
 		horizontalArrangement = Arrangement.spacedBy(2.dp)
 	) {
-		Icon(
-			modifier = Modifier
-				.size(30.dp),
-			imageVector = ImageVector.vectorResource(R.drawable.ic_scale),
-			contentDescription = ""
-		)
 		
 		Column {
 			Text(
@@ -65,7 +58,6 @@ fun FarmDetailHolder(
 private fun FarmDetailHolderPreview(){
 	FarmDetailHolder(
 		farmDetail = FarmDetail(
-			icon = R.drawable.ic_scale,
 			label = "label",
 			subHeading = "subHeading"
 		)

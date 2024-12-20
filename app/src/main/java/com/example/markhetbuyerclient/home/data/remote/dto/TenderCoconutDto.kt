@@ -21,7 +21,7 @@ data class TenderCoconutDto(
     val numberOfNuts: Int? = null,
     val numberOfTrees: Int? = null,
     val nutsFromLastHarvest: Int? = null,
-    val score: Int,
+    val score: Int = 0,
     val tenderCoconutVariety: String? = null,
     val updatedAt: String? = null,
     val meta: List<MetaTagsDto>? = null

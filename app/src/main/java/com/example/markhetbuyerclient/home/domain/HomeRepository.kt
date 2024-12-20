@@ -11,5 +11,5 @@ import kotlinx.coroutines.flow.MutableStateFlow
 interface HomeRepository {
 	suspend fun getTenderCoconuts(page: Int, limit: Int): Result<List<Crop>, NetworkError>
 	suspend fun getBuyerDetails(): Flow<Buyer>
-	fun setFilterState(filters: MutableStateFlow<FiltersState>)
+	suspend fun getCropById(id: String): Result<Crop, NetworkError>
 }

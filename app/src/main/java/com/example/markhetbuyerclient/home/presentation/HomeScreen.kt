@@ -47,7 +47,8 @@ import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.presentation.components.HomeAppbar
 import com.example.markhetbuyerclient.home.presentation.state.BottomSheetType
 import com.example.markhetbuyerclient.home.presentation.state.FiltersState
-import com.example.markhetbuyerclient.home.presentation.state.GetCropsState
+import com.example.markhetbuyerclient.home.presentation.state.GetCropListState
+import com.example.markhetbuyerclient.home.presentation.state.GetCropState
 import com.example.markhetbuyerclient.priceControl.presentation.components.PriceChangeDialog
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
@@ -66,8 +67,8 @@ import kotlin.math.abs
 fun HomeScreen(
 	modifier: Modifier = Modifier,
 	getFarms: () -> Unit,
-	cropsState: GetCropsState<Crop>,
-	filteredCropsState: GetCropsState<Crop>,
+	cropsState: GetCropListState<Crop>,
+	filteredCropsState: GetCropListState<Crop>,
 	checkFirstSession: () -> Unit,
 	isFirstSession: Boolean,
 	updatePrice: (String, Double) -> Unit,
@@ -77,7 +78,10 @@ fun HomeScreen(
 	setVerifiedFilter: (Boolean) -> Unit,
 	applyFilters: () -> Unit,
 	filtersState: FiltersState,
-	toFilterPage: () -> Unit
+	toFilterPage: () -> Unit,
+	getCropById: (String) -> Unit,
+	selectedCropState: GetCropState<Crop>,
+	onCropClick: (String) -> Unit
 ) {
 	val TAG = "HomeScreen"
 	val context = LocalContext.current
@@ -226,9 +230,20 @@ fun HomeScreen(
 							loadNextCrops = getFarms,
 							cropsState = cropsState,
 							filteredCropsState = filteredCropsState,
+							onFarmClick = { cropId ->
+								onCropClick(cropId)
+							},
 						)
 					}else {
-						FarmPage()
+						FarmPage(
+							modifier = Modifier,
+							id = selectedCropId,
+							getCropById = {id ->
+								getCropById(id)
+							},
+							cropState = selectedCropState,
+							cropType = cropType
+						)
 					}
 				}
 			}
@@ -353,5 +368,8 @@ private fun HomeScreenPreview() {
 		toFilterPage = { },
 		cropsState = TODO(),
 		filteredCropsState = TODO(),
+		getCropById = TODO(),
+		selectedCropState = TODO(),
+		onCropClick = {  },
 	)
 }

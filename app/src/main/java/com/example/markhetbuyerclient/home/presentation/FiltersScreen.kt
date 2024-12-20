@@ -325,7 +325,7 @@ private fun CategoryFilter(
 @Composable
 private fun FiltersScreenPreview() {
 	FiltersScreen(
-		cropType = CropTypes.BANANA,
+		cropType = CropTypes.TURMERIC,
 		setHarvestedFilter = { },
 		setVerifiedFilter = { },
 		setLocationFilter = { a, b -> },

@@ -12,7 +12,7 @@ import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.domain.modal.toMapMarkerUi
 import com.example.markhetbuyerclient.home.presentation.components.CustomMarker
-import com.example.markhetbuyerclient.home.presentation.state.GetCropsState
+import com.example.markhetbuyerclient.home.presentation.state.GetCropListState
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.LatLngBounds
@@ -29,7 +29,7 @@ fun MapsScreen(
 	modifier: Modifier = Modifier,
 	cameraPositionState: CameraPositionState,
 	isPermissionGranted: Boolean,
-	cropsState: GetCropsState<Crop>?,
+	cropsState: GetCropListState<Crop>?,
 	onMarkerSelected: (String) -> Unit,
 	cropType: CropTypes
 ) {

@@ -35,12 +35,12 @@ fun FarmDto.toFarmer(): Farmer{
 		village = village ?: "",
 		taluk = taluk ?: "",
 		district = district ?: "",
-		pincode = user.pincode ?: "",
+		pincode = user?.pincode ?: "",
 		isFarmVerified = isVerified == true,
-		farmerId = user.id,
-		isFarmerVerified = user.isVerified == true,
-		language = user.language,
-		farmerName = user.name ?: ""
+		farmerId = user?.id ?: "",
+		isFarmerVerified = user?.isVerified == true,
+		language = user?.language,
+		farmerName = user?.name ?: ""
 	)
 }
 

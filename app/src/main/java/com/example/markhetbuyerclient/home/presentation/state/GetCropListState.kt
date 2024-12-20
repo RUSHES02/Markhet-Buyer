@@ -2,7 +2,7 @@ package com.example.markhetbuyerclient.home.presentation.state
 
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 
-data class GetCropsState<crop: Crop> (
+data class GetCropListState<crop: Crop> (
 	val loading: Boolean = false,
 	val success: Boolean = false,
 	val crops: List<crop> = emptyList(),

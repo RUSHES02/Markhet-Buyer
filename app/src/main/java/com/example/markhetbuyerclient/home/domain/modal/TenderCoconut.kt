@@ -35,7 +35,7 @@ data class TenderCoconut(
 			} else {
 				"--"
 			},
-			subHeading = subHeadingList(heightOfTree),
+			subHeading = subHeadingList(variety),
 			village = farmer.village,
 			distance = "0.3 km",
 			info = infoTags,
@@ -47,10 +47,10 @@ data class TenderCoconut(
 		return name.split(" ")[0]
 	}
 	
-	private fun subHeadingList(treeHeight: Int?): List<String> {
+	private fun subHeadingList(variety: String?): List<String> {
 		val subHeadingList = mutableListOf<String>()
-		if (treeHeight != null) {
-			subHeadingList.add("Ht. $treeHeight ft")
+		if (variety != null) {
+			subHeadingList.add(variety)
 		}
 		return subHeadingList
 	}

@@ -8,18 +8,14 @@ import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.core.domain.util.NetworkError
 import com.example.markhetbuyerclient.core.domain.util.Result
 import com.example.markhetbuyerclient.core.domain.util.map
-import com.example.markhetbuyerclient.home.data.local.database.CropDatabase
 import com.example.markhetbuyerclient.home.data.remote.mapper.toTenderCoconut
 import com.example.markhetbuyerclient.home.data.remote.networking.HomeDataSource
 import com.example.markhetbuyerclient.home.domain.HomeRepository
 import com.example.markhetbuyerclient.home.domain.modal.Crop
-import com.example.markhetbuyerclient.home.presentation.state.FiltersState
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 
 class HomeRepositoryImpl(
-	private val cropDatabase: CropDatabase,
 	private val homeDataSource: HomeDataSource,
 	private val buyerDao: BuyerDao,
 	private val cropTypeManager: CropTypeManager,
@@ -27,12 +23,11 @@ class HomeRepositoryImpl(
 ): HomeRepository {
 	
 	private val TAG = "HOME REPO"
-	private val filtersFlow = MutableStateFlow(FiltersState())
 	override suspend fun getTenderCoconuts(
 		page: Int,
 		limit: Int
 	): Result<List<Crop>, NetworkError> {
-	val cropType = cropTypeManager.getCropType()
+		val cropType = cropTypeManager.getCropType()
 		return when (cropType){
 			CropTypes.TENDER_COCONUT -> {
 				homeDataSource.getTenderCoconut(
@@ -46,13 +41,22 @@ class HomeRepositoryImpl(
 		}
 	}
 
+	
 	override suspend fun getBuyerDetails(): Flow<Buyer> {
 		return buyerDao.getBuyerDetails().map { it.toBuyer() }
 	}
 	
-	override fun setFilterState(filters: MutableStateFlow<FiltersState>) {
-		if (filtersFlow.value != filters.value) {
-			filtersFlow.value = filters.value
+	override suspend fun getCropById(id: String): Result<Crop, NetworkError> {
+		val cropType = cropTypeManager.getCropType()
+		return when (cropType){
+			CropTypes.TENDER_COCONUT -> {
+				homeDataSource.getTenderCoconutById(
+					id = id
+				).map { it.data.toTenderCoconut() }
+			}
+			CropTypes.DRY_COCONUT -> TODO()
+			CropTypes.TURMERIC -> TODO()
+			CropTypes.BANANA -> TODO()
 		}
 	}
 }
