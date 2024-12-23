@@ -5,5 +5,6 @@ enum class FilterCategory{
 	DISTRICT,
 	VARIETY,
 	VERIFIED,
-	HARVEST
+	HARVEST,
+	OTHER
 }

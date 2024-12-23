@@ -50,7 +50,8 @@ fun FarmPage(
 	id: String,
 	getCropById: (String) -> Unit,
 	cropState: GetCropState<Crop>,
-	cropType: CropTypes
+	cropType: CropTypes,
+	goToReservation: () -> Unit
 ) {
 	var crop by remember(cropState) {
 		mutableStateOf<Crop?>(cropState.crop)
@@ -244,5 +245,6 @@ fun FarmPagePreview() {
 		cropState = GetCropState<Crop>(),
 		modifier = Modifier,
 		cropType = CropTypes.TENDER_COCONUT,
+		goToReservation = {  },
 	)
 }

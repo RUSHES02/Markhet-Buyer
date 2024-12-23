@@ -37,6 +37,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -84,7 +85,8 @@ fun HomeScreen(
 	toFilterPage: () -> Unit,
 	getCropById: (String) -> Unit,
 	selectedCropState: GetCropState<Crop>,
-	onCropClick: (String) -> Unit
+	onCropClick: (String) -> Unit,
+	goToReservation: () -> Unit
 ) {
 	val TAG = "HomeScreen"
 	val context = LocalContext.current
@@ -117,17 +119,23 @@ fun HomeScreen(
 	var priceEditDialog by remember {
 		mutableStateOf(false)
 	}
+	val focusRequester = remember { FocusRequester() }
+	
 	if(priceEditDialog){
 		PriceChangeDialog(
 			onDismiss = {
 				priceEditDialog = false
 			},
-			updatePrice = {variety, price ->
+			updatePrice = { variety, price ->
 				updatePrice(variety, price)
 			},
 			priceState = priceState,
-			price = 26.3
+			price = 26.3,
+			focusRequester = focusRequester,
 		)
+		LaunchedEffect(Unit) {
+			focusRequester.requestFocus()
+		}
 	}
 	
 	val permissionFineLocation = Manifest.permission.ACCESS_FINE_LOCATION
@@ -261,7 +269,10 @@ fun HomeScreen(
 								getCropById(id)
 							},
 							cropState = selectedCropState,
-							cropType = cropType
+							cropType = cropType,
+							goToReservation ={
+								goToReservation()
+							}
 						)
 					}
 				}
@@ -389,6 +400,7 @@ private fun HomeScreenPreview() {
 		filteredCropsState = TODO(),
 		getCropById = TODO(),
 		selectedCropState = TODO(),
-		onCropClick = {  },
+		onCropClick = { },
+		goToReservation = TODO(),
 	)
 }

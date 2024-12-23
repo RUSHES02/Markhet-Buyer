@@ -11,9 +11,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -35,7 +34,12 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -51,18 +55,15 @@ fun PriceChangeDialog(
 	onDismiss: () -> Unit,
 	updatePrice: (String, Double) -> Unit,
 	priceState: UpdateDetailState,
-	price: Double
+	price: Double,
+	focusRequester: FocusRequester
 ) {
 	
 	val TAG = "PriceChangeDialog"
 	val floatRegex = remember { Regex("^\\d*(\\.\\d{0,2})?\$") }
 	
-	var priceValue by remember {
-		mutableStateOf(price.toString())
-	}
-	var isFocused by remember { mutableStateOf(true) }
-	val focusRequester = remember { FocusRequester() }
-	
+	var priceValue by remember { mutableStateOf(TextFieldValue(price.toString())) }
+	var price by remember { mutableStateOf(price.toString()) }
 	LaunchedEffect(priceState) {
 		if (priceState.success){
 			onDismiss()
@@ -120,77 +121,19 @@ fun PriceChangeDialog(
 				
 			}
 			
-			Row (
+			PriceController(
 				modifier = Modifier
 					.fillMaxWidth(),
-				horizontalArrangement = Arrangement.SpaceEvenly,
-				verticalAlignment = Alignment.CenterVertically
-			) {
-				Icon(
-					imageVector = Icons.Default.Remove,
-					contentDescription = "Decrease",
-					modifier = Modifier
-						.clickable{
-							priceValue = (priceValue.toDoubleOrNull()?.minus(0.5) ?: 0.0).toString()
-						}
-				)
-				
-				BasicTextField(
-					value = priceValue.toString(),
-					onValueChange = {
-						if (it.isEmpty() || it.matches(floatRegex)) {
-							priceValue = it
-						}
-					},
-					keyboardOptions = KeyboardOptions.Default.copy(
-						keyboardType = KeyboardType.Number
-					),
-					modifier = Modifier
-						.clip(CircleShape)
-						.background(backgroundDefault)
-				){
-					Box(
-						modifier = Modifier
-							.size(50.dp)
-							.background(backgroundDefault)
-							.focusRequester(focusRequester)
-							.onFocusChanged { focusState ->
-								isFocused = focusState.isFocused
-							}
-							.focusable(),
-						
-						contentAlignment = Alignment.Center
-					) {
-						Text(
-							modifier = Modifier
-								.align(Alignment.Center)
-								.wrapContentHeight(),
-							text = priceValue.toString(),
-							fontSize = 18.sp,
-							color = Color.Black,
-							textAlign = TextAlign.Center,
-						)
-					}
-				}
-				
-				
-				Icon(
-					imageVector = Icons.Default.Add,
-					contentDescription = "Increase",
-					modifier = Modifier
-						.clickable{
-							priceValue = (priceValue.toDoubleOrNull()?.plus(0.5) ?: 0.0).toString()
-							Log.d(TAG, "Price Increment: ${priceValue}")
-						}
-				)
-			}
+				price = priceValue.text.toDouble(),
+				focusRequester = focusRequester
+			)
 			
 			CustomButton(
 				modifier = Modifier
 					.fillMaxWidth(),
 				text = "Done",
 				onClick = {
-					updatePrice("Naati", priceValue.toDouble())
+					updatePrice("Naati", priceValue.text.toDouble())
 					onDismiss()
 				}
 			)
@@ -202,9 +145,10 @@ fun PriceChangeDialog(
 @Composable
 private fun PriceChangeDialogPreview() {
 	PriceChangeDialog(
-		onDismiss = {  },
-		updatePrice = {a, b ->  },
+		onDismiss = { },
+		updatePrice = { a, b -> },
 		priceState = UpdateDetailState(),
-		price = 26.3
+		price = 26.3,
+		focusRequester = FocusRequester(),
 	)
 }

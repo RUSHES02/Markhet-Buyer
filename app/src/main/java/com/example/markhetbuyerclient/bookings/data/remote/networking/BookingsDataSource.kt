@@ -1,7 +1,6 @@
 package com.example.markhetbuyerclient.bookings.data.remote.networking
 
-import com.example.markhetbuyerclient.bookings.data.remote.dto.ReservationListDto
-import com.example.markhetbuyerclient.bookings.data.remote.dto.SingleReservationDto
+import com.example.markhetbuyerclient.bookings.data.remote.dto.UpsertReservationDto
 import com.example.markhetbuyerclient.bookings.data.remote.request.CreateReservationRequest
 import com.example.markhetbuyerclient.bookings.data.remote.request.UpdateReservationRequest
 import com.example.markhetbuyerclient.core.data.networking.constructUrl
@@ -19,8 +18,8 @@ class BookingsDataSource(
 ) {
 	private val TAG = "Bookings Data Source"
 	
-	suspend fun createReservation(request: CreateReservationRequest): Result<SingleReservationDto, NetworkError> {
-		return safeCall<SingleReservationDto> {
+	suspend fun createReservation(request: CreateReservationRequest): Result<UpsertReservationDto, NetworkError> {
+		return safeCall<UpsertReservationDto> {
 			httpClient.post(
 				urlString = constructUrl("/reservations")
 			){
@@ -29,8 +28,8 @@ class BookingsDataSource(
 		}
 	}
 	
-	suspend fun updateReservation(id: String, request: UpdateReservationRequest): Result<SingleReservationDto, NetworkError> {
-		return safeCall<SingleReservationDto> {
+	suspend fun updateReservation(id: String, request: UpdateReservationRequest): Result<UpsertReservationDto, NetworkError> {
+		return safeCall<UpsertReservationDto> {
 			httpClient.patch(
 				urlString = constructUrl("/reservations/${id}/status")
 			){
@@ -39,19 +38,19 @@ class BookingsDataSource(
 		}
 	}
 	
-	suspend fun getReservationById(id: String): Result<SingleReservationDto, NetworkError> {
-		return safeCall<SingleReservationDto> {
-			httpClient.patch(
-				urlString = constructUrl("/reservations/${id}")
-			)
-		}
-	}
-	
-	suspend fun getReservations(): Result<ReservationListDto, NetworkError>{
-		return safeCall<ReservationListDto> {
-			httpClient.get(
-				urlString = constructUrl("/reservations")
-			)
-		}
-	}
+//	suspend fun getReservationById(id: String): Result<SingleReservationDto, NetworkError> {
+//		return safeCall<SingleReservationDto> {
+//			httpClient.patch(
+//				urlString = constructUrl("/reservations/${id}")
+//			)
+//		}
+//	}
+//
+//	suspend fun getReservations(): Result<ReservationListDto, NetworkError>{
+//		return safeCall<ReservationListDto> {
+//			httpClient.get(
+//				urlString = constructUrl("/reservations")
+//			)
+//		}
+//	}
 }

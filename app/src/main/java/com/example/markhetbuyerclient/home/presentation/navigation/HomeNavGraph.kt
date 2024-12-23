@@ -11,6 +11,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navDeepLink
 import androidx.navigation.navigation
 import androidx.navigation.toRoute
+import com.example.markhetbuyerclient.bookings.presentation.navigation.CreateReservationScreen
+import com.example.markhetbuyerclient.bookings.presentation.navigation.createReservationGraph
 import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
 import com.example.markhetbuyerclient.home.presentation.FarmDetailsScreen
 import com.example.markhetbuyerclient.home.presentation.FiltersScreen
@@ -65,6 +67,9 @@ fun NavGraphBuilder.homeNavGraph(
 				selectedCropState = cropState,
 				onCropClick = { cropId ->
 					navController.navigate(FarmDetails(cropId = cropId))
+				},
+				goToReservation ={
+					navController.navigate(CreateReservationScreen)
 				}
 			)
 		}
@@ -109,9 +114,11 @@ fun NavGraphBuilder.homeNavGraph(
 					homeViewModel.getCropById(id)
 				},
 				cropState = cropState,
-				navController = navController
+				navController = navController,
 			)
 		}
+		
+		createReservationGraph(navController)
 	}
 }
 
@@ -125,4 +132,10 @@ object FilterScreen
 data class FarmDetails(
 	@SerialName("crop_id")
 	val cropId: String
+)
+
+@Serializable
+data class CreateReservationGraph(
+	val cropId: String,
+	val initialPrice: Double
 )

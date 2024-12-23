@@ -23,6 +23,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -66,6 +67,8 @@ fun FiltersScreen(
 			TopAppBar(
 				title = {
 					Text(
+						modifier = Modifier,
+						textAlign = TextAlign.Center,
 						text = "Filters",
 						fontSize = 21.sp
 					)

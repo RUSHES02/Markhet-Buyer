@@ -106,6 +106,7 @@ fun ProfileScreen(
 	var priceEditDialog by remember {
 		mutableStateOf(false)
 	}
+//	val focusRequester = remember { FocusRequester() }
 	if(priceEditDialog){
 		PriceChangeDialog(
 			onDismiss = {
@@ -115,8 +116,12 @@ fun ProfileScreen(
 				updatePrice(variety, price)
 			},
 			priceState = priceState,
-			price = 26.3
+			price = 26.3,
+			focusRequester = focusRequester
 		)
+		LaunchedEffect(Unit) {
+			focusRequester.requestFocus()
+		}
 	}
 	
 	var languageEditDialog by remember {

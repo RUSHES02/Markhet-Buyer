@@ -20,6 +20,7 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.home.domain.modal.Crop
+import com.example.markhetbuyerclient.bookings.presentation.navigation.CreateReservationScreen
 import com.example.markhetbuyerclient.home.presentation.state.GetCropState
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -67,6 +68,9 @@ fun FarmDetailsScreen(
 			},
 			cropState = cropState,
 			cropType = cropType,
+			goToReservation ={
+				navController.navigate(CreateReservationScreen)
+			}
 		)
 	}
 }
