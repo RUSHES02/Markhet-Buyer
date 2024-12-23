@@ -12,8 +12,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navDeepLink
 import androidx.navigation.navigation
 import androidx.navigation.toRoute
-import com.example.markhetbuyerclient.reservations.presentation.CreateReservationScreen
-import com.example.markhetbuyerclient.reservations.presentation.viewModel.CreateReservationViewModel
+import com.example.markhetbuyerclient.bookings.presentation.CreateBookingScreen
+import com.example.markhetbuyerclient.bookings.presentation.viewModel.CreateBookingViewModel
 import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
 import com.example.markhetbuyerclient.home.presentation.FarmDetailsScreen
 import com.example.markhetbuyerclient.home.presentation.FiltersScreen
@@ -134,9 +134,9 @@ fun NavGraphBuilder.homeNavGraph(
 		
 		composable<CreateReservationScreen> {
 			val args = it.toRoute<CreateReservationScreen>()
-			val createReservationViewModel: CreateReservationViewModel = it.sharedViewModel<CreateReservationViewModel>(navController)
+			val createReservationViewModel: CreateBookingViewModel = it.sharedViewModel<CreateBookingViewModel>(navController)
 			val createReservationState by createReservationViewModel.createReservationState.collectAsState()
-			CreateReservationScreen(
+			CreateBookingScreen(
 				navController = navController,
 				cropId = args.cropId,
 				initialPrice = args.initialPrice,
