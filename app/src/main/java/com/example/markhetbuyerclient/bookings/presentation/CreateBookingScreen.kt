@@ -117,7 +117,7 @@ fun CreateBookingScreen(
 					Text(
 						modifier = Modifier,
 						textAlign = TextAlign.Center,
-						text = "Filters",
+						text = "",
 						fontSize = 21.sp
 					)
 				},

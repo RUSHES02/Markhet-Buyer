@@ -16,14 +16,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.markhetbuyerclient.core.presentation.components.CropOverview
 import com.example.markhetbuyerclient.core.presentation.components.Tag
-import com.example.markhetbuyerclient.bookings.presentation.modals.ReservationUi
+import com.example.markhetbuyerclient.bookings.presentation.modals.BookingUi
 import com.example.markhetbuyerclient.ui.theme.greyDark
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun BookingsOverview(
 	modifier: Modifier = Modifier,
-	bookingUi : ReservationUi
+	bookingUi : BookingUi
 ) {
 	
 	Column (

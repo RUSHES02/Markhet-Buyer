@@ -59,7 +59,7 @@ class BookingsRepositoryImpl(
 		val cropType = cropTypeManager.getCropType()
 		val response = when (cropType){
 			CropTypes.TENDER_COCONUT -> {
-				bookingsDataSource.getTenderReservationsReservations().map { it.reservations.map { it.toReservation() } }
+				bookingsDataSource.getTenderReservationsReservations().map { it.data.map { it.toReservation() } }
 			}
 			CropTypes.DRY_COCONUT -> TODO()
 			CropTypes.TURMERIC -> TODO()

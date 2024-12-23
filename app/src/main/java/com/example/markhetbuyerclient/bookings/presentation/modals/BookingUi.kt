@@ -7,7 +7,7 @@ import com.example.markhetbuyerclient.home.domain.modal.toCropOverviewUi
 import com.example.markhetbuyerclient.bookings.domain.modal.BookingStatus
 import com.example.markhetbuyerclient.bookings.presentation.utils.getFriendlyDate
 
-data class ReservationUi(
+data class BookingUi(
 	val createdAt: String,
 	val reservationId: String,
 	val price: String,
@@ -17,8 +17,8 @@ data class ReservationUi(
 	val crop: CropOverviewUi
 )
 
-fun Booking<Crop>.toReservationUi(): ReservationUi {
-	return ReservationUi(
+fun <crop: Crop>Booking<crop>.toBookingUi(): BookingUi {
+	return BookingUi(
 		createdAt = createdAt,
 		reservationId = reservationId,
 		price = "₹ ${price}",

@@ -26,7 +26,7 @@ fun getFriendlyDate(dateString: String): String {
 					val suffixIndex = if (dayOfMonth in 11..13) 0 else dayOfMonth % 10
 					val suffix = ordinalSuffixes[suffixIndex]
 					val dayOfWeek = SimpleDateFormat("EEEE", Locale.getDefault()).format(date)
-					val monthAndDay = SimpleDateFormat("d MMM", Locale.getDefault()).format(date)
+					val monthAndDay = SimpleDateFormat("MMM", Locale.getDefault()).format(date)
 					"$dayOfWeek, $dayOfMonth$suffix $monthAndDay"
 				}
 			}

@@ -25,13 +25,13 @@ import androidx.compose.ui.unit.sp
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.core.presentation.modal.CropOverviewUi
 import com.example.markhetbuyerclient.bookings.domain.modal.BookingStatus
-import com.example.markhetbuyerclient.bookings.presentation.modals.ReservationUi
+import com.example.markhetbuyerclient.bookings.presentation.modals.BookingUi
 import com.example.markhetbuyerclient.ui.theme.backgroundDefault
 import com.example.markhetbuyerclient.ui.theme.neutral5
 
 @Composable
 fun BookingHolder(
-	bookingUi : ReservationUi,
+	bookingUi : BookingUi,
 ) {
 	
 	Column(
@@ -93,7 +93,7 @@ fun BookingHolder(
 @Composable
 private fun BookingHolderPreview() {
 	BookingHolder(
-		bookingUi = ReservationUi(
+		bookingUi = BookingUi(
 			createdAt = "TODO()",
 			reservationId = "TODO()",
 			price = "@ 26.23",

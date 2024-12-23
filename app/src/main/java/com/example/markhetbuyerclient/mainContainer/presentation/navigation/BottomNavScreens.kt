@@ -16,7 +16,7 @@ sealed class BottomNavScreens<T>(
 	data object Calls: BottomNavScreens<CallLogScreen>(name = "Calls", icon = R.drawable.ic_call, route = CallLogScreen)
 	
 	@Serializable
-	data object Bookings: BottomNavScreens<BookingsScreen>(name = "Bookings", icon = R.drawable.ic_bookings, route = BookingsScreen)
+	data object Bookings: BottomNavScreens<BookingsNavGraph>(name = "Bookings", icon = R.drawable.ic_bookings, route = BookingsNavGraph)
 	
 	@Serializable
 	data object Profile: BottomNavScreens<ProfileScreen>(name = "Me", icon = R.drawable.ic_profile, route = ProfileScreen)

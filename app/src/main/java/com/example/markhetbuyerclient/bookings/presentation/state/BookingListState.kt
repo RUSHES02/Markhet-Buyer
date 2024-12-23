@@ -6,5 +6,5 @@ import com.example.markhetbuyerclient.bookings.domain.modal.Booking
 data class BookingListState(
 	val loading: Boolean = false,
 	val success: Boolean = false,
-	val data: List<Booking<out Crop>>? = null
+	val data: List<Booking<out Crop>> = emptyList<Booking<out Crop>>()
 )
