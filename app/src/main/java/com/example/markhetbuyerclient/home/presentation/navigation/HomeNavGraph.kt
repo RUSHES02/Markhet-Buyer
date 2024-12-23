@@ -12,8 +12,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navDeepLink
 import androidx.navigation.navigation
 import androidx.navigation.toRoute
-import com.example.markhetbuyerclient.bookings.presentation.CreateReservationScreen
-import com.example.markhetbuyerclient.bookings.presentation.viewModel.CreateReservationViewModel
+import com.example.markhetbuyerclient.reservations.presentation.CreateReservationScreen
+import com.example.markhetbuyerclient.reservations.presentation.viewModel.CreateReservationViewModel
 import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
 import com.example.markhetbuyerclient.home.presentation.FarmDetailsScreen
 import com.example.markhetbuyerclient.home.presentation.FiltersScreen

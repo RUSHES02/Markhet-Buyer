@@ -25,20 +25,16 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.paging.compose.collectAsLazyPagingItems
-import com.example.markhetbuyerclient.bookings.presentation.BookingsScreen
+import com.example.markhetbuyerclient.reservations.presentation.BookingsScreen
 import com.example.markhetbuyerclient.calls.presentation.CallLogScreen
 import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
-import com.example.markhetbuyerclient.home.presentation.HomeScreen
 import com.example.markhetbuyerclient.home.presentation.navigation.homeNavGraph
-import com.example.markhetbuyerclient.home.presentation.viewModel.HomeViewModel
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BookingsScreen
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BottomNavScreens
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.CallLogScreen
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.HomeNavGraph
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.ProfileScreen
 import com.example.markhetbuyerclient.profile.presentation.ProfileScreen
-import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import com.example.markhetbuyerclient.profile.presentation.viewModel.ProfileViewModel
 
 @Composable
