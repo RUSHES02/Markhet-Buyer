@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.bookings.data.remote.networking
 
+import com.example.markhetbuyerclient.bookings.data.remote.dto.TenderCoconutReservationDto
 import com.example.markhetbuyerclient.bookings.data.remote.dto.UpsertReservationDto
 import com.example.markhetbuyerclient.bookings.data.remote.request.CreateReservationRequest
 import com.example.markhetbuyerclient.bookings.data.remote.request.UpdateReservationRequest
@@ -38,19 +39,19 @@ class BookingsDataSource(
 		}
 	}
 	
-//	suspend fun getReservationById(id: String): Result<SingleReservationDto, NetworkError> {
-//		return safeCall<SingleReservationDto> {
-//			httpClient.patch(
-//				urlString = constructUrl("/reservations/${id}")
-//			)
-//		}
-//	}
-//
-//	suspend fun getReservations(): Result<ReservationListDto, NetworkError>{
-//		return safeCall<ReservationListDto> {
-//			httpClient.get(
-//				urlString = constructUrl("/reservations")
-//			)
-//		}
-//	}
+	suspend fun getTenderReservationById(id: String): Result<TenderCoconutReservationDto, NetworkError> {
+		return safeCall<TenderCoconutReservationDto> {
+			httpClient.patch(
+				urlString = constructUrl("/reservations/${id}")
+			)
+		}
+	}
+
+	suspend fun getTenderReservationsReservations(): Result<TenderCoconutReservationDto, NetworkError>{
+		return safeCall<TenderCoconutReservationDto> {
+			httpClient.get(
+				urlString = constructUrl("/reservations")
+			)
+		}
+	}
 }

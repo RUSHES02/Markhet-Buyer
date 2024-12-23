@@ -4,6 +4,7 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -11,8 +12,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navDeepLink
 import androidx.navigation.navigation
 import androidx.navigation.toRoute
-import com.example.markhetbuyerclient.bookings.presentation.navigation.CreateReservationScreen
-import com.example.markhetbuyerclient.bookings.presentation.navigation.createReservationGraph
+import com.example.markhetbuyerclient.bookings.presentation.CreateReservationScreen
+import com.example.markhetbuyerclient.bookings.presentation.viewModel.CreateReservationViewModel
 import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
 import com.example.markhetbuyerclient.home.presentation.FarmDetailsScreen
 import com.example.markhetbuyerclient.home.presentation.FiltersScreen
@@ -37,6 +38,7 @@ fun NavGraphBuilder.homeNavGraph(
 			val isFirstSession = homeViewModel.isFirstSession.collectAsState().value
 			val filtersState = homeViewModel.filtersState.collectAsState().value
 			val cropState = homeViewModel.getCropState.collectAsState().value
+			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
 			HomeScreen(
 				modifier = Modifier
 					.padding(),
@@ -68,8 +70,16 @@ fun NavGraphBuilder.homeNavGraph(
 				onCropClick = { cropId ->
 					navController.navigate(FarmDetails(cropId = cropId))
 				},
-				goToReservation ={
-					navController.navigate(CreateReservationScreen)
+				goToReservation = { cropId ->
+					navController
+						.navigate(
+							CreateReservationScreen(
+								cropId = cropId,
+								initialPrice = buyerPrice.price.priceList
+									.filter { it.cropVariety == cropState.crop?.variety }
+									.firstOrNull()?.price ?: 0.0
+							)
+						)
 				}
 			)
 		}
@@ -106,6 +116,7 @@ fun NavGraphBuilder.homeNavGraph(
 		){ entry ->
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
 			val cropState = homeViewModel.getCropState.collectAsState().value
+			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
 			val args = entry.toRoute<FarmDetails>()
 			FarmDetailsScreen(
 				cropId = args.cropId,
@@ -115,10 +126,30 @@ fun NavGraphBuilder.homeNavGraph(
 				},
 				cropState = cropState,
 				navController = navController,
+				buyerPrice = buyerPrice.price.priceList
+					.filter { it.cropVariety == cropState.crop?.variety }
+					.firstOrNull()?.price ?: 0.0
 			)
 		}
 		
-		createReservationGraph(navController)
+		composable<CreateReservationScreen> {
+			val args = it.toRoute<CreateReservationScreen>()
+			val createReservationViewModel: CreateReservationViewModel = it.sharedViewModel<CreateReservationViewModel>(navController)
+			val createReservationState by createReservationViewModel.createReservationState.collectAsState()
+			CreateReservationScreen(
+				navController = navController,
+				cropId = args.cropId,
+				initialPrice = args.initialPrice,
+				createReservation = { cropId, price, reservationDate ->
+					createReservationViewModel.createReservation(
+						cropId = cropId,
+						price = price,
+						reservationDate = reservationDate
+					)
+				},
+				createReservationState = createReservationState,
+			)
+		}
 	}
 }
 
@@ -135,7 +166,7 @@ data class FarmDetails(
 )
 
 @Serializable
-data class CreateReservationGraph(
+data class CreateReservationScreen(
 	val cropId: String,
 	val initialPrice: Double
 )

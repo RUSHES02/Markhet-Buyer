@@ -20,7 +20,7 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.home.domain.modal.Crop
-import com.example.markhetbuyerclient.bookings.presentation.navigation.CreateReservationScreen
+import com.example.markhetbuyerclient.home.presentation.navigation.CreateReservationScreen
 import com.example.markhetbuyerclient.home.presentation.state.GetCropState
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -30,7 +30,8 @@ fun FarmDetailsScreen(
 	cropType: CropTypes,
 	getCropById: (String) -> Unit,
 	cropState: GetCropState<Crop>,
-	navController: NavController
+	navController: NavController,
+	buyerPrice: Double = 0.0,
 ) {
 	Scaffold(
 		modifier = Modifier,
@@ -69,7 +70,13 @@ fun FarmDetailsScreen(
 			cropState = cropState,
 			cropType = cropType,
 			goToReservation ={
-				navController.navigate(CreateReservationScreen)
+				navController
+					.navigate(
+						CreateReservationScreen(
+							cropId = cropId,
+							initialPrice = buyerPrice
+						)
+					)
 			}
 		)
 	}
@@ -84,5 +91,6 @@ private fun FarmDetailsScreenPreview() {
 		getCropById = { },
 		cropState = GetCropState<Crop>(),
 		navController = rememberNavController(),
+		buyerPrice = 5.30
 	)
 }

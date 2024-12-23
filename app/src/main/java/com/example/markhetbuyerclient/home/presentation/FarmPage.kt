@@ -153,7 +153,9 @@ fun FarmPage(
 						
 						CustomButton(
 							text = "Reserve Farm",
-							onClick = {},
+							onClick = {
+								goToReservation()
+							},
 							modifier = Modifier
 								.weight(1f)
 						)

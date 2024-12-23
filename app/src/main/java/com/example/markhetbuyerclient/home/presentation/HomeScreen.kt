@@ -86,7 +86,7 @@ fun HomeScreen(
 	getCropById: (String) -> Unit,
 	selectedCropState: GetCropState<Crop>,
 	onCropClick: (String) -> Unit,
-	goToReservation: () -> Unit
+	goToReservation: (String) -> Unit
 ) {
 	val TAG = "HomeScreen"
 	val context = LocalContext.current
@@ -271,7 +271,7 @@ fun HomeScreen(
 							cropState = selectedCropState,
 							cropType = cropType,
 							goToReservation ={
-								goToReservation()
+								goToReservation(selectedCropId)
 							}
 						)
 					}

@@ -8,6 +8,8 @@ import com.example.markhetbuyerclient.home.data.remote.dto.GetTenCoDto
 import com.example.markhetbuyerclient.home.data.remote.dto.GetTenCoListDto
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
+import io.ktor.client.request.header
+import io.ktor.client.request.headers
 import io.ktor.client.request.parameter
 
 class HomeDataSource(
@@ -26,6 +28,9 @@ class HomeDataSource(
 				parameter("cropName", "Tender Coconut")
 				parameter("page", page)
 				parameter("limit", limit)
+				headers{
+					append("Accept-Language", "en")
+				}
 			}
 		}
 	}

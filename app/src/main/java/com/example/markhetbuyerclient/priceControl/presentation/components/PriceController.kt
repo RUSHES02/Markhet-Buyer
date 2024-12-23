@@ -1,12 +1,10 @@
 package com.example.markhetbuyerclient.priceControl.presentation.components
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -16,6 +14,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,10 +38,14 @@ import com.example.markhetbuyerclient.ui.theme.backgroundDefault
 fun PriceController(
 	modifier: Modifier = Modifier,
 	price: Double,
+	onPriceChange: (Double) -> Unit,
 	focusRequester: FocusRequester,
 ) {
 	var price by remember { mutableStateOf(price.toString()) }
 	val floatRegex = remember { Regex("^\\d*(\\.\\d{0,2})?\$") }
+	LaunchedEffect(price) {
+		onPriceChange(price.toDouble())
+	}
 	Row (
 		modifier = modifier,
 		horizontalArrangement = Arrangement.SpaceEvenly,

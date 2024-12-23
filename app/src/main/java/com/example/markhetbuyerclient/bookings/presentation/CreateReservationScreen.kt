@@ -17,6 +17,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -32,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.example.markhetbuyerclient.bookings.presentation.state.ReservationState
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.home.presentation.components.DatePickerDialog
 import com.example.markhetbuyerclient.home.presentation.components.FilterTag
@@ -47,7 +50,9 @@ import java.time.format.DateTimeFormatter
 fun CreateReservationScreen(
 	navController: NavController,
 	cropId: String,
-	initialPrice: Double
+	initialPrice: Double,
+	createReservation: (String, Double, String) -> Unit,
+	createReservationState: ReservationState
 ) {
 	val today = LocalDate.now()
 	var selectedDate = remember { LocalDate.now() }
@@ -99,6 +104,11 @@ fun CreateReservationScreen(
 		)
 	)
 	
+	LaunchedEffect(key1 = createReservationState){
+		if (createReservationState.success){
+		
+		}
+	}
 	Scaffold(
 		modifier = Modifier
 			.fillMaxSize(),
@@ -133,7 +143,7 @@ fun CreateReservationScreen(
 				.fillMaxSize()
 				.padding(innerPadding)
 				.padding(16.dp),
-			verticalArrangement = Arrangement.spacedBy(22.dp),
+			verticalArrangement = Arrangement.spacedBy(28.dp),
 			horizontalAlignment = Alignment.CenterHorizontally
 		){
 			Column(
@@ -192,7 +202,10 @@ fun CreateReservationScreen(
 					modifier = Modifier
 						.fillMaxWidth(),
 					price = reservationPrice,
-					focusRequester = focusRequester
+					focusRequester = focusRequester,
+					onPriceChange = { price ->
+						reservationPrice = price
+					},
 				)
 			}
 			
@@ -203,7 +216,11 @@ fun CreateReservationScreen(
 					.fillMaxWidth(),
 				text = "Confirm",
 				onClick = {
-				
+					createReservation(
+						cropId,
+						reservationPrice,
+						selectedDate.format(formatter)
+					)
 				}
 			)
 		}
@@ -217,5 +234,7 @@ private fun CreateReservationScreenPreview() {
 		navController = rememberNavController(),
 		cropId = "",
 		initialPrice = 23.7,
+		createReservation = { a, b, c -> },
+		createReservationState = ReservationState(),
 	)
 }

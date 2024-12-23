@@ -3,10 +3,11 @@ package com.example.markhetbuyerclient.bookings.domain
 import com.example.markhetbuyerclient.bookings.domain.modal.Reservation
 import com.example.markhetbuyerclient.core.domain.util.NetworkError
 import com.example.markhetbuyerclient.core.domain.util.Result
+import com.example.markhetbuyerclient.home.domain.modal.Crop
 
 interface BookingsRepository {
-	suspend fun createReservation(): Result<Reservation, NetworkError>
-	suspend fun updateReservation(): Result<Reservation, NetworkError>
-	suspend fun getReservationById(): Result<Reservation, NetworkError>
-	suspend fun getReservations(): Result<List<Reservation>, NetworkError>
+	suspend fun createReservation(cropId: String, price: Double, reservationDate: String): Result<Reservation<out Crop>, NetworkError>
+	suspend fun updateReservation(): Result<Reservation<out Crop>, NetworkError>
+	suspend fun getReservationById(cropId: String,): Result<Reservation<out Crop>, NetworkError>
+	suspend fun getReservations(): Result<List<Reservation<out Crop>>, NetworkError>
 }
