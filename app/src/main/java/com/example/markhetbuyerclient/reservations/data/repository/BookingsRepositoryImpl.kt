@@ -56,6 +56,16 @@ class BookingsRepositoryImpl(
 	}
 	
 	override suspend fun getReservations(): Result<List<Reservation<out Crop>>, NetworkError> {
-		TODO("Not yet implemented")
+		val cropType = cropTypeManager.getCropType()
+		val response = when (cropType){
+			CropTypes.TENDER_COCONUT -> {
+				bookingsDataSource.getTenderReservationsReservations().map { it.reservations.map { it.toReservation() } }
+			}
+			CropTypes.DRY_COCONUT -> TODO()
+			CropTypes.TURMERIC -> TODO()
+			CropTypes.BANANA -> TODO()
+		}
+		
+		return response
 	}
 }

@@ -8,6 +8,7 @@ import com.example.markhetbuyerclient.core.data.networking.constructUrl
 import com.example.markhetbuyerclient.core.data.networking.safeCall
 import com.example.markhetbuyerclient.core.domain.util.NetworkError
 import com.example.markhetbuyerclient.core.domain.util.Result
+import com.example.markhetbuyerclient.reservations.data.remote.dto.TenderCoconutReservationListDto
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.patch
@@ -47,8 +48,8 @@ class BookingsDataSource(
 		}
 	}
 
-	suspend fun getTenderReservationsReservations(): Result<TenderCoconutReservationDto, NetworkError>{
-		return safeCall<TenderCoconutReservationDto> {
+	suspend fun getTenderReservationsReservations(): Result<TenderCoconutReservationListDto, NetworkError>{
+		return safeCall<TenderCoconutReservationListDto> {
 			httpClient.get(
 				urlString = constructUrl("/reservations")
 			)
