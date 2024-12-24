@@ -3,8 +3,8 @@ package com.example.markhetbuyerclient.bookings.data.remote.dto
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class TenderCoconutBookingListDto(
+data class BookingListDto(
 	val status: Int,
 	val message: String,
-	val data: List<TenderCoconutBookingDto> = emptyList()
+	val data: List<BookingDto> = emptyList()
 )

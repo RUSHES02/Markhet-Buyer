@@ -42,30 +42,12 @@ class BookingsRepositoryImpl(
 	override suspend fun getBookingById(
 		cropId: String,
 	): Result<Booking<out Crop>, NetworkError> {
-		val cropType = cropTypeManager.getCropType()
-		val response = when (cropType){
-			CropTypes.TENDER_COCONUT -> {
-				bookingsDataSource.getTenderReservationById(cropId).map { it.toReservation() }
-			}
-			CropTypes.DRY_COCONUT -> TODO()
-			CropTypes.TURMERIC -> TODO()
-			CropTypes.BANANA -> TODO()
-		}
-		
+		val response = bookingsDataSource.getBookingById(cropId).map { it.toReservation() }
 		return response
 	}
 	
 	override suspend fun getBookingList(): Result<List<Booking<out Crop>>, NetworkError> {
-		val cropType = cropTypeManager.getCropType()
-		val response = when (cropType){
-			CropTypes.TENDER_COCONUT -> {
-				bookingsDataSource.getTenderReservationsReservations().map { it.data.map { it.toReservation() } }
-			}
-			CropTypes.DRY_COCONUT -> TODO()
-			CropTypes.TURMERIC -> TODO()
-			CropTypes.BANANA -> TODO()
-		}
-		
+		val response = bookingsDataSource.getTenderReservationsReservations().map { it.data.map { it.toReservation() } }
 		return response
 	}
 }
