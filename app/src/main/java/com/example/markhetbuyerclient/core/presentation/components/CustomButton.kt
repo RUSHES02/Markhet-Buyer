@@ -1,7 +1,6 @@
 package com.example.markhetbuyerclient.core.presentation.components
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -14,9 +13,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.markhetbuyerclient.ui.theme.borderDefault
-import com.example.markhetbuyerclient.ui.theme.greyLight
 import com.example.markhetbuyerclient.ui.theme.neutral1
-import com.example.markhetbuyerclient.ui.theme.neutral5
 
 @Composable
 fun CustomButton(

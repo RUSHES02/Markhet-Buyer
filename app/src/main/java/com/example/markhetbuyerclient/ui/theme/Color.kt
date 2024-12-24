@@ -30,3 +30,22 @@ val greyDark = Color(0xFFa09cab)
 val backgroundDefault = Color(0xFFd9d9d9)
 val iconDefault = Color(0xFF1e1e1e)
 val borderDefault = Color(0xFF2C2C2C)
+
+//new color
+val accentColor1 = Color(0xFFFFEE89)
+val accentColor2 = Color(0x80FCCD2A)
+val secondaryColor1 = Color(0xFF347928)
+val secondaryColor2 = Color(0xFFC0EBA6)
+val secondaryColor2Trans1 = Color(0x33C0EBA6)
+val secondaryColor2Trans2 = Color(0x80C0EBA6)
+val primaryColor1 = Color(0xFFFFFAFA)
+val primaryColor2 = Color(0xFFEAE5E5)
+val primaryColor3 = Color(0xFFFFFFFF)
+
+val pendingColor = Color(0x80FFA687)
+val cancelledColor = Color(0xB4C41F2D)
+val bookedColor = Color(0x809FE197)
+val dangerColor = Color(0xFFC41F2D)
+val infoColor = Color(0x33A6D6EB)
+
+
