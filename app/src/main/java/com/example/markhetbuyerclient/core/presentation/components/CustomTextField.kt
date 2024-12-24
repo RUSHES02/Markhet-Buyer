@@ -2,14 +2,11 @@ package com.example.markhetbuyerclient.core.presentation.components
 
 import android.util.Log
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -20,30 +17,28 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.example.markhetbuyerclient.ui.theme.colorLabel
-import com.example.markhetbuyerclient.ui.theme.colorText
-import com.example.markhetbuyerclient.ui.theme.greyLight
-import com.example.markhetbuyerclient.ui.theme.primaryColor
-
+import com.example.markhetbuyerclient.ui.theme.greyPrimary1
+import com.example.markhetbuyerclient.ui.theme.greySecondary1
+import com.example.markhetbuyerclient.ui.theme.greySecondary4
+import com.example.markhetbuyerclient.ui.theme.greyTertiary1
+import com.example.markhetbuyerclient.ui.theme.primaryColor3
+import com.example.markhetbuyerclient.ui.theme.secondaryColor1
+import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans1
 
 @Composable
 fun CustomTextField(
 	modifier: Modifier = Modifier,
-	annotatedLabel: AnnotatedString? = null,
-	label: String?,
+	label: String,
 	placeholder: String,
-	trailingIcon: @Composable() (() -> Unit)? = null,
+	description: String = "",
+	error: String = "",
 	maxLines: Int = 1,
 	value: String,
 	readOnly: Boolean = false,
@@ -56,7 +51,7 @@ fun CustomTextField(
 	val source = remember {
 		MutableInteractionSource()
 	}
-	if ( source.collectIsPressedAsState().value) {
+	if (source.collectIsPressedAsState().value) {
 		Log.d("OutlinedTextField", "interaction")
 		onClick()
 	}
@@ -64,68 +59,78 @@ fun CustomTextField(
 		modifier = Modifier
 			.clickable{
 				onClick()
-			}
+			},
+		verticalArrangement = Arrangement.spacedBy(8.dp),
+		horizontalAlignment = Alignment.Start
 	) {
-		if (annotatedLabel != null) {
-			Text(
-				modifier = Modifier
-					.padding()
-					,
-				text = annotatedLabel,
-				fontSize = 14.sp,
-				style = MaterialTheme.typography.bodySmall,
-				color = colorText
-			)
-		} else if(label != null){
+		Text(
+			modifier = Modifier
+				.wrapContentHeight()
+				.padding(),
+			text = label,
+			style = MaterialTheme.typography.bodyMedium,
+			color = greySecondary1
+		)
+		
+		if (description.isNotEmpty()) {
 			Text(
 				modifier = Modifier
 					.wrapContentHeight()
 					.padding(),
-				text = label,
-				fontSize = 14.sp,
+				text = description,
 				style = MaterialTheme.typography.bodySmall,
-				color = colorText
+				color = greySecondary4
 			)
 		}
 		
-		Spacer(modifier = Modifier.size(10.dp))
 		OutlinedTextField(
 			modifier = modifier
 				.wrapContentHeight()
 				.pointerHoverIcon(icon = PointerIcon.Companion.Default),
 			interactionSource = source,
-			shape = RoundedCornerShape(30.dp),
+			shape = RoundedCornerShape(20f),
 			minLines = maxLines,
 			maxLines = maxLines,
 			value = value,
 			readOnly = readOnly,
-			textStyle = TextStyle(fontSize = 14.sp, color = colorText),
+			textStyle = MaterialTheme.typography.titleSmall.copy(color = greyPrimary1),
 			onValueChange = { onValueChange(it) },
 			placeholder = {
 				Text(
 					modifier = Modifier
 						.wrapContentHeight(),
 					text = placeholder,
-					fontSize = 14.sp,
-					color = colorLabel
+					style = MaterialTheme.typography.titleSmall,
+					color = greyTertiary1
 				)
 			},
 			colors = OutlinedTextFieldDefaults.colors(
-				unfocusedContainerColor = Color.White,
-				unfocusedBorderColor = greyLight,
-				unfocusedPlaceholderColor = greyLight,
-				focusedContainerColor = Color.White,
-				focusedBorderColor = greyLight,
-				cursorColor = primaryColor,
-				selectionColors = TextSelectionColors(handleColor = primaryColor, backgroundColor = Color.Transparent)
+				unfocusedContainerColor = primaryColor3,
+				unfocusedBorderColor = greyTertiary1,
+				unfocusedPlaceholderColor = greyTertiary1,
+				focusedContainerColor = primaryColor3,
+				focusedBorderColor = secondaryColor1,
+				cursorColor = secondaryColor1,
+				selectionColors = TextSelectionColors(handleColor = secondaryColor1, backgroundColor = secondaryColor2Trans1)
 			),
-			trailingIcon = trailingIcon,
 			keyboardOptions = keyboardOptions?.copy(
 				imeAction = if(actions == ImeActions.NEXT)ImeAction.Next else ImeAction.Done
 			) ?: KeyboardOptions.Default.copy(
 				imeAction = if(actions == ImeActions.NEXT)ImeAction.Next else ImeAction.Done
 			)
 		)
+		
+		if (error.isNotEmpty()) {
+			Text(
+				modifier = Modifier
+					.wrapContentHeight()
+					.padding(),
+				text = error,
+				style = MaterialTheme.typography.bodySmall,
+				color = greySecondary1
+			)
+		}
+		
 	}
 }
 

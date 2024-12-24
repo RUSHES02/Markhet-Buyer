@@ -159,7 +159,7 @@ fun DatePickerDialog(
 				CustomButton(
 					text = "Continue",
 					onClick = { onDismiss() },
-					buttonType = ButtonType.ACCENT,
+					buttonType = ButtonType.SECONDARY,
 					modifier = Modifier
 						.weight(1f)
 				)

@@ -32,6 +32,7 @@ import com.example.markhetbuyerclient.core.presentation.components.CropOverview
 import com.example.markhetbuyerclient.core.presentation.components.Tag
 import com.example.markhetbuyerclient.core.presentation.modal.CropOverviewUi
 import com.example.markhetbuyerclient.home.presentation.modals.FarmOptHolderUi
+import com.example.markhetbuyerclient.ui.theme.accentColor2
 import com.example.markhetbuyerclient.ui.theme.backgroundDefault
 import com.example.markhetbuyerclient.ui.theme.greyDark
 import com.example.markhetbuyerclient.ui.theme.neutral1
@@ -76,15 +77,12 @@ fun FarmOptHolder(
 			) {
 				if (farmOptHolderUi.readyToHarvest) {
 					Tag(
-						textSize = 16,
 						text = "This Week"
 					)
 				}
 				if (farmOptHolderUi.distress) {
 					Tag(
-						bgColor = neutral1,
-						textColor = neutral3,
-						textSize = 12,
+						bgColor = accentColor2,
 						text = "Ready Now"
 					)
 				}

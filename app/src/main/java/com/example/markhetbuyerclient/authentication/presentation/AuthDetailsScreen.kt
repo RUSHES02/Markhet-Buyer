@@ -107,7 +107,8 @@ fun AuthDetailsScreen(
 			menuList = villageList.map { it.village.toString() },
 			onValueChange = {
 				village = it
-			}
+			},
+			label = "village"
 		)
 		
 		FlowRow (

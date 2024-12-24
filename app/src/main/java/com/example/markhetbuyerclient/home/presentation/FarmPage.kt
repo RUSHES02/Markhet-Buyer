@@ -38,6 +38,7 @@ import com.example.markhetbuyerclient.home.domain.modal.TenderCoconut
 import com.example.markhetbuyerclient.home.domain.modal.toCropHolderUi
 import com.example.markhetbuyerclient.home.presentation.modals.FarmDetail
 import com.example.markhetbuyerclient.home.presentation.state.GetCropState
+import com.example.markhetbuyerclient.ui.theme.accentColor2
 import com.example.markhetbuyerclient.ui.theme.greyDark
 import com.example.markhetbuyerclient.ui.theme.neutral1
 import com.example.markhetbuyerclient.ui.theme.neutral3
@@ -112,15 +113,12 @@ fun FarmPage(
 							) {
 								if (farmUi.readyToHarvest) {
 									Tag(
-										textSize = 16,
 										text = "This Week"
 									)
 								}
 								if (farmUi.distress) {
 									Tag(
-										bgColor = neutral1,
-										textColor = neutral3,
-										textSize = 12,
+										bgColor = accentColor2,
 										text = "Ready Now"
 									)
 								}
@@ -146,7 +144,7 @@ fun FarmPage(
 						CustomButton(
 							text = "Call",
 							onClick = {},
-							buttonType = ButtonType.ACCENT,
+							buttonType = ButtonType.SECONDARY,
 							modifier = Modifier
 								.weight(1f)
 						)

@@ -79,15 +79,15 @@ val Typography = Typography(
 	bodySmall = TextStyle(
 		fontFamily = RobotoFont,
 		fontWeight = FontWeight.Medium,
-		fontSize = 24.sp,
-		lineHeight = 24.sp,
+		fontSize = 12.sp,
+		lineHeight = 16.sp,
 		letterSpacing = 0.sp
 	),
 	labelLarge = TextStyle(
 		fontFamily = RobotoFont,
-		fontWeight = FontWeight.Normal,
-		fontSize = 12.sp,
-		lineHeight = 16.sp,
+		fontWeight = FontWeight.Bold,
+		fontSize = 24.sp,
+		lineHeight = 24.sp,
 		letterSpacing = 0.5.sp
 	),
 	labelMedium = TextStyle(

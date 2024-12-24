@@ -191,7 +191,7 @@ fun ChangeNumberDialog(
 					onClick = {
 						onDismissRequest()
 					},
-					buttonType = ButtonType.ACCENT,
+					buttonType = ButtonType.SECONDARY,
 					modifier = Modifier
 						.weight(1f)
 				)
