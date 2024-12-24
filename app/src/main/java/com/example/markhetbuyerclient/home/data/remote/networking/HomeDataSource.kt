@@ -1,14 +1,15 @@
 package com.example.markhetbuyerclient.home.data.remote.networking
 
 import com.example.markhetbuyerclient.core.data.networking.constructUrl
+import com.example.markhetbuyerclient.core.data.networking.cropJson
 import com.example.markhetbuyerclient.core.data.networking.safeCall
 import com.example.markhetbuyerclient.core.domain.util.NetworkError
 import com.example.markhetbuyerclient.core.domain.util.Result
-import com.example.markhetbuyerclient.home.data.remote.dto.GetTenCoDto
-import com.example.markhetbuyerclient.home.data.remote.dto.GetTenCoListDto
+import com.example.markhetbuyerclient.core.domain.util.map
+import com.example.markhetbuyerclient.home.data.remote.dto.GetCropDto
+import com.example.markhetbuyerclient.home.data.remote.dto.GetCropsListDto
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
-import io.ktor.client.request.header
 import io.ktor.client.request.headers
 import io.ktor.client.request.parameter
 
@@ -17,33 +18,39 @@ class HomeDataSource(
 ) {
 	
 	private val TAG = "HomeDataSource"
-	suspend fun getTenderCoconut(
+	suspend fun getCropsList(
+		crop: String,
 		page: Int,
 		limit: Int
-	): Result<GetTenCoListDto, NetworkError> {
-		return safeCall<GetTenCoListDto> {
+	): Result<GetCropsListDto, NetworkError> {
+		return safeCall<String> {
 			httpClient.get(
 				urlString = constructUrl("/crops")
 			){
-				parameter("cropName", "Tender Coconut")
+				parameter("cropName", crop)
 				parameter("page", page)
 				parameter("limit", limit)
 				headers{
 					append("Accept-Language", "en")
 				}
 			}
+		}.map {
+			cropJson.decodeFromString(GetCropsListDto.serializer(), it)
 		}
 	}
 	
-	suspend fun getTenderCoconutById(
+	suspend fun getCropById(
+		crop: String,
 		id: String,
-	): Result<GetTenCoDto, NetworkError> {
-		return safeCall<GetTenCoDto> {
+	): Result<GetCropDto, NetworkError> {
+		return safeCall<String> {
 			httpClient.get(
 				urlString = constructUrl("/crops/$id")
 			){
-				parameter("cropName", "Tender Coconut")
+				parameter("cropName", crop)
 			}
+		}.map {
+			cropJson.decodeFromString(GetCropDto.serializer(), it)
 		}
 	}
 }

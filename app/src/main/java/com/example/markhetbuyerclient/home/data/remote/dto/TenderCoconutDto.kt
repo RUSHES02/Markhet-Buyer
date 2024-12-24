@@ -1,28 +1,29 @@
 package com.example.markhetbuyerclient.home.data.remote.dto
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
+@SerialName("Tender Coconut")
 data class TenderCoconutDto(
     val ageOfTree: Int? = null,
     val chutePercentage: Int? = null,
     val createdAt: String? = null,
-    val cropName: String,
-    val farm: FarmDto,
+    override val farm: FarmDto,
     val generalHarvestCycleInDays: Int? = null,
     val heightOfTree: Int? = null,
-    val id: String,
+    override val id: String,
     val images: List<String> = emptyList<String>(),
     val isOrganic: Boolean? = null,
-    val isReadyToHarvest: Boolean? = false,
+    override val isReadyToHarvest: Boolean = false,
     val isVerified: Boolean? = null,
     val lastHarvestDate: String? = null,
     val nextHarvestDate: String? = null,
     val numberOfNuts: Int? = null,
     val numberOfTrees: Int? = null,
     val nutsFromLastHarvest: Int? = null,
-    val score: Int = 0,
+    override val score: Int = 0,
     val tenderCoconutVariety: String? = null,
     val updatedAt: String? = null,
-    val meta: List<MetaTagsDto>? = null
-)
+    override val meta: List<MetaTagsDto> = emptyList()
+): CropDto()

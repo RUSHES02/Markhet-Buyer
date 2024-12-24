@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.home.data.repository
 
+import android.util.Log
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import com.example.markhetbuyerclient.core.data.local.dao.BuyerDao
 import com.example.markhetbuyerclient.core.data.local.mapper.toBuyer
@@ -8,6 +9,8 @@ import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.core.domain.util.NetworkError
 import com.example.markhetbuyerclient.core.domain.util.Result
 import com.example.markhetbuyerclient.core.domain.util.map
+import com.example.markhetbuyerclient.core.presentation.utils.getCropName
+import com.example.markhetbuyerclient.home.data.remote.dto.TenderCoconutDto
 import com.example.markhetbuyerclient.home.data.remote.mapper.toTenderCoconut
 import com.example.markhetbuyerclient.home.data.remote.networking.HomeDataSource
 import com.example.markhetbuyerclient.home.domain.HomeRepository
@@ -28,19 +31,24 @@ class HomeRepositoryImpl(
 		limit: Int
 	): Result<List<Crop>, NetworkError> {
 		val cropType = cropTypeManager.getCropType()
-		return when (cropType){
-			CropTypes.TENDER_COCONUT -> {
-				homeDataSource.getTenderCoconut(
-					page = page,
-					limit = limit
-				).map { it.data.map { it.toTenderCoconut() } }
+		val response = homeDataSource
+			.getCropsList(
+				crop = getCropName(cropType),
+				page = page,
+				limit = limit
+			)
+			.map{ response ->
+				response.data.mapNotNull { cropDto ->
+					when (cropDto) {
+						is TenderCoconutDto -> cropDto.toTenderCoconut() // Map specific types
+						else -> null // Ignore unknown or unsupported types
+					}
+				}
 			}
-			CropTypes.DRY_COCONUT -> TODO()
-			CropTypes.TURMERIC -> TODO()
-			CropTypes.BANANA -> TODO()
-		}
+		
+		Log.d(TAG, "getTenderCoconuts: $response")
+		return response
 	}
-
 	
 	override suspend fun getBuyerDetails(): Flow<Buyer> {
 		return buyerDao.getBuyerDetails().map { it.toBuyer() }
@@ -48,65 +56,18 @@ class HomeRepositoryImpl(
 	
 	override suspend fun getCropById(id: String): Result<Crop, NetworkError> {
 		val cropType = cropTypeManager.getCropType()
-		return when (cropType){
-			CropTypes.TENDER_COCONUT -> {
-				homeDataSource.getTenderCoconutById(
-					id = id
-				).map { it.data.toTenderCoconut() }
+		val response = homeDataSource
+			.getCropById(
+				crop = getCropName(cropType),
+				id = id
+			)
+			.map { crop ->
+				when (crop.data) {
+					is TenderCoconutDto -> crop.data.toTenderCoconut()
+				}
 			}
-			CropTypes.DRY_COCONUT -> TODO()
-			CropTypes.TURMERIC -> TODO()
-			CropTypes.BANANA -> TODO()
-		}
+		
+		Log.d(TAG, "getTenderCoconuts: $response")
+		return response
 	}
 }
-
-//	@OptIn(ExperimentalPagingApi::class, FlowPreview::class, ExperimentalCoroutinesApi::class)
-//	override suspend fun getTenderCoconuts(): Flow<PagingData<Crop>> {
-//		return filtersFlow
-//			.debounce(300) // Prevent rapid state emissions
-//			.distinctUntilChanged()
-//			.flatMapLatest { filterParams ->
-//				Pager(
-//					config = PagingConfig(pageSize = 10),
-//					remoteMediator = CropsRemoteMediator(
-//						cropsDatabase = cropDatabase,
-//						homeDataSource = homeDataSource
-//					),
-//					pagingSourceFactory = {
-//						val cropType = cropTypeManager.getCropType()
-//						when (cropType) {
-//							CropTypes.TENDER_COCONUT -> {
-//								Log.d("CROP PAGER", "cropsPager: tender coconut")
-//								cropDatabase.tenderCoconutDao.getFilteredTenderCoconuts(
-//									districts = filterParams.districts.map { it.name },
-//									taluks = filterParams.taluks.map { it.name },
-//									verified = filterParams.verified.isSelected,
-//									harvested = filterParams.harvested.isSelected,
-//									varieties = filterParams.varieties.map { it.name }
-//								)
-//							}
-//
-//							CropTypes.DRY_COCONUT -> TODO()
-//							CropTypes.TURMERIC -> TODO()
-//							CropTypes.BANANA -> TODO()
-//						} as PagingSource<Int, CropEntity>
-//					}
-//				)
-//					.flow
-//					.map { pagingData ->
-//						pagingData.map { cropEntity ->
-//							when (cropEntity) {
-//								is TenderCoconutEntity -> {
-//									Log.d(TAG, "getTenderCoconuts: $cropEntity")
-//									cropEntity.toTenderCoconut() as Crop
-//								}
-//
-//								else -> throw IllegalArgumentException("Unsupported crop entity type: ${cropEntity::class.simpleName}")
-//							}
-//						}
-//					}
-//			}
-////		Log.d(TAG, "getTenderCoconuts: $response")
-////		return response
-//	}
