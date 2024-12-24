@@ -48,4 +48,18 @@ val bookedColor = Color(0x809FE197)
 val dangerColor = Color(0xFFC41F2D)
 val infoColor = Color(0x33A6D6EB)
 
+val greyPrimary1 = Color(0xFF202020)
+val greyPrimary2 = Color(0xFF353535)
+val greyPrimary3 = Color(0xFF545454)
+val greySecondary1 = Color(0xFF838383)
+val greySecondary2 = Color(0xFF838383)
+val greySecondary3 = Color(0xFF979797)
+val greySecondary4 = Color(0xFF999999)
+val greyTertiary1 = Color(0xFFC8C8C8)
+val greyTertiary2 = Color(0xFFEDEDED)
+
+
+
+
+
 
