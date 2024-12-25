@@ -16,10 +16,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -37,6 +38,10 @@ import com.example.markhetbuyerclient.mainContainer.presentation.navigation.Home
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.ProfileScreen
 import com.example.markhetbuyerclient.profile.presentation.ProfileScreen
 import com.example.markhetbuyerclient.profile.presentation.viewModel.ProfileViewModel
+import com.example.markhetbuyerclient.ui.theme.greyPrimary1
+import com.example.markhetbuyerclient.ui.theme.greySecondary2
+import com.example.markhetbuyerclient.ui.theme.secondaryColor1
+import com.example.markhetbuyerclient.ui.theme.surfaceColor
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
@@ -54,7 +59,13 @@ fun BottomNavContainer(it: NavHostController){
 		bottomBar = {
 			NavigationBar(
 				modifier = Modifier
-					.fillMaxWidth(),
+					.fillMaxWidth()
+					.shadow(
+						elevation = 10.dp,
+						clip = true,
+						ambientColor = greyPrimary1
+					),
+				containerColor = surfaceColor,
 			) {
 				val entry by navController.currentBackStackEntryAsState()
 				val currentDestination = entry?.destination
@@ -73,24 +84,23 @@ fun BottomNavContainer(it: NavHostController){
 						},
 						icon = {
 							Icon(
-								imageVector = ImageVector.vectorResource(screen.icon),
+								imageVector = ImageVector.vectorResource(if (isSelected) screen.selectedIcon else screen.unselectedIcon),
 								contentDescription = screen.name
 							)
 						},
 						label = {
 							Text(
 								text = screen.name,
-								style = MaterialTheme.typography.bodyMedium,
+								style = MaterialTheme.typography.titleSmall,
 								fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-								color = if (isSelected) MaterialTheme.colorScheme.primary else Color.Gray
 							)
 						},
 						colors = NavigationBarItemDefaults.colors(
-							selectedIconColor = MaterialTheme.colorScheme.primary,
-							unselectedIconColor = Color.Gray,
-							selectedTextColor = MaterialTheme.colorScheme.primary,
-							unselectedTextColor = Color.Gray,
-							indicatorColor = Color.White
+							selectedIconColor = secondaryColor1,
+							unselectedIconColor = greySecondary2,
+							selectedTextColor = secondaryColor1,
+							unselectedTextColor = greySecondary2,
+							indicatorColor = surfaceColor
 						)
 					)
 				}

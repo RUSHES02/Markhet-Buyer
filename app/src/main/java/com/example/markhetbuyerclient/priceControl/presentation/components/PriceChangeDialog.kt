@@ -8,9 +8,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -20,16 +23,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
-import com.example.markhetbuyerclient.ui.theme.neutral4
+import com.example.markhetbuyerclient.ui.theme.greyPrimary1
+import com.example.markhetbuyerclient.ui.theme.greyPrimary3
+import com.example.markhetbuyerclient.ui.theme.greySecondary4
 
 @Composable
 fun PriceChangeDialog(
@@ -59,33 +64,35 @@ fun PriceChangeDialog(
 		Column(
 			modifier = Modifier
 				.fillMaxWidth()
+				.clip(RoundedCornerShape(20f))
 				.background(Color.White)
 				.padding(
 					horizontal = 16.dp,
 					vertical = 8.dp
 				),
 			horizontalAlignment = Alignment.CenterHorizontally,
-			verticalArrangement = Arrangement.spacedBy(4.dp)
+			verticalArrangement = Arrangement.spacedBy(8.dp)
 		){
 			Row {
 				Spacer(modifier = Modifier.weight(1f))
 				
 				Icon(
 					modifier = Modifier
+						.size(24.dp)
 						.clickable{
 							onDismiss()
 						},
 					imageVector = Icons.Default.Close,
-					contentDescription = "Close"
+					contentDescription = "Close",
+					tint = greyPrimary3
 				)
 			}
 			
 			Row {
 				Text(
 					text = "At what price do you want to buy your crop ?",
-					color = Color.Black,
-					fontSize = 22.sp,
-					lineHeight = 28.sp
+					color = greyPrimary1,
+					style = MaterialTheme.typography.headlineMedium
 				)
 			}
 			
@@ -95,9 +102,8 @@ fun PriceChangeDialog(
 			) {
 				Text(
 					text = "Select your preferred price per nut",
-					fontSize = 11.sp,
-					lineHeight = 16.sp,
-					color = neutral4
+					color = greySecondary4,
+					style = MaterialTheme.typography.headlineSmall
 				)
 				
 			}

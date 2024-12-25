@@ -13,6 +13,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -24,15 +25,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.example.markhetbuyerclient.ui.theme.backgroundDefault
+import com.example.markhetbuyerclient.ui.theme.greySecondary1
+import com.example.markhetbuyerclient.ui.theme.secondaryColor1
+import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans2
 
 @Composable
 fun PriceController(
@@ -54,6 +53,7 @@ fun PriceController(
 		Icon(
 			imageVector = Icons.Default.Remove,
 			contentDescription = "Decrease",
+			tint = greySecondary1,
 			modifier = Modifier
 				.clickable{
 					price = (price.toDoubleOrNull()?.plus(0.25) ?: 0.0).toString()
@@ -70,16 +70,11 @@ fun PriceController(
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),
-			cursorBrush = SolidColor(Color.Black),
-			textStyle = TextStyle(
-				fontSize = 18.sp,
-				fontWeight = FontWeight.SemiBold,
-				color = Color.Black,
-				textAlign = TextAlign.Center
-			),
+			cursorBrush = SolidColor(secondaryColor1),
+			textStyle = MaterialTheme.typography.titleMedium.copy(color = secondaryColor1, textAlign = TextAlign.Center),
 			modifier = Modifier
 				.clip(RoundedCornerShape(20f))
-				.background(backgroundDefault)
+				.background(secondaryColor2Trans2)
 				.focusable()
 				.focusRequester(focusRequester)
 				.padding(
@@ -91,6 +86,7 @@ fun PriceController(
 		Icon(
 			imageVector = Icons.Default.Add,
 			contentDescription = "Increase",
+			tint = greySecondary1,
 			modifier = Modifier
 				.clickable{
 					price = (price.toDoubleOrNull()?.plus(0.25) ?: 0.0).toString()
