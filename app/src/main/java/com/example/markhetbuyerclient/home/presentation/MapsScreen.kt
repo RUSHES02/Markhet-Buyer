@@ -16,12 +16,14 @@ import com.example.markhetbuyerclient.home.presentation.state.GetCropListState
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.LatLngBounds
+import com.google.android.gms.maps.model.MapStyleOptions
 import com.google.maps.android.compose.CameraPositionState
 import com.google.maps.android.compose.ComposeMapColorScheme
 import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.MapProperties
 import com.google.maps.android.compose.MapType
 import com.google.maps.android.compose.MapUiSettings
+import com.example.markhetbuyerclient.R
 
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
@@ -29,7 +31,7 @@ fun MapsScreen(
 	modifier: Modifier = Modifier,
 	cameraPositionState: CameraPositionState,
 	isPermissionGranted: Boolean,
-	cropsState: GetCropListState<Crop>?,
+	filteredCropsState: GetCropListState<Crop>?,
 	onMarkerSelected: (String) -> Unit,
 	cropType: CropTypes
 ) {
@@ -48,11 +50,25 @@ fun MapsScreen(
 			tiltGesturesEnabled = false
 		))
 	}
+	val mapProperties: MapProperties = MapProperties(
+		isMyLocationEnabled = isPermissionGranted,
+		mapType = MapType.NORMAL,
+		mapStyleOptions = MapStyleOptions.loadRawResourceStyle(
+			context,
+			R.raw.map_style_json
+		),
+		latLngBoundsForCameraTarget = LatLngBounds(
+			LatLng(8.07, 68.12),
+			LatLng(37.1, 97.42)
+		),
+		maxZoomPreference = 21f,
+		minZoomPreference = 5f
+	)
 	
-	val cropList: List<Crop> = cropsState?.crops ?: emptyList()
+	val cropList: List<Crop> = filteredCropsState?.crops ?: emptyList()
 	val mapMarkers = cropList.map { crop ->
 		crop.toMapMarkerUi()
-		}
+	}
 
 	Log.d(TAG, "mapMarkers: $mapMarkers")
 	
@@ -60,17 +76,7 @@ fun MapsScreen(
 		modifier = Modifier
 			.fillMaxSize(),
 		cameraPositionState = cameraPositionState,
-		properties = MapProperties(
-			isMyLocationEnabled = isPermissionGranted,
-			mapType = MapType.NORMAL,
-//				mapStyleOptions = MapStyleOptions(MapStyle.json)
-			latLngBoundsForCameraTarget = LatLngBounds(
-				LatLng(8.07, 68.12),
-				LatLng(37.1, 97.42)
-			),
-			maxZoomPreference = 21f,
-			minZoomPreference = 5f
-		),
+		properties = mapProperties,
 		uiSettings = mapUiSettings,
 		mapColorScheme = ComposeMapColorScheme.LIGHT
 	){

@@ -63,7 +63,7 @@ fun PriceController(
 		BasicTextField(
 			value = price,
 			onValueChange = {
-				if (it.isEmpty() || it.matches(floatRegex)) {
+				if (it.isNotEmpty() && it.matches(floatRegex)) {
 					price = it
 				}
 			},

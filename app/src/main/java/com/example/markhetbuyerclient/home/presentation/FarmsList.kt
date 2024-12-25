@@ -1,13 +1,12 @@
 package com.example.markhetbuyerclient.home.presentation
 
 import android.util.Log
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CircularProgressIndicator
@@ -28,15 +27,19 @@ import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.domain.modal.toCropHolderUi
 import com.example.markhetbuyerclient.home.presentation.components.FarmOptHolder
 import com.example.markhetbuyerclient.home.presentation.state.GetCropListState
+import com.example.markhetbuyerclient.ui.theme.surfaceColor
 import kotlinx.coroutines.launch
+import androidx.compose.runtime.getValue
+import com.example.markhetbuyerclient.home.presentation.components.FarmOptHolderLoading
+import com.example.markhetbuyerclient.ui.theme.primaryColor1
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FarmsList(
 	loadNextCrops: () -> Unit,
 	sheetState: SheetState,
-	cropsState: GetCropListState<Crop>,
 	filteredCropsState: GetCropListState<Crop>,
+	loading: Boolean,
 	onFarmClick: (String) -> Unit
 ) {
 	
@@ -47,7 +50,9 @@ fun FarmsList(
 		mutableStateOf(filteredCropsState.crops.distinctBy { it.cropId })
 	}
 	val context = LocalContext.current
-
+	val isLoading by remember {
+		mutableStateOf(loading)
+	}
 	LaunchedEffect(Unit) {
 		snapshotFlow { lazyListState.firstVisibleItemIndex == 0 && lazyListState.firstVisibleItemScrollOffset == 0 }
 			.collect { isScrolledToTop ->
@@ -61,10 +66,13 @@ fun FarmsList(
 	Box(
 		modifier = Modifier
 			.fillMaxWidth()
+			.background(surfaceColor)
 	) {
-		if (filteredCropsState.isLoading) {
-			CircularProgressIndicator(
-				modifier = Modifier.align(Alignment.Center)
+		if (filteredCropsState.crops.isEmpty() ) {
+			FarmOptHolderLoading(
+				modifier = Modifier
+					.fillMaxWidth()
+					.padding(horizontal = 16.dp),
 			)
 		} else {
 			LazyColumn(
@@ -72,7 +80,7 @@ fun FarmsList(
 				modifier = Modifier
 					.fillMaxWidth()
 					.padding(horizontal = 16.dp),
-				verticalArrangement = Arrangement.spacedBy(4.dp),
+				verticalArrangement = Arrangement.spacedBy(10.dp),
 			) {
 				items(crops.value.size) { i ->
 					val crop = crops.value[i].toCropHolderUi()
@@ -80,7 +88,7 @@ fun FarmsList(
 						loadNextCrops()
 					}
 					Log.d(TAG, "FarmsList: $crop")
-					if (crop != null) {
+					if (!isLoading) {
 						FarmOptHolder(
 							farmOptHolderUi = crop,
 							modifier = Modifier
@@ -100,29 +108,13 @@ fun FarmsList(
 								.padding(8.dp),
 							horizontalArrangement = Arrangement.Center
 						) {
-							CircularProgressIndicator()
+							FarmOptHolderLoading(
+							
+							)
 						}
 					}
-				}
-				
-				item{
-					Spacer(modifier = Modifier.size(100.dp))
 				}
 			}
 		}
 	}
 }
-
-
-//	LaunchedEffect(key1 = cropsState.loadState) {
-//		if(cropsState.loadState.refresh is LoadState.Error) {
-//			Toast.makeText(
-//				context,
-//				"Error: " + (cropsState.loadState.refresh as LoadState.Error).error.message,
-//				Toast.LENGTH_LONG
-//			).show()
-//
-//			Log.d(TAG, "Error: " + (cropsState.loadState.refresh as LoadState.Error).error.message)
-//		}
-//	}
-

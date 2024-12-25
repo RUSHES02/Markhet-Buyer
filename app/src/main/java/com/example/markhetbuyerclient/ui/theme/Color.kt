@@ -58,6 +58,8 @@ val greySecondary4 = Color(0xFF999999)
 val greyTertiary1 = Color(0xFFC8C8C8)
 val greyTertiary2 = Color(0xFFEDEDED)
 
+val surfaceColor = Color(0xFFFDFDFD)
+
 
 
 

@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.markhetbuyerclient.bookings.presentation.state.BookingListState
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import com.example.markhetbuyerclient.core.data.local.LastSessionManager
 import com.example.markhetbuyerclient.core.domain.modal.Buyer
@@ -24,9 +25,12 @@ import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailSta
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -75,10 +79,42 @@ class HomeViewModel (
 		}
 	}
 	
+	private val _getDailyPrice = MutableStateFlow(GetDailyPriceState())
+	val getDailyPrice = _getDailyPrice.asStateFlow()
+	fun getDailyPrice(){
+		viewModelScope.launch(Dispatchers.IO){
+			_getDailyPrice.update { it.copy(loading = true) }
+			_updatePrice.update { it.copy(loading = true, success = false) }
+			priceRepository
+				.getDailyPrice()
+				.onSuccess { priceList ->
+					_getDailyPrice.update {
+						it.copy(
+							price = priceList,
+							loading = false,
+							success = true
+						)
+					}
+					Log.d(TAG, "GetDailyPrice: ${priceList}")
+				}
+				.onError {
+					_getDailyPrice.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+					_events.send(ErrorEvent.Error(it))
+					Log.d(TAG, "GetDailyPrice: Error")
+				}
+		}
+	}
+	
 	private val _updatePrice = MutableStateFlow(UpdateDetailState())
 	val updatePrice = _updatePrice.asStateFlow()
 	fun updatePrice(price: Double, variety: String){
 		viewModelScope.launch(Dispatchers.IO)  {
+			_updatePrice.update { it.copy(loading = true, success = false) }
 			val storedPrice = priceRepository.getPriceByVariety(variety)
 			if (storedPrice == null){
 				priceRepository
@@ -90,6 +126,8 @@ class HomeViewModel (
 								loading = false
 							)
 						}
+						getDailyPrice()
+						Log.d(TAG, "UpdatedPrice: ${it}")
 					}
 					.onError {
 						_updatePrice.update {
@@ -99,7 +137,7 @@ class HomeViewModel (
 							)
 						}
 						_events.send(ErrorEvent.Error(it))
-						Log.d(TAG, "SendOtp: Error")
+						Log.d(TAG, "UpdatedPrice: Error")
 					}
 			} else {
 				priceRepository
@@ -111,6 +149,8 @@ class HomeViewModel (
 								loading = false
 							)
 						}
+						getDailyPrice()
+						Log.d(TAG, "UpdatedPrice: ${it}")
 					}
 					.onError {
 						_updatePrice.update {
@@ -125,41 +165,25 @@ class HomeViewModel (
 			}
 		}
 	}
-	
-	private val _getDailyPrice = MutableStateFlow(GetDailyPriceState())
-	val getDailyPrice = _getDailyPrice.asStateFlow()
-	fun getPrice(){
-		viewModelScope.launch(Dispatchers.IO){
-			_getDailyPrice.update { it.copy(loading = true) }
-			priceRepository
-				.getDailyPrice()
-				.onSuccess { priceList ->
-					_getDailyPrice.update {
-						it.copy(
-							price = priceList,
-							loading = false,
-							success = true
-						)
-					}
-				}
-				.onError {
-					_getDailyPrice.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
-					}
-					_events.send(ErrorEvent.Error(it))
-					Log.d(TAG, "GetDailyPrice: Error")
-				}
-		}
-	}
 
 	private val _filtersState = MutableStateFlow(FiltersState())
 	val filtersState = _filtersState.asStateFlow()
 
 	private val _cropsState = MutableStateFlow(GetCropListState<Crop>())
-	val cropState = _cropsState.asStateFlow()
+	
+	val cropState = _cropsState
+		.onStart {
+			getBuyerDetails()
+			getCrops()
+			getDailyPrice()
+			isFirstSession()
+		}
+		.stateIn(
+			scope = viewModelScope,
+			started = SharingStarted.WhileSubscribed(5000L),
+			initialValue = GetCropListState()
+		)
+	
 	private val _filterCrops = MutableStateFlow(GetCropListState<Crop>())
 	val filterCrops: StateFlow<GetCropListState<Crop>> = _filterCrops
 	
@@ -215,10 +239,11 @@ class HomeViewModel (
 		}
 	}
 	
-	init {
-		getBuyerDetails()
-		getCrops()
-	}
+//	init {
+//		getCrops()
+//		getDailyPrice()
+//		isFirstSession()
+//	}
 	
 	fun applyFilters() {
 		viewModelScope.launch {

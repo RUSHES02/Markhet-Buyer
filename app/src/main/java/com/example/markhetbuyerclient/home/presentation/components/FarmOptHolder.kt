@@ -1,7 +1,6 @@
 package com.example.markhetbuyerclient.home.presentation.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -30,13 +29,14 @@ import androidx.compose.ui.unit.sp
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.core.presentation.components.CropOverview
 import com.example.markhetbuyerclient.core.presentation.components.Tag
-import com.example.markhetbuyerclient.core.presentation.modal.CropOverviewUi
 import com.example.markhetbuyerclient.home.presentation.modals.FarmOptHolderUi
 import com.example.markhetbuyerclient.ui.theme.accentColor2
-import com.example.markhetbuyerclient.ui.theme.backgroundDefault
 import com.example.markhetbuyerclient.ui.theme.greyDark
-import com.example.markhetbuyerclient.ui.theme.neutral1
-import com.example.markhetbuyerclient.ui.theme.neutral3
+import com.example.markhetbuyerclient.ui.theme.greyPrimary1
+import com.example.markhetbuyerclient.ui.theme.greyTertiary2
+import com.example.markhetbuyerclient.ui.theme.primaryColor1
+import com.example.markhetbuyerclient.ui.theme.secondaryColor1
+import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans1
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -48,7 +48,7 @@ fun FarmOptHolder(
 	Column (
 		modifier = modifier
 			.clip(RoundedCornerShape(20f))
-			.border(1.dp, neutral3, RoundedCornerShape(20f))
+			.background(primaryColor1)
 			.clickable {
 				onClick(farmOptHolderUi.crop.cropId)
 			}
@@ -109,12 +109,13 @@ fun FarmOptHolder(
 				IconButton(
 					modifier = Modifier
 						.clip(CircleShape)
-						.background(backgroundDefault),
+						.background(secondaryColor2Trans1),
 					onClick = { }
 				) {
 					Icon(
 						imageVector = ImageVector.vectorResource(id = R.drawable.ic_call),
-						contentDescription = "Call"
+						contentDescription = "Call",
+						tint = secondaryColor1
 					)
 				}
 			}

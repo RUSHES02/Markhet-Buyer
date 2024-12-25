@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -18,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.LocationSearching
 import androidx.compose.material.icons.outlined.MyLocation
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.BottomSheetScaffold
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
@@ -52,8 +54,13 @@ import com.example.markhetbuyerclient.home.presentation.state.BottomSheetType
 import com.example.markhetbuyerclient.home.presentation.state.FiltersState
 import com.example.markhetbuyerclient.home.presentation.state.GetCropListState
 import com.example.markhetbuyerclient.home.presentation.state.GetCropState
+import com.example.markhetbuyerclient.home.presentation.state.GetDailyPriceState
 import com.example.markhetbuyerclient.priceControl.presentation.components.PriceChangeDialog
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
+import com.example.markhetbuyerclient.ui.theme.greySecondary3
+import com.example.markhetbuyerclient.ui.theme.secondaryColor1
+import com.example.markhetbuyerclient.ui.theme.secondaryColor2
+import com.example.markhetbuyerclient.ui.theme.surfaceColor
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.google.android.gms.location.LocationServices
@@ -70,14 +77,15 @@ import kotlin.math.abs
 @Composable
 fun HomeScreen(
 	modifier: Modifier = Modifier,
+	cropType: CropTypes,
+	isFirstSession: Boolean,
+	getDailyPrice: () -> Unit,
+	dailyPriceState: GetDailyPriceState,
+	updatePrice: (String, Double) -> Unit,
+	updatedPriceState: UpdateDetailState,
 	getFarms: () -> Unit,
 	cropsState: GetCropListState<Crop>,
 	filteredCropsState: GetCropListState<Crop>,
-	checkFirstSession: () -> Unit,
-	isFirstSession: Boolean,
-	updatePrice: (String, Double) -> Unit,
-	priceState: UpdateDetailState,
-	cropType: CropTypes,
 	setHarvestedFilter: (Boolean) -> Unit,
 	setVerifiedFilter: (Boolean) -> Unit,
 	applyFilters: () -> Unit,
@@ -129,12 +137,20 @@ fun HomeScreen(
 			updatePrice = { variety, price ->
 				updatePrice(variety, price)
 			},
-			priceState = priceState,
-			price = 26.3,
+			priceState = updatedPriceState,
+			price = if (dailyPriceState.price.priceList.isNotEmpty())
+				dailyPriceState.price.priceList[0].price
+			else 0.00,
 			focusRequester = focusRequester,
 		)
 		LaunchedEffect(Unit) {
 			focusRequester.requestFocus()
+		}
+	}
+	LaunchedEffect(dailyPriceState) {
+		if (dailyPriceState.success){
+//			getDailyPrice()
+			Log.d(TAG, "updatedDailyPrice: ${dailyPriceState.price.priceList}")
 		}
 	}
 	
@@ -199,9 +215,6 @@ fun HomeScreen(
 	}
 	
 	LaunchedEffect(Unit) {
-		Log.d(TAG, "LaunchedEffect: ${cropsState.toString()}")
-//		getFarms()
-		checkFirstSession()
 		if (notificationPermission.allPermissionsGranted) {
 			if (!isPostNotificationGranted){
 				notificationPermission.launchMultiplePermissionRequest()
@@ -239,9 +252,11 @@ fun HomeScreen(
 	}
 	BottomSheetScaffold(
 		modifier = Modifier
-			.fillMaxSize(),
+			.fillMaxSize()
+			.background(secondaryColor2),
 		scaffoldState = scaffoldState,
 		sheetPeekHeight = screenHeight * 0.20f,
+		sheetContainerColor = surfaceColor,
 		sheetContent = {
 			Box(
 				modifier = Modifier
@@ -255,11 +270,11 @@ fun HomeScreen(
 						FarmsList(
 							sheetState = sheetState,
 							loadNextCrops = getFarms,
-							cropsState = cropsState,
 							filteredCropsState = filteredCropsState,
 							onFarmClick = { cropId ->
 								onCropClick(cropId)
 							},
+							loading = cropsState.isLoading,
 						)
 					}else {
 						FarmPage(
@@ -278,10 +293,18 @@ fun HomeScreen(
 				}
 			}
 		},
+		sheetDragHandle = {
+			BottomSheetDefaults.DragHandle(
+				color = secondaryColor2
+			)
+		},
 		topBar = {
 			HomeAppbar(
 				modifier = Modifier
 					.fillMaxWidth(),
+				dailyPrice = if (dailyPriceState.price.priceList.isNotEmpty())
+					dailyPriceState.price.priceList[0].price
+				else 0.00,
 				priceChange = {
 					priceEditDialog = true
 				},
@@ -297,6 +320,7 @@ fun HomeScreen(
 					toFilterPage()
 				},
 				filterState = filtersState,
+				cropType = cropType
 			)
 		}
 	) {innerPadding ->
@@ -309,7 +333,7 @@ fun HomeScreen(
 				modifier = Modifier,
 				cameraPositionState = cameraPositionState,
 				isPermissionGranted = locationPermission.allPermissionsGranted,
-				cropsState = cropsState,
+				filteredCropsState = filteredCropsState,
 				onMarkerSelected = { selectedCrop ->
 					Log.d(TAG, "onMarkerSelected: ${scaffoldState.bottomSheetState.currentValue}")
 					selectedCropId = selectedCrop
@@ -359,12 +383,12 @@ fun HomeScreen(
 					},
 					shape = CircleShape,
 					containerColor = Color.White,
-					contentColor = if (locationPermission.allPermissionsGranted) Color.Black else Color.LightGray,
+					contentColor = if (locationPermission.allPermissionsGranted) Color.Black else greySecondary3,
 					content = {
 						Icon(
 							imageVector = if (isCameraAtCurrentLocation) Icons.Outlined.MyLocation
 							else Icons.Outlined.LocationSearching,
-							tint = if (isCameraAtCurrentLocation) Color.Blue
+							tint = if (isCameraAtCurrentLocation) secondaryColor1
 							else Color.Black,
 							contentDescription = ""
 						)
@@ -386,10 +410,9 @@ private fun HomeScreenPreview() {
 	HomeScreen(
 		getFarms = {},
 		modifier = TODO(),
-		checkFirstSession = TODO(),
 		isFirstSession = TODO(),
 		updatePrice = TODO(),
-		priceState = TODO(),
+		updatedPriceState = TODO(),
 		cropType = TODO(),
 		setHarvestedFilter = { },
 		setVerifiedFilter = { },
@@ -402,5 +425,7 @@ private fun HomeScreenPreview() {
 		selectedCropState = TODO(),
 		onCropClick = { },
 		goToReservation = TODO(),
+		dailyPriceState = TODO(),
+		getDailyPrice = TODO(),
 	)
 }

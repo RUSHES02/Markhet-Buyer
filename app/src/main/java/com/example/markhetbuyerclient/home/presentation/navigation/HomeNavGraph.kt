@@ -33,23 +33,27 @@ fun NavGraphBuilder.homeNavGraph(
 	){
 		composable<HomeScreen> { entry ->
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
-			val cropsState = homeViewModel.cropState.collectAsState().value
 			val filteredCropsState = homeViewModel.filterCrops.collectAsState().value
+			val dailyPriceState = homeViewModel.getDailyPrice.collectAsState().value
+			val updateDetailState = homeViewModel.updatePrice.collectAsState().value
 			val isFirstSession = homeViewModel.isFirstSession.collectAsState().value
+			val cropsState = homeViewModel.cropState.collectAsState().value
 			val filtersState = homeViewModel.filtersState.collectAsState().value
 			val cropState = homeViewModel.getCropState.collectAsState().value
 			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
 			HomeScreen(
 				modifier = Modifier
 					.padding(),
-				getFarms = homeViewModel::getCrops,
-				checkFirstSession = homeViewModel::isFirstSession,
+				cropType = homeViewModel.cropType,
 				isFirstSession = isFirstSession,
+				getDailyPrice = homeViewModel::getDailyPrice,
+				dailyPriceState = dailyPriceState,
 				updatePrice = { variety, price ->
 					homeViewModel.updatePrice(price = price, variety = variety)
 				},
-				priceState = UpdateDetailState(),
-				cropType = homeViewModel.cropType,
+				updatedPriceState = updateDetailState,
+				getFarms = homeViewModel::getCrops,
+				cropsState = cropsState,
 				setHarvestedFilter = { selected ->
 					homeViewModel.setHarvestedFilter(selected)
 				},
@@ -61,7 +65,6 @@ fun NavGraphBuilder.homeNavGraph(
 				toFilterPage = {
 					navController.navigate(FilterScreen)
 				},
-				cropsState = cropsState,
 				filteredCropsState = filteredCropsState,
 				getCropById = { id ->
 					homeViewModel.getCropById(id)
