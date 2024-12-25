@@ -6,18 +6,16 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.example.markhetbuyerclient.bookings.presentation.modals.BookingUi
 import com.example.markhetbuyerclient.core.presentation.components.CropOverview
 import com.example.markhetbuyerclient.core.presentation.components.Tag
-import com.example.markhetbuyerclient.bookings.presentation.modals.BookingUi
-import com.example.markhetbuyerclient.ui.theme.greyDark
+import com.example.markhetbuyerclient.ui.theme.greySecondary2
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -27,8 +25,7 @@ fun BookingsOverview(
 ) {
 	
 	Column (
-		modifier = modifier
-			.clip(RoundedCornerShape(20f)),
+		modifier = modifier,
 		verticalArrangement = Arrangement.spacedBy(8.dp)
 	){
 		FlowRow (
@@ -39,9 +36,8 @@ fun BookingsOverview(
 		) {
 			Text(
 				text = "Booking for ",
-				lineHeight = 20.sp,
-				fontSize = 12.sp,
-				color = greyDark
+				style = MaterialTheme.typography.bodySmall,
+				color = greySecondary2
 			)
 			
 			Row (

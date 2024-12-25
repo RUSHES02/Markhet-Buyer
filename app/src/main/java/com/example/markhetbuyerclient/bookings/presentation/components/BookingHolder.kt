@@ -1,6 +1,7 @@
 package com.example.markhetbuyerclient.bookings.presentation.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -10,8 +11,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,20 +24,27 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.markhetbuyerclient.R
-import com.example.markhetbuyerclient.core.presentation.modal.CropOverviewUi
 import com.example.markhetbuyerclient.bookings.domain.modal.BookingStatus
 import com.example.markhetbuyerclient.bookings.presentation.modals.BookingUi
-import com.example.markhetbuyerclient.ui.theme.backgroundDefault
-import com.example.markhetbuyerclient.ui.theme.neutral5
+import com.example.markhetbuyerclient.core.presentation.modal.CropOverviewUi
+import com.example.markhetbuyerclient.ui.theme.greySecondary4
+import com.example.markhetbuyerclient.ui.theme.primaryColor1
+import com.example.markhetbuyerclient.ui.theme.secondaryColor1
+import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans1
 
 @Composable
 fun BookingHolder(
+	modifier: Modifier = Modifier,
 	bookingUi : BookingUi,
 ) {
-	
 	Column(
+		modifier = modifier
+			.clickable {
+			
+			}
+			.padding(
+			),
 		verticalArrangement = Arrangement.spacedBy(8.dp)
 	) {
 		Row(
@@ -47,8 +57,8 @@ fun BookingHolder(
 			
 			Text(
 				text = "Booking ID: ${bookingUi.reservationId}",
-				color = neutral5,
-				fontSize = 12.sp,
+				style = MaterialTheme.typography.bodySmall,
+				color = greySecondary4
 			)
 		}
 		
@@ -56,6 +66,8 @@ fun BookingHolder(
 			modifier = Modifier
 				.fillMaxWidth()
 				.height(IntrinsicSize.Min)
+				.clip(RoundedCornerShape(20f))
+				.background(primaryColor1)
 				.padding(
 					vertical = 16.dp,
 					horizontal = 8.dp
@@ -67,21 +79,22 @@ fun BookingHolder(
 				bookingUi = bookingUi,
 			)
 			
-			Column(
+			Column (
 				modifier = Modifier
 					.fillMaxHeight(),
 				verticalArrangement = Arrangement.Center,
 				horizontalAlignment = Alignment.End
-			) {
+			){
 				IconButton(
 					modifier = Modifier
 						.clip(CircleShape)
-						.background(backgroundDefault),
+						.background(secondaryColor2Trans1),
 					onClick = { }
 				) {
 					Icon(
 						imageVector = ImageVector.vectorResource(id = R.drawable.ic_call),
-						contentDescription = "Call"
+						contentDescription = "Call",
+						tint = secondaryColor1
 					)
 				}
 			}

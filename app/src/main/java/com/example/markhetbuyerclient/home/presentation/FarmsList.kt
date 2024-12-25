@@ -30,6 +30,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.domain.modal.toCropHolderUi
@@ -140,8 +142,9 @@ fun FarmsList(
 	}
 }
 
+@Preview
 @Composable
-fun FarmsNotPresent(
+private fun FarmsNotPresent(
 	modifier: Modifier = Modifier
 ){
 	Column(
@@ -160,6 +163,7 @@ fun FarmsNotPresent(
 		Text(
 			text = "We couldn’t find any farms matching your request. Stay tuned for updates",
 			style = MaterialTheme.typography.bodyMedium,
+			textAlign = TextAlign.Center,
 			color = greyPrimary3
 		)
 	}

@@ -3,14 +3,13 @@ package com.example.markhetbuyerclient.bookings.presentation.viewModel
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.markhetbuyerclient.core.domain.util.onError
-import com.example.markhetbuyerclient.core.domain.util.onSuccess
 import com.example.markhetbuyerclient.bookings.domain.BookingsRepository
 import com.example.markhetbuyerclient.bookings.presentation.state.BookingListState
+import com.example.markhetbuyerclient.core.domain.util.onError
+import com.example.markhetbuyerclient.core.domain.util.onSuccess
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -35,7 +34,7 @@ class BookingsViewModel(
 	
 	fun getReservations(){
 		viewModelScope.launch(Dispatchers.IO){
-			_bookingsListState.update { it.copy(loading = false) }
+			_bookingsListState.update { it.copy(loading = true) }
 			bookingsRepository
 				.getBookingList()
 				.onSuccess { bookingList ->
@@ -58,8 +57,4 @@ class BookingsViewModel(
 				}
 		}
 	}
-	
-//	init {
-//		getReservations()
-//	}
 }

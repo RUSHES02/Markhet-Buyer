@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -25,15 +26,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.core.presentation.components.CropOverview
 import com.example.markhetbuyerclient.core.presentation.components.Tag
 import com.example.markhetbuyerclient.home.presentation.modals.FarmOptHolderUi
 import com.example.markhetbuyerclient.ui.theme.accentColor2
-import com.example.markhetbuyerclient.ui.theme.greyDark
-import com.example.markhetbuyerclient.ui.theme.greyPrimary1
-import com.example.markhetbuyerclient.ui.theme.greyTertiary2
+import com.example.markhetbuyerclient.ui.theme.greySecondary2
 import com.example.markhetbuyerclient.ui.theme.primaryColor1
 import com.example.markhetbuyerclient.ui.theme.secondaryColor1
 import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans1
@@ -67,9 +65,8 @@ fun FarmOptHolder(
 			if (farmOptHolderUi.readyToHarvest) {
 				Text(
 					text = "Ready to Harvest on",
-					lineHeight = 20.sp,
-					fontSize = 12.sp,
-					color = greyDark
+					style = MaterialTheme.typography.bodySmall,
+					color = greySecondary2
 				)
 			}
 			Row (
