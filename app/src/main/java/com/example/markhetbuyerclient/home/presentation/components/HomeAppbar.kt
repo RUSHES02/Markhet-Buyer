@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -42,10 +43,12 @@ import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.core.presentation.utils.getCropsPic
 import com.example.markhetbuyerclient.home.presentation.state.FiltersState
 import com.example.markhetbuyerclient.home.presentation.state.GetDailyPriceState
+import com.example.markhetbuyerclient.ui.theme.greyPrimary2
 import com.example.markhetbuyerclient.ui.theme.greyPrimary3
 import com.example.markhetbuyerclient.ui.theme.greySecondary2
 import com.example.markhetbuyerclient.ui.theme.greySecondary3
 import com.example.markhetbuyerclient.ui.theme.greyTertiary2
+import com.example.markhetbuyerclient.ui.theme.infoColor
 import com.example.markhetbuyerclient.ui.theme.neutral2
 import com.example.markhetbuyerclient.ui.theme.neutral5
 import com.example.markhetbuyerclient.ui.theme.primaryColor1
@@ -95,7 +98,7 @@ fun HomeAppbar(
 		Row(
 			modifier = Modifier
 				.fillMaxWidth(),
-			horizontalArrangement = Arrangement.SpaceBetween,
+			horizontalArrangement = Arrangement.spacedBy(16.dp),
 			verticalAlignment = Alignment.CenterVertically
 		) {
 			Row(
@@ -142,6 +145,29 @@ fun HomeAppbar(
 				}
 			}
 			
+			Spacer(modifier = Modifier.weight(1f))
+			
+			Column(
+				modifier = Modifier
+					.clip(RoundedCornerShape(20f))
+					.background(infoColor)
+					.padding(
+						vertical = 4.dp,
+						horizontal = 8.dp
+					),
+				horizontalAlignment = Alignment.CenterHorizontally
+			) {
+				Text(
+					text = "You're on",
+					color = greySecondary3,
+					style = MaterialTheme.typography.labelSmall
+				)
+				Text(
+					text = "Free Plan",
+					color = greySecondary2,
+					style = MaterialTheme.typography.titleLarge
+				)
+			}
 			Icon(
 				imageVector = ImageVector.vectorResource(R.drawable.ic_customer_sup),
 				contentDescription = "Customer Support",
@@ -161,14 +187,14 @@ fun HomeAppbar(
 			) {
 				Icon(
 					imageVector = ImageVector.vectorResource(R.drawable.ic_filter),
-					contentDescription = "Filter"
+					contentDescription = "Filter",
+					tint = greyPrimary2
 				)
 				
 				Text(
 					text = "Filter by",
-					fontSize = 12.sp,
-					color = neutral5,
-					lineHeight = 12.sp
+					color = greyPrimary2,
+					style = MaterialTheme.typography.titleSmall
 				)
 			}
 			

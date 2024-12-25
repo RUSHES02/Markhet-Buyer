@@ -12,9 +12,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import com.example.markhetbuyerclient.ui.theme.greyPrimary3
+import com.example.markhetbuyerclient.ui.theme.greySecondary1
+import com.example.markhetbuyerclient.ui.theme.greySecondary2
 import com.example.markhetbuyerclient.ui.theme.greySecondary3
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
 import com.example.markhetbuyerclient.ui.theme.greyTertiary2
+import com.example.markhetbuyerclient.ui.theme.primaryColor1
 import com.example.markhetbuyerclient.ui.theme.primaryColor3
 import com.example.markhetbuyerclient.ui.theme.secondaryColor1
 
@@ -29,15 +33,16 @@ fun ShimmerEffect(
 		initialValue = 0f,
 		targetValue = travelDistance,
 		animationSpec = infiniteRepeatable(
-			animation = tween(durationMillis = 5000, easing = LinearEasing),
+			animation = tween(durationMillis = 1000, easing = LinearEasing),
 			repeatMode = RepeatMode.Restart
 		)
 	)
 	
 	// Colors for the shimmer effect
 	val shimmerColors = listOf(
-		greySecondary3,
-		primaryColor3,
+		primaryColor1,
+		greyTertiary2,
+		greySecondary1
 	)
 	
 	val (xOffset, yOffset) = remember(shimmerAngle) {
