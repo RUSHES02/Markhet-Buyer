@@ -2,25 +2,22 @@ package com.example.markhetbuyerclient.authentication.presentation
 
 import android.content.Context
 import android.util.Log
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.authentication.presentation.components.OtpTextBox
 import com.example.markhetbuyerclient.authentication.presentation.state.AuthenticationState
+import com.example.markhetbuyerclient.authentication.presentation.state.OtpState
 import com.example.markhetbuyerclient.authentication.presentation.state.SendOtpState
+import com.example.markhetbuyerclient.authentication.presentation.viewModel.OtpAction
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
-import com.example.markhetbuyerclient.core.presentation.components.ScreenTitle
-import com.example.markhetbuyerclient.ui.theme.colorSurface
 
 @Composable
 fun OtpScreen(
@@ -29,6 +26,10 @@ fun OtpScreen(
 	onVerifyOtpSuccess: () -> Unit,
 	sendOtpState: SendOtpState,
 	authenticationState: AuthenticationState,
+	state: OtpState,
+	focusRequesters: List<FocusRequester>,
+	onAction: (OtpAction) -> Unit,
+	modifier: Modifier = Modifier
 ) {
 	var otpCode by remember { mutableStateOf("") }
 	val context = LocalContext.current
@@ -80,41 +81,36 @@ fun OtpScreen(
 //	}
 	
 	Column(
-		modifier = Modifier
-			.fillMaxSize()
-			.background(colorSurface)
-			.padding(16.dp),
-		horizontalAlignment = Alignment.CenterHorizontally
+		modifier = modifier
+			.fillMaxSize(),
+		horizontalAlignment = Alignment.CenterHorizontally,
+		verticalArrangement = Arrangement.Center
 	) {
-		ScreenTitle(text = stringResource(R.string.verify_otp))
-		
-		BasicTextField(
-			value = otpCode,
-			onValueChange = {
-				if (it.length <= 4) {
-					otpCode = it
-				}
-			},
-			keyboardOptions = KeyboardOptions.Default.copy(
-				keyboardType = KeyboardType.Number
-			),
+		Row(
+			modifier = Modifier
+				.padding(16.dp),
+			verticalAlignment = Alignment.CenterVertically,
+			horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
 		) {
-			Row(
-				horizontalArrangement = Arrangement.SpaceEvenly,
-				modifier = Modifier
-					.fillMaxWidth()
-			) {
-				repeat(4) { index ->
-					val char = when {
-						index >= otpCode.length -> ""
-						else -> otpCode[index].toString()
-					}
-					
-					OtpTextBox(
-						value = char
-					)
-				}
-				
+			state.code.forEachIndexed { index, number ->
+				OtpTextBox (
+					number = number,
+					focusRequester = focusRequesters[index],
+					onFocusChanged = { isFocused ->
+						if(isFocused) {
+							onAction(OtpAction.OnChangeFieldFocused(index))
+						}
+					},
+					onNumberChanged = { newNumber ->
+						onAction(OtpAction.OnEnterNumber(newNumber, index))
+					},
+					onKeyboardBack = {
+						onAction(OtpAction.OnKeyboardBack)
+					},
+					modifier = Modifier
+						.weight(1f)
+						.aspectRatio(1f)
+				)
 			}
 		}
 		
@@ -134,10 +130,14 @@ fun OtpScreen(
 private fun OtpScreenPreview() {
 	OtpScreen(
 		authenticationState = AuthenticationState(),
-		onVerifyClick = {a, b -> },
+		onVerifyClick = { a, b -> },
 		onLoginSuccess = {},
 		onVerifyOtpSuccess = {},
-		sendOtpState = SendOtpState()
+		sendOtpState = SendOtpState(),
+		state = TODO(),
+		focusRequesters = TODO(),
+		onAction = TODO(),
+		modifier = TODO(),
 	)
 }
 

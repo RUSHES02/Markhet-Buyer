@@ -18,6 +18,7 @@ import com.example.markhetbuyerclient.core.domain.util.onSuccess
 import com.example.markhetbuyerclient.core.presentation.utils.ChatHelper
 import com.example.markhetbuyerclient.MarkhetBuyerApp
 import com.example.markhetbuyerclient.authentication.domain.modal.PincodeInfo
+import com.example.markhetbuyerclient.authentication.presentation.state.OtpState
 import com.example.markhetbuyerclient.authentication.presentation.state.UpdateUserState
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import com.example.markhetbuyerclient.priceControl.domain.PriceRepository
@@ -43,6 +44,97 @@ class AuthenticationViewModel(
 	
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
+	
+	private val _state = MutableStateFlow(OtpState())
+	val state = _state.asStateFlow()
+	
+	fun onAction(action: OtpAction) {
+		when(action) {
+			is OtpAction.OnChangeFieldFocused -> {
+				_state.update { it.copy(
+					focusedIndex = action.index
+				) }
+			}
+			is OtpAction.OnEnterNumber -> {
+				enterNumber(action.number, action.index)
+			}
+			OtpAction.OnKeyboardBack -> {
+				val previousIndex = getPreviousFocusedIndex(state.value.focusedIndex)
+				_state.update { it.copy(
+					code = it.code.mapIndexed { index, number ->
+						if(index == previousIndex) {
+							null
+						} else {
+							number
+						}
+					},
+					focusedIndex = previousIndex
+				) }
+			}
+		}
+	}
+	
+	private fun enterNumber(number: Int?, index: Int) {
+		val newCode = state.value.code.mapIndexed { currentIndex, currentNumber ->
+			if(currentIndex == index) {
+				number
+			} else {
+				currentNumber
+			}
+		}
+		val wasNumberRemoved = number == null
+		_state.update { it.copy(
+			code = newCode,
+			focusedIndex = if(wasNumberRemoved || it.code.getOrNull(index) != null) {
+				it.focusedIndex
+			} else {
+				getNextFocusedTextFieldIndex(
+					currentCode = it.code,
+					currentFocusedIndex = it.focusedIndex
+				)
+			},
+			isValid = if(newCode.none { it == null }) {
+				_sendOtpState.value.success
+			} else null
+		) }
+	}
+	
+	private fun getPreviousFocusedIndex(currentIndex: Int?): Int? {
+		return currentIndex?.minus(1)?.coerceAtLeast(0)
+	}
+	
+	private fun getNextFocusedTextFieldIndex(
+		currentCode: List<Int?>,
+		currentFocusedIndex: Int?
+	): Int? {
+		if(currentFocusedIndex == null) {
+			return null
+		}
+		
+		if(currentFocusedIndex == 3) {
+			return currentFocusedIndex
+		}
+		
+		return getFirstEmptyFieldIndexAfterFocusedIndex(
+			code = currentCode,
+			currentFocusedIndex = currentFocusedIndex
+		)
+	}
+	
+	private fun getFirstEmptyFieldIndexAfterFocusedIndex(
+		code: List<Int?>,
+		currentFocusedIndex: Int
+	): Int {
+		code.forEachIndexed { index, number ->
+			if(index <= currentFocusedIndex) {
+				return@forEachIndexed
+			}
+			if(number == null) {
+				return index
+			}
+		}
+		return currentFocusedIndex
+	}
 	
 	private val _sendOtpState = MutableStateFlow(SendOtpState())
 	val sendOtpState = _sendOtpState.asStateFlow()
