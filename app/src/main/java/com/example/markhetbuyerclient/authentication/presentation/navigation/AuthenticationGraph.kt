@@ -1,8 +1,14 @@
 package com.example.markhetbuyerclient.authentication.presentation.navigation
 
 import android.util.Log
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
@@ -12,6 +18,7 @@ import com.example.markhetbuyerclient.authentication.presentation.LanguageScreen
 import com.example.markhetbuyerclient.authentication.presentation.MobileNumScreen
 import com.example.markhetbuyerclient.authentication.presentation.OtpScreen
 import com.example.markhetbuyerclient.authentication.presentation.viewModel.AuthenticationViewModel
+import com.example.markhetbuyerclient.authentication.presentation.viewModel.OtpAction
 import com.example.markhetbuyerclient.core.presentation.navigation.AuthenticationGraph
 import com.example.markhetbuyerclient.core.presentation.navigation.AppNavGraph
 import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
@@ -56,6 +63,28 @@ fun NavGraphBuilder.authenticationGraph(
 			val authenticationViewModel: AuthenticationViewModel = entry.sharedViewModel<AuthenticationViewModel>(navController)
 			val authenticationState by authenticationViewModel.authenticationState.collectAsState()
 			val sendOtpState by authenticationViewModel.sendOtpState.collectAsState()
+			val state by authenticationViewModel.state.collectAsStateWithLifecycle()
+			val focusRequesters = remember {
+				List(4) { FocusRequester() }
+			}
+			val focusManager = LocalFocusManager.current
+			val keyboardManager = LocalSoftwareKeyboardController.current
+			
+			LaunchedEffect(state.focusedIndex) {
+				state.focusedIndex?.let { index ->
+					focusRequesters.getOrNull(index)?.requestFocus()
+				}
+			}
+			LaunchedEffect(state.code, keyboardManager) {
+				val allNumbersEntered = state.code.none { it == null }
+				if(allNumbersEntered) {
+					focusRequesters.forEach {
+						it.freeFocus()
+					}
+					focusManager.clearFocus()
+					keyboardManager?.hide()
+				}
+			}
 			OtpScreen(
 				onVerifyClick = { context, otpCode ->
 					authenticationViewModel.checkUser(
@@ -73,6 +102,19 @@ fun NavGraphBuilder.authenticationGraph(
 				},
 				sendOtpState = sendOtpState,
 				authenticationState = authenticationState,
+				state = state,
+				focusRequesters = focusRequesters,
+				onAction = { action ->
+					when(action) {
+						is OtpAction.OnEnterNumber -> {
+							if(action.number != null) {
+								focusRequesters[action.index].freeFocus()
+							}
+						}
+						else -> Unit
+					}
+					authenticationViewModel.onAction(action)
+				},
 			)
 		}
 		
