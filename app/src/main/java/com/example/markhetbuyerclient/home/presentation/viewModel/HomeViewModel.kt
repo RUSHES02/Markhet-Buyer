@@ -191,6 +191,7 @@ class HomeViewModel (
 		initialKey = _cropsState.value.page,
 		onLoadUpdated = { loading ->
 			_cropsState.update { it.copy(isLoading = loading)}
+			_filterCrops.update { it.copy(isLoading = loading)}
 		},
 		onRequest = { nextPage ->
 			homeRepository.getTenderCoconuts(nextPage, 10)
@@ -247,6 +248,7 @@ class HomeViewModel (
 	
 	fun applyFilters() {
 		viewModelScope.launch {
+			_filterCrops.update { it.copy(loading = true) }
 			val selectedDistricts = _filtersState.value.districts.filter { it.isSelected }.map { it.name }
 			val selectedTaluks = _filtersState.value.taluks.filter { it.isSelected }.map { it.name }
 			val selectedVarieties = _filtersState.value.varieties.filter { it.isSelected }.map { it.name }
@@ -264,6 +266,7 @@ class HomeViewModel (
 			Log.d(TAG, "applyFilters: ${_cropsState.value.crops} || $filteredCrops")
 			_filterCrops.update { it.copy(
 				crops = filteredCrops.distinctBy { it.cropId },
+				loading = false
 			) }
 		}
 	}

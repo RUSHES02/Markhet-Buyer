@@ -73,7 +73,7 @@ fun MapsScreen(
 	Log.d(TAG, "mapMarkers: $mapMarkers")
 	
 	GoogleMap(
-		modifier = Modifier
+		modifier = modifier
 			.fillMaxSize(),
 		cameraPositionState = cameraPositionState,
 		properties = mapProperties,

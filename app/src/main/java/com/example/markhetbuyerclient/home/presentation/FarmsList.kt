@@ -1,37 +1,45 @@
 package com.example.markhetbuyerclient.home.presentation
 
 import android.util.Log
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.domain.modal.toCropHolderUi
 import com.example.markhetbuyerclient.home.presentation.components.FarmOptHolder
+import com.example.markhetbuyerclient.home.presentation.components.FarmOptHolderLoading
 import com.example.markhetbuyerclient.home.presentation.state.GetCropListState
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
 import kotlinx.coroutines.launch
-import androidx.compose.runtime.getValue
-import com.example.markhetbuyerclient.home.presentation.components.FarmOptHolderLoading
-import com.example.markhetbuyerclient.ui.theme.primaryColor1
+import com.example.markhetbuyerclient.R
+import com.example.markhetbuyerclient.ui.theme.greyPrimary3
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -68,53 +76,91 @@ fun FarmsList(
 			.fillMaxWidth()
 			.background(surfaceColor)
 	) {
-		if (filteredCropsState.crops.isEmpty() ) {
+		if (filteredCropsState.isLoading) {
 			FarmOptHolderLoading(
 				modifier = Modifier
 					.fillMaxWidth()
 					.padding(horizontal = 16.dp),
 			)
 		} else {
-			LazyColumn(
-				state = lazyListState,
-				modifier = Modifier
-					.fillMaxWidth()
-					.padding(horizontal = 16.dp),
-				verticalArrangement = Arrangement.spacedBy(10.dp),
-			) {
-				items(crops.value.size) { i ->
-					val crop = crops.value[i].toCropHolderUi()
-					if (i >= filteredCropsState.crops.size - 1 && !filteredCropsState.endReached && !filteredCropsState.isLoading) {
-						loadNextCrops()
-					}
-					Log.d(TAG, "FarmsList: $crop")
-					if (!isLoading) {
-						FarmOptHolder(
-							farmOptHolderUi = crop,
-							modifier = Modifier
-								.fillMaxWidth(),
-							onClick = { cropId ->
-								onFarmClick(cropId)
-							},
-						)
-					}
-				}
-				
-				item {
-					if(filteredCropsState.isLoading) {
-						Row(
-							modifier = Modifier
-								.fillMaxWidth()
-								.padding(8.dp),
-							horizontalArrangement = Arrangement.Center
-						) {
+			if (crops.value.isNotEmpty()) {
+				LazyColumn(
+					state = lazyListState,
+					modifier = Modifier
+						.fillMaxWidth()
+						.padding(horizontal = 16.dp),
+					verticalArrangement = Arrangement.spacedBy(10.dp),
+				) {
+					items(crops.value.size) { i ->
+						val crop = crops.value[i].toCropHolderUi()
+						if (i >= filteredCropsState.crops.size - 1 && !filteredCropsState.endReached && !filteredCropsState.isLoading) {
+							loadNextCrops()
+						}
+						Log.d(TAG, "FarmsList: $crop")
+						if (!isLoading) {
+							FarmOptHolder(
+								farmOptHolderUi = crop,
+								modifier = Modifier
+									.fillMaxWidth(),
+								onClick = { cropId ->
+									onFarmClick(cropId)
+								},
+							)
+						} else {
 							FarmOptHolderLoading(
-							
+								modifier = Modifier
+									.fillMaxWidth()
+									.padding(horizontal = 16.dp),
 							)
 						}
 					}
+					
+					item {
+						if (filteredCropsState.isLoading) {
+							Row(
+								modifier = Modifier
+									.fillMaxWidth()
+									.padding(8.dp),
+								horizontalArrangement = Arrangement.Center
+							) {
+								FarmOptHolderLoading(
+								
+								)
+							}
+						}
+					}
 				}
+			}else {
+				FarmsNotPresent(
+					modifier = Modifier
+						.align(Alignment.Center)
+				)
 			}
 		}
+	}
+}
+
+@Composable
+fun FarmsNotPresent(
+	modifier: Modifier = Modifier
+){
+	Column(
+		modifier = modifier
+			.width(IntrinsicSize.Min)
+			.padding(horizontal = 16.dp),
+		verticalArrangement = Arrangement.spacedBy(10.dp),
+	) {
+		Image(
+			modifier = Modifier
+				.width(220.dp),
+			painter = painterResource(R.drawable.img_no_farms),
+			contentDescription = "No Farms",
+			contentScale = ContentScale.Crop
+		)
+		Text(
+			text = "We couldn’t find any farms matching your request. Stay tuned for updates",
+			style = MaterialTheme.typography.bodyMedium,
+			color = greyPrimary3
+		)
 	}
 }

@@ -8,28 +8,21 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.markhetbuyerclient.core.domain.CropTypes
+import com.example.markhetbuyerclient.core.presentation.components.CustomAppBar
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.home.domain.BananaFilters
 import com.example.markhetbuyerclient.home.domain.DryCoconutFilters
@@ -39,8 +32,8 @@ import com.example.markhetbuyerclient.home.domain.modal.FilterCategory
 import com.example.markhetbuyerclient.home.presentation.components.FilterTag
 import com.example.markhetbuyerclient.home.presentation.modals.FilterTagUi
 import com.example.markhetbuyerclient.home.presentation.state.FiltersState
-import com.example.markhetbuyerclient.ui.theme.greyDark
-import com.example.markhetbuyerclient.ui.theme.primaryColor
+import com.example.markhetbuyerclient.ui.theme.greySecondary1
+import com.example.markhetbuyerclient.ui.theme.surfaceColor
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -64,34 +57,18 @@ fun FiltersScreen(
 		modifier = Modifier
 			.fillMaxSize(),
 		topBar = {
-			TopAppBar(
-				title = {
-					Text(
-						modifier = Modifier,
-						textAlign = TextAlign.Center,
-						text = "Filters",
-						fontSize = 21.sp
-					)
-				},
-				navigationIcon = {
-					IconButton(
-						onClick = {
-							navController.popBackStack()
-						}
-					) {
-						Icon(
-							imageVector = Icons.Default.ArrowBackIosNew,
-							contentDescription = "Back"
-						)
-					}
-				},
-				expandedHeight = 50.dp
+			CustomAppBar(
+				title = "Filters",
+				onBackClick = {
+					navController.popBackStack()
+				}
 			)
 		}
 	) { innerPadding ->
 		Column (
 			modifier = Modifier
 				.fillMaxSize()
+				.background(surfaceColor)
 				.padding(innerPadding)
 				.padding(16.dp)
 				.verticalScroll(rememberScrollState()),
@@ -303,9 +280,8 @@ private fun CategoryFilter(
 	) {
 		Text(
 			text = category,
-			fontSize = 16.sp,
-			lineHeight = 24.sp,
-			color = greyDark
+			style = MaterialTheme.typography.labelMedium,
+			color = greySecondary1
 		)
 	
 		FlowRow (

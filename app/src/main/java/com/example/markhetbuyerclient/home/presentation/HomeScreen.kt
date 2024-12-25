@@ -101,7 +101,10 @@ fun HomeScreen(
 
 	val sheetState = rememberStandardBottomSheetState(
 		initialValue = SheetValue.Expanded,
-		skipHiddenState = false
+		skipHiddenState = false,
+		confirmValueChange = { newState ->
+			newState != SheetValue.Hidden
+		}
 	)
 	val scaffoldState = rememberBottomSheetScaffoldState(
 		bottomSheetState = sheetState
@@ -248,6 +251,9 @@ fun HomeScreen(
 				if (value == SheetValue.PartiallyExpanded){
 					selectedCropId = ""
 				}
+//				if (value == SheetValue.Hidden){
+//					sheetState.partialExpand()
+//				}
 			}
 	}
 	BottomSheetScaffold(
@@ -327,7 +333,6 @@ fun HomeScreen(
 		Box(
 			modifier = Modifier
 				.fillMaxSize()
-				.padding(innerPadding)
 		){
 			MapsScreen(
 				modifier = Modifier,
