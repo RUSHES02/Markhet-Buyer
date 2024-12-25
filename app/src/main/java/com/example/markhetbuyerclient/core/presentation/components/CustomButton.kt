@@ -25,6 +25,7 @@ import com.example.markhetbuyerclient.ui.theme.greyTertiary1
 import com.example.markhetbuyerclient.ui.theme.greyTertiary2
 import com.example.markhetbuyerclient.ui.theme.primaryColor3
 import com.example.markhetbuyerclient.ui.theme.secondaryColor1
+import com.example.markhetbuyerclient.ui.theme.surfaceColor
 
 @Composable
 fun CustomButton(
@@ -43,7 +44,7 @@ fun CustomButton(
 			if (buttonDisabled) greyTertiary2
 			else secondaryColor1
 		}else {
-			primaryColor3
+			surfaceColor
 		}
 	val borderColor =
 		if (buttonType == ButtonType.PRIMARY) {

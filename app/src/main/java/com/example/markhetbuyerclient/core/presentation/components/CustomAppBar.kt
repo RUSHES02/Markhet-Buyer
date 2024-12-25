@@ -1,5 +1,7 @@
 package com.example.markhetbuyerclient.core.presentation.components
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -10,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -24,26 +27,30 @@ fun CustomAppBar(
 ) {
 	TopAppBar(
 		title = {
-			Text(
-				modifier = Modifier,
-				textAlign = TextAlign.Center,
-				text = title,
-				color = greyPrimary1,
-				style = MaterialTheme.typography.headlineMedium
-			)
-		},
-		navigationIcon = {
-			if (onBackClick != null) {
-				IconButton(
-					onClick = {
-						onBackClick()
+			Box(
+				modifier = Modifier.fillMaxWidth(),
+			) {
+				if (onBackClick != null) {
+					IconButton(
+						modifier = Modifier
+							.align(Alignment.CenterStart),
+						onClick = {
+							onBackClick()
+						}
+					) {
+						Icon(
+							imageVector = Icons.Default.ArrowBackIosNew,
+							contentDescription = "Back"
+						)
 					}
-				) {
-					Icon(
-						imageVector = Icons.Default.ArrowBackIosNew,
-						contentDescription = "Back"
-					)
 				}
+				Text(
+					modifier = Modifier
+						.align(Alignment.Center),
+					text = title,
+					color = greyPrimary1,
+					style = MaterialTheme.typography.headlineMedium
+				)
 			}
 		},
 		colors = TopAppBarDefaults.topAppBarColors(

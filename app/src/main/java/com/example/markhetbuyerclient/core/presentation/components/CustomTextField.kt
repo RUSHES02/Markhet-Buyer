@@ -31,6 +31,7 @@ import com.example.markhetbuyerclient.ui.theme.greyTertiary1
 import com.example.markhetbuyerclient.ui.theme.primaryColor3
 import com.example.markhetbuyerclient.ui.theme.secondaryColor1
 import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans1
+import com.example.markhetbuyerclient.ui.theme.surfaceColor
 
 @Composable
 fun CustomTextField(
@@ -105,10 +106,10 @@ fun CustomTextField(
 				)
 			},
 			colors = OutlinedTextFieldDefaults.colors(
-				unfocusedContainerColor = primaryColor3,
+				unfocusedContainerColor = surfaceColor,
 				unfocusedBorderColor = greyTertiary1,
 				unfocusedPlaceholderColor = greyTertiary1,
-				focusedContainerColor = primaryColor3,
+				focusedContainerColor = surfaceColor,
 				focusedBorderColor = secondaryColor1,
 				cursorColor = secondaryColor1,
 				selectionColors = TextSelectionColors(handleColor = secondaryColor1, backgroundColor = secondaryColor2Trans1)

@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.home.presentation
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -19,9 +20,11 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.markhetbuyerclient.core.domain.CropTypes
+import com.example.markhetbuyerclient.core.presentation.components.CustomAppBar
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.presentation.navigation.CreateReservationScreen
 import com.example.markhetbuyerclient.home.presentation.state.GetCropState
+import com.example.markhetbuyerclient.ui.theme.surfaceColor
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -36,32 +39,18 @@ fun FarmDetailsScreen(
 	Scaffold(
 		modifier = Modifier,
 		topBar = {
-			TopAppBar(
-				title = {
-					Text(
-						text = "Farm Details",
-						fontSize = 21.sp
-					)
-				},
-				navigationIcon = {
-					IconButton(
-						onClick = {
-							navController.popBackStack()
-						}
-					) {
-						Icon(
-							imageVector = Icons.Default.ArrowBackIosNew,
-							contentDescription = "Back"
-						)
-					}
-				},
-				expandedHeight = 50.dp
+			CustomAppBar(
+				title = "Farm Details",
+				onBackClick = {
+					navController.popBackStack()
+				}
 			)
 		}
 	) { innerPadding ->
 		FarmPage(
 			modifier = Modifier
 				.fillMaxSize()
+				.background(surfaceColor)
 				.padding(innerPadding),
 			id = cropId,
 			getCropById = { id ->

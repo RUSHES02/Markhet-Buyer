@@ -36,12 +36,11 @@ import com.example.markhetbuyerclient.core.presentation.components.Tag
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.domain.modal.TenderCoconut
 import com.example.markhetbuyerclient.home.domain.modal.toCropHolderUi
+import com.example.markhetbuyerclient.home.presentation.components.FarmDetailsLoading
 import com.example.markhetbuyerclient.home.presentation.modals.FarmDetail
 import com.example.markhetbuyerclient.home.presentation.state.GetCropState
 import com.example.markhetbuyerclient.ui.theme.accentColor2
 import com.example.markhetbuyerclient.ui.theme.greyDark
-import com.example.markhetbuyerclient.ui.theme.neutral1
-import com.example.markhetbuyerclient.ui.theme.neutral3
 import com.example.markhetbuyerclient.ui.theme.neutral5
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -74,8 +73,10 @@ fun FarmPage(
 			.fillMaxSize()
 	){
 		if (isLoading) {
-			CircularProgressIndicator(
-				modifier = Modifier.align(Alignment.Center)
+			FarmDetailsLoading(
+				modifier = modifier
+					.fillMaxSize()
+					.padding(horizontal = 16.dp)
 			)
 		} else {
 			if (farmUi != null) {
@@ -89,7 +90,6 @@ fun FarmPage(
 					Column(
 						modifier = Modifier
 							.padding(
-								horizontal = 16.dp,
 								vertical = 8.dp
 							),
 						verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -178,8 +178,6 @@ fun FarmPage(
 							null -> TODO()
 						}
 					}
-					
-					
 				}
 			}
 		}
