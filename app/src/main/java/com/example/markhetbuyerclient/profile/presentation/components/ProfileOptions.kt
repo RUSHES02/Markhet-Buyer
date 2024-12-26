@@ -8,14 +8,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.KeyboardArrowRight
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.example.markhetbuyerclient.ui.theme.neutral4
+import com.example.markhetbuyerclient.ui.theme.greySecondary4
 
 @Composable
 fun ProfileOptions(
@@ -28,19 +28,23 @@ fun ProfileOptions(
 			.clickable {
 				onClick()
 			}
-			.padding(4.dp),
+			.padding(
+				horizontal = 8.dp,
+				vertical = 8.dp
+			),
 		horizontalArrangement = Arrangement.SpaceBetween,
 		verticalAlignment = Alignment.CenterVertically
 	){
 		Text(
 			text = name,
-			fontSize = 16.sp,
-			color = neutral4
+			style = MaterialTheme.typography.headlineSmall,
+			color = greySecondary4
 		)
 		
 		Icon(
 			imageVector = Icons.Outlined.KeyboardArrowRight,
-			contentDescription = ""
+			contentDescription = "",
+			tint = greySecondary4
 		)
 	}
 }

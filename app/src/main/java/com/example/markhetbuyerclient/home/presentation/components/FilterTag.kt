@@ -26,8 +26,8 @@ import androidx.compose.ui.unit.dp
 import com.example.markhetbuyerclient.home.domain.modal.FilterCategory
 import com.example.markhetbuyerclient.home.presentation.modals.FilterTagUi
 import com.example.markhetbuyerclient.ui.theme.greySecondary3
+import com.example.markhetbuyerclient.ui.theme.greyTertiary1
 import com.example.markhetbuyerclient.ui.theme.greyTertiary2
-import com.example.markhetbuyerclient.ui.theme.primaryColor1
 import com.example.markhetbuyerclient.ui.theme.secondaryColor1
 import com.example.markhetbuyerclient.ui.theme.secondaryColor2
 import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans2
@@ -46,11 +46,11 @@ fun FilterTag(
 		modifier = modifier
 			.clip(RoundedCornerShape(20f))
 			.background(
-				if (isSelected) secondaryColor2Trans2 else primaryColor1
+				if (isSelected) secondaryColor2Trans2 else greyTertiary2
 			)
 			.border(
 				1.dp,
-				if (isSelected) secondaryColor2 else primaryColor1,
+				if (isSelected) secondaryColor2 else greyTertiary2,
 				RoundedCornerShape(20f)
 			)
 			.clickable{

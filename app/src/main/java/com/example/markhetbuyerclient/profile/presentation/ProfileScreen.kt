@@ -1,18 +1,16 @@
 package com.example.markhetbuyerclient.profile.presentation
 
-import android.net.Uri
 import android.util.Log
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -20,9 +18,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -33,28 +31,27 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import coil3.compose.AsyncImage
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.core.domain.modal.Buyer
-import com.example.markhetbuyerclient.core.presentation.components.CustomButton
+import com.example.markhetbuyerclient.core.presentation.components.CustomAppBar
+import com.example.markhetbuyerclient.priceControl.presentation.components.PriceChangeDialog
 import com.example.markhetbuyerclient.profile.presentation.components.ChangeNumberDialog
 import com.example.markhetbuyerclient.profile.presentation.components.LanguageChangeDialog
-import com.example.markhetbuyerclient.priceControl.presentation.components.PriceChangeDialog
 import com.example.markhetbuyerclient.profile.presentation.components.ProfileOptions
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
+import com.example.markhetbuyerclient.ui.theme.greyPrimary3
+import com.example.markhetbuyerclient.ui.theme.greySecondary1
+import com.example.markhetbuyerclient.ui.theme.greySecondary4
 import com.example.markhetbuyerclient.ui.theme.neutral1
-import com.example.markhetbuyerclient.ui.theme.neutral4
-import com.example.markhetbuyerclient.ui.theme.neutral5
+import com.example.markhetbuyerclient.ui.theme.secondaryColor1
+import com.example.markhetbuyerclient.ui.theme.surfaceColor
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -77,15 +74,6 @@ fun ProfileScreen(
 	}
 	
 	Log.d(TAG, "ProfileScreen: $buyerDetails")
-	var imageUri by remember {
-		mutableStateOf<Uri?>(null)
-	}
-	val photoPicker = rememberLauncherForActivityResult(
-		contract = ActivityResultContracts.PickVisualMedia(),
-		onResult = {
-			imageUri = it
-		}
-	)
 	
 	var mobileEditDialog by remember {
 		mutableStateOf(false)
@@ -141,23 +129,15 @@ fun ProfileScreen(
 	
 	Scaffold(
 		topBar = {
-			TopAppBar(
-				modifier = Modifier,
-				title = {
-					Text(
-						modifier = Modifier
-							.fillMaxWidth(),
-						text = "Profile",
-						fontSize = 18.sp,
-						textAlign = TextAlign.Center
-					)
-				},
+			CustomAppBar(
+				title = "Profile"
 			)
 		}
 	) { innerPadding ->
 		Column(
 			modifier = Modifier
 				.fillMaxSize()
+				.background(surfaceColor)
 				.padding(innerPadding)
 				.padding(16.dp)
 				.verticalScroll(rememberScrollState()),
@@ -170,55 +150,42 @@ fun ProfileScreen(
 				horizontalAlignment = Alignment.CenterHorizontally,
 				verticalArrangement = Arrangement.spacedBy(4.dp)
 			) {
-				Box(
+				Image(
 					modifier = Modifier
 						.size(80.dp)
-						.clip(RoundedCornerShape(30f))
-				) {
-					AsyncImage(
-						modifier = Modifier
-							.clip(RoundedCornerShape(20f))
-							.clickable {
-								photoPicker.launch(
-									PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-								)
-							}
-							.align(Alignment.Center)
-							.background(neutral1)
-							.fillMaxSize(),
-						model = imageUri,
-//                        model = "https://mrwallpaper.com/images/hd/cool-profile-pictures-panda-man-gsl2ntkjj3hrk84s.jpg",
-						contentDescription = "",
-						placeholder = painterResource(id = R.drawable.img_user),
-						contentScale = ContentScale.Crop
-					)
-				}
+						.clip(RoundedCornerShape(20f))
+						.background(neutral1)
+						.fillMaxSize(),
+					painter = painterResource(R.drawable.img_user),
+					contentDescription = "",
+					contentScale = ContentScale.Crop
+				)
 				
 				Text(
 					text = buyerDetails?.name ?: "",
-					lineHeight = 24.sp,
-					fontSize = 16.sp,
-					color = neutral5
+					style = MaterialTheme.typography.labelLarge,
+					color = greyPrimary3
 				)
 				
-				if (buyerDetails?.isVerified ?: false) {
+				if (buyerDetails?.isVerified == true) {
 					Row(
+						modifier = Modifier
+							.height(IntrinsicSize.Min),
 						verticalAlignment = Alignment.CenterVertically,
 						horizontalArrangement = Arrangement.spacedBy(2.dp)
 					) {
 						Text(
 							text = "Verified",
-							lineHeight = 24.sp,
-							fontSize = 14.sp,
-							color = neutral5
+							style = MaterialTheme.typography.titleSmall,
+							color = greySecondary4
 						)
 						
 						Icon(
 							modifier = Modifier
-								.size(17.dp),
+								.size(20.dp),
 							imageVector = ImageVector.vectorResource(id = R.drawable.ic_verify),
 							contentDescription = "Verified",
-							tint = neutral5
+							tint = secondaryColor1
 						)
 					}
 				}
@@ -249,29 +216,29 @@ fun ProfileScreen(
 					name = "Your Bookings",
 					onClick = {}
 				)
+				ProfileOptions(
+					name = "Logout",
+					onClick = {
+						logout()
+					}
+				)
 			}
 			
-			CustomButton(
-				modifier = Modifier,
-				text = "Logout",
-				onClick = {
-					logout()
-				}
-			)
+			Spacer(modifier = Modifier.weight(1f))
 			
 			Row(
 				horizontalArrangement = Arrangement.spacedBy(4.dp)
 			) {
 				Text(
 					text = "Need Help?",
-					fontSize = 16.sp,
-					color = neutral4
+					style = MaterialTheme.typography.bodyMedium,
+					color = greySecondary1
 				)
 				Text(
 					text = "Call Us",
-					fontSize = 16.sp,
+					style = MaterialTheme.typography.bodyMedium,
 					fontWeight = FontWeight.SemiBold,
-					color = Color.Black
+					color = secondaryColor1
 				)
 			}
 		}

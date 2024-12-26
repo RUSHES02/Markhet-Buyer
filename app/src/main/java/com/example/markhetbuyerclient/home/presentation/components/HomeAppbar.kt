@@ -37,12 +37,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.core.presentation.utils.getCropsPic
 import com.example.markhetbuyerclient.home.presentation.state.FiltersState
-import com.example.markhetbuyerclient.home.presentation.state.GetDailyPriceState
 import com.example.markhetbuyerclient.ui.theme.greyPrimary2
 import com.example.markhetbuyerclient.ui.theme.greyPrimary3
 import com.example.markhetbuyerclient.ui.theme.greySecondary2
@@ -50,10 +48,6 @@ import com.example.markhetbuyerclient.ui.theme.greySecondary3
 import com.example.markhetbuyerclient.ui.theme.greyTertiary2
 import com.example.markhetbuyerclient.ui.theme.infoColor
 import com.example.markhetbuyerclient.ui.theme.neutral2
-import com.example.markhetbuyerclient.ui.theme.neutral5
-import com.example.markhetbuyerclient.ui.theme.primaryColor1
-import com.example.markhetbuyerclient.ui.theme.primaryColor2
-import com.example.markhetbuyerclient.ui.theme.primaryColor3
 import com.example.markhetbuyerclient.ui.theme.secondaryColor1
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
 
@@ -223,7 +217,7 @@ fun HomeAppbar(
 			Text(
 				modifier = Modifier
 					.clip(RoundedCornerShape(20f))
-					.background(primaryColor1)
+					.background(greyTertiary2)
 					.clickable {
 						toFilterPage()
 					}

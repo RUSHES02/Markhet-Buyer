@@ -119,7 +119,11 @@ fun OtpScreen(
 		CustomButton(
 			text = stringResource(R.string.verify),
 			onClick = {
-				onVerifyClick(context,otpCode)
+				var code = ""
+				state.code.forEach {
+					code += it
+				}
+				onVerifyClick(context, code)
 			}
 		)
 	}

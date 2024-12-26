@@ -267,7 +267,7 @@ fun HomeScreen(
 			Box(
 				modifier = Modifier
 					.fillMaxWidth()
-					.fillMaxHeight(0.76f)
+					.fillMaxHeight(0.70f)
 					.clip(RoundedCornerShape(20f)),
 				contentAlignment = Alignment.TopEnd
 			) {
