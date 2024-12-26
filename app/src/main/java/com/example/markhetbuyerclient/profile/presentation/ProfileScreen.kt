@@ -44,6 +44,7 @@ import com.example.markhetbuyerclient.core.presentation.components.CustomAppBar
 import com.example.markhetbuyerclient.priceControl.presentation.components.PriceChangeDialog
 import com.example.markhetbuyerclient.profile.presentation.components.ChangeNumberDialog
 import com.example.markhetbuyerclient.profile.presentation.components.LanguageChangeDialog
+import com.example.markhetbuyerclient.profile.presentation.components.LogOutDialog
 import com.example.markhetbuyerclient.profile.presentation.components.ProfileOptions
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import com.example.markhetbuyerclient.ui.theme.greyPrimary3
@@ -124,6 +125,20 @@ fun ProfileScreen(
 				updateLanguage(language)
 			},
 			languageState = languageState
+		)
+	}
+	
+	var logOutDialog by remember {
+		mutableStateOf(false)
+	}
+	if (logOutDialog){
+		LogOutDialog(
+			onDismiss = {
+				logOutDialog = false
+			},
+			logout = {
+				logout()
+			}
 		)
 	}
 	
@@ -219,7 +234,7 @@ fun ProfileScreen(
 				ProfileOptions(
 					name = "Logout",
 					onClick = {
-						logout()
+						logOutDialog = true
 					}
 				)
 			}

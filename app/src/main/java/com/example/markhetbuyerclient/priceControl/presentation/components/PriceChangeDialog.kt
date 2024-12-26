@@ -46,10 +46,8 @@ fun PriceChangeDialog(
 ) {
 	
 	val TAG = "PriceChangeDialog"
-	val floatRegex = remember { Regex("^\\d*(\\.\\d{0,2})?\$") }
 	
 	var priceValue by remember { mutableStateOf(TextFieldValue(price.toString())) }
-	var price by remember { mutableStateOf(price.toString()) }
 	LaunchedEffect(priceState) {
 		if (priceState.success){
 			onDismiss()
@@ -64,7 +62,7 @@ fun PriceChangeDialog(
 		Column(
 			modifier = Modifier
 				.fillMaxWidth()
-				.clip(RoundedCornerShape(20f))
+				.clip(RoundedCornerShape(40f))
 				.background(Color.White)
 				.padding(
 					horizontal = 16.dp,
