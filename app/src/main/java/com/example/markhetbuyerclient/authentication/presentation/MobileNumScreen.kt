@@ -2,38 +2,57 @@ package com.example.markhetbuyerclient.authentication.presentation
 
 import android.app.Activity
 import android.app.PendingIntent
-import android.net.Uri
 import android.util.Log
-import android.widget.VideoView
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.example.markhetbuyerclient.MainActivity
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.authentication.presentation.state.SendOtpState
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.core.presentation.components.CustomTextField
-import com.example.markhetbuyerclient.core.presentation.components.ScreenTitle
-import com.example.markhetbuyerclient.ui.theme.colorSurface
+import com.example.markhetbuyerclient.ui.theme.greyPrimary1
+import com.example.markhetbuyerclient.ui.theme.greySecondary1
+import com.example.markhetbuyerclient.ui.theme.greySecondary4
+import com.example.markhetbuyerclient.ui.theme.secondaryColor1
+import com.example.markhetbuyerclient.ui.theme.surfaceColor
 import com.google.android.gms.auth.api.identity.GetPhoneNumberHintIntentRequest
 import com.google.android.gms.auth.api.identity.Identity
+import kotlinx.coroutines.delay
 
 @Composable
 fun MobileNumScreen(
@@ -41,124 +60,204 @@ fun MobileNumScreen(
 	onSuccess: () -> Unit,
 	sendOtpState: SendOtpState
 ) {
-	val TAG = "MOBILE NUM SCREEN"
+	
+	AuthBgScreen()
+	
+	var isVisible by remember { mutableStateOf(false) }
 	val context = LocalContext.current as MainActivity
-	
-	val keyboardController = LocalSoftwareKeyboardController.current
-	var mobileNumber by remember { mutableStateOf("") }
-	val focusRequester = remember { FocusRequester() }
-	
-	val phoneNumberHintIntentResultLauncher =
-		rememberLauncherForActivityResult(
-			contract = ActivityResultContracts.StartIntentSenderForResult()
-		) { result ->
-			try {
-				val phoneNumberHint = Identity
-					.getSignInClient(context as Activity)
-					.getPhoneNumberFromIntent(result.data)
-				mobileNumber = phoneNumberHint.substring(3)
-			} catch (e: Exception) {
-				Log.e(TAG, "Phone Number Hint failed")
-			}
-		}
-	
-	val getPhoneNumberHint = {
-		val request: GetPhoneNumberHintIntentRequest =
-			GetPhoneNumberHintIntentRequest.builder().build()
-		try {
-			Identity.getSignInClient(context as Activity)
-				.getPhoneNumberHintIntent(request)
-				.addOnSuccessListener { result: PendingIntent ->
-					try {
-						phoneNumberHintIntentResultLauncher.launch(
-							IntentSenderRequest.Builder(result).build()
-						)
-					} catch (e: Exception) {
-						Log.e("Phone", "Launching the PendingIntent failed")
-					}
-				}
-				.addOnFailureListener {
-					Log.e("Phone", "Phone Number Hint failed")
-				}
-		} catch (e: Exception) {
-			Log.e("Phone", "PhoneLoginScreen: Phone hint exception")
-		}
+	val transitionState = remember { MutableTransitionState(false) }
+	val animationSpec = tween<Float>(durationMillis = 3000, easing = LinearOutSlowInEasing)
+	LaunchedEffect(Unit) {
+		delay(1000)
+		transitionState.targetState = true
 	}
 	
-	LaunchedEffect(sendOtpState) {
-		if (sendOtpState.success) {
-			Log.d(TAG, "signUpUserState: $sendOtpState")
-			onSuccess()
-		}
-	}
-	
-	Column(
-		modifier = Modifier
-			.fillMaxSize()
-			.background(colorSurface)
-			.padding(16.dp),
-		horizontalAlignment = Alignment.CenterHorizontally
+	AnimatedVisibility(
+		visible = transitionState.targetState,
+		enter = fadeIn(animationSpec = tween(durationMillis = 3000, easing = LinearOutSlowInEasing)) +
+			slideInVertically(
+				initialOffsetY = { it },
+				animationSpec = tween(durationMillis = 3000, easing = LinearOutSlowInEasing)
+			),
+		exit = fadeOut(animationSpec = tween(1000)) +
+			slideOutVertically(
+				targetOffsetY = { it },
+				animationSpec = tween(durationMillis = 1000)
+			)
 	) {
-		AndroidView(
-			modifier = Modifier
-				.fillMaxWidth()
-				.weight(3f),
-			factory = { context ->
-				VideoView(context).apply {
-					val videoUri = Uri.parse("android.resource://${context.packageName}/${R.raw.intro_video}")
-					setVideoURI(videoUri)
+		Dialog(
+			onDismissRequest = {
+			},
+			properties = DialogProperties(
+				usePlatformDefaultWidth = false,
+				dismissOnBackPress = false,
+				dismissOnClickOutside = false
+			)
+		) {
+			Box(
+				modifier = Modifier
+					.fillMaxSize()
+					.background(Color.Transparent)
+					.padding(16.dp)
+			) {
+				Box(
+					modifier = Modifier
+						.fillMaxWidth()
+						.align(Alignment.BottomCenter)
+						.background(
+							color = surfaceColor,
+							shape = RoundedCornerShape(40f)
+						)
+				) {
+					val TAG = "MOBILE NUM SCREEN"
 					
-					setOnPreparedListener { mediaPlayer ->
-						mediaPlayer.isLooping = true
+					val keyboardController = LocalSoftwareKeyboardController.current
+					var mobileNumber by remember { mutableStateOf("") }
+					val focusRequester = remember { FocusRequester() }
+					
+					val phoneNumberHintIntentResultLauncher =
+						rememberLauncherForActivityResult(
+							contract = ActivityResultContracts.StartIntentSenderForResult()
+						) { result ->
+							try {
+								val phoneNumberHint = Identity
+									.getSignInClient(context as Activity)
+									.getPhoneNumberFromIntent(result.data)
+								mobileNumber = phoneNumberHint.substring(3)
+							} catch (e: Exception) {
+								Log.e(TAG, "Phone Number Hint failed $e")
+							}
+						}
+					
+					val getPhoneNumberHint = {
+						val request: GetPhoneNumberHintIntentRequest =
+							GetPhoneNumberHintIntentRequest.builder().build()
+						try {
+							Identity.getSignInClient(context as Activity)
+								.getPhoneNumberHintIntent(request)
+								.addOnSuccessListener { result: PendingIntent ->
+									try {
+										phoneNumberHintIntentResultLauncher.launch(
+											IntentSenderRequest.Builder(result).build()
+										)
+									} catch (e: Exception) {
+										Log.e("Phone", "Launching the PendingIntent failed $e")
+									}
+								}
+								.addOnFailureListener {
+									Log.e("Phone", "Phone Number Hint failed")
+								}
+						} catch (e: Exception) {
+							Log.e("Phone", "PhoneLoginScreen: Phone hint exception $e")
+						}
 					}
 					
-					start()
-				}
-			},
-			update = { videoView ->
-				if (!videoView.isPlaying) {
-					videoView.start()
+					LaunchedEffect(sendOtpState) {
+						if (sendOtpState.success) {
+							Log.d(TAG, "signUpUserState: $sendOtpState")
+							onSuccess()
+						}
+					}
+					
+					Column(
+						modifier = Modifier
+							.fillMaxWidth()
+							.padding(16.dp),
+						verticalArrangement = Arrangement.spacedBy(16.dp),
+						horizontalAlignment = Alignment.CenterHorizontally
+					) {
+						Row(
+							modifier = Modifier
+								.fillMaxWidth()
+						) {
+							IconButton(
+								modifier = Modifier,
+								
+								onClick = {
+								
+								}
+							) {
+								Icon(
+									imageVector = ImageVector.vectorResource(R.drawable.ic_back),
+									contentDescription = "Back",
+									tint = greyPrimary1
+								)
+							}
+						}
+						
+						Text(
+							modifier = Modifier
+								.fillMaxWidth(),
+							text = "Welcome to Markhet Buyer App",
+							style = MaterialTheme.typography.headlineMedium,
+							color = greyPrimary1,
+							textAlign = TextAlign.Center
+						)
+						
+						Text(
+							modifier = Modifier
+								.fillMaxWidth(),
+							text = "Log in to get access to nearby farmers",
+							color = greySecondary4,
+							style = MaterialTheme.typography.headlineSmall,
+							textAlign = TextAlign.Center
+						)
+						
+						Spacer(modifier = Modifier.size(24.dp))
+						CustomTextField(
+							modifier = Modifier
+								.fillMaxWidth()
+								.focusRequester(focusRequester)
+								.onFocusChanged { newFocusState ->
+									if (newFocusState.isFocused) {
+										getPhoneNumberHint()
+									}
+								},
+							label = "Mobile No.",
+							placeholder = "Enter your number here",
+							description = "You will receive calls from farmers on this number",
+							value = mobileNumber,
+							onValueChange = {
+							
+							},
+							readOnly = true,
+							onClick = {
+								keyboardController?.hide()
+								getPhoneNumberHint()
+							}
+						)
+						
+						CustomButton(
+							modifier = Modifier
+								.fillMaxWidth(),
+							text = stringResource(R.string.submit),
+							onClick = {
+								onSendOtp(mobileNumber)
+							}
+						)
+						
+						Row(
+							horizontalArrangement = Arrangement.spacedBy(4.dp)
+						) {
+							Text(
+								text = "Want to get Farmer App?",
+								style = MaterialTheme.typography.bodyMedium,
+								color = greySecondary1
+							)
+							Text(
+								text = "Click here",
+								style = MaterialTheme.typography.bodyMedium,
+								fontWeight = FontWeight.SemiBold,
+								color = secondaryColor1
+							)
+						}
+					}
 				}
 			}
-		)
-		Column(
-			modifier = Modifier
-				.fillMaxWidth()
-				.weight(2f),
-			verticalArrangement = Arrangement.SpaceEvenly
-		) {
-			ScreenTitle(
-				text = stringResource(R.string.welcome_to_markhet_buyer_app)
-			)
-			
-			CustomTextField(
-				modifier = Modifier
-					.fillMaxWidth()
-					.focusRequester(focusRequester)
-					.onFocusChanged { newFocusState ->
-						if (newFocusState.isFocused) {
-							keyboardController?.hide()
-							getPhoneNumberHint()
-						} else {
-						}
-					},
-				value = mobileNumber,
-				onValueChange = { mobileNumber = it },
-				label = stringResource(R.string.phone_number),
-				placeholder = stringResource(R.string.enter_your_phone_number),
-				keyboardOptions = KeyboardOptions.Default.copy(
-					keyboardType = KeyboardType.Phone
-				),
-			)
-			
-			CustomButton(
-				text = stringResource(R.string.submit),
-				onClick = {
-					onSendOtp(mobileNumber)
-				}
-			)
 		}
 	}
+	
+	
 }
 
 @Preview

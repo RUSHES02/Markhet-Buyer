@@ -13,6 +13,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
+import com.example.markhetbuyerclient.authentication.presentation.AuthBgScreen
 import com.example.markhetbuyerclient.authentication.presentation.AuthDetailsScreen
 import com.example.markhetbuyerclient.authentication.presentation.LanguageScreen
 import com.example.markhetbuyerclient.authentication.presentation.MobileNumScreen
@@ -69,7 +70,7 @@ fun NavGraphBuilder.authenticationGraph(
 			}
 			val focusManager = LocalFocusManager.current
 			val keyboardManager = LocalSoftwareKeyboardController.current
-			
+			val mobileNumber = authenticationViewModel.onBoardingUserState.collectAsState().value.user.mobileNumber
 			LaunchedEffect(state.focusedIndex) {
 				state.focusedIndex?.let { index ->
 					focusRequesters.getOrNull(index)?.requestFocus()
@@ -91,6 +92,11 @@ fun NavGraphBuilder.authenticationGraph(
 						context = context,
 						otp = otpCode
 					)
+				},
+				mobileNumber = mobileNumber,
+				onResendOtp = {  ->
+					authenticationViewModel.sendOtp(mobileNumber)
+					authenticationViewModel.saveMobileNumber(mobileNumber)
 				},
 				onLoginSuccess = {
 					Log.d(TAG, "login process")

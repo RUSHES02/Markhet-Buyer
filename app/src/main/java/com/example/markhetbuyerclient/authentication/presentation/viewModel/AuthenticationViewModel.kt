@@ -209,6 +209,7 @@ class AuthenticationViewModel(
 	}
 	
 	private val _onBoardingUserState = MutableStateFlow(OnBoardingUserSate())
+	val onBoardingUserState = _onBoardingUserState.asStateFlow()
 	fun saveLanguage(lang: String){
 		_onBoardingUserState.update {
 			it.copy(

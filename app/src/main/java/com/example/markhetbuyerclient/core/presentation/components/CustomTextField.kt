@@ -28,7 +28,6 @@ import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
 import com.example.markhetbuyerclient.ui.theme.greyTertiary1
-import com.example.markhetbuyerclient.ui.theme.primaryColor3
 import com.example.markhetbuyerclient.ui.theme.secondaryColor1
 import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans1
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
@@ -61,7 +60,7 @@ fun CustomTextField(
 			.clickable{
 				onClick()
 			},
-		verticalArrangement = Arrangement.spacedBy(8.dp),
+		verticalArrangement = Arrangement.spacedBy(4.dp),
 		horizontalAlignment = Alignment.Start
 	) {
 		Text(

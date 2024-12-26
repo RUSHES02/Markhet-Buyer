@@ -103,7 +103,6 @@ fun PriceChangeDialog(
 					color = greySecondary4,
 					style = MaterialTheme.typography.headlineSmall
 				)
-				
 			}
 			
 			PriceController(

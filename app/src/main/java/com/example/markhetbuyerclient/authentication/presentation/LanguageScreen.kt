@@ -7,10 +7,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -19,16 +20,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
-import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.authentication.presentation.components.LanguageHolder
 import com.example.markhetbuyerclient.authentication.presentation.modal.Language
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
-import com.example.markhetbuyerclient.core.presentation.components.ScreenTitle
 import com.example.markhetbuyerclient.ui.theme.colorSurface
+import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -55,15 +55,21 @@ fun LanguageScreen(
 		horizontalAlignment = Alignment.CenterHorizontally,
 		verticalArrangement = Arrangement.SpaceBetween
 	){
-		ScreenTitle(text = stringResource(R.string.select_preferred_language))
+		Text(
+			modifier = Modifier
+				.fillMaxWidth(),
+			text = "Please select your preferred language",
+			style = MaterialTheme.typography.headlineLarge,
+			color = greyPrimary1,
+			textAlign = TextAlign.Left
+		)
 		
 		FlowRow (
 			modifier = Modifier
-				.aspectRatio(1.5f)
 				.fillMaxWidth(),
 			maxItemsInEachRow = 2,
 			horizontalArrangement = Arrangement.SpaceAround,
-			verticalArrangement = Arrangement.SpaceBetween
+			verticalArrangement = Arrangement.spacedBy(16.dp)
 		){
 			languageList.forEachIndexed { i, language ->
 				Log.d(TAG, "Language: ${(AppCompatDelegate.getApplicationLocales())}")
@@ -86,7 +92,7 @@ fun LanguageScreen(
 		CustomButton(
 			modifier = Modifier
 				.fillMaxWidth(),
-			text = stringResource(R.string.next),
+			text = "Submit",
 			onClick = {
 				onNextClick(languageList[selected].code)
 			}

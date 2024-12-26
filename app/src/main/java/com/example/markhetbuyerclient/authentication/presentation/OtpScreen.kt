@@ -2,15 +2,30 @@ package com.example.markhetbuyerclient.authentication.presentation
 
 import android.content.Context
 import android.util.Log
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.authentication.presentation.components.OtpTextBox
 import com.example.markhetbuyerclient.authentication.presentation.state.AuthenticationState
@@ -18,11 +33,19 @@ import com.example.markhetbuyerclient.authentication.presentation.state.OtpState
 import com.example.markhetbuyerclient.authentication.presentation.state.SendOtpState
 import com.example.markhetbuyerclient.authentication.presentation.viewModel.OtpAction
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
+import com.example.markhetbuyerclient.ui.theme.greyPrimary1
+import com.example.markhetbuyerclient.ui.theme.greySecondary1
+import com.example.markhetbuyerclient.ui.theme.greySecondary4
+import com.example.markhetbuyerclient.ui.theme.surfaceColor
+import kotlinx.coroutines.delay
+import java.util.Locale
 
 @Composable
 fun OtpScreen(
 	onVerifyClick: (Context, String) -> Unit,
 	onLoginSuccess: () -> Unit,
+	onResendOtp: () -> Unit,
+	mobileNumber: String,
 	onVerifyOtpSuccess: () -> Unit,
 	sendOtpState: SendOtpState,
 	authenticationState: AuthenticationState,
@@ -31,19 +54,28 @@ fun OtpScreen(
 	onAction: (OtpAction) -> Unit,
 	modifier: Modifier = Modifier
 ) {
+	AuthBgScreen()
+	
 	var otpCode by remember { mutableStateOf("") }
 	val context = LocalContext.current
 	val TAG = "OtpScreen"
 	Log.d(TAG, "sendOtpState: $sendOtpState")
 	
-//	SmsRetriever.getClient(context).startSmsRetriever()
+	var timer by rememberSaveable {
+		mutableIntStateOf(5)
+	}
+	LaunchedEffect (key1 = timer){
+		if(timer > 0){
+			delay(1000)
+			timer -= 1
+		}
+	}
 	
-//	LaunchedEffect(sendOtpState) {
-//		if (sendOtpState.success){
-//			onSuccess()
-//		}
-//	}
-	
+	LaunchedEffect(sendOtpState) {
+		if (sendOtpState.success){
+			timer = 5
+		}
+	}
 	LaunchedEffect(authenticationState) {
 		if (authenticationState.success){
 			Log.d(TAG, "login process${authenticationState.state}")
@@ -53,6 +85,14 @@ fun OtpScreen(
 			onVerifyOtpSuccess()
 		}
 	}
+	
+//	SmsRetriever.getClient(context).startSmsRetriever()
+	
+//	LaunchedEffect(sendOtpState) {
+//		if (sendOtpState.success){
+//			onSuccess()
+//		}
+//	}
 	
 //	DisposableEffect(context) {
 //		val broadcastReceiver = SmsBroadcastReceiver().apply {
@@ -80,52 +120,155 @@ fun OtpScreen(
 //		}
 //	}
 	
-	Column(
-		modifier = modifier
-			.fillMaxSize(),
-		horizontalAlignment = Alignment.CenterHorizontally,
-		verticalArrangement = Arrangement.Center
+	Dialog(
+		onDismissRequest = {
+		},
+		properties = DialogProperties(
+			usePlatformDefaultWidth = false,
+			dismissOnBackPress = false,
+			dismissOnClickOutside = false
+		)
 	) {
-		Row(
+		Box(
 			modifier = Modifier
-				.padding(16.dp),
-			verticalAlignment = Alignment.CenterVertically,
-			horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
+				.fillMaxSize()
+				.background(Color.Transparent)
+				.padding(16.dp)
 		) {
-			state.code.forEachIndexed { index, number ->
-				OtpTextBox (
-					number = number,
-					focusRequester = focusRequesters[index],
-					onFocusChanged = { isFocused ->
-						if(isFocused) {
-							onAction(OtpAction.OnChangeFieldFocused(index))
+			Box(
+				modifier = Modifier
+					.fillMaxWidth()
+					.align(Alignment.BottomCenter)
+					.background(
+						color = surfaceColor,
+						shape = RoundedCornerShape(40f)
+					)
+			) {
+				Column(
+					modifier = modifier
+						.fillMaxWidth()
+						.padding(16.dp),
+					horizontalAlignment = Alignment.CenterHorizontally,
+					verticalArrangement = Arrangement.Center
+				) {
+					
+					Row(
+						modifier = Modifier
+							.fillMaxWidth()
+					) {
+						IconButton(
+							modifier = Modifier,
+							
+							onClick = {
+							
+							}
+						) {
+							Icon(
+								imageVector = ImageVector.vectorResource(R.drawable.ic_back),
+								contentDescription = "Back",
+								tint = greyPrimary1
+							)
 						}
-					},
-					onNumberChanged = { newNumber ->
-						onAction(OtpAction.OnEnterNumber(newNumber, index))
-					},
-					onKeyboardBack = {
-						onAction(OtpAction.OnKeyboardBack)
-					},
-					modifier = Modifier
-						.weight(1f)
-						.aspectRatio(1f)
-				)
+					}
+					
+					Text(
+						modifier = Modifier
+							.fillMaxWidth(),
+						text = "Enter 4 digit code",
+						style = MaterialTheme.typography.headlineMedium,
+						color = greyPrimary1,
+						textAlign = TextAlign.Center
+					)
+					
+					Text(
+						modifier = Modifier
+							.fillMaxWidth(),
+						text = "We sent you an code on the number ${mobileNumber}",
+						color = greySecondary4,
+						style = MaterialTheme.typography.headlineSmall,
+						textAlign = TextAlign.Center
+					)
+					
+					Row(
+						modifier = Modifier
+							.padding(16.dp),
+						verticalAlignment = Alignment.CenterVertically,
+						horizontalArrangement = Arrangement.spacedBy(
+							8.dp,
+							Alignment.CenterHorizontally
+						)
+					) {
+						state.code.forEachIndexed { index, number ->
+							OtpTextBox(
+								number = number,
+								focusRequester = focusRequesters[index],
+								onFocusChanged = { isFocused ->
+									if (isFocused) {
+										onAction(OtpAction.OnChangeFieldFocused(index))
+									}
+								},
+								onNumberChanged = { newNumber ->
+									onAction(OtpAction.OnEnterNumber(newNumber, index))
+								},
+								onKeyboardBack = {
+									onAction(OtpAction.OnKeyboardBack)
+								},
+								modifier = Modifier
+									.weight(1f)
+									.aspectRatio(1f)
+							)
+						}
+					}
+					if (timer != 0){
+						Row{
+							Text(
+								text = "Resend will be available in",
+								style = MaterialTheme.typography.titleSmall,
+								color = greySecondary1,
+							)
+							Spacer(modifier = Modifier.size(10.dp))
+							Text(
+								text = "${ String.format(Locale.getDefault(), "%02d", timer / 60) }:${ String.format(Locale.getDefault(), "%02d", timer % 60) }",
+								style = MaterialTheme.typography.titleSmall,
+								color = greyPrimary1
+							)
+						}
+					}else {
+						Column(
+							horizontalAlignment = Alignment.CenterHorizontally,
+						) {
+							Text(
+								text = "Didn’t receive a code?",
+								style = MaterialTheme.typography.titleSmall,
+								color = greySecondary1,
+							)
+							
+							CustomButton(
+								modifier = Modifier
+									.fillMaxWidth(),
+								text = "Resend",
+								onClick = {
+									onResendOtp()
+								}
+							)
+						}
+					}
+					
+					CustomButton(
+						modifier = Modifier
+							.fillMaxWidth(),
+						text = stringResource(R.string.verify),
+						onClick = {
+							var code = ""
+							state.code.forEach {
+								code += it
+							}
+							onVerifyClick(context, code)
+						}
+					)
+				}
 			}
 		}
-		
-		Spacer(modifier = Modifier.weight(1f))
-		
-		CustomButton(
-			text = stringResource(R.string.verify),
-			onClick = {
-				var code = ""
-				state.code.forEach {
-					code += it
-				}
-				onVerifyClick(context, code)
-			}
-		)
 	}
 }
 
@@ -142,6 +285,8 @@ private fun OtpScreenPreview() {
 		focusRequesters = TODO(),
 		onAction = TODO(),
 		modifier = TODO(),
+		onResendOtp = TODO(),
+		mobileNumber = TODO(),
 	)
 }
 
