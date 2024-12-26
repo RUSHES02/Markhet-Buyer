@@ -64,6 +64,10 @@ fun OtpScreen(
 	var timer by rememberSaveable {
 		mutableIntStateOf(5)
 	}
+	
+	val imeInsets = WindowInsets.ime // Detects the keyboard height
+	val dialogPadding = imeInsets.asPaddingValues() // Converts it to padding values
+	
 	LaunchedEffect (key1 = timer){
 		if(timer > 0){
 			delay(1000)
@@ -132,6 +136,7 @@ fun OtpScreen(
 		Box(
 			modifier = Modifier
 				.fillMaxSize()
+				.padding(dialogPadding)
 				.background(Color.Transparent)
 				.padding(16.dp)
 		) {
@@ -183,7 +188,7 @@ fun OtpScreen(
 					Text(
 						modifier = Modifier
 							.fillMaxWidth(),
-						text = "We sent you an code on the number ${mobileNumber}",
+						text = "We sent you an code on the number $mobileNumber",
 						color = greySecondary4,
 						style = MaterialTheme.typography.headlineSmall,
 						textAlign = TextAlign.Center
