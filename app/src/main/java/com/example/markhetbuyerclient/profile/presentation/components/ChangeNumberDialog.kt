@@ -17,31 +17,32 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import com.example.markhetbuyerclient.core.presentation.components.ButtonType
-import com.example.markhetbuyerclient.core.presentation.components.CustomButton
-import com.example.markhetbuyerclient.core.presentation.components.CustomTextField
-import com.example.markhetbuyerclient.ui.theme.neutral4
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
 import com.example.markhetbuyerclient.MainActivity
+import com.example.markhetbuyerclient.core.presentation.components.ButtonType
+import com.example.markhetbuyerclient.core.presentation.components.CustomButton
+import com.example.markhetbuyerclient.core.presentation.components.CustomTextField
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
+import com.example.markhetbuyerclient.ui.theme.greyPrimary1
+import com.example.markhetbuyerclient.ui.theme.greySecondary4
 import com.google.android.gms.auth.api.identity.GetPhoneNumberHintIntentRequest
 import com.google.android.gms.auth.api.identity.Identity
 
@@ -76,7 +77,7 @@ fun ChangeNumberDialog(
 					.getPhoneNumberFromIntent(result.data)
 				mobileNumber = phoneNumberHint.substring(3)
 			} catch (e: Exception) {
-				Log.e(TAG, "Phone Number Hint failed")
+				Log.e(TAG, "Phone Number Hint failed $e")
 			}
 		}
 	
@@ -92,14 +93,14 @@ fun ChangeNumberDialog(
 							IntentSenderRequest.Builder(result).build()
 						)
 					} catch (e: Exception) {
-						Log.e("Phone", "Launching the PendingIntent failed")
+						Log.e("Phone", "Launching the PendingIntent failed $e")
 					}
 				}
 				.addOnFailureListener {
 					Log.e("Phone", "Phone Number Hint failed")
 				}
 		} catch (e: Exception) {
-			Log.e("Phone", "PhoneLoginScreen: Phone hint exception")
+			Log.e("Phone", "PhoneLoginScreen: Phone hint exception $e")
 		}
 	}
 	
@@ -142,9 +143,8 @@ fun ChangeNumberDialog(
 			) {
 				Text(
 					text = "This will change your contact number for calls but you profile will remain the same",
-					fontSize = 16.sp,
-					lineHeight = 18.sp,
-					color = neutral4
+					style = MaterialTheme.typography.headlineSmall,
+					color = greySecondary4
 				)
 			}
 			
@@ -154,9 +154,8 @@ fun ChangeNumberDialog(
 			){
 				Text(
 					text = "Enter new number",
-					color = Color.Black,
-					fontSize = 22.sp,
-					lineHeight = 28.sp
+					color = greyPrimary1,
+					style = MaterialTheme.typography.headlineMedium
 				)
 			}
 			
@@ -167,7 +166,6 @@ fun ChangeNumberDialog(
 					.onFocusChanged { newFocusState ->
 						if (newFocusState.isFocused) {
 							getPhoneNumberHint()
-						} else {
 						}
 					},
 				label = "Mobile No.",

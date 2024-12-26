@@ -11,6 +11,7 @@ import androidx.core.net.toUri
 import com.example.markhetbuyerclient.MainActivity
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
+import com.example.markhetbuyerclient.R
 
 class MyFirebaseMessagingService : FirebaseMessagingService() {
 
@@ -53,6 +54,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             .setContentTitle(title)
             .setContentText(message)
             .setAutoCancel(true)
+            .setSmallIcon(R.drawable.ic_ten_coconut)
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setContentIntent(pendingIntent)
 

@@ -78,6 +78,7 @@ import kotlin.math.abs
 fun HomeScreen(
 	modifier: Modifier = Modifier,
 	cropType: CropTypes,
+	checkFirstSession:() -> Unit,
 	isFirstSession: Boolean,
 	getDailyPrice: () -> Unit,
 	dailyPriceState: GetDailyPriceState,
@@ -121,7 +122,7 @@ fun HomeScreen(
 //		Log.d(TAG, "sheetOffset: ${scaffoldState.bottomSheetState.currentValue}")
 		snapshotFlow { scaffoldState.bottomSheetState }
 			.collect{ value ->
-				Log.d(TAG, "sheetOffset: ${value}")
+				Log.d(TAG, "sheetOffset: $value")
 			}
 	}
 	
@@ -136,6 +137,7 @@ fun HomeScreen(
 		PriceChangeDialog(
 			onDismiss = {
 				priceEditDialog = false
+				checkFirstSession()
 			},
 			updatePrice = { variety, price ->
 				updatePrice(variety, price)
@@ -205,6 +207,13 @@ fun HomeScreen(
 						currentLocation ?: LatLng(0.0, 0.0), // Default to (0.0, 0.0) temporarily
 						12f
 					)
+					coroutineScope.launch {
+						cameraPositionState.animate(
+							CameraUpdateFactory.newLatLngZoom(currentLocation!!, 12f),
+							durationMs = 1000
+						)
+					}
+					isCameraAtCurrentLocation = true
 				}
 			}
 		}
@@ -226,7 +235,7 @@ fun HomeScreen(
 	}
 	
 	LaunchedEffect(isFirstSession) {
-		if(isFirstSession){
+		if(isFirstSession && dailyPriceState.success){
 			priceEditDialog = true
 		}
 	}
@@ -238,16 +247,16 @@ fun HomeScreen(
 		mutableStateOf("")
 	}
 	LaunchedEffect(selectedCropId) {
-		if (selectedCropId == ""){
-			bottomSheetType = BottomSheetType.FARM_LIST
+		bottomSheetType = if (selectedCropId == ""){
+			BottomSheetType.FARM_LIST
 		}else{
-			bottomSheetType = BottomSheetType.FARM_DETAILS
+			BottomSheetType.FARM_DETAILS
 		}
 	}
 	LaunchedEffect(Unit) {
 		snapshotFlow { scaffoldState.bottomSheetState.currentValue }
 			.collect{ value ->
-				Log.d(TAG, "sheetOffset: ${value}")
+				Log.d(TAG, "sheetOffset: $value")
 				if (value == SheetValue.PartiallyExpanded){
 					selectedCropId = ""
 				}
@@ -369,7 +378,7 @@ fun HomeScreen(
 								fusedLocationClient.getCurrentLocation(
 									Priority.PRIORITY_HIGH_ACCURACY,
 									null
-								).addOnSuccessListener{location ->
+								).addOnSuccessListener{ location ->
 									if (location != null) {
 										val newLatLng = LatLng(location.latitude, location.longitude)
 										coroutineScope.launch {
@@ -432,5 +441,6 @@ private fun HomeScreenPreview() {
 		goToReservation = TODO(),
 		dailyPriceState = TODO(),
 		getDailyPrice = TODO(),
+		checkFirstSession = TODO(),
 	)
 }

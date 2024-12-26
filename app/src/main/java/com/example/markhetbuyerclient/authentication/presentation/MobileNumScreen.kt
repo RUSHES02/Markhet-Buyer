@@ -159,6 +159,11 @@ fun MobileNumScreen(
 						}
 					}
 					
+					LaunchedEffect(Unit) {
+						focusRequester.requestFocus()
+						getPhoneNumberHint()
+					}
+					
 					Column(
 						modifier = Modifier
 							.fillMaxWidth()
