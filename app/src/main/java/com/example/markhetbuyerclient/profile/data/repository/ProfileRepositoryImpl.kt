@@ -8,6 +8,7 @@ import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.core.domain.util.NetworkError
 import com.example.markhetbuyerclient.core.domain.util.Result
 import com.example.markhetbuyerclient.profile.data.remote.networking.ProfileDataSource
+import com.example.markhetbuyerclient.profile.data.remote.request.LogoutUserRequest
 import com.example.markhetbuyerclient.profile.domain.ProfileRepository
 import com.example.markhetbuyerclient.profile.domain.modal.UpdateUser
 import kotlinx.coroutines.flow.Flow
@@ -44,6 +45,15 @@ class ProfileRepositoryImpl(
 	
 	override suspend fun getBuyerDetails(): Flow<Buyer> {
 		return buyerDao.getBuyerDetails().map { it.toBuyer() }
+	}
+	
+	override suspend fun logoutUser(deviceId: String, userId: String): Result<Unit, NetworkError> {
+		return profileDataSource.logoutUser(
+			LogoutUserRequest(
+				deviceId = deviceId,
+				userId = userId
+			)
+		)
 	}
 	
 	fun getBuyerEntity(): Flow<BuyerEntity>{

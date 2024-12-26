@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.profile.presentation.viewModel
 
+import android.content.Context
 import android.util.Log
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
@@ -9,9 +10,11 @@ import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.core.domain.util.ErrorEvent
 import com.example.markhetbuyerclient.core.domain.util.onError
 import com.example.markhetbuyerclient.core.domain.util.onSuccess
+import com.example.markhetbuyerclient.core.presentation.utils.ChatHelper
 import com.example.markhetbuyerclient.priceControl.domain.PriceRepository
 import com.example.markhetbuyerclient.profile.domain.ProfileRepository
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -39,7 +42,7 @@ class ProfileViewModel(
 //	}
 	
 	fun getBuyerDetails(){
-		viewModelScope.launch {
+		viewModelScope.launch(Dispatchers.IO) {
 			profileRepository.getBuyerDetails().collect { buyer ->
 				buyerFlow.value = buyer
 			}
@@ -51,7 +54,7 @@ class ProfileViewModel(
 	val updatePhoneNumber = _updatePhoneNumber.asStateFlow()
 	fun updateMobileNumber(mobileNumber: String){
 		if (buyerFlow.value?.mobileNumber != mobileNumber) {
-			viewModelScope.launch {
+			viewModelScope.launch(Dispatchers.IO)  {
 				_updatePhoneNumber.update { it.copy(loading = true) }
 				profileRepository
 					.updateMobileNumber(mobileNumber)
@@ -80,7 +83,7 @@ class ProfileViewModel(
 	private val _updatePrice = MutableStateFlow(UpdateDetailState())
 	val updatePrice = _updatePrice.asStateFlow()
 	fun updatePrice(price: Double, variety: String){
-		viewModelScope.launch {
+		viewModelScope.launch(Dispatchers.IO)  {
 			val storedPrice = priceRepository.getPriceByVariety(variety)
 			if (storedPrice == null){
 				priceRepository
@@ -132,7 +135,7 @@ class ProfileViewModel(
 	val updateLanguage = _updateLanguage.asStateFlow()
 	fun updateLanguage(language: String){
 		if (buyerFlow.value?.language != language) {
-			viewModelScope.launch {
+			viewModelScope.launch(Dispatchers.IO)  {
 				_updateLanguage.update { it.copy(loading = true) }
 				profileRepository
 					.updateLanguage(language)
@@ -158,10 +161,23 @@ class ProfileViewModel(
 		}
 	}
 	
-	
-	fun logout(){
-		viewModelScope.launch{
+	private val _logoutState = MutableStateFlow(false)
+	val logoutState = _logoutState.asStateFlow()
+	fun logout(context: Context) {
+		viewModelScope.launch(Dispatchers.IO) {
 			tokenManager.clearToken()
+			var deviceId = ChatHelper.getAndroidId(context)
+			profileRepository
+				.logoutUser(
+					deviceId = deviceId,
+					userId = buyerFlow.value?.id!!
+				)
+				.onSuccess {
+					_logoutState.update { true }
+				}
+				.onError {
+					_logoutState.update { false }
+				}
 		}
 	}
 }
