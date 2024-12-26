@@ -5,11 +5,18 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetbuyerclient.R
@@ -22,6 +29,9 @@ import com.example.markhetbuyerclient.core.presentation.components.CustomDropDow
 import com.example.markhetbuyerclient.core.presentation.components.CustomTextField
 import com.example.markhetbuyerclient.core.presentation.components.ScreenTitle
 import com.example.markhetbuyerclient.ui.theme.colorSurface
+import com.example.markhetbuyerclient.ui.theme.greyPrimary1
+import com.example.markhetbuyerclient.ui.theme.greySecondary4
+import com.example.markhetbuyerclient.ui.theme.surfaceColor
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -72,12 +82,47 @@ fun AuthDetailsScreen(
 	Column(
 		modifier = Modifier
 			.fillMaxSize()
-			.background(colorSurface)
+			.background(surfaceColor)
 			.padding(16.dp),
 		horizontalAlignment = Alignment.CenterHorizontally,
 		verticalArrangement = Arrangement.spacedBy(16.dp)
 	) {
-		ScreenTitle(text = stringResource(R.string.let_s_get_to_know_you))
+		Row(
+			modifier = Modifier
+				.fillMaxWidth()
+		) {
+			IconButton(
+				modifier = Modifier,
+				
+				onClick = {
+				
+				}
+			) {
+				Icon(
+					imageVector = ImageVector.vectorResource(R.drawable.ic_back),
+					contentDescription = "Back",
+					tint = greyPrimary1
+				)
+			}
+		}
+		
+		Text(
+			modifier = Modifier
+				.fillMaxWidth(),
+			text = "Enter your personal details",
+			style = MaterialTheme.typography.headlineMedium,
+			color = greyPrimary1,
+			textAlign = TextAlign.Left
+		)
+		
+		Text(
+			modifier = Modifier
+				.fillMaxWidth(),
+			text = "We will use these details to create your account",
+			color = greySecondary4,
+			style = MaterialTheme.typography.headlineSmall,
+			textAlign = TextAlign.Left
+		)
 		
 		CustomTextField(
 			modifier = Modifier
@@ -108,13 +153,13 @@ fun AuthDetailsScreen(
 			onValueChange = {
 				village = it
 			},
-			label = "village"
+			label = "Village"
 		)
 		
 		FlowRow (
 			modifier = Modifier
 				.fillMaxWidth(),
-			maxItemsInEachRow = 2,
+//			maxItemsInEachRow = 2,
 			horizontalArrangement = Arrangement.SpaceAround,
 			verticalArrangement = Arrangement.spacedBy(20.dp)
 		){

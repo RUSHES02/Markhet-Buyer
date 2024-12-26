@@ -4,7 +4,6 @@ import android.util.Log
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.markhetbuyerclient.bookings.presentation.state.BookingListState
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import com.example.markhetbuyerclient.core.data.local.LastSessionManager
 import com.example.markhetbuyerclient.core.domain.modal.Buyer
@@ -95,7 +94,7 @@ class HomeViewModel (
 							success = true
 						)
 					}
-					Log.d(TAG, "GetDailyPrice: ${priceList}")
+					Log.d(TAG, "GetDailyPrice: $priceList")
 				}
 				.onError {
 					_getDailyPrice.update {
@@ -127,7 +126,7 @@ class HomeViewModel (
 							)
 						}
 						getDailyPrice()
-						Log.d(TAG, "UpdatedPrice: ${it}")
+						Log.d(TAG, "UpdatedPrice: $it")
 					}
 					.onError {
 						_updatePrice.update {
@@ -150,7 +149,7 @@ class HomeViewModel (
 							)
 						}
 						getDailyPrice()
-						Log.d(TAG, "UpdatedPrice: ${it}")
+						Log.d(TAG, "UpdatedPrice: $it")
 					}
 					.onError {
 						_updatePrice.update {
@@ -237,6 +236,7 @@ class HomeViewModel (
 	fun getCrops(){
 		viewModelScope.launch{
 			paginator.loadNextItems()
+			Log.d(TAG,"Buyer Details: ${buyerFlow.value}")
 		}
 	}
 	
