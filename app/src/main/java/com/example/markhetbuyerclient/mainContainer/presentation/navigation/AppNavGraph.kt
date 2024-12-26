@@ -1,5 +1,7 @@
 package com.example.markhetbuyerclient.mainContainer.presentation.navigation
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
@@ -8,6 +10,7 @@ import com.example.markhetbuyerclient.core.presentation.navigation.AppNavGraph
 import com.example.markhetbuyerclient.mainContainer.BottomNavContainer
 import kotlinx.serialization.Serializable
 
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 fun NavGraphBuilder.appNavGraph(
 	navHostController: NavHostController,
 ){
@@ -16,7 +19,7 @@ fun NavGraphBuilder.appNavGraph(
 	){
 		
 		composable<MainContainer> {
-			BottomNavContainer(it = navHostController)
+			BottomNavContainer(parentNavHost = navHostController)
 		}
 	}
 }

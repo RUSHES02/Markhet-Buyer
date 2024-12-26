@@ -14,4 +14,6 @@ interface ProfileRepository {
 	suspend fun updateLanguage(language: String): Result<UpdateUser, NetworkError>
 	
 	suspend fun getBuyerDetails(): Flow<Buyer>
+	
+	suspend fun logoutUser(deviceId: String, userId: String): Result<Unit, NetworkError>
 }

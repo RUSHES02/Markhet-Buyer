@@ -13,28 +13,35 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHost
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.markhetbuyerclient.authentication.di.authModule
 import com.example.markhetbuyerclient.bookings.presentation.navigation.bookingsNavGraph
 import com.example.markhetbuyerclient.calls.presentation.CallLogScreen
+import com.example.markhetbuyerclient.core.presentation.navigation.AuthenticationGraph
 import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
 import com.example.markhetbuyerclient.home.presentation.navigation.homeNavGraph
+import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BottomNavGraph
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BottomNavScreens
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.CallLogScreen
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.HomeNavGraph
+import com.example.markhetbuyerclient.mainContainer.presentation.navigation.MainContainer
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.ProfileScreen
 import com.example.markhetbuyerclient.profile.presentation.ProfileScreen
 import com.example.markhetbuyerclient.profile.presentation.viewModel.ProfileViewModel
@@ -45,7 +52,7 @@ import com.example.markhetbuyerclient.ui.theme.surfaceColor
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
-fun BottomNavContainer(it: NavHostController){
+fun BottomNavContainer(parentNavHost: NavHostController){
 	
 	val bottomNavScreenList = listOf(
 		BottomNavScreens.Home,
@@ -54,7 +61,7 @@ fun BottomNavContainer(it: NavHostController){
 		BottomNavScreens.Profile
 	)
 	val navController = rememberNavController()
-	
+	val context = LocalContext.current
 	Scaffold(
 		bottomBar = {
 			NavigationBar(
@@ -131,6 +138,17 @@ fun BottomNavContainer(it: NavHostController){
 					val priceState = profileViewModel.updatePrice.collectAsState()
 					val languageState = profileViewModel.updateLanguage.collectAsState()
 					val buyerDetails = profileViewModel.buyerFlow.value
+					val logoutState = profileViewModel.logoutState.collectAsState()
+					LaunchedEffect(logoutState) {
+						if (logoutState.value){
+							parentNavHost.navigate(AuthenticationGraph){
+								popUpTo(MainContainer){
+									inclusive = true
+								}
+							}
+						}
+					}
+					
 					ProfileScreen(
 						updateMobileNumber = profileViewModel::updateMobileNumber,
 						mobileState = mobileState.value,
@@ -141,7 +159,9 @@ fun BottomNavContainer(it: NavHostController){
 						updateLanguage = profileViewModel::updateLanguage,
 						languageState = languageState.value,
 						buyerDetails = buyerDetails,
-						logout = profileViewModel::logout,
+						logout = {
+							profileViewModel.logout(context)
+						 },
 						getBuyerDetails = profileViewModel::getBuyerDetails
 					)
 				}

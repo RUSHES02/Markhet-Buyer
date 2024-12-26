@@ -7,9 +7,11 @@ import com.example.markhetbuyerclient.core.domain.util.Result
 import com.example.markhetbuyerclient.core.domain.util.map
 import com.example.markhetbuyerclient.profile.data.remote.dto.UpdateUserDto
 import com.example.markhetbuyerclient.profile.data.remote.mapper.toUpdateUser
+import com.example.markhetbuyerclient.profile.data.remote.request.LogoutUserRequest
 import com.example.markhetbuyerclient.profile.domain.modal.UpdateUser
 import io.ktor.client.HttpClient
 import io.ktor.client.request.patch
+import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 
 class ProfileDataSource(
@@ -51,5 +53,15 @@ class ProfileDataSource(
 				)
 			}
 		}.map { it.toUpdateUser() }
+	}
+	
+	suspend fun logoutUser(request: LogoutUserRequest): Result<Unit, NetworkError> {
+		return safeCall {
+			httpClient.post(
+				urlString = constructUrl("/auth/logout")
+			){
+				setBody(request)
+			}
+		}
 	}
 }
