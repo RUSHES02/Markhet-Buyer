@@ -15,6 +15,7 @@ import com.example.markhetbuyerclient.authentication.presentation.state.OtpState
 import com.example.markhetbuyerclient.authentication.presentation.state.SendOtpState
 import com.example.markhetbuyerclient.authentication.presentation.state.UpdateUserState
 import com.example.markhetbuyerclient.authentication.presentation.state.VoiceSdkConnectState
+import com.example.markhetbuyerclient.core.data.local.BuyerCoordinateManager
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import com.example.markhetbuyerclient.core.data.local.TokenManager
 import com.example.markhetbuyerclient.core.domain.util.ErrorEvent
@@ -22,6 +23,7 @@ import com.example.markhetbuyerclient.core.domain.util.onError
 import com.example.markhetbuyerclient.core.domain.util.onSuccess
 import com.example.markhetbuyerclient.core.presentation.utils.ChatHelper
 import com.example.markhetbuyerclient.priceControl.domain.PriceRepository
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -36,7 +38,8 @@ class AuthenticationViewModel(
 	private val priceRepository: PriceRepository,
 	private val tokenManager: TokenManager,
 	private val app: Application,
-	private val cropTypeManager: CropTypeManager
+	private val cropTypeManager: CropTypeManager,
+	private val coordinateManager: BuyerCoordinateManager
 ): ViewModel() {
 	private val TAG = "AuthVM"
 //	private var client: StreamVideo? = null
@@ -141,7 +144,7 @@ class AuthenticationViewModel(
 		mobileNumber: String
 	){
 		Log.d(TAG, "SendOtp: 1")
-		viewModelScope.launch {
+		viewModelScope.launch(Dispatchers.IO) {
 			_sendOtpState.update {  it.copy(loading = true) }
 			Log.d(TAG, "SendOtp: 2")
 			authenticationRepository
@@ -171,21 +174,11 @@ class AuthenticationViewModel(
 		}
 	}
 	
-	fun onAction(action: AuthenticationAction){
-		when(action){
-			is AuthenticationAction.Login -> {
-				updateUser()
-			}
-			is AuthenticationAction.SignUp -> {
-				 signUpUser()
-			}
-		}
-	}
 	private val _pincodeInfoList = MutableStateFlow<List<PincodeInfo>>(emptyList())
 	val pincodeInfoList: StateFlow<List<PincodeInfo>> = _pincodeInfoList
 	
 	fun getPincodeInfoList(pincode: String){
-		viewModelScope.launch {
+		viewModelScope.launch(Dispatchers.IO) {
 			authenticationRepository
 				.getPincodeInfo(
 					pincode = pincode
@@ -263,7 +256,7 @@ class AuthenticationViewModel(
 		context: Context,
 		otp: String
 	) {
-		viewModelScope.launch {
+		viewModelScope.launch(Dispatchers.IO) {
 			_authenticationState.update { it.copy(loading = true) }
 			
 			val fcmToken = ChatHelper.getFcmToken()
@@ -331,7 +324,7 @@ class AuthenticationViewModel(
 	}
 	
 	fun signUpUser() {
-		viewModelScope.launch{
+		viewModelScope.launch(Dispatchers.IO) {
 			_authenticationState.update { it.copy(loading = true) }
 			val fcmToken = ChatHelper.getFcmToken()
 			Log.d(TAG, "FcmToken: $fcmToken")
@@ -351,13 +344,6 @@ class AuthenticationViewModel(
 						crops = onBoardingUser.crops
 					)
 					.onSuccess { auth ->
-						_authenticationState.update {
-							it.copy(
-								loading = false,
-								success = true,
-								auth = auth,
-							)
-						}
 						tokenManager.saveAccessTokens(
 							accessToken = auth.accessToken!!,
 							refreshToken = auth.refreshToken!!
@@ -367,9 +353,17 @@ class AuthenticationViewModel(
 						)
 						cropTypeManager.saveCropType(auth.buyer.crops)
 						saveUser()
+						getCoordinates(village = auth.buyer.village ?: "")
 						getStreamToken()
 							Log.d(TAG, "SignUp: Success")
+						_authenticationState.update {
+							it.copy(
+								loading = false,
+								success = true,
+								auth = auth,
+							)
 						}
+					}
 					.onError {
 						_authenticationState.update {
 							it.copy(
@@ -383,27 +377,28 @@ class AuthenticationViewModel(
 			}
 		}
 	}
-
-	private val _updateUserState = MutableStateFlow(UpdateUserState())
-	val updateUserState = _updateUserState.asStateFlow()
-	private fun updateUser(){
-		viewModelScope.launch{
-			_updateUserState.update { it.copy(loading = true) }
-			saveUser()
-			delay(2000)
-			_updateUserState.update {
-				it.copy(
-					success = true,
-					loading = false
-				)
-			}
+	
+	private fun getCoordinates(village: String) {
+		viewModelScope.launch(Dispatchers.IO) {
+			authenticationRepository
+				.getCoordinates(village)
+				.onSuccess {coordinate ->
+					coordinateManager.saveCoordinates(
+						latitude = coordinate.latitude,
+						longitude = coordinate.longitude
+					)
+				}
+				.onError {
+					_events.send(ErrorEvent.Error(it))
+					Log.d(TAG, "Coordinates: Error")
+				}
 		}
 	}
 	
 	private val _getStreamTokenState = MutableStateFlow(GetStreamTokenState())
 	val getStreamTokenState = _getStreamTokenState.asStateFlow()
 	private fun getStreamToken(){
-		viewModelScope.launch{
+		viewModelScope.launch(Dispatchers.IO) {
 			_getStreamTokenState.update { it.copy(loading = true) }
 			authenticationRepository
 				.getStreamToken()
@@ -430,9 +425,9 @@ class AuthenticationViewModel(
 				}
 		}
 	}
-	
+
 	private fun saveUser(){
-		viewModelScope.launch{
+		viewModelScope.launch(Dispatchers.IO) {
 			authenticationRepository.saveUser(
 				buyer = _authenticationState.value.auth.buyer
 			)

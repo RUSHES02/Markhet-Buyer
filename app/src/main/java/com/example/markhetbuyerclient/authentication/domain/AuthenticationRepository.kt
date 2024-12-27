@@ -7,6 +7,7 @@ import com.example.markhetbuyerclient.authentication.domain.modal.StreamToken
 import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.core.domain.util.NetworkError
 import com.example.markhetbuyerclient.core.domain.util.Result
+import com.example.markhetbuyerclient.home.domain.modal.Coordinates
 
 interface AuthenticationRepository {
 	
@@ -37,6 +38,8 @@ interface AuthenticationRepository {
 	suspend fun getPincodeInfo(
 		pincode: String
 	): Result<PincodeInfoList, NetworkError>
+	
+	suspend fun getCoordinates(address: String): Result<Coordinates, NetworkError>
 	
 	suspend fun getStreamToken(): Result<StreamToken, NetworkError>
 	

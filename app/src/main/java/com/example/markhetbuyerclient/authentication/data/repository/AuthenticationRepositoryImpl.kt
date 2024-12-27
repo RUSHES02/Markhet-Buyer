@@ -16,6 +16,7 @@ import com.example.markhetbuyerclient.core.data.local.dao.BuyerDao
 import com.example.markhetbuyerclient.core.data.local.mapper.toBuyerEntity
 import com.example.markhetbuyerclient.core.domain.util.NetworkError
 import com.example.markhetbuyerclient.core.domain.util.Result
+import com.example.markhetbuyerclient.home.domain.modal.Coordinates
 
 const val TAG = "AuthenticationRepository"
 
@@ -88,6 +89,11 @@ class AuthenticationRepositoryImpl(
 	
 	override suspend fun getPincodeInfo(pincode: String): Result<PincodeInfoList, NetworkError> {
 		val response = authDataSource.getPincodeInfo(pincode)
+		return  response
+	}
+	
+	override suspend fun getCoordinates(address: String): Result<Coordinates, NetworkError> {
+		val response = authDataSource.getCoordinates(address = address)
 		return  response
 	}
 	

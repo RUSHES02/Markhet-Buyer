@@ -2,6 +2,7 @@ package com.example.markhetbuyerclient.core.di
 
 import androidx.room.Room
 import com.example.markhetbuyerclient.MarkhetBuyerApp
+import com.example.markhetbuyerclient.core.data.local.BuyerCoordinateManager
 import com.example.markhetbuyerclient.core.data.local.LastSessionManager
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import com.example.markhetbuyerclient.core.data.local.TokenManager
@@ -26,6 +27,7 @@ val appModule = module {
 	singleOf(::TokenManager)
 	singleOf(::CropTypeManager)
 	singleOf(::LastSessionManager)
+	singleOf(::BuyerCoordinateManager)
 	single { HttpClientFactory.create(CIO.create(), get()) }
 	single { CoreDataSource(get()) }
 	singleOf(::CoreRepositoryImpl).bind<CoreRepository>()

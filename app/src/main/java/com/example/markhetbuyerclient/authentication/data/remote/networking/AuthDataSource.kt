@@ -1,11 +1,13 @@
 package com.example.markhetbuyerclient.authentication.data.remote.networking
 
 import com.example.markhetbuyerclient.authentication.data.remote.dto.AuthenticateDto
+import com.example.markhetbuyerclient.authentication.data.remote.dto.GetCoordinatesDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.GetStreamTokenDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.PinCodeResponseDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.RefreshTokenDto
 import com.example.markhetbuyerclient.authentication.data.remote.dto.SendOtpDto
 import com.example.markhetbuyerclient.authentication.data.remote.mapper.toAuth
+import com.example.markhetbuyerclient.authentication.data.remote.mapper.toCoordinates
 import com.example.markhetbuyerclient.authentication.data.remote.mapper.toPinCodeResponse
 import com.example.markhetbuyerclient.authentication.data.remote.mapper.toRefreshToken
 import com.example.markhetbuyerclient.authentication.data.remote.mapper.toSendOtp
@@ -24,8 +26,10 @@ import com.example.markhetbuyerclient.core.data.networking.safeCall
 import com.example.markhetbuyerclient.core.domain.util.NetworkError
 import com.example.markhetbuyerclient.core.domain.util.Result
 import com.example.markhetbuyerclient.core.domain.util.map
+import com.example.markhetbuyerclient.home.domain.modal.Coordinates
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
+import io.ktor.client.request.parameter
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
@@ -88,6 +92,15 @@ class AuthDataSource(
 		}.map { it.toRefreshToken() }
 	}
 	
+	suspend fun getCoordinates(address: String): Result<Coordinates, NetworkError>{
+		return safeCall<GetCoordinatesDto> {
+			httpClient.post(
+				urlString = constructUrl("/auth/refresh")
+			){
+				parameter("address", address)
+			}
+		}.map { it.toCoordinates() }
+	}
 	suspend fun getSteamToken(): Result<StreamToken, NetworkError>{
 		return safeCall<GetStreamTokenDto> {
 			httpClient.get(
