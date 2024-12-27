@@ -37,11 +37,12 @@ import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans1
 fun BookingHolder(
 	modifier: Modifier = Modifier,
 	bookingUi : BookingUi,
+	onClick: (String) -> Unit
 ) {
 	Column(
 		modifier = modifier
 			.clickable {
-			
+				onClick(bookingUi.reservationId)
 			}
 			.padding(
 			),
@@ -117,7 +118,9 @@ private fun BookingHolderPreview() {
 				name = "TODO()",
 				qty = "TODO()",
 				cropId = "TODO()"
-			)
-		)
+			),
+			
+			),
+		onClick = {  }
 	)
 }

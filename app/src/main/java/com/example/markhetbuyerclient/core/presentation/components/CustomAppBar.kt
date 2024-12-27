@@ -18,12 +18,14 @@ import androidx.compose.ui.unit.dp
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
 import com.example.markhetbuyerclient.R
+import com.example.markhetbuyerclient.ui.theme.secondaryColor1
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomAppBar(
 	title: String,
-	onBackClick: (() -> Unit)? = null
+	onBackClick: (() -> Unit)? = null,
+	icon: Int? = null,
 ) {
 	TopAppBar(
 		title = {
@@ -52,6 +54,15 @@ fun CustomAppBar(
 					color = greyPrimary1,
 					style = MaterialTheme.typography.headlineMedium
 				)
+				if (icon != null) {
+					Icon(
+						modifier = Modifier
+							.align(Alignment.CenterEnd),
+						imageVector = ImageVector.vectorResource(icon),
+						contentDescription = "Customer Support",
+						tint = secondaryColor1
+					)
+				}
 			}
 		},
 		colors = TopAppBarDefaults.topAppBarColors(

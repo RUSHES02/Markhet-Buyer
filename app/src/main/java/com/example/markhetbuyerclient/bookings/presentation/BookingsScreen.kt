@@ -44,7 +44,8 @@ import com.example.markhetbuyerclient.ui.theme.surfaceColor
 @Composable
 fun BookingsScreen(
 	modifier: Modifier = Modifier,
-	bookingsListState: BookingListState
+	bookingsListState: BookingListState,
+	selectBooking: (String) -> Unit
 ) {
 	val TAG = "BookingsScreen"
 	var bookingList by remember {
@@ -95,6 +96,9 @@ fun BookingsScreen(
 						Log.d(TAG, "Bookings: $it")
 						BookingHolder(
 							bookingUi = it,
+							onClick = { reservationId ->
+								selectBooking(reservationId)
+							},
 						)
 					}
 				}
@@ -109,7 +113,8 @@ fun BookingsScreen(
 private fun BookingsScreenPreview() {
 	BookingsScreen(
 		modifier = Modifier,
-		bookingsListState = BookingListState()
+		bookingsListState = BookingListState(),
+		selectBooking = {  },
 	)
 }
 

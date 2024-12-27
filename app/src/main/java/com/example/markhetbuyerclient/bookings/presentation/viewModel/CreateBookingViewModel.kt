@@ -52,37 +52,4 @@ class CreateBookingViewModel(
 				}
 		}
 	}
-	
-	private val _getReservationByIdState = MutableStateFlow(BookingState())
-	val getReservationByIdState = _getReservationByIdState.asStateFlow()
-	fun _getReservationById(
-		cropId: String,
-		price: Double,
-		reservationDate: String
-	){
-		viewModelScope.launch(Dispatchers.IO) {
-			_getReservationByIdState.update { it.copy(loading = true) }
-			bookingsRepository
-				.getBookingById(
-					cropId = cropId,
-				)
-				.onSuccess {
-					_getReservationByIdState.update {
-						it.copy(
-							loading = false,
-							success = true,
-							data = it.data
-						)
-					}
-				}
-				.onError {
-					_getReservationByIdState.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
-					}
-				}
-		}
-	}
 }

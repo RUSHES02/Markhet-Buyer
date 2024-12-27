@@ -1,6 +1,7 @@
 package com.example.markhetbuyerclient.mainContainer
 
 import android.os.Build
+import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -53,7 +54,7 @@ import com.example.markhetbuyerclient.ui.theme.surfaceColor
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 fun BottomNavContainer(parentNavHost: NavHostController){
-	
+	val TAG = "BottomNavContainer"
 	val bottomNavScreenList = listOf(
 		BottomNavScreens.Home,
 		BottomNavScreens.Calls,
@@ -138,9 +139,10 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 					val priceState = profileViewModel.updatePrice.collectAsState()
 					val languageState = profileViewModel.updateLanguage.collectAsState()
 					val buyerDetails = profileViewModel.buyerFlow.value
-					val logoutState = profileViewModel.logoutState.collectAsState()
+					val logoutState = profileViewModel.logoutState.collectAsState().value
 					LaunchedEffect(logoutState) {
-						if (logoutState.value){
+						if (logoutState.success){
+							Log.d(TAG, "logout: success")
 							parentNavHost.navigate(AuthenticationGraph){
 								popUpTo(MainContainer){
 									inclusive = true

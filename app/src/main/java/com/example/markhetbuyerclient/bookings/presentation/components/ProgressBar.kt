@@ -26,8 +26,9 @@ import com.example.markhetbuyerclient.bookings.domain.modal.BookingStatus
 import com.example.markhetbuyerclient.bookings.presentation.modals.BookingStatusUi
 import com.example.markhetbuyerclient.bookings.presentation.modals.StatusList
 import com.example.markhetbuyerclient.ui.theme.dangerColor
+import com.example.markhetbuyerclient.ui.theme.greyPrimary2
+import com.example.markhetbuyerclient.ui.theme.greyPrimary3
 import com.example.markhetbuyerclient.ui.theme.greyTertiary1
-import com.example.markhetbuyerclient.ui.theme.primaryColor3
 import com.example.markhetbuyerclient.ui.theme.secondaryColor1
 
 @Composable
@@ -59,7 +60,7 @@ fun BookingStatusBar(bookingStatus: BookingStatus) {
 @Composable
 private fun BookingStatusBarPreview() {
 	BookingStatusBar(
-		bookingStatus = BookingStatus.PENDING
+		bookingStatus = BookingStatus.COMPLETED
 	)
 }
 
@@ -83,12 +84,12 @@ private fun StatusTab(status: BookingStatusUi, current: Boolean){
 				Text(
 					text = status.heading,
 					style = MaterialTheme.typography.labelMedium,
-					color = primaryColor3
+					color = greyPrimary3
 				)
 				Text(
 					text = if (status.barType != StatusBarType.INCOMPLETE) status.subheading else "",
 					style = MaterialTheme.typography.bodySmall,
-					color = primaryColor3
+					color = greyPrimary2
 				)
 			}
 		}

@@ -13,6 +13,7 @@ import com.example.markhetbuyerclient.core.domain.util.onSuccess
 import com.example.markhetbuyerclient.core.presentation.utils.ChatHelper
 import com.example.markhetbuyerclient.priceControl.domain.PriceRepository
 import com.example.markhetbuyerclient.profile.domain.ProfileRepository
+import com.example.markhetbuyerclient.profile.presentation.state.LogoutState
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -161,11 +162,12 @@ class ProfileViewModel(
 		}
 	}
 	
-	private val _logoutState = MutableStateFlow(false)
+	private val _logoutState = MutableStateFlow(LogoutState())
 	val logoutState = _logoutState.asStateFlow()
 	fun logout(context: Context) {
 		viewModelScope.launch(Dispatchers.IO) {
 			tokenManager.clearToken()
+			_logoutState.update { it.copy(loading = true) }
 			var deviceId = ChatHelper.getAndroidId(context)
 			profileRepository
 				.logoutUser(
@@ -173,10 +175,18 @@ class ProfileViewModel(
 					userId = buyerFlow.value?.id!!
 				)
 				.onSuccess {
-					_logoutState.update { true }
+					Log.d(TAG, "logout: Success")
+					_logoutState.update { it.copy(
+						loading = false,
+						success = true
+					) }
 				}
 				.onError {
-					_logoutState.update { false }
+					Log.d(TAG, "logout: $it")
+					_logoutState.update { it.copy(
+						loading = false,
+						success = false
+					) }
 				}
 		}
 	}
