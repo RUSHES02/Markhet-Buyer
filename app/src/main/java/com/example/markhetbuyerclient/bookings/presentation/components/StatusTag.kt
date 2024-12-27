@@ -31,6 +31,7 @@ fun StatusTag(status: BookingStatus) {
 		BookingStatus.REJECTED -> dangerColor
 		BookingStatus.COMPLETED -> secondaryColor2Trans1
 		BookingStatus.CANCELLED -> cancelledColor
+		BookingStatus.INITIATED -> pendingColor
 	}
 	val textColor = when(status){
 		BookingStatus.PENDING -> greyPrimary3
@@ -38,6 +39,7 @@ fun StatusTag(status: BookingStatus) {
 		BookingStatus.REJECTED -> primaryColor3
 		BookingStatus.COMPLETED -> primaryColor3
 		BookingStatus.CANCELLED -> primaryColor3
+		BookingStatus.INITIATED -> pendingColor
 	}
 	Box(
 		modifier = Modifier
@@ -64,6 +66,7 @@ fun getStatusTag(status: BookingStatus): String {
 		BookingStatus.REJECTED -> "Rejected"
 		BookingStatus.COMPLETED -> "Completed"
 		BookingStatus.CANCELLED -> "Canceled"
+		BookingStatus.INITIATED -> "Initiated"
 	}
 }
 

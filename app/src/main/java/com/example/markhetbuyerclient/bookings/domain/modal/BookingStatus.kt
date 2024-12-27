@@ -1,6 +1,7 @@
 package com.example.markhetbuyerclient.bookings.domain.modal
 
 enum class BookingStatus {
+    INITIATED,
 	PENDING,
 	BOOKED,
 	REJECTED,
@@ -21,10 +22,22 @@ fun getStatus(status: String): BookingStatus {
 
 fun getStatusName(status: BookingStatus): String {
 	return when(status){
-		BookingStatus.PENDING -> "PENDING"
-		BookingStatus.BOOKED -> "BOOKED"
-		BookingStatus.REJECTED -> "REJECTED"
-		BookingStatus.COMPLETED -> "COMPLETED"
-		BookingStatus.CANCELLED -> "CANCELED"
+		BookingStatus.PENDING -> {
+			"PENDING"
+		}
+		BookingStatus.BOOKED -> {
+			"BOOKED"
+		}
+		BookingStatus.REJECTED -> {
+			"REJECTED"
+		}
+		BookingStatus.COMPLETED -> {
+			"COMPLETED"
+		}
+		BookingStatus.CANCELLED -> {
+			"CANCELED"
+		}
+		
+		BookingStatus.INITIATED -> "INITIATED"
 	}
 }
