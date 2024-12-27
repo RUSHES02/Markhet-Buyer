@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.home.presentation.components
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -38,10 +39,10 @@ fun FilterTag(
 	filterTag: FilterTagUi,
 	onClick: (Boolean) -> Unit
 ) {
-	var isSelected by remember {
+	var isSelected by remember(filterTag.isSelected) {
 		mutableStateOf(filterTag.isSelected)
 	}
-	
+	Log.d("FilterTag", "${filterTag.name} || ${filterTag.isSelected}")
 	Row(
 		modifier = modifier
 			.clip(RoundedCornerShape(20f))
@@ -53,7 +54,7 @@ fun FilterTag(
 				if (isSelected) secondaryColor2 else greyTertiary2,
 				RoundedCornerShape(20f)
 			)
-			.clickable{
+			.clickable {
 				isSelected = !isSelected
 				onClick(isSelected)
 			}

@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.bookings.presentation
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -13,6 +14,7 @@ import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -26,20 +28,27 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.example.markhetbuyerclient.bookings.presentation.components.BookingCreatedDialog
 import com.example.markhetbuyerclient.bookings.presentation.state.BookingState
+import com.example.markhetbuyerclient.core.presentation.components.CustomAppBar
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.home.presentation.components.DatePickerDialog
 import com.example.markhetbuyerclient.home.presentation.components.FilterTag
 import com.example.markhetbuyerclient.home.presentation.modals.FilterTagUi
+import com.example.markhetbuyerclient.home.presentation.navigation.HomeScreen
+import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BookingsNavGraph
+import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BottomNavScreens
+import com.example.markhetbuyerclient.mainContainer.presentation.navigation.HomeNavGraph
 import com.example.markhetbuyerclient.priceControl.presentation.components.PriceController
-import com.example.markhetbuyerclient.ui.theme.neutral4
+import com.example.markhetbuyerclient.ui.theme.greyPrimary1
+import com.example.markhetbuyerclient.ui.theme.greySecondary4
+import com.example.markhetbuyerclient.ui.theme.surfaceColor
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -102,7 +111,31 @@ fun CreateBookingScreen(
 			isSelected = false
 		)
 	)
-	
+	var bookingCreatedDialog by remember { mutableStateOf(false) }
+	if (bookingCreatedDialog){
+		BookingCreatedDialog(
+			onDismiss = {
+				bookingCreatedDialog = false
+			},
+			onCall = {
+			
+			},
+			onTrackOrder = {
+				navController.navigate(BookingsNavGraph){
+					popUpTo(HomeNavGraph){
+						inclusive = true
+					}
+				}
+			},
+			onFindMoreFarms = {
+				navController.navigate(HomeNavGraph){
+					popUpTo(HomeNavGraph){
+						inclusive = true
+					}
+				}
+			}
+		)
+	}
 	LaunchedEffect(key1 = createReservationState){
 		if (createReservationState.success){
 		
@@ -112,28 +145,11 @@ fun CreateBookingScreen(
 		modifier = Modifier
 			.fillMaxSize(),
 		topBar = {
-			TopAppBar(
-				title = {
-					Text(
-						modifier = Modifier,
-						textAlign = TextAlign.Center,
-						text = "",
-						fontSize = 21.sp
-					)
+			CustomAppBar(
+				title = "Booking Preference",
+				onBackClick = {
+					navController.popBackStack()
 				},
-				navigationIcon = {
-					IconButton(
-						onClick = {
-							navController.popBackStack()
-						}
-					) {
-						Icon(
-							imageVector = Icons.Default.ArrowBackIosNew,
-							contentDescription = "Back"
-						)
-					}
-				},
-				expandedHeight = 50.dp
 			)
 		}
 	) { innerPadding ->
@@ -141,19 +157,21 @@ fun CreateBookingScreen(
 			modifier = Modifier
 				.fillMaxSize()
 				.padding(innerPadding)
+				.background(surfaceColor)
 				.padding(16.dp),
 			verticalArrangement = Arrangement.spacedBy(28.dp),
 			horizontalAlignment = Alignment.CenterHorizontally
 		){
 			Column(
-				modifier = Modifier,
+				modifier = Modifier
+					.fillMaxWidth(),
 				verticalArrangement = Arrangement.spacedBy(16.dp)
 			) {
 				Text(
 					text = "When do you want to book the farm?",
-					color = Color.Black,
-					fontSize = 22.sp,
-					lineHeight = 28.sp
+					style = MaterialTheme.typography.headlineMedium,
+					color = greyPrimary1,
+					textAlign = TextAlign.Left
 				)
 				
 				FlowRow (
@@ -163,15 +181,19 @@ fun CreateBookingScreen(
 					dates.forEachIndexed { i, tag ->
 						FilterTag(
 							filterTag = tag.copy(
-								name = if (i == 5 && selectedTag == 5) selectedDate.format(formatter) else dates[i].name,
+								name = if (i == 6 && selectedTag == 6) selectedDate.format(formatter) else dates[i].name,
 								isSelected = i == selectedTag
 							),
 							onClick = {
-								selectedTag = i
-								if (i == 5){
-									showDatePicker = true
-								}else {
-									selectedDate = today.plusDays(i.toLong())
+								if (selectedTag == i) {
+									selectedTag = -1 // Deselect if the same tag is clicked
+								} else {
+									selectedTag = i // Select the clicked tag
+									if (i == 6) {
+										showDatePicker = true
+									} else {
+										selectedDate = today.plusDays(i.toLong())
+									}
 								}
 							}
 						)
@@ -185,16 +207,16 @@ fun CreateBookingScreen(
 			) {
 				Text(
 					text = "At what price do you want to buy it ?",
-					color = Color.Black,
-					fontSize = 22.sp,
-					lineHeight = 28.sp
+					style = MaterialTheme.typography.headlineMedium,
+					color = greyPrimary1,
+					textAlign = TextAlign.Left
 				)
 				
 				Text(
 					text = "Select your preferred price per nut",
-					fontSize = 11.sp,
-					lineHeight = 16.sp,
-					color = neutral4
+					color = greySecondary4,
+					style = MaterialTheme.typography.headlineSmall,
+					textAlign = TextAlign.Left
 				)
 				
 				PriceController(

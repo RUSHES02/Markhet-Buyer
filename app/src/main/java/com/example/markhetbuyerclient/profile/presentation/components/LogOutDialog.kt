@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -28,6 +27,7 @@ import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greyPrimary3
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
+import com.example.markhetbuyerclient.ui.theme.surfaceColor
 
 @Composable
 fun LogOutDialog(
@@ -44,7 +44,7 @@ fun LogOutDialog(
 			modifier = Modifier
 				.fillMaxWidth()
 				.clip(RoundedCornerShape(40f))
-				.background(Color.White)
+				.background(surfaceColor)
 				.padding(
 					horizontal = 16.dp,
 					vertical = 8.dp

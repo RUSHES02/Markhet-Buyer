@@ -35,6 +35,7 @@ import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailSta
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greyPrimary3
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
+import com.example.markhetbuyerclient.ui.theme.surfaceColor
 
 @Composable
 fun PriceChangeDialog(
@@ -63,7 +64,7 @@ fun PriceChangeDialog(
 			modifier = Modifier
 				.fillMaxWidth()
 				.clip(RoundedCornerShape(40f))
-				.background(Color.White)
+				.background(surfaceColor)
 				.padding(
 					horizontal = 16.dp,
 					vertical = 8.dp
