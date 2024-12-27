@@ -97,7 +97,7 @@ fun BookingCreatedDialog(
 					onDismiss()
 				},
 				modifier = Modifier
-					.weight(1f)
+					.fillMaxWidth()
 			)
 		}
 	}

@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.bookings.presentation
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,15 +10,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,7 +27,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.markhetbuyerclient.bookings.presentation.components.BookingCreatedDialog
@@ -41,9 +36,7 @@ import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.home.presentation.components.DatePickerDialog
 import com.example.markhetbuyerclient.home.presentation.components.FilterTag
 import com.example.markhetbuyerclient.home.presentation.modals.FilterTagUi
-import com.example.markhetbuyerclient.home.presentation.navigation.HomeScreen
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BookingsNavGraph
-import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BottomNavScreens
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.HomeNavGraph
 import com.example.markhetbuyerclient.priceControl.presentation.components.PriceController
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
@@ -138,7 +131,7 @@ fun CreateBookingScreen(
 	}
 	LaunchedEffect(key1 = createReservationState){
 		if (createReservationState.success){
-		
+			bookingCreatedDialog = true
 		}
 	}
 	Scaffold(
@@ -185,10 +178,11 @@ fun CreateBookingScreen(
 								isSelected = i == selectedTag
 							),
 							onClick = {
+								Log.d("dateSelectedTag", selectedDate.format(formatter))
 								if (selectedTag == i) {
-									selectedTag = -1 // Deselect if the same tag is clicked
+									selectedTag = -1
 								} else {
-									selectedTag = i // Select the clicked tag
+									selectedTag = i
 									if (i == 6) {
 										showDatePicker = true
 									} else {
