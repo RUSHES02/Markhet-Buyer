@@ -317,9 +317,7 @@ fun HomeScreen(
 			HomeAppbar(
 				modifier = Modifier
 					.fillMaxWidth(),
-				dailyPrice = if (dailyPriceState.price.priceList.isNotEmpty())
-					dailyPriceState.price.priceList[0].price
-				else 0.00,
+				dailyPriceState = dailyPriceState,
 				priceChange = {
 					priceEditDialog = true
 				},

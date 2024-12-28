@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -39,8 +41,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.core.domain.CropTypes
+import com.example.markhetbuyerclient.core.presentation.components.ShimmerEffect
 import com.example.markhetbuyerclient.core.presentation.utils.getCropsPic
 import com.example.markhetbuyerclient.home.presentation.state.FiltersState
+import com.example.markhetbuyerclient.home.presentation.state.GetDailyPriceState
 import com.example.markhetbuyerclient.ui.theme.greyPrimary2
 import com.example.markhetbuyerclient.ui.theme.greyPrimary3
 import com.example.markhetbuyerclient.ui.theme.greySecondary2
@@ -54,7 +58,7 @@ import com.example.markhetbuyerclient.ui.theme.surfaceColor
 @Composable
 fun HomeAppbar(
 	modifier: Modifier = Modifier,
-	dailyPrice: Double,
+	dailyPriceState: GetDailyPriceState,
 	cropType: CropTypes,
 	priceChange: () -> Unit,
 	onHarvestFilter: (Boolean) -> Unit,
@@ -68,6 +72,7 @@ fun HomeAppbar(
 	LaunchedEffect(filterState.harvested) {
 		harvestFilter = filterState.harvested
 	}
+	harvestFilter = if (cropType == CropTypes.DRY_COCONUT) harvestFilter.copy(name = "Harvested") else harvestFilter
 	
 	var verifiedFilter by remember {
 		mutableStateOf(filterState.verified)
@@ -75,8 +80,10 @@ fun HomeAppbar(
 	LaunchedEffect(filterState.verified) {
 		verifiedFilter = filterState.verified
 	}
-	val price by remember(dailyPrice) {
-		mutableStateOf(dailyPrice)
+	val price by remember(dailyPriceState.price) {
+		mutableStateOf(if (dailyPriceState.price.priceList.isNotEmpty())
+			dailyPriceState.price.priceList[0].price
+		else 0.00)
 	}
 	
 	Column(
@@ -104,37 +111,46 @@ fun HomeAppbar(
 				verticalAlignment = Alignment.CenterVertically,
 				horizontalArrangement = Arrangement.spacedBy(2.dp)
 			) {
-				Image(
-					modifier = Modifier
-						.size(35.dp),
-					contentScale = ContentScale.Fit,
-					painter = painterResource(getCropsPic(cropType)),
-					contentDescription = ""
-				)
-				
-				Column(
-					verticalArrangement = Arrangement.Center,
-					horizontalAlignment = Alignment.Start
-				) {
-					Text(
-						text = "Today",
-						color = greySecondary3,
-						style = MaterialTheme.typography.bodySmall,
+				if (dailyPriceState.loading){
+					Box(
+						modifier = Modifier
+							.width(80.dp)
+							.height(35.dp)
+							.then(ShimmerEffect())
 					)
-					Row(
-						verticalAlignment = Alignment.CenterVertically,
+				}else {
+					Image(
+						modifier = Modifier
+							.size(35.dp),
+						contentScale = ContentScale.Fit,
+						painter = painterResource(getCropsPic(cropType)),
+						contentDescription = ""
+					)
+					
+					Column(
+						verticalArrangement = Arrangement.Center,
+						horizontalAlignment = Alignment.Start
 					) {
 						Text(
-							text = "₹ ${price}",
-							color = greyPrimary3,
-							style = MaterialTheme.typography.titleLarge,
+							text = "Today",
+							color = greySecondary3,
+							style = MaterialTheme.typography.bodySmall,
 						)
-						
-						Icon(
-							imageVector = Icons.Outlined.KeyboardArrowDown,
-							contentDescription = "Price Change",
-							tint = greySecondary2
-						)
+						Row(
+							verticalAlignment = Alignment.CenterVertically,
+						) {
+							Text(
+								text = "₹ ${price}",
+								color = greyPrimary3,
+								style = MaterialTheme.typography.titleLarge,
+							)
+							
+							Icon(
+								imageVector = Icons.Outlined.KeyboardArrowDown,
+								contentDescription = "Price Change",
+								tint = greySecondary2
+							)
+						}
 					}
 				}
 			}
@@ -235,7 +251,7 @@ fun HomeAppbar(
 private fun HomeAppbarPreview() {
 	HomeAppbar(
 		priceChange = { },
-		dailyPrice = 36.50,
+		dailyPriceState = GetDailyPriceState(),
 		onHarvestFilter = { },
 		onVerifiedFilter = { },
 		toFilterPage = { },

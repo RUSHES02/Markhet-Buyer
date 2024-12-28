@@ -51,6 +51,7 @@ fun FiltersScreen(
 	val talukList: MutableList<FilterTagUi> = filtersState.taluks.toMutableList()
 	val varietyFilterList: MutableList<FilterTagUi> = filtersState.varieties.toMutableList()
 	var harvestFilter = filtersState.harvested
+	harvestFilter = if (cropType == CropTypes.DRY_COCONUT) harvestFilter.copy(name = "Harvested") else harvestFilter
 	var verifiedFilter = filtersState.verified
 	
 	Scaffold(
@@ -236,7 +237,7 @@ fun FiltersScreen(
 			)
 			
 			CategoryFilter(
-				category = "Is Crop ready to Harvest",
+				category = if (cropType != CropTypes.DRY_COCONUT) "Is Crop Ready To Harvest" else "Is Harvested",
 				list = mutableListOf(harvestFilter),
 				onAddFilter = { tag, selected ->
 					harvestFilter = harvestFilter.copy(isSelected = selected)

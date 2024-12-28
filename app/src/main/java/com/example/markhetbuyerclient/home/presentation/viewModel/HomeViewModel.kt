@@ -211,12 +211,14 @@ class HomeViewModel (
 							crops = (_cropsState.value.crops + items)
 								.distinctBy { it.cropId }
 								.map { crop ->
-									crop.setDistance(
-										DistanceCalculator.haversine(
-											buyerCoordinates,
-											crop.farmer.coordinates
+									crop
+										.setDistance(
+											DistanceCalculator.haversine(
+												buyerCoordinates,
+												crop.farmer.coordinates
+											).roundToTwoDecimalPlaces()
 										)
-									)
+										.setScore()
 								},
 							page = _cropsState.value.page + 1,
 							endReached = items.isEmpty(),
@@ -264,12 +266,6 @@ class HomeViewModel (
 			Log.d(TAG,"Buyer Details: ${buyerFlow.value}")
 		}
 	}
-	
-//	init {
-//		getCrops()
-//		getDailyPrice()
-//		isFirstSession()
-//	}
 	
 	fun applyFilters() {
 		viewModelScope.launch {
