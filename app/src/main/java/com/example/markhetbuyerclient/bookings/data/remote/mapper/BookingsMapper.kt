@@ -6,7 +6,9 @@ import com.example.markhetbuyerclient.bookings.domain.modal.Booking
 import com.example.markhetbuyerclient.home.data.remote.mapper.toTenderCoconut
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.bookings.domain.modal.getStatus
+import com.example.markhetbuyerclient.home.data.remote.dto.DryCoconutDto
 import com.example.markhetbuyerclient.home.data.remote.dto.TenderCoconutDto
+import com.example.markhetbuyerclient.home.data.remote.mapper.toDryCoconut
 
 fun InintBookingDto.toReservation(): Booking<out Crop> {
 	return Booking(
@@ -29,6 +31,7 @@ fun BookingDto.toReservation(): Booking<out Crop> {
 		updatedAt = updatedAt,
 		crop = when(crop){
 			is TenderCoconutDto -> crop.toTenderCoconut()
+			is DryCoconutDto -> crop.toDryCoconut()
 		}
 	)
 }

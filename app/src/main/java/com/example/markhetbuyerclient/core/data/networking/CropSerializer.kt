@@ -1,6 +1,7 @@
 package com.example.markhetbuyerclient.core.data.networking
 
 import com.example.markhetbuyerclient.home.data.remote.dto.CropDto
+import com.example.markhetbuyerclient.home.data.remote.dto.DryCoconutDto
 import com.example.markhetbuyerclient.home.data.remote.dto.TenderCoconutDto
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.modules.SerializersModule
@@ -11,6 +12,7 @@ val cropJson: Json by lazy {
 		serializersModule = SerializersModule {
 			polymorphic(CropDto::class) {
 				subclass(TenderCoconutDto::class, TenderCoconutDto.serializer())
+				subclass(DryCoconutDto::class, DryCoconutDto.serializer())
 			}
 		}
 		classDiscriminator = "cropName"

@@ -33,6 +33,7 @@ import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.core.presentation.components.FarmDetailHolder
 import com.example.markhetbuyerclient.core.presentation.components.Tag
 import com.example.markhetbuyerclient.home.domain.modal.Crop
+import com.example.markhetbuyerclient.home.domain.modal.DryCoconut
 import com.example.markhetbuyerclient.home.domain.modal.TenderCoconut
 import com.example.markhetbuyerclient.home.domain.modal.toCropHolderUi
 import com.example.markhetbuyerclient.home.presentation.components.FarmDetailsLoading
@@ -177,6 +178,9 @@ fun FarmPage(
 							}
 							
 							null -> TODO()
+							is DryCoconut -> {
+								DryCoconutDetails(dryCoconut = crop as DryCoconut)
+							}
 						}
 					}
 				}
@@ -229,6 +233,39 @@ private fun TenderCoconutDetails(tenderCoconut: TenderCoconut){
 				farmDetail = FarmDetail(
 					label = "${tenderCoconut.heightOfTree} ft",
 					subHeading = "Average height of trees"
+				)
+			)
+		}
+	}
+}
+
+
+@Composable
+private fun DryCoconutDetails(dryCoconut: DryCoconut){
+	Column {
+		if (dryCoconut.numberOfTrees != null) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = "${dryCoconut.numberOfTrees} Trees",
+					subHeading = "No. of Coconut Trees"
+				)
+			)
+		}
+		
+		if (dryCoconut.variety.isNullOrBlank()) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = "${dryCoconut.variety}",
+					subHeading = "Variety of Tender Coconut"
+				)
+			)
+		}
+		
+		if (dryCoconut.numberOfNutsAvailable != null){
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = "${dryCoconut.numberOfNutsAvailable} Nuts",
+					subHeading = "Nuts from last harvest"
 				)
 			)
 		}

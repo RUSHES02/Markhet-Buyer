@@ -10,7 +10,9 @@ import com.example.markhetbuyerclient.core.domain.util.NetworkError
 import com.example.markhetbuyerclient.core.domain.util.Result
 import com.example.markhetbuyerclient.core.domain.util.map
 import com.example.markhetbuyerclient.core.presentation.utils.getCropName
+import com.example.markhetbuyerclient.home.data.remote.dto.DryCoconutDto
 import com.example.markhetbuyerclient.home.data.remote.dto.TenderCoconutDto
+import com.example.markhetbuyerclient.home.data.remote.mapper.toDryCoconut
 import com.example.markhetbuyerclient.home.data.remote.mapper.toTenderCoconut
 import com.example.markhetbuyerclient.home.data.remote.networking.HomeDataSource
 import com.example.markhetbuyerclient.home.domain.HomeRepository
@@ -40,7 +42,8 @@ class HomeRepositoryImpl(
 			.map{ response ->
 				response.data.mapNotNull { cropDto ->
 					when (cropDto) {
-						is TenderCoconutDto -> cropDto.toTenderCoconut() // Map specific types
+						is TenderCoconutDto -> cropDto.toTenderCoconut()
+						is DryCoconutDto -> cropDto.toDryCoconut()
 						else -> null // Ignore unknown or unsupported types
 					}
 				}
@@ -64,6 +67,7 @@ class HomeRepositoryImpl(
 			.map { crop ->
 				when (crop.data) {
 					is TenderCoconutDto -> crop.data.toTenderCoconut()
+					is DryCoconutDto -> crop.data.toDryCoconut()
 				}
 			}
 		
