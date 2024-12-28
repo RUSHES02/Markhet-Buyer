@@ -4,10 +4,12 @@ import com.example.markhetbuyerclient.home.data.remote.dto.CoordinatesDto
 import com.example.markhetbuyerclient.home.data.remote.dto.DryCoconutDto
 import com.example.markhetbuyerclient.home.data.remote.dto.FarmDto
 import com.example.markhetbuyerclient.home.data.remote.dto.TenderCoconutDto
+import com.example.markhetbuyerclient.home.data.remote.dto.TurmericDto
 import com.example.markhetbuyerclient.home.domain.modal.Coordinates
 import com.example.markhetbuyerclient.home.domain.modal.DryCoconut
 import com.example.markhetbuyerclient.home.domain.modal.Farmer
 import com.example.markhetbuyerclient.home.domain.modal.TenderCoconut
+import com.example.markhetbuyerclient.home.domain.modal.Turmeric
 
 fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 	return TenderCoconut(
@@ -46,6 +48,42 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 		isWithSemiHusk = isWithSemiHusk == true,
 		numberOfNutsAvailable = numberOfNutsAvailable,
 		numberOfTrees = 0,
+		readyToHarvestDate = readyToHarvestDate,
+		infoTags = meta.map { it.value }
+	)
+}
+
+fun TurmericDto.toTurmeric(): Turmeric {
+	fun getPolishType(): String{
+		return if (isUnpolished == true) "Unpolished"
+		else if (isSinglePolished == true) "Single Polished"
+		else if (isDoublePolished == true) "Double Polished"
+		else if (isRaw == true) "Raw"
+		else ""
+	}
+	
+	fun getTurmericType(): String{
+		return if (isRegular == true) "Regular"
+		else if (isIPM == true) "IPM"
+		else if (isOrganic == true) "Organic"
+		else ""
+	}
+	
+	return Turmeric(
+		cropId = id,
+		farmer = farm.toFarmer(),
+		variety = turmericVariety,
+		isReadyToHarvest = isReadyToHarvest,
+		score = score,
+		bulbQuantity = bulbQuantity,
+		fingerQuantity = fingerQuantity,
+		totalQuantity = totalQuantity,
+		images = images,
+		polishType = getPolishType(),
+		turmericType = getTurmericType(),
+		region = region,
+		isVerified = isVerified,
+		generalHarvestCycleInDays = generalHarvestCycleInDays,
 		readyToHarvestDate = readyToHarvestDate,
 		infoTags = meta.map { it.value }
 	)

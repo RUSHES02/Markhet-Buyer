@@ -35,7 +35,7 @@ data class DryCoconut(
 	
 	override fun toCropOverviewUi(): CropOverviewUi {
 		return CropOverviewUi(
-			name = extractName(farmer.farmerName),
+			name = extractName(),
 			isFarmVerified = farmer.isFarmVerified,
 			qty = if (isHarvested) "$numberOfNutsAvailable Nuts"
 			else if (numberOfTrees != null) "$numberOfTrees Trees"
@@ -48,15 +48,13 @@ data class DryCoconut(
 		)
 	}
 	
-	private fun extractName(name: String): String {
-		return name.split(" ")[0]
+	private fun extractName(): String {
+		return farmer.farmerName.split(" ")[0]
 	}
 	
 	private fun subHeadingList(): List<String> {
 		val subHeadingList = mutableListOf<String>()
-		if (isHarvested) {
-			subHeadingList.add("Harvested")
-		}
+		variety?.let { subHeadingList.add(it) }
 		return subHeadingList
 	}
 	

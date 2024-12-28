@@ -29,6 +29,7 @@ import com.example.markhetbuyerclient.core.domain.util.map
 import com.example.markhetbuyerclient.home.domain.modal.Coordinates
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
+import io.ktor.client.request.headers
 import io.ktor.client.request.parameter
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
@@ -66,6 +67,9 @@ class AuthDataSource(
 			httpClient.get(
 				urlString = constructUrl("/locations/$pincode")
 			){
+				headers{
+					append("Accept-Language", "en")
+				}
 			}
 		}.map { it.toPinCodeResponse() }
 	}

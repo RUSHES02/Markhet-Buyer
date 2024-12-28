@@ -4,6 +4,9 @@ import com.example.markhetbuyerclient.core.presentation.mapper.CropTransformer
 import com.example.markhetbuyerclient.core.presentation.modal.CropOverviewUi
 import com.example.markhetbuyerclient.home.presentation.modals.FarmOptHolderUi
 import com.example.markhetbuyerclient.home.presentation.modals.MapMarkerUi
+import kotlin.div
+import kotlin.text.toInt
+import kotlin.times
 
 data class TenderCoconut(
 	override val cropId: String,
@@ -25,9 +28,18 @@ data class TenderCoconut(
 	val nutsFromLastHarvest: Int? = null,
 	val infoTags: List<String>? = emptyList<String>(),
 ): Crop(), CropTransformer {
+	override fun setDistance(distance: Double): TenderCoconut = copy(distance = distance)
+	
+	override fun setScore(): TenderCoconut {
+		val distanceScore = 10 - (distance / 100 * 10).toInt()
+		return copy(
+			score = (distanceScore + score)
+		)
+	}
+	
 	override fun toCropOverviewUi(): CropOverviewUi {
 		return CropOverviewUi(
-			name = extractName(farmer.farmerName),
+			name = extractName(),
 			isFarmVerified = farmer.isFarmVerified,
 			qty = if (numberOfNuts != null) {
 				"$numberOfNuts Nuts"
@@ -42,18 +54,6 @@ data class TenderCoconut(
 			info = infoTags,
 			cropId = cropId
 		)
-	}
-	
-	private fun extractName(name: String): String {
-		return name.split(" ")[0]
-	}
-	
-	private fun subHeadingList(variety: String?): List<String> {
-		val subHeadingList = mutableListOf<String>()
-		if (variety != null) {
-			subHeadingList.add(variety)
-		}
-		return subHeadingList
 	}
 	
 	override fun toCropHolderUi(): FarmOptHolderUi {
@@ -81,11 +81,13 @@ data class TenderCoconut(
 		)
 	}
 	
-	override fun setDistance(distance: Double): TenderCoconut = copy(distance = distance)
-	override fun setScore(): TenderCoconut {
-		val distanceScore = 10 - (distance / 100 * 10).toInt()
-		return copy(
-			score = (distanceScore + score)
-		)
+	private fun extractName(): String {
+		return farmer.farmerName.split(" ")[0]
+	}
+	
+	private fun subHeadingList(variety: String?): List<String> {
+		val subHeadingList = mutableListOf<String>()
+		variety?.let { subHeadingList.add(it) }
+		return subHeadingList
 	}
 }

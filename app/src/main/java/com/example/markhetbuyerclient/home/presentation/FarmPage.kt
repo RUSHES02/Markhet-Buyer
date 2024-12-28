@@ -35,6 +35,7 @@ import com.example.markhetbuyerclient.core.presentation.components.Tag
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.domain.modal.DryCoconut
 import com.example.markhetbuyerclient.home.domain.modal.TenderCoconut
+import com.example.markhetbuyerclient.home.domain.modal.Turmeric
 import com.example.markhetbuyerclient.home.domain.modal.toCropHolderUi
 import com.example.markhetbuyerclient.home.presentation.components.FarmDetailsLoading
 import com.example.markhetbuyerclient.home.presentation.modals.FarmDetail
@@ -163,8 +164,7 @@ fun FarmPage(
 					
 					HorizontalDivider()
 					
-					Column(
-					) {
+					Column {
 						Text(
 							text = "About Farm",
 							lineHeight = 24.sp,
@@ -177,10 +177,15 @@ fun FarmPage(
 								TenderCoconutDetails(tenderCoconut = crop as TenderCoconut)
 							}
 							
-							null -> TODO()
 							is DryCoconut -> {
 								DryCoconutDetails(dryCoconut = crop as DryCoconut)
 							}
+							
+							is Turmeric -> {
+								TurmericDetails(turmeric = crop as Turmeric)
+							}
+							
+							else -> {}
 						}
 					}
 				}
@@ -256,7 +261,7 @@ private fun DryCoconutDetails(dryCoconut: DryCoconut){
 			FarmDetailHolder(
 				farmDetail = FarmDetail(
 					label = "${dryCoconut.variety}",
-					subHeading = "Variety of Tender Coconut"
+					subHeading = "Variety of Dry Coconut"
 				)
 			)
 		}
@@ -269,6 +274,57 @@ private fun DryCoconutDetails(dryCoconut: DryCoconut){
 				)
 			)
 		}
+	}
+}
+
+@Composable
+private fun TurmericDetails(turmeric: Turmeric){
+	fun getQty(qty: Double): String {
+		return when {
+			(qty < 0.0) -> { "${qty * 100} Kg" }
+			qty in 0.0..10.0 -> { "${qty * 100} Quintal" }
+			qty > 10 -> { "${qty / 10} Tonne" }
+			else -> { "--" }
+		}
+	}
+	Column {
+		
+		if (turmeric.fingerQuantity != null) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = getQty(turmeric.fingerQuantity),
+					subHeading = "Fingers Quantity"
+				)
+			)
+		}
+		
+		if (turmeric.bulbQuantity != null) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = getQty(turmeric.bulbQuantity),
+					subHeading = "Bulb Quantity"
+				)
+			)
+		}
+		
+		if (turmeric.turmericType.isNullOrBlank()) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = "${turmeric.turmericType}",
+					subHeading = "Turmeric Type"
+				)
+			)
+		}
+		
+		if (turmeric.polishType.isNullOrBlank()) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = "${turmeric.polishType}",
+					subHeading = "Polish Type of Turmeric"
+				)
+			)
+		}
+		
 	}
 }
 

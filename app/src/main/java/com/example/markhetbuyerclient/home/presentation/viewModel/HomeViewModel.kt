@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.markhetbuyerclient.core.data.local.BuyerCoordinateManager
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import com.example.markhetbuyerclient.core.data.local.LastSessionManager
+import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.core.domain.util.ErrorEvent
 import com.example.markhetbuyerclient.core.domain.util.onError
@@ -18,10 +19,13 @@ import com.example.markhetbuyerclient.home.data.repository.GetCropsPaginator
 import com.example.markhetbuyerclient.home.domain.HomeRepository
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.presentation.modals.FilterTagUi
+import com.example.markhetbuyerclient.home.presentation.state.DryCoconutFilterState
 import com.example.markhetbuyerclient.home.presentation.state.FiltersState
 import com.example.markhetbuyerclient.home.presentation.state.GetCropListState
 import com.example.markhetbuyerclient.home.presentation.state.GetCropState
 import com.example.markhetbuyerclient.home.presentation.state.GetDailyPriceState
+import com.example.markhetbuyerclient.home.presentation.state.TenderCoconutFilterState
+import com.example.markhetbuyerclient.home.presentation.state.TurmericFilterState
 import com.example.markhetbuyerclient.priceControl.domain.PriceRepository
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import kotlinx.coroutines.Dispatchers
@@ -169,9 +173,23 @@ class HomeViewModel (
 		}
 	}
 
-	private val _filtersState = MutableStateFlow(FiltersState())
+	private val _filtersState = MutableStateFlow<FiltersState>(TenderCoconutFilterState())
 	val filtersState = _filtersState.asStateFlow()
-
+	
+	private fun setFilterCropType(){
+		when (cropType){
+			CropTypes.TENDER_COCONUT -> {
+				_filtersState.value = TenderCoconutFilterState()
+			}
+			CropTypes.DRY_COCONUT -> {
+				_filtersState.value = DryCoconutFilterState()
+			}
+			CropTypes.TURMERIC -> {
+				_filtersState.value = TurmericFilterState()
+			}
+			CropTypes.BANANA -> TODO()
+		}
+	}
 	private val _cropsState = MutableStateFlow(GetCropListState<Crop>())
 	
 	val cropState = _cropsState
@@ -180,6 +198,7 @@ class HomeViewModel (
 			getCrops()
 			getDailyPrice()
 			isFirstSession()
+			setFilterCropType()
 		}
 		.stateIn(
 			scope = viewModelScope,
@@ -211,12 +230,14 @@ class HomeViewModel (
 							crops = (_cropsState.value.crops + items)
 								.distinctBy { it.cropId }
 								.map { crop ->
-									crop.setDistance(
-										DistanceCalculator.haversine(
-											buyerCoordinates,
-											crop.farmer.coordinates
+									crop
+										.setDistance(
+											DistanceCalculator.haversine(
+												buyerCoordinates,
+												crop.farmer.coordinates
+											).roundToTwoDecimalPlaces()
 										)
-									)
+										.setScore()
 								},
 							page = _cropsState.value.page + 1,
 							endReached = items.isEmpty(),
@@ -265,12 +286,6 @@ class HomeViewModel (
 		}
 	}
 	
-//	init {
-//		getCrops()
-//		getDailyPrice()
-//		isFirstSession()
-//	}
-	
 	fun applyFilters() {
 		viewModelScope.launch {
 			_filterCrops.update { it.copy(loading = true) }
@@ -295,36 +310,75 @@ class HomeViewModel (
 			) }
 		}
 	}
-	fun setHarvestedFilter(isSelected: Boolean){
-		_filtersState.update {
-			it.copy(
-				harvested = it.harvested.copy(isSelected = isSelected)
-			)
+	
+	fun setHarvestedFilter(isSelected: Boolean) {
+		_filtersState.update { currentFiltersState ->
+			when (currentFiltersState) {
+				is TenderCoconutFilterState -> currentFiltersState.copy(
+					harvested = currentFiltersState.harvested.copy(isSelected = isSelected)
+				)
+				is DryCoconutFilterState -> currentFiltersState.copy(
+					harvested = currentFiltersState.harvested.copy(isSelected = isSelected)
+				)
+				is TurmericFilterState -> currentFiltersState.copy(
+					harvested = currentFiltersState.harvested.copy(isSelected = isSelected)
+				)
+				else -> currentFiltersState
+			}
 		}
 	}
 	
-	fun setVerifiedFarmFilter(isSelected: Boolean){
-		_filtersState.update {
-			it.copy(
-				verified = it.verified.copy(isSelected = isSelected)
-			)
+	fun setVerifiedFarmFilter(isSelected: Boolean) {
+		_filtersState.update { currentFiltersState ->
+			when (currentFiltersState) {
+				is TenderCoconutFilterState -> currentFiltersState.copy(
+					verified = currentFiltersState.verified.copy(isSelected = isSelected)
+				)
+				is DryCoconutFilterState -> currentFiltersState.copy(
+					verified = currentFiltersState.verified.copy(isSelected = isSelected)
+				)
+				is TurmericFilterState -> currentFiltersState.copy(
+					verified = currentFiltersState.verified.copy(isSelected = isSelected)
+				)
+				else -> currentFiltersState
+			}
 		}
 	}
 	
-	fun setLocationsFilter(districts: List<FilterTagUi>, taluks: List<FilterTagUi>){
-		_filtersState.update {
-			it.copy(
-				districts = districts,
-				taluks = taluks
-			)
+	fun setLocationsFilter(districts: List<FilterTagUi>, taluks: List<FilterTagUi>) {
+		_filtersState.update { currentFiltersState ->
+			when (currentFiltersState) {
+				is TenderCoconutFilterState -> currentFiltersState.copy(
+					districts = districts,
+					taluks = taluks
+				)
+				is DryCoconutFilterState -> currentFiltersState.copy(
+					districts = districts,
+					taluks = taluks
+				)
+				is TurmericFilterState -> currentFiltersState.copy(
+					districts = districts,
+					taluks = taluks
+				)
+				else -> currentFiltersState
+			}
 		}
 	}
 	
-	fun setVarietyFilter(varieties: List<FilterTagUi>){
-		_filtersState.update {
-			it.copy(
-				varieties = varieties
-			)
+	fun setVarietyFilter(varieties: List<FilterTagUi>) {
+		_filtersState.update { currentFiltersState ->
+			when (currentFiltersState) {
+				is TenderCoconutFilterState -> currentFiltersState.copy(
+					varieties = varieties
+				)
+				is DryCoconutFilterState -> currentFiltersState.copy(
+					varieties = varieties
+				)
+				is TurmericFilterState -> currentFiltersState.copy(
+					varieties = varieties
+				)
+				else -> currentFiltersState
+			}
 		}
 	}
 	

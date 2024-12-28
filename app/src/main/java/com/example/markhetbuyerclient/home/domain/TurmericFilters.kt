@@ -10,9 +10,21 @@ class TurmericFilters {
 			"Gundlupete",
 		)
 		val varietyList = listOf(
-			"Organic",
+			"Erode",
+			"Salem",
+			"Pratibha",
+			"Sangeli Selam",
+		)
+		val polishTypeList = listOf(
+			"Unpolished",
+			"Single Polished",
+			"Doubled Polished",
+			"Raw"
+		)
+		val turmericTypeList = listOf(
 			"IPM",
-			"Regula"
+			"Organic",
+			"Regular"
 		)
 	}
 }
