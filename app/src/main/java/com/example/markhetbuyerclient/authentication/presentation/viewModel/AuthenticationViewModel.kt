@@ -13,7 +13,6 @@ import com.example.markhetbuyerclient.authentication.presentation.state.GetStrea
 import com.example.markhetbuyerclient.authentication.presentation.state.OnBoardingUserSate
 import com.example.markhetbuyerclient.authentication.presentation.state.OtpState
 import com.example.markhetbuyerclient.authentication.presentation.state.SendOtpState
-import com.example.markhetbuyerclient.authentication.presentation.state.UpdateUserState
 import com.example.markhetbuyerclient.authentication.presentation.state.VoiceSdkConnectState
 import com.example.markhetbuyerclient.core.data.local.BuyerCoordinateManager
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
@@ -25,7 +24,6 @@ import com.example.markhetbuyerclient.core.presentation.utils.ChatHelper
 import com.example.markhetbuyerclient.priceControl.domain.PriceRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -272,14 +270,6 @@ class AuthenticationViewModel(
 					)
 					.onSuccess { auth ->
 						Log.d(TAG, "checkUser $auth")
-						_authenticationState.update {
-							it.copy(
-								loading = false,
-								success = true,
-								auth = auth,
-								state = auth.status
-							)
-						}
 						_onBoardingUserState.update {
 							it.copy(
 								user = it.user.copy(
@@ -296,15 +286,26 @@ class AuthenticationViewModel(
 								fcmToken = fcmToken
 							)
 							cropTypeManager.saveCropType(auth.buyer.crops)
-							getStreamToken()
+//							getStreamToken()
 							saveUser()
+							getCoordinates(auth.buyer.village!!)
 							priceRepository.getDailyPrice()
 							Log.d(TAG, "Login: Success")
-							
+							_authenticationState.update {
+								it.copy(
+									loading = false,
+									success = true,
+									auth = auth,
+									state = auth.status
+								)
+							}
 						}else{
 							_authenticationState.update {
 								it.copy(
+									loading = false,
 									success = false,
+									auth = auth,
+									state = auth.status
 								)
 							}
 						}
@@ -354,7 +355,7 @@ class AuthenticationViewModel(
 						cropTypeManager.saveCropType(auth.buyer.crops)
 						saveUser()
 						getCoordinates(village = auth.buyer.village ?: "")
-						getStreamToken()
+//						getStreamToken()
 							Log.d(TAG, "SignUp: Success")
 						_authenticationState.update {
 							it.copy(

@@ -11,6 +11,10 @@ sealed class Crop{
 	abstract val variety: String?
 	abstract val isReadyToHarvest: Boolean
 	abstract val score: Int
+	abstract val distance: Double
+	
+	abstract fun setDistance(distance: Double): Crop
+	abstract fun setScore(): Crop
 }
 
 fun Crop.toCropOverviewUi(): CropOverviewUi {

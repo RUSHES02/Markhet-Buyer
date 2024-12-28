@@ -57,8 +57,14 @@ fun FarmsList(
 	val TAG = "FarmsList"
 	val coroutineScope = rememberCoroutineScope()
 	val crops = remember(filteredCropsState.crops) {
-		mutableStateOf(filteredCropsState.crops.distinctBy { it.cropId })
+		mutableStateOf(
+			filteredCropsState
+				.crops
+				.distinctBy { it.cropId }
+				.sortedByDescending { it.score }
+		)
 	}
+	
 	val context = LocalContext.current
 	val isLoading by remember {
 		mutableStateOf(loading)

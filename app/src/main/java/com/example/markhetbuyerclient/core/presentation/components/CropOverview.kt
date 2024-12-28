@@ -128,7 +128,7 @@ fun CropOverview(
 			)
 			
 			Text(
-				text = cropOverviewUi.distance + " km Away",
+				text = cropOverviewUi.distance,
 				style = MaterialTheme.typography.titleMedium,
 				color = greySecondary2
 			)

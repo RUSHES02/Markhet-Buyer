@@ -4,12 +4,15 @@ import android.util.Log
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.markhetbuyerclient.core.data.local.BuyerCoordinateManager
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import com.example.markhetbuyerclient.core.data.local.LastSessionManager
 import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.core.domain.util.ErrorEvent
 import com.example.markhetbuyerclient.core.domain.util.onError
 import com.example.markhetbuyerclient.core.domain.util.onSuccess
+import com.example.markhetbuyerclient.core.presentation.utils.DistanceCalculator
+import com.example.markhetbuyerclient.core.presentation.utils.DistanceCalculator.roundToTwoDecimalPlaces
 import com.example.markhetbuyerclient.core.presentation.utils.getCropName
 import com.example.markhetbuyerclient.home.data.repository.GetCropsPaginator
 import com.example.markhetbuyerclient.home.domain.HomeRepository
@@ -38,9 +41,10 @@ import java.util.Locale
 
 class HomeViewModel (
 	private val homeRepository: HomeRepository,
-	private val cropTypeManager: CropTypeManager,
+	cropTypeManager: CropTypeManager,
 	private val lastSessionManager: LastSessionManager,
-	private val priceRepository: PriceRepository
+	private val priceRepository: PriceRepository,
+	private val coordinateManager: BuyerCoordinateManager
 ): ViewModel() {
 	
 	private val TAG = "HOME VIEW MODEL"
@@ -52,7 +56,7 @@ class HomeViewModel (
 		private set
 	
 	fun getBuyerDetails(){
-		viewModelScope.launch {
+		viewModelScope.launch(Dispatchers.IO) {
 			homeRepository.getBuyerDetails().collect { buyer ->
 				buyerFlow.value = buyer
 			}
@@ -199,11 +203,21 @@ class HomeViewModel (
 			_cropsState.value.page + 1
 		},
 		onResult = { result ->
+			val buyerCoordinates = coordinateManager.getCoordinates()
 			result
 				.onSuccess { items ->
 					_cropsState.update {
 						it.copy(
-							crops = (_cropsState.value.crops + items).distinctBy { it.cropId },
+							crops = (_cropsState.value.crops + items)
+								.distinctBy { it.cropId }
+								.map { crop ->
+									crop.setDistance(
+										DistanceCalculator.haversine(
+											buyerCoordinates,
+											crop.farmer.coordinates
+										)
+									)
+								},
 							page = _cropsState.value.page + 1,
 							endReached = items.isEmpty(),
 							isLoading = false,
@@ -212,7 +226,18 @@ class HomeViewModel (
 					}
 					_filterCrops.update {
 						it.copy(
-							crops = _cropsState.value.crops + items,
+							crops = (_cropsState.value.crops + items)
+								.distinctBy { it.cropId }
+								.map { crop ->
+									crop
+										.setDistance(
+											DistanceCalculator.haversine(
+												buyerCoordinates,
+												crop.farmer.coordinates
+											).roundToTwoDecimalPlaces()
+										)
+										.setScore()
+								},
 							page = _cropsState.value.page + 1,
 							endReached = items.isEmpty(),
 							isLoading = false,

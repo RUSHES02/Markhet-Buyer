@@ -23,6 +23,7 @@ data class TenderCoconut(
 	override val score: Int = 0,
 	override val variety: String? = null,
 	override val farmer: Farmer,
+	override val distance: Double = 0.0
 ): Crop(), CropTransformer {
 	override fun toCropOverviewUi(): CropOverviewUi {
 		return CropOverviewUi(
@@ -37,7 +38,7 @@ data class TenderCoconut(
 			},
 			subHeading = subHeadingList(variety),
 			village = farmer.village,
-			distance = "0.3 km",
+			distance = "$distance km Away",
 			info = infoTags,
 			cropId = cropId
 		)
@@ -55,9 +56,7 @@ data class TenderCoconut(
 		return subHeadingList
 	}
 	
-	private fun calculateDistance(lat1: Double, lon1: Double, lat2: Double, lon2: Double): String{
-		return "0.3 km"
-	}
+	
 	
 	override fun toCropHolderUi(): FarmOptHolderUi {
 		return FarmOptHolderUi(
@@ -72,7 +71,7 @@ data class TenderCoconut(
 		return MapMarkerUi(
 			latitude = farmer.coordinates.latitude,
 			longitude = farmer.coordinates.longitude,
-			distance = "2.6 km",
+			distance = "$distance km",
 			qty = if (numberOfTrees != null) {
 				"$numberOfTrees Trees"
 			} else if (numberOfNuts != null) {
@@ -81,6 +80,14 @@ data class TenderCoconut(
 				"----"
 			},
 			cropId = cropId
+		)
+	}
+	
+	override fun setDistance(distance: Double): TenderCoconut = copy(distance = distance)
+	override fun setScore(): TenderCoconut {
+		val distanceScore = 10 - (distance / 100 * 10).toInt()
+		return copy(
+			score = (distanceScore + score)
 		)
 	}
 }
