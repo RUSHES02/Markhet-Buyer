@@ -232,6 +232,28 @@ fun HomeScreen(
 				notificationPermission.launchMultiplePermissionRequest()
 			}
 		}
+		
+		if (locationPermission.allPermissionsGranted) {
+			if (isFineLocationGranted && isCoarseLocationGranted){
+				fusedLocationClient.getCurrentLocation(
+					Priority.PRIORITY_HIGH_ACCURACY,
+					null
+				).addOnSuccessListener{ location ->
+					if (location != null) {
+						val newLatLng = LatLng(location.latitude, location.longitude)
+						coroutineScope.launch {
+							cameraPositionState.animate(
+								CameraUpdateFactory.newLatLngZoom(newLatLng, 12f),
+								durationMs = 1000
+							)
+						}
+						isCameraAtCurrentLocation = true
+					}
+				}
+			}
+		}else{
+			locationPermission.launchMultiplePermissionRequest()
+		}
 	}
 	
 	LaunchedEffect(isFirstSession) {

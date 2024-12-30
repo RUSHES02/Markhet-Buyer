@@ -19,7 +19,7 @@ data class Turmeric(
 	val polishType: String? = null,
 	val turmericType: String? = null,
 	val region: String? = null,
-	val isVerified: Boolean? = null,
+	val isVerified: Boolean = false,
 	val generalHarvestCycleInDays: Int? = null,
 	val readyToHarvestDate: String? = null,
 	val infoTags: List<String>? = emptyList<String>(),

@@ -8,7 +8,7 @@ import kotlinx.serialization.Serializable
 data class TurmericDto(
     override val id: String,
     override val farm: FarmDto,
-    override val isReadyToHarvest: Boolean,
+    override val isReadyToHarvest: Boolean = false,
     override val score: Int,
     override val meta: List<MetaTagsDto> = emptyList(),
     val bulbQuantity: Double? = null,
@@ -24,7 +24,8 @@ data class TurmericDto(
     val isRegular: Boolean? = null,
     val isSinglePolished: Boolean? = null,
     val isUnpolished: Boolean? = null,
-    val isVerified: Boolean? = null,
+    val isVerified: Boolean = false,
+    val isHarvested: Boolean = false,
     val readyToHarvestDate: String? = null,
     val region: String? = null,
     val totalQuantity: Double? = null,

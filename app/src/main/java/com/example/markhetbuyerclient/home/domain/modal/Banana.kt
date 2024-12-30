@@ -15,7 +15,7 @@ data class Banana(
 	val cutCount: Int? = null,
 	val cutType: String? = null,
 	val generalHarvestCycleInDays: Int? = null,
-	val isVerified: Boolean? = null,
+	val isVerified: Boolean = false,
 	val numberOfTrees: Int? = null,
 	val numberOfTreesRTH: Int? = null,
 	val readyToHarvestDate: String? = null,

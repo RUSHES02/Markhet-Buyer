@@ -38,7 +38,7 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 fun DryCoconutDto.toDryCoconut(): DryCoconut {
 	return DryCoconut(
 		cropId = id,
-		isReadyToHarvest = isReadyToHarvest,
+		isReadyToHarvest = isHarvested,
 		farmer = farm.toFarmer(),
 		score = score,
 		generalHarvestCycleInDays = generalHarvestCycleInDays,
@@ -95,7 +95,7 @@ fun TurmericDto.toTurmeric(): Turmeric {
 		cropId = id,
 		farmer = farm.toFarmer(),
 		variety = turmericVariety,
-		isReadyToHarvest = isReadyToHarvest,
+		isReadyToHarvest = isHarvested,
 		score = score,
 		bulbQuantity = bulbQuantity,
 		fingerQuantity = fingerQuantity,
