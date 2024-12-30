@@ -46,6 +46,7 @@ fun FiltersScreen(
 	setVerifiedFilter: (Boolean) -> Unit,
 	setLocationFilter: (List<FilterTagUi>, List<FilterTagUi>) -> Unit,
 	setVarietyFilter: (List<FilterTagUi>) -> Unit,
+	setTurmericFilter: (List<FilterTagUi>, List<FilterTagUi>) -> Unit,
 	applyFilters: () -> Unit,
 	filtersState: FiltersState
 ) {
@@ -182,6 +183,7 @@ fun FiltersScreen(
 					setVerifiedFilter(verifiedFilter.isSelected)
 					setLocationFilter(districtList, talukList)
 					setVarietyFilter(varietyFilterList)
+					setTurmericFilter(polishedFilterList, typeFilterList)
 					applyFilters()
 					navController.popBackStack()
 				}
@@ -238,5 +240,6 @@ private fun FiltersScreenPreview() {
 		applyFilters = { },
 		filtersState = TenderCoconutFilterState(),
 		navController = rememberNavController(),
+		setTurmericFilter = {a, b -> },
 	)
 }

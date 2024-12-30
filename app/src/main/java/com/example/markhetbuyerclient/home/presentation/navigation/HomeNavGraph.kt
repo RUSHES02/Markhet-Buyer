@@ -106,6 +106,9 @@ fun NavGraphBuilder.homeNavGraph(
 				setVarietyFilter = {varietyList ->
 					homeViewModel.setVarietyFilter(varietyList)
 				},
+				setTurmericFilter = { polishedType, turmericType ->
+					homeViewModel.setTurmericFilters(polishedType, turmericType)
+				},
 				applyFilters = homeViewModel::applyFilters,
 				filtersState = filtersState,
 			)

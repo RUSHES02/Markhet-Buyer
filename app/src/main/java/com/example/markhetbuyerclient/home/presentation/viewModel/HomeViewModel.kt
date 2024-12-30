@@ -382,6 +382,18 @@ class HomeViewModel (
 		}
 	}
 	
+	fun setTurmericFilters(polishType: List<FilterTagUi>, turmericType: List<FilterTagUi>) {
+		_filtersState.update { currentFiltersState ->
+			when (currentFiltersState) {
+				is TurmericFilterState -> currentFiltersState.copy(
+					polished = polishType,
+					type = turmericType
+				)
+				else -> currentFiltersState
+			}
+		}
+	}
+	
 	private val _getCropState = MutableStateFlow(GetCropState<Crop>())
 	val getCropState = _getCropState.asStateFlow()
 	fun getCropById(id: String){
