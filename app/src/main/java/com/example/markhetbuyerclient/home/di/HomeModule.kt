@@ -13,16 +13,4 @@ val homeModule = module{
 	single{ HomeDataSource(get()) }
 	singleOf(::HomeRepositoryImpl).bind<HomeRepository>()
 	viewModelOf(::HomeViewModel)
-	
-//	single<CropDatabase>{
-//		Room.databaseBuilder(
-//			get(),
-//			CropDatabase::class.java,
-//			"crop_database"
-//		)
-//		.fallbackToDestructiveMigration()
-//		.build()
-//	}
-//
-//	single<TenderCoconutDao> { get<CropDatabase>().tenderCoconutDao }
 }

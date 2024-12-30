@@ -9,6 +9,7 @@ import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.home.di.homeModule
 import com.example.markhetbuyerclient.priceControl.di.priceModule
 import com.example.markhetbuyerclient.profile.di.profileModule
+import com.example.markhetbuyerclient.spalsh.di.splashModule
 import io.getstream.log.Priority
 import io.getstream.video.android.core.GEO
 import io.getstream.video.android.core.StreamVideo
@@ -52,7 +53,8 @@ class MarkhetBuyerApp: Application() {
 				profileModule,
 				homeModule,
 				priceModule,
-				bookingsModule
+				bookingsModule,
+				splashModule
 			)
 		}
 //		KotlinStreamLogger.installPlatformStreamLogger(minPriority = Priority.DEBUG, maxTagLength = 23)
