@@ -1,10 +1,12 @@
 package com.example.markhetbuyerclient.home.data.remote.mapper
 
+import com.example.markhetbuyerclient.home.data.remote.dto.BananaDto
 import com.example.markhetbuyerclient.home.data.remote.dto.CoordinatesDto
 import com.example.markhetbuyerclient.home.data.remote.dto.DryCoconutDto
 import com.example.markhetbuyerclient.home.data.remote.dto.FarmDto
 import com.example.markhetbuyerclient.home.data.remote.dto.TenderCoconutDto
 import com.example.markhetbuyerclient.home.data.remote.dto.TurmericDto
+import com.example.markhetbuyerclient.home.domain.modal.Banana
 import com.example.markhetbuyerclient.home.domain.modal.Coordinates
 import com.example.markhetbuyerclient.home.domain.modal.DryCoconut
 import com.example.markhetbuyerclient.home.domain.modal.Farmer
@@ -49,6 +51,26 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 		numberOfNutsAvailable = numberOfNutsAvailable,
 		numberOfTrees = 0,
 		readyToHarvestDate = readyToHarvestDate,
+		infoTags = meta.map { it.value }
+	)
+}
+
+fun BananaDto.toBanana(): Banana {
+	return Banana(
+		cropId = id,
+		isReadyToHarvest = isReadyToHarvest,
+		variety = bananaVariety,
+		farmer = farm.toFarmer(),
+		score = score,
+		cutCount = cutCount,
+		cutType = cutType,
+		generalHarvestCycleInDays = generalHarvestCycleInDays,
+		isVerified = isVerified,
+		numberOfTrees = numberOfTrees,
+		numberOfTreesRTH = numberOfTreesRTH,
+		readyToHarvestDate = readyToHarvestDate,
+		tarShape = tarShape,
+		tarWeight = tarWeight,
 		infoTags = meta.map { it.value }
 	)
 }

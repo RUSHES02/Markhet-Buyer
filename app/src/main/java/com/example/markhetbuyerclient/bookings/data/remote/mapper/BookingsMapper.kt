@@ -6,9 +6,11 @@ import com.example.markhetbuyerclient.bookings.domain.modal.Booking
 import com.example.markhetbuyerclient.home.data.remote.mapper.toTenderCoconut
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.bookings.domain.modal.getStatus
+import com.example.markhetbuyerclient.home.data.remote.dto.BananaDto
 import com.example.markhetbuyerclient.home.data.remote.dto.DryCoconutDto
 import com.example.markhetbuyerclient.home.data.remote.dto.TenderCoconutDto
 import com.example.markhetbuyerclient.home.data.remote.dto.TurmericDto
+import com.example.markhetbuyerclient.home.data.remote.mapper.toBanana
 import com.example.markhetbuyerclient.home.data.remote.mapper.toDryCoconut
 import com.example.markhetbuyerclient.home.data.remote.mapper.toTurmeric
 
@@ -41,6 +43,9 @@ fun BookingDto.toReservation(): Booking<out Crop> {
 			
 			is TurmericDto -> {
 				crop.toTurmeric()
+			}
+			is BananaDto -> {
+				crop.toBanana()
 			}
 		}
 	)

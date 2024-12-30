@@ -16,6 +16,7 @@ import com.example.markhetbuyerclient.priceControl.domain.modal.PriceList
 import com.example.markhetbuyerclient.priceControl.domain.modal.PriceUpdate
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
+import io.ktor.client.request.headers
 import io.ktor.client.request.patch
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
@@ -40,7 +41,11 @@ class PriceDataSource(
 		return safeCall<GetDailyPriceDto> {
 			httpClient.get(
 				urlString = constructUrl("/daily-prices")
-			)
+			){
+				headers{
+					append("Accept-Language", "en")
+				}
+			}
 		}.map { it.toPriceList() }
 	}
 	

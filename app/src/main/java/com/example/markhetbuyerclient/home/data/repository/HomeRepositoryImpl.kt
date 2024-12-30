@@ -10,9 +10,11 @@ import com.example.markhetbuyerclient.core.domain.util.NetworkError
 import com.example.markhetbuyerclient.core.domain.util.Result
 import com.example.markhetbuyerclient.core.domain.util.map
 import com.example.markhetbuyerclient.core.presentation.utils.getCropName
+import com.example.markhetbuyerclient.home.data.remote.dto.BananaDto
 import com.example.markhetbuyerclient.home.data.remote.dto.DryCoconutDto
 import com.example.markhetbuyerclient.home.data.remote.dto.TenderCoconutDto
 import com.example.markhetbuyerclient.home.data.remote.dto.TurmericDto
+import com.example.markhetbuyerclient.home.data.remote.mapper.toBanana
 import com.example.markhetbuyerclient.home.data.remote.mapper.toDryCoconut
 import com.example.markhetbuyerclient.home.data.remote.mapper.toTenderCoconut
 import com.example.markhetbuyerclient.home.data.remote.mapper.toTurmeric
@@ -48,6 +50,7 @@ class HomeRepositoryImpl(
 						is TenderCoconutDto -> cropDto.toTenderCoconut()
 						is DryCoconutDto -> cropDto.toDryCoconut()
 						is TurmericDto -> cropDto.toTurmeric()
+						is BananaDto -> cropDto.toBanana()
 						else -> null
 					}
 				}
@@ -73,6 +76,7 @@ class HomeRepositoryImpl(
 					is TenderCoconutDto -> crop.data.toTenderCoconut()
 					is DryCoconutDto -> crop.data.toDryCoconut()
 					is TurmericDto -> crop.data.toTurmeric()
+					is BananaDto -> crop.data.toBanana()
 				}
 			}
 		

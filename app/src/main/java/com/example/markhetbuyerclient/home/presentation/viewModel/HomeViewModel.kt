@@ -18,7 +18,9 @@ import com.example.markhetbuyerclient.core.presentation.utils.getCropName
 import com.example.markhetbuyerclient.home.data.repository.GetCropsPaginator
 import com.example.markhetbuyerclient.home.domain.HomeRepository
 import com.example.markhetbuyerclient.home.domain.modal.Crop
+import com.example.markhetbuyerclient.home.domain.modal.Turmeric
 import com.example.markhetbuyerclient.home.presentation.modals.FilterTagUi
+import com.example.markhetbuyerclient.home.presentation.state.BananaFilterState
 import com.example.markhetbuyerclient.home.presentation.state.DryCoconutFilterState
 import com.example.markhetbuyerclient.home.presentation.state.FiltersState
 import com.example.markhetbuyerclient.home.presentation.state.GetCropListState
@@ -293,6 +295,8 @@ class HomeViewModel (
 			val selectedTaluks = _filtersState.value.taluks.filter { it.isSelected }.map { it.name }
 			val selectedVarieties = _filtersState.value.varieties.filter { it.isSelected }.map { it.name }
 			val filters = _filtersState.value
+			val selectedPolish = (_filtersState.value as TurmericFilterState).polished.filter { it.isSelected }.map { it.name }
+			val selectedTurmericType = (_filtersState.value as TurmericFilterState).type.filter { it.isSelected }.map { it.name }
 			Log.d(TAG, "beforeFilters: ${_cropsState.value.crops}")
 			val filteredCrops = _cropsState.value.crops.filter { crop ->
 				val locationFilter = (selectedDistricts.isEmpty() || selectedDistricts.contains(crop.farmer.district)) &&
@@ -301,7 +305,16 @@ class HomeViewModel (
 				val harvestedFilter = !filters.harvested.isSelected || crop.isReadyToHarvest
 				val varietyFilter = (selectedVarieties.isEmpty() || selectedVarieties.contains(crop.variety))
 				
-				locationFilter && verifiedFilter && harvestedFilter && varietyFilter
+				when (filters){
+					is TurmericFilterState -> {
+						val polishFilter = (selectedPolish.isEmpty() || selectedPolish.contains((crop as Turmeric).polishType))
+						val turmericTypeFilter = (selectedTurmericType.isEmpty() || selectedTurmericType.contains((crop as Turmeric).turmericType))
+						locationFilter && verifiedFilter && harvestedFilter && varietyFilter && polishFilter && turmericTypeFilter
+					}
+					else ->{
+						locationFilter && verifiedFilter && harvestedFilter && varietyFilter
+					}
+				}
 			}
 			Log.d(TAG, "applyFilters: ${_cropsState.value.crops} || $filteredCrops")
 			_filterCrops.update { it.copy(
@@ -323,6 +336,9 @@ class HomeViewModel (
 				is TurmericFilterState -> currentFiltersState.copy(
 					harvested = currentFiltersState.harvested.copy(isSelected = isSelected)
 				)
+				is  BananaFilterState -> currentFiltersState.copy(
+					harvested = currentFiltersState.harvested.copy(isSelected = isSelected)
+				)
 				else -> currentFiltersState
 			}
 		}
@@ -338,6 +354,9 @@ class HomeViewModel (
 					verified = currentFiltersState.verified.copy(isSelected = isSelected)
 				)
 				is TurmericFilterState -> currentFiltersState.copy(
+					verified = currentFiltersState.verified.copy(isSelected = isSelected)
+				)
+				is BananaFilterState -> currentFiltersState.copy(
 					verified = currentFiltersState.verified.copy(isSelected = isSelected)
 				)
 				else -> currentFiltersState
@@ -360,6 +379,10 @@ class HomeViewModel (
 					districts = districts,
 					taluks = taluks
 				)
+				is BananaFilterState -> currentFiltersState.copy(
+					districts = districts,
+					taluks = taluks
+				)
 				else -> currentFiltersState
 			}
 		}
@@ -375,6 +398,9 @@ class HomeViewModel (
 					varieties = varieties
 				)
 				is TurmericFilterState -> currentFiltersState.copy(
+					varieties = varieties
+				)
+				is BananaFilterState -> currentFiltersState.copy(
 					varieties = varieties
 				)
 				else -> currentFiltersState

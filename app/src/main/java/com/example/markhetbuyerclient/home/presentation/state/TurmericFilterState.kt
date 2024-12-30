@@ -5,12 +5,12 @@ import com.example.markhetbuyerclient.home.presentation.modals.FilterTagUi
 
 data class TurmericFilterState(
 	override val harvested: FilterTagUi = FilterTagUi(
-		name = "Ready to Harvest Wheat",
+		name = "Harvest",
 		category = FilterCategory.HARVEST,
 		isSelected = false
 	),
 	override val verified: FilterTagUi = FilterTagUi(
-		name = "Verified Wheat Farmer",
+		name = "Verified Farmer",
 		category = FilterCategory.VERIFIED,
 		isSelected = false
 	),

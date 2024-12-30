@@ -1,8 +1,10 @@
 package com.example.markhetbuyerclient.home.data.remote.dto
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
+@SerialName("Turmeric")
 data class TurmericDto(
     override val id: String,
     override val farm: FarmDto,
