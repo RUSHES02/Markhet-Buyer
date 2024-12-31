@@ -50,7 +50,7 @@ import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailSta
 import com.example.markhetbuyerclient.ui.theme.greyPrimary3
 import com.example.markhetbuyerclient.ui.theme.greySecondary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
-import com.example.markhetbuyerclient.ui.theme.neutral1
+import com.example.markhetbuyerclient.ui.theme.primaryColor3
 import com.example.markhetbuyerclient.ui.theme.secondaryColor1
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
 
@@ -169,7 +169,7 @@ fun ProfileScreen(
 					modifier = Modifier
 						.size(80.dp)
 						.clip(RoundedCornerShape(20f))
-						.background(neutral1)
+						.background(primaryColor3 )
 						.fillMaxSize(),
 					painter = painterResource(R.drawable.img_user),
 					contentDescription = "",

@@ -27,8 +27,8 @@ import androidx.core.os.LocaleListCompat
 import com.example.markhetbuyerclient.authentication.presentation.components.LanguageHolder
 import com.example.markhetbuyerclient.authentication.presentation.modal.Language
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
-import com.example.markhetbuyerclient.ui.theme.colorSurface
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
+import com.example.markhetbuyerclient.ui.theme.surfaceColor
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -50,7 +50,7 @@ fun LanguageScreen(
 	Column(
 		modifier = Modifier
 			.fillMaxSize()
-			.background(colorSurface)
+			.background(surfaceColor)
 			.padding(16.dp),
 		horizontalAlignment = Alignment.CenterHorizontally,
 		verticalArrangement = Arrangement.SpaceBetween

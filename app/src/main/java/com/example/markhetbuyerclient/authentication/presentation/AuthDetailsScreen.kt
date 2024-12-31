@@ -27,8 +27,6 @@ import com.example.markhetbuyerclient.authentication.presentation.state.GetStrea
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.core.presentation.components.CustomDropDown
 import com.example.markhetbuyerclient.core.presentation.components.CustomTextField
-import com.example.markhetbuyerclient.core.presentation.components.ScreenTitle
-import com.example.markhetbuyerclient.ui.theme.colorSurface
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
 import com.example.markhetbuyerclient.ui.theme.surfaceColor

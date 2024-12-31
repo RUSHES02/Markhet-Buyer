@@ -34,7 +34,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.example.markhetbuyerclient.core.presentation.components.ButtonType
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
-import com.example.markhetbuyerclient.ui.theme.colorText
 import com.example.markhetbuyerclient.ui.theme.dangerColor
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greyPrimary2
@@ -125,7 +124,7 @@ fun DatePickerDialog(
 					todayDateBorderColor = secondaryColor1,
 					todayContentColor = greyPrimary3,
 					headlineContentColor = greyPrimary2,
-					subheadContentColor = colorText,
+					subheadContentColor = greyPrimary1,
 					containerColor = primaryColor1,
 					weekdayContentColor = greyPrimary3,
 					dayContentColor = greyPrimary2,

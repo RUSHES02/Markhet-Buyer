@@ -26,11 +26,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.core.presentation.modal.CropOverviewUi
-import com.example.markhetbuyerclient.ui.theme.greyDark
 import com.example.markhetbuyerclient.ui.theme.greyPrimary3
 import com.example.markhetbuyerclient.ui.theme.greySecondary2
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
-import com.example.markhetbuyerclient.ui.theme.neutral5
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -124,7 +122,7 @@ fun CropOverview(
 				modifier = Modifier
 					.padding(horizontal = 2.dp)
 					.size(3.dp)
-					.background(color = greyDark, shape = CircleShape)
+					.background(color = greySecondary2, shape = CircleShape)
 			)
 			
 			Text(
@@ -154,7 +152,7 @@ fun CropOverview(
 						color = greySecondary4
 					)
 					if (i != cropOverviewUi.subHeading.lastIndex) {
-						VerticalDivider(color = neutral5)
+						VerticalDivider(color = greySecondary2)
 					}
 				}
 			}

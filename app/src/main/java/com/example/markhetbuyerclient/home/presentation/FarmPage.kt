@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -41,8 +42,8 @@ import com.example.markhetbuyerclient.home.presentation.components.FarmDetailsLo
 import com.example.markhetbuyerclient.home.presentation.modals.FarmDetail
 import com.example.markhetbuyerclient.home.presentation.state.GetCropState
 import com.example.markhetbuyerclient.ui.theme.accentColor2
-import com.example.markhetbuyerclient.ui.theme.greyDark
-import com.example.markhetbuyerclient.ui.theme.neutral5
+import com.example.markhetbuyerclient.ui.theme.greySecondary2
+import com.example.markhetbuyerclient.ui.theme.greySecondary4
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -104,9 +105,8 @@ fun FarmPage(
 							if (farmUi.readyToHarvest) {
 								Text(
 									text = "Ready to Harvest on",
-									lineHeight = 20.sp,
-									fontSize = 12.sp,
-									color = greyDark
+									style = MaterialTheme.typography.bodySmall,
+									color = greySecondary4
 								)
 							}
 							Row(
@@ -169,7 +169,7 @@ fun FarmPage(
 							text = "About Farm",
 							lineHeight = 24.sp,
 							fontSize = 16.sp,
-							color = neutral5
+							color = greySecondary2
 						)
 						
 						when (crop) {

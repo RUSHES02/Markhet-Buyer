@@ -53,7 +53,6 @@ import com.example.markhetbuyerclient.ui.theme.greySecondary2
 import com.example.markhetbuyerclient.ui.theme.greySecondary3
 import com.example.markhetbuyerclient.ui.theme.greyTertiary2
 import com.example.markhetbuyerclient.ui.theme.infoColor
-import com.example.markhetbuyerclient.ui.theme.neutral2
 import com.example.markhetbuyerclient.ui.theme.secondaryColor1
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
 
@@ -229,7 +228,7 @@ fun HomeAppbar(
 				)
 			}
 			
-			VerticalDivider(color = neutral2)
+			VerticalDivider(color = greySecondary2)
 			Text(
 				modifier = Modifier
 					.clip(RoundedCornerShape(20f))

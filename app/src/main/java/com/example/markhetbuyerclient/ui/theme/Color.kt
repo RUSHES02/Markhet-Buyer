@@ -10,27 +10,6 @@ val Purple40 = Color(0xFF6650a4)
 val PurpleGrey40 = Color(0xFF625b71)
 val Pink40 = Color(0xFF7D5260)
 
-val primaryColor = Color(0xFF09B44C)
-val greyLight =  Color(0xFFD3D3D3)
-val colorSurface = Color(0xFFF7F7F7)
-val colorBg = Color(0xFF001F0C)
-val colorText =  Color(0xFF65737E)
-val colorHeading =  Color(0xFF323B41)
-val colorAlert  = Color(0xFFFF2506)
-val colorWarning = Color(0xFFFF9E0E)
-val colorLabel = Color(0xFFB9C0C5)
-
-
-val neutral1 = Color(0xFFededed)
-val neutral2 = Color(0xFFc8c8c8)
-val neutral3 = Color(0xFF999999)
-val neutral4 = Color(0xFF7b7b7b)
-val neutral5 = Color(0xFF545454)
-val greyDark = Color(0xFFa09cab)
-val backgroundDefault = Color(0xFFd9d9d9)
-val iconDefault = Color(0xFF1e1e1e)
-val borderDefault = Color(0xFF2C2C2C)
-
 //new color
 val accentColor1 = Color(0xFFFFEE89)
 val accentColor2 = Color(0x80FCCD2A)
