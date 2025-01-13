@@ -45,7 +45,7 @@ class PriceRepositoryImpl(
 		return response
 	}
 	
-	override suspend fun getDailyPrice(): Result<PriceList, NetworkError> {
+	override suspend fun getDailyPrice(): Result<List<Price>, NetworkError> {
 		val isConnected = networkMonitor.isConnected.first()
 		return if (isConnected) {
 			val response = priceDataSource.getDailyPrice()
@@ -54,7 +54,7 @@ class PriceRepositoryImpl(
 					response.data.priceList.forEach {price ->
 						upsertPriceLocal(price)
 					}
-					Result.Success(response.data)
+					Result.Success(response.data.priceList)
 				}
 				is Result.Error -> {
 					getDailyPriceFromLocal()
@@ -66,16 +66,12 @@ class PriceRepositoryImpl(
 	}
 	
 	
-	override suspend fun getDailyPriceFromLocal(): Result<PriceList, NetworkError> {
+	override suspend fun getDailyPriceFromLocal(): Result<List<Price>, NetworkError> {
 		val priceList = priceDao.getAllPrice()?.map { it.toPrice() } ?: emptyList()
 		
 		return if (priceList.isNotEmpty()) {
 			Result.Success(
-				PriceList(
-					message = "Fetched From Local",
-					status = 205,
-					priceList = priceList
-				)
+				priceList
 			)
 		} else {
 			Result.Error(NetworkError.UnknownError)

@@ -213,15 +213,15 @@ fun CreateBookingScreen(
 					textAlign = TextAlign.Left
 				)
 				
-				PriceController(
-					modifier = Modifier
-						.fillMaxWidth(),
-					price = reservationPrice,
-					focusRequester = focusRequester,
-					onPriceChange = { price ->
-						reservationPrice = price
-					},
-				)
+//				PriceController(
+//					modifier = Modifier
+//						.fillMaxWidth(),
+//					priceObject = reservationPrice,
+//					focusRequester = focusRequester,
+//					onPriceChange = { price ->
+//						reservationPrice = price
+//					},
+//				)
 			}
 			
 			Spacer(modifier = Modifier.weight(1f))

@@ -97,17 +97,17 @@ fun ProfileScreen(
 	}
 //	val focusRequester = remember { FocusRequester() }
 	if(priceEditDialog){
-		PriceChangeDialog(
-			onDismiss = {
-				priceEditDialog = false
-			},
-			updatePrice = {variety, price ->
-				updatePrice(variety, price)
-			},
-			priceState = priceState,
-			price = 26.3,
-			focusRequester = focusRequester
-		)
+//		PriceChangeDialog(
+//			onDismiss = {
+//				priceEditDialog = false
+//			},
+//			updatePrice = {variety, price ->
+//				updatePrice(variety, price)
+//			},
+//			priceState = priceState,
+//			priceList = 26.3,
+//			focusRequester = focusRequester
+//		)
 		LaunchedEffect(Unit) {
 			focusRequester.requestFocus()
 		}
@@ -209,12 +209,6 @@ fun ProfileScreen(
 			Column(
 				verticalArrangement = Arrangement.spacedBy(4.dp)
 			){
-				ProfileOptions(
-					name = "Change Number",
-					onClick = {
-						mobileEditDialog = true
-					}
-				)
 				ProfileOptions(
 					name = "Change Language",
 					onClick = {

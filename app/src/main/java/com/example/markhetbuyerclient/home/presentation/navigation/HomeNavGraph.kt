@@ -20,7 +20,6 @@ import com.example.markhetbuyerclient.home.presentation.FiltersScreen
 import com.example.markhetbuyerclient.home.presentation.HomeScreen
 import com.example.markhetbuyerclient.home.presentation.viewModel.HomeViewModel
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.HomeNavGraph
-import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -79,7 +78,7 @@ fun NavGraphBuilder.homeNavGraph(
 						.navigate(
 							CreateReservationScreen(
 								cropId = cropId,
-								initialPrice = buyerPrice.price.priceList
+								initialPrice = buyerPrice.priceList
 									.filter { it.cropVariety == cropState.crop?.variety }
 									.firstOrNull()?.price ?: 0.0
 							)
@@ -133,7 +132,7 @@ fun NavGraphBuilder.homeNavGraph(
 				},
 				cropState = cropState,
 				navController = navController,
-				buyerPrice = buyerPrice.price.priceList
+				buyerPrice = buyerPrice.priceList
 					.filter { it.cropVariety == cropState.crop?.variety }
 					.firstOrNull()?.price ?: 0.0
 			)

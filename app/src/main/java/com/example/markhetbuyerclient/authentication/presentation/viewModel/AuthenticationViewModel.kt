@@ -396,36 +396,36 @@ class AuthenticationViewModel(
 		}
 	}
 	
-	private val _getStreamTokenState = MutableStateFlow(GetStreamTokenState())
-	val getStreamTokenState = _getStreamTokenState.asStateFlow()
-	private fun getStreamToken(){
-		viewModelScope.launch(Dispatchers.IO) {
-			_getStreamTokenState.update { it.copy(loading = true) }
-			authenticationRepository
-				.getStreamToken()
-				.onSuccess {streamToken ->
-					_getStreamTokenState.update {
-						it.copy(
-							loading = false,
-							success = true,
-							data = streamToken
-						)
-					}
-					connectToVoiceSdk()
-					Log.d(TAG, streamToken.token)
-				}
-				.onError {
-					_getStreamTokenState.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
-					}
-					_events.send(ErrorEvent.Error(it))
-					Log.d(TAG, "StreamToken: Error ${it.message}")
-				}
-		}
-	}
+//	private val _getStreamTokenState = MutableStateFlow(GetStreamTokenState())
+//	val getStreamTokenState = _getStreamTokenState.asStateFlow()
+//	private fun getStreamToken(){
+//		viewModelScope.launch(Dispatchers.IO) {
+//			_getStreamTokenState.update { it.copy(loading = true) }
+//			authenticationRepository
+//				.getStreamToken()
+//				.onSuccess {streamToken ->
+//					_getStreamTokenState.update {
+//						it.copy(
+//							loading = false,
+//							success = true,
+//							data = streamToken
+//						)
+//					}
+//					connectToVoiceSdk()
+//					Log.d(TAG, streamToken.token)
+//				}
+//				.onError {
+//					_getStreamTokenState.update {
+//						it.copy(
+//							loading = false,
+//							success = false
+//						)
+//					}
+//					_events.send(ErrorEvent.Error(it))
+//					Log.d(TAG, "StreamToken: Error ${it.message}")
+//				}
+//		}
+//	}
 
 	private fun saveUser(){
 		viewModelScope.launch(Dispatchers.IO) {
@@ -434,13 +434,13 @@ class AuthenticationViewModel(
 			)
 		}
 	}
-	private val _voiceConnectState = MutableStateFlow(VoiceSdkConnectState())
-	private fun connectToVoiceSdk(){
-		(app as MarkhetBuyerApp).initVideoClient(
-			user = _authenticationState.value.auth.buyer,
-			token = _getStreamTokenState.value.data!!.token
-		)
-		Log.d("GetStreamIO", "initVideoClient:")
-		_voiceConnectState.update { it.copy(isConnected = true) }
-	}
+//	private val _voiceConnectState = MutableStateFlow(VoiceSdkConnectState())
+//	private fun connectToVoiceSdk(){
+//		(app as MarkhetBuyerApp).initVideoClient(
+//			user = _authenticationState.value.auth.buyer,
+//			token = _getStreamTokenState.value.data!!.token
+//		)
+//		Log.d("GetStreamIO", "initVideoClient:")
+//		_voiceConnectState.update { it.copy(isConnected = true) }
+//	}
 }

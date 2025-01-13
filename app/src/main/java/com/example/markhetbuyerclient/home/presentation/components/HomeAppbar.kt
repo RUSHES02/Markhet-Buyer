@@ -80,9 +80,9 @@ fun HomeAppbar(
 	LaunchedEffect(filterState.verified) {
 		verifiedFilter = filterState.verified
 	}
-	val price by remember(dailyPriceState.price) {
-		mutableDoubleStateOf(if (dailyPriceState.price.priceList.isNotEmpty())
-			dailyPriceState.price.priceList[0].price
+	val price by remember(dailyPriceState.priceList) {
+		mutableDoubleStateOf(if (dailyPriceState.priceList.isNotEmpty())
+			dailyPriceState.priceList[0].price
 		else 0.00)
 	}
 	

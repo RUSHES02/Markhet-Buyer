@@ -1,11 +1,13 @@
 package com.example.markhetbuyerclient.authentication.presentation.navigation
 
 import android.util.Log
+import android.widget.Toast
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -13,6 +15,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
+import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.authentication.presentation.AuthBgScreen
 import com.example.markhetbuyerclient.authentication.presentation.AuthDetailsScreen
 import com.example.markhetbuyerclient.authentication.presentation.LanguageScreen
@@ -20,9 +23,11 @@ import com.example.markhetbuyerclient.authentication.presentation.MobileNumScree
 import com.example.markhetbuyerclient.authentication.presentation.OtpScreen
 import com.example.markhetbuyerclient.authentication.presentation.viewModel.AuthenticationViewModel
 import com.example.markhetbuyerclient.authentication.presentation.viewModel.OtpAction
+import com.example.markhetbuyerclient.core.domain.util.ErrorEvent
 import com.example.markhetbuyerclient.core.presentation.navigation.AuthenticationGraph
 import com.example.markhetbuyerclient.core.presentation.navigation.AppNavGraph
 import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
+import com.example.markhetbuyerclient.core.presentation.utils.ObserveAsEvents
 import kotlinx.serialization.Serializable
 
 fun NavGraphBuilder.authenticationGraph(
@@ -56,11 +61,15 @@ fun NavGraphBuilder.authenticationGraph(
 				onSuccess = {
 					navController.navigate(OtpScreen)
 				},
+				onBackClick = {
+					navController.popBackStack()
+				},
 				sendOtpState = sendOtpState
 			)
 		}
 		
 		composable<OtpScreen> {entry ->
+			val context = LocalContext.current
 			val authenticationViewModel: AuthenticationViewModel = entry.sharedViewModel<AuthenticationViewModel>(navController)
 			val authenticationState by authenticationViewModel.authenticationState.collectAsState()
 			val sendOtpState by authenticationViewModel.sendOtpState.collectAsState()
@@ -71,6 +80,17 @@ fun NavGraphBuilder.authenticationGraph(
 			val focusManager = LocalFocusManager.current
 			val keyboardManager = LocalSoftwareKeyboardController.current
 			val mobileNumber = authenticationViewModel.onBoardingUserState.collectAsState().value.user.mobileNumber
+			ObserveAsEvents(events = authenticationViewModel.events) {event ->
+				when (event) {
+					is ErrorEvent.Error -> {
+						Toast.makeText(
+							context,
+							context.getString(R.string.invalid_otp),
+							Toast.LENGTH_LONG
+						).show()
+					}
+				}
+			}
 			LaunchedEffect(state.focusedIndex) {
 				state.focusedIndex?.let { index ->
 					focusRequesters.getOrNull(index)?.requestFocus()
@@ -110,6 +130,9 @@ fun NavGraphBuilder.authenticationGraph(
 				authenticationState = authenticationState,
 				state = state,
 				focusRequesters = focusRequesters,
+				onBack = {
+					navController.popBackStack()
+				},
 				onAction = { action ->
 					when(action) {
 						is OtpAction.OnEnterNumber -> {
@@ -127,7 +150,6 @@ fun NavGraphBuilder.authenticationGraph(
 		composable<AuthDetailsScreen> { entry ->
 			val authenticationViewModel: AuthenticationViewModel = entry.sharedViewModel<AuthenticationViewModel>(navController)
 			val authState by authenticationViewModel.authenticationState.collectAsState()
-			val getStreamTokenState by authenticationViewModel.getStreamTokenState.collectAsState()
 			val filteredVillages by authenticationViewModel.pincodeInfoList.collectAsState()
 			AuthDetailsScreen(
 				onNextClick = { name, pincode, selectedCrop, village ->
@@ -143,7 +165,6 @@ fun NavGraphBuilder.authenticationGraph(
 					navController.navigate(AppNavGraph)
 				},
 				authState = authState,
-				getStreamTokenState = getStreamTokenState,
 				getPincodeInfo = {
 					authenticationViewModel.getPincodeInfoList(it)
 				},

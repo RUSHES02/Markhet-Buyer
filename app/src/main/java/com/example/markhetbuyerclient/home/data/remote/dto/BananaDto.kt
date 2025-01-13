@@ -8,7 +8,7 @@ import kotlinx.serialization.Serializable
 data class BananaDto(
     override val id: String,
     override val farm: FarmDto,
-    override val isReadyToHarvest: Boolean,
+    override val isReadyToHarvest: Boolean? = false,
     override val score: Int,
     override val meta: List<MetaTagsDto> = emptyList(),
     val bananaVariety: String,

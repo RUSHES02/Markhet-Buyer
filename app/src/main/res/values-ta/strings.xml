@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">மார்க்கெட் வாங்குபவர்</string>
+    <string name="register">பதிவு செய்யவும்</string>
+    <string name="mobile_number">மொபைல் எண்</string>
+    <string name="language">மொழி</string>
+    <string name="next">அடுத்தது</string>
+    <string name="name">பெயர்</string>
+    <string name="select_preferred_language">விரும்பிய மொழியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="welcome_to_markhet_buyer_app">மார்க்கெட் வாங்குபவர் ஆப்க்கு வரவேற்கிறோம்</string>
+    <string name="submit">சமர்ப்பிக்கவும்</string>
+    <string name="pin_code">பின் கோட்</string>
+    <string name="select_lang">தயவுசெய்து உங்கள் விருப்பமான மொழியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="log_in_heading">மார்க்கெட் வாங்குபவர் ஆப்க்கு வரவேற்கிறோம்</string>
+    <string name="log_in_subheading">அருகிலுள்ள விவசாயிகளுடன் இணைக்க உள்நுழைக</string>
+    <string name="label_mob">மொபைல் எண்</string>
+    <string name="pholder_mob">உதா. 9876543210</string>
+    <string name="des_mob">விவசாயிகளிடமிருந்து அழைப்புகளை இந்த எண்ணில் பெறுவீர்கள்</string>
+    <string name="switch_to_farmer">விவசாயி ஆப் வேண்டுமா?</string>
+    <string name="click_here">இங்கே கிளிக் செய்யவும்</string>
+    <string name="otp_heading">4 இலக்க குறியீட்டை உள்ளிடவும்</string>
+    <string name="otp_subheading">%1$s எண்ணுக்கு குறியீட்டை அனுப்பியுள்ளோம்</string>
+    <string name="resend_otp">மீண்டும் அனுப்பல் கிடைக்கும்</string>
+    <string name="didnt_receive_otp">குறியீடு கிடைக்கவில்லையா?</string>
+    <string name="resend">மீண்டும் அனுப்பவும்</string>
+    <string name="auth_details_heading">உங்கள் தனிப்பட்ட விவரங்களை உள்ளிடவும்</string>
+    <string name="auth_details_subheading">இந்த விவரங்களை உங்கள் கணக்கை உருவாக்க நாம் பயன்படுத்துவோம்</string>
+    <string name="ph_name">உதா. ரமேஷ்</string>
+    <string name="ph_pincode">உதா. 560100</string>
+    <string name="village">கிராமம்</string>
+    <string name="verify">சரிபார்க்கவும்</string>
+
+    <string name="invalid_otp">தவறான ஓடிபி</string>
+</resources>

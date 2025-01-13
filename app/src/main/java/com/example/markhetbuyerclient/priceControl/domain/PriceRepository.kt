@@ -9,9 +9,9 @@ import kotlinx.coroutines.flow.Flow
 
 interface PriceRepository {
 	suspend fun createDailyPrice(cropName: String, cropVariety: String, price: Double): Result<PriceUpdate, NetworkError>
-	suspend fun getDailyPrice(): Result<PriceList, NetworkError>
+	suspend fun getDailyPrice(): Result<List<Price>, NetworkError>
 	suspend fun updatePrice(id: String, price: Double): Result<PriceUpdate, NetworkError>
 	suspend fun upsertPriceLocal(price: Price)
-	suspend fun getDailyPriceFromLocal(): Result<PriceList, NetworkError>
+	suspend fun getDailyPriceFromLocal(): Result<List<Price>, NetworkError>
 	suspend fun getPriceByVariety(variety: String): Price?
 }

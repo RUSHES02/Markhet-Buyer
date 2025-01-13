@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ಮಾರ್ಕೆಟ್ ಖರೀದಿದಾರ</string>
+    <string name="register">ನೋಂದಣಿ</string>
+    <string name="mobile_number">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</string>
+    <string name="language">ಭಾಷೆ</string>
+    <string name="next">ಮುಂದೆ</string>
+    <string name="name">ಹೆಸರು</string>
+    <string name="select_preferred_language">ಪ್ರೀತಿಸಿದ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="welcome_to_markhet_buyer_app">ಮಾರ್ಕೆಟ್ ಖರೀದಿದಾರ ಆಪ್ಗೆ ಸ್ವಾಗತ</string>
+    <string name="submit">ಸಲ್ಲಿಸು</string>
+    <string name="pin_code">ಪಿನ್ ಕೋಡ್</string>
+    <string name="select_lang">ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪ್ರೀತಿಸಿದ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="log_in_heading">ಮಾರ್ಕೆಟ್ ಖರೀದಿದಾರ ಆಪ್ಗೆ ಸ್ವಾಗತ</string>
+    <string name="log_in_subheading">ನಿಕಟ ರೈತರಿಗೆ ಪ್ರವೇಶ ಪಡೆಯಲು ಲಾಗ್ ಇನ್ ಮಾಡಿ</string>
+    <string name="label_mob">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</string>
+    <string name="pholder_mob">ಉದಾ. 9876543210</string>
+    <string name="des_mob">ನೀವು ಈ ಸಂಖ್ಯೆಯಲ್ಲಿ ರೈತರಿಂದ ಕರೆಗಳನ್ನು ಪಡೆಯುತ್ತೀರಿ</string>
+    <string name="switch_to_farmer">ರೈತ ಆಪ್ ಬೇಕೇ?</string>
+    <string name="click_here">ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ</string>
+    <string name="otp_heading">4 ಅಂಕೆ ಕೋಡ್ ನಮೂದಿಸಿ</string>
+    <string name="otp_subheading">ನಾವು %1$s ಸಂಖ್ಯೆಗೆ ಕೋಡ್ ಕಳುಹಿಸಿದ್ದೇವೆ</string>
+    <string name="resend_otp">ಮರು ಕಳುಹಿಸಲು ಲಭ್ಯವಾಗುತ್ತದೆ</string>
+    <string name="didnt_receive_otp">ಕೋಡ್ ಲಭ್ಯವಾಗಲಿಲ್ಲವೇ?</string>
+    <string name="resend">ಮರು ಕಳುಹಿಸಿ</string>
+    <string name="auth_details_heading">ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="auth_details_subheading">ನಾವು ಈ ವಿವರಗಳನ್ನು ನಿಮ್ಮ ಖಾತೆ ಸೃಷ್ಟಿಸಲು ಬಳಸುತ್ತೇವೆ</string>
+    <string name="ph_name">ಉದಾ. ರಮೇಶ್</string>
+    <string name="ph_pincode">ಉದಾ. 560100</string>
+    <string name="village">ಗ್ರಾಮ</string>
+    <string name="verify">ಪರಿಶೀಲಿಸಿ</string>
+
+    <string name="invalid_otp">ಅಮಾನ್ಯವಾದ ಒಟಿಪಿ</string>
+</resources>

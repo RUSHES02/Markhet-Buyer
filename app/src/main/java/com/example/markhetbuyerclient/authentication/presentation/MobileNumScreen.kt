@@ -18,6 +18,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -35,6 +36,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -45,6 +47,7 @@ import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.authentication.presentation.state.SendOtpState
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.core.presentation.components.CustomTextField
+import com.example.markhetbuyerclient.core.presentation.components.LoadingOverlay
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
@@ -58,203 +61,206 @@ import kotlinx.coroutines.delay
 fun MobileNumScreen(
 	onSendOtp: (String) -> Unit,
 	onSuccess: () -> Unit,
+	onBackClick: () -> Unit,
 	sendOtpState: SendOtpState
 ) {
-	
-	AuthBgScreen()
-	
 	var isVisible by remember { mutableStateOf(false) }
 	val context = LocalContext.current as MainActivity
 	val transitionState = remember { MutableTransitionState(false) }
 	val animationSpec = tween<Float>(durationMillis = 3000, easing = LinearOutSlowInEasing)
+	val imeInsets = WindowInsets.ime
+	val dialogPadding = imeInsets.asPaddingValues()
+	
 	LaunchedEffect(Unit) {
 		delay(1000)
 		transitionState.targetState = true
 	}
 	
-	AnimatedVisibility(
-		visible = transitionState.targetState,
-		enter = fadeIn(animationSpec = tween(durationMillis = 3000, easing = LinearOutSlowInEasing)) +
-			slideInVertically(
-				initialOffsetY = { it },
-				animationSpec = tween(durationMillis = 3000, easing = LinearOutSlowInEasing)
-			),
-		exit = fadeOut(animationSpec = tween(1000)) +
-			slideOutVertically(
-				targetOffsetY = { it },
-				animationSpec = tween(durationMillis = 1000)
-			)
-	) {
-		Dialog(
-			onDismissRequest = {
-			},
-			properties = DialogProperties(
-				usePlatformDefaultWidth = false,
-				dismissOnBackPress = false,
-				dismissOnClickOutside = false
-			)
+	Box {
+		AuthBgScreen()
+		AnimatedVisibility(
+			visible = transitionState.targetState,
+			enter = fadeIn(
+				animationSpec = tween(
+					durationMillis = 3000,
+					easing = LinearOutSlowInEasing
+				)
+			) +
+				slideInVertically(
+					initialOffsetY = { it },
+					animationSpec = tween(durationMillis = 3000, easing = LinearOutSlowInEasing)
+				),
+			exit = fadeOut(animationSpec = tween(1000)) +
+				slideOutVertically(
+					targetOffsetY = { it },
+					animationSpec = tween(durationMillis = 1000)
+				)
 		) {
-			Box(
-				modifier = Modifier
-					.fillMaxSize()
-					.background(Color.Transparent)
-					.padding(16.dp)
+			Dialog(
+				onDismissRequest = {
+				},
+				properties = DialogProperties(
+					usePlatformDefaultWidth = false,
+					dismissOnBackPress = false,
+					dismissOnClickOutside = false
+				)
 			) {
 				Box(
 					modifier = Modifier
-						.fillMaxWidth()
-						.align(Alignment.BottomCenter)
-						.background(
-							color = surfaceColor,
-							shape = RoundedCornerShape(40f)
-						)
+						.fillMaxSize()
+						.padding(dialogPadding)
+						.background(Color.Transparent)
+						.padding(16.dp)
 				) {
-					val TAG = "MOBILE NUM SCREEN"
-					
-					val keyboardController = LocalSoftwareKeyboardController.current
-					var mobileNumber by remember { mutableStateOf("") }
-					val focusRequester = remember { FocusRequester() }
-					
-					val phoneNumberHintIntentResultLauncher =
-						rememberLauncherForActivityResult(
-							contract = ActivityResultContracts.StartIntentSenderForResult()
-						) { result ->
-							try {
-								val phoneNumberHint = Identity
-									.getSignInClient(context as Activity)
-									.getPhoneNumberFromIntent(result.data)
-								mobileNumber = phoneNumberHint.substring(3)
-							} catch (e: Exception) {
-								Log.e(TAG, "Phone Number Hint failed $e")
-							}
-						}
-					
-					val getPhoneNumberHint = {
-						val request: GetPhoneNumberHintIntentRequest =
-							GetPhoneNumberHintIntentRequest.builder().build()
-						try {
-							Identity.getSignInClient(context as Activity)
-								.getPhoneNumberHintIntent(request)
-								.addOnSuccessListener { result: PendingIntent ->
-									try {
-										phoneNumberHintIntentResultLauncher.launch(
-											IntentSenderRequest.Builder(result).build()
-										)
-									} catch (e: Exception) {
-										Log.e("Phone", "Launching the PendingIntent failed $e")
-									}
-								}
-								.addOnFailureListener {
-									Log.e("Phone", "Phone Number Hint failed")
-								}
-						} catch (e: Exception) {
-							Log.e("Phone", "PhoneLoginScreen: Phone hint exception $e")
-						}
-					}
-					
-					LaunchedEffect(sendOtpState) {
-						if (sendOtpState.success) {
-							Log.d(TAG, "signUpUserState: $sendOtpState")
-							onSuccess()
-						}
-					}
-					
-					LaunchedEffect(Unit) {
-						focusRequester.requestFocus()
-						getPhoneNumberHint()
-					}
-					
-					Column(
+					Box(
 						modifier = Modifier
 							.fillMaxWidth()
-							.padding(16.dp),
-						verticalArrangement = Arrangement.spacedBy(16.dp),
-						horizontalAlignment = Alignment.CenterHorizontally
+							.align(Alignment.BottomCenter)
+							.background(
+								color = surfaceColor,
+								shape = RoundedCornerShape(40f)
+							)
 					) {
-						Row(
-							modifier = Modifier
-								.fillMaxWidth()
-						) {
-							IconButton(
-								modifier = Modifier,
-								
-								onClick = {
-								
+						val TAG = "MOBILE NUM SCREEN"
+						
+						val keyboardController = LocalSoftwareKeyboardController.current
+						var mobileNumber by remember { mutableStateOf("") }
+						val focusRequester = remember { FocusRequester() }
+						
+						val phoneNumberHintIntentResultLauncher =
+							rememberLauncherForActivityResult(
+								contract = ActivityResultContracts.StartIntentSenderForResult()
+							) { result ->
+								try {
+									val phoneNumberHint = Identity
+										.getSignInClient(context as Activity)
+										.getPhoneNumberFromIntent(result.data)
+									mobileNumber = phoneNumberHint.substring(3)
+								} catch (e: Exception) {
+									Log.e(TAG, "Phone Number Hint failed $e")
 								}
-							) {
-								Icon(
-									imageVector = ImageVector.vectorResource(R.drawable.ic_back),
-									contentDescription = "Back",
-									tint = greyPrimary1
-								)
+							}
+						
+						val getPhoneNumberHint = {
+							val request: GetPhoneNumberHintIntentRequest =
+								GetPhoneNumberHintIntentRequest.builder().build()
+							try {
+								Identity.getSignInClient(context as Activity)
+									.getPhoneNumberHintIntent(request)
+									.addOnSuccessListener { result: PendingIntent ->
+										try {
+											phoneNumberHintIntentResultLauncher.launch(
+												IntentSenderRequest.Builder(result).build()
+											)
+										} catch (e: Exception) {
+											Log.e("Phone", "Launching the PendingIntent failed $e")
+										}
+									}
+									.addOnFailureListener {
+										Log.e("Phone", "Phone Number Hint failed")
+									}
+							} catch (e: Exception) {
+								Log.e("Phone", "PhoneLoginScreen: Phone hint exception $e")
 							}
 						}
 						
-						Text(
-							modifier = Modifier
-								.fillMaxWidth(),
-							text = "Welcome to Markhet Buyer App",
-							style = MaterialTheme.typography.headlineMedium,
-							color = greyPrimary1,
-							textAlign = TextAlign.Center
-						)
+						LaunchedEffect(sendOtpState) {
+							if (sendOtpState.success) {
+								Log.d(TAG, "signUpUserState: $sendOtpState")
+								onSuccess()
+							}
+						}
 						
-						Text(
-							modifier = Modifier
-								.fillMaxWidth(),
-							text = "Log in to get access to nearby farmers",
-							color = greySecondary4,
-							style = MaterialTheme.typography.headlineSmall,
-							textAlign = TextAlign.Center
-						)
+						LaunchedEffect(Unit) {
+							focusRequester.requestFocus()
+							getPhoneNumberHint()
+						}
 						
-						Spacer(modifier = Modifier.size(24.dp))
-						CustomTextField(
+						Column(
 							modifier = Modifier
 								.fillMaxWidth()
-								.focusRequester(focusRequester)
-								.onFocusChanged { newFocusState ->
-									if (newFocusState.isFocused) {
-										getPhoneNumberHint()
-									}
-								},
-							label = "Mobile No.",
-							placeholder = "Enter your number here",
-							description = "You will receive calls from farmers on this number",
-							value = mobileNumber,
-							onValueChange = {
-							
-							},
-							readOnly = true,
-							onClick = {
-								keyboardController?.hide()
-								getPhoneNumberHint()
-							}
-						)
-						
-						CustomButton(
-							modifier = Modifier
-								.fillMaxWidth(),
-							text = stringResource(R.string.submit),
-							onClick = {
-								onSendOtp(mobileNumber)
-							}
-						)
-						
-						Row(
-							horizontalArrangement = Arrangement.spacedBy(4.dp)
+								.padding(16.dp),
+							verticalArrangement = Arrangement.spacedBy(16.dp),
+							horizontalAlignment = Alignment.CenterHorizontally
 						) {
+							Row(
+								modifier = Modifier
+									.fillMaxWidth()
+							) {
+								IconButton(
+									modifier = Modifier,
+									onClick = {
+										onBackClick()
+									}
+								) {
+									Icon(
+										imageVector = ImageVector.vectorResource(R.drawable.ic_back),
+										contentDescription = "Back",
+										tint = greyPrimary1
+									)
+								}
+							}
+							
 							Text(
-								text = "Want to get Farmer App?",
-								style = MaterialTheme.typography.bodyMedium,
-								color = greySecondary1
+								modifier = Modifier
+									.fillMaxWidth(),
+								text = stringResource(R.string.log_in_heading),
+								style = MaterialTheme.typography.headlineMedium,
+								color = greyPrimary1,
+								textAlign = TextAlign.Center
 							)
+							
 							Text(
-								text = "Click here",
-								style = MaterialTheme.typography.bodyMedium,
-								fontWeight = FontWeight.SemiBold,
-								color = secondaryColor1
+								modifier = Modifier
+									.fillMaxWidth(),
+								text = stringResource(R.string.log_in_subheading),
+								color = greySecondary4,
+								style = MaterialTheme.typography.headlineSmall,
+								textAlign = TextAlign.Center
 							)
+							
+							Spacer(modifier = Modifier.size(24.dp))
+							CustomTextField(
+								modifier = Modifier
+									.fillMaxWidth()
+									.focusRequester(focusRequester),
+								label = stringResource(R.string.label_mob),
+								placeholder = stringResource(R.string.pholder_mob),
+								description = stringResource(R.string.des_mob),
+								value = mobileNumber,
+								onValueChange = {
+									if (it.length <= 10)
+										mobileNumber = it
+								},
+								keyboardOptions = KeyboardOptions.Default.copy(
+									keyboardType = KeyboardType.Number
+								),
+							)
+							
+							CustomButton(
+								modifier = Modifier
+									.fillMaxWidth(),
+								text = stringResource(R.string.submit),
+								onClick = {
+									onSendOtp(mobileNumber)
+								}
+							)
+							
+							Row(
+								horizontalArrangement = Arrangement.spacedBy(4.dp)
+							) {
+								Text(
+									text = stringResource(R.string.switch_to_farmer),
+									style = MaterialTheme.typography.bodyMedium,
+									color = greySecondary1
+								)
+								Text(
+									text = stringResource(R.string.click_here),
+									style = MaterialTheme.typography.bodyMedium,
+									fontWeight = FontWeight.SemiBold,
+									color = secondaryColor1
+								)
+							}
 						}
 					}
 				}
@@ -271,6 +277,7 @@ private fun MobileNumScreenPreview() {
 	MobileNumScreen(
 		onSendOtp = { },
 		onSuccess = { },
-		sendOtpState =  SendOtpState()
+		sendOtpState =  SendOtpState(),
+		onBackClick = {}
 	)
 }

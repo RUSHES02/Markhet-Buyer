@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.priceControl.data.remote.mapper
 
+import com.example.markhetbuyerclient.core.presentation.utils.getCropType
 import com.example.markhetbuyerclient.priceControl.data.remote.dto.CreateDailyPriceDto
 import com.example.markhetbuyerclient.priceControl.data.remote.dto.GetDailyPriceDto
 import com.example.markhetbuyerclient.priceControl.data.remote.dto.PriceDto
@@ -34,7 +35,7 @@ fun UpdatePriceDto.toPriceUpdate(): PriceUpdate {
 
 fun PriceDto.toPrice(): Price {
 	return Price(
-		cropName = cropName,
+		cropType = getCropType(cropName),
 		cropVariety = cropVariety,
 		id = id,
 		price = price

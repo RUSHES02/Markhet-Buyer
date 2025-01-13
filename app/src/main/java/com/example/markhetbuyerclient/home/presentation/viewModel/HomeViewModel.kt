@@ -99,7 +99,7 @@ class HomeViewModel (
 				.onSuccess { priceList ->
 					_getDailyPrice.update {
 						it.copy(
-							price = priceList,
+							priceList = priceList,
 							loading = false,
 							success = true
 						)
@@ -295,8 +295,6 @@ class HomeViewModel (
 			val selectedTaluks = _filtersState.value.taluks.filter { it.isSelected }.map { it.name }
 			val selectedVarieties = _filtersState.value.varieties.filter { it.isSelected }.map { it.name }
 			val filters = _filtersState.value
-			val selectedPolish = (_filtersState.value as TurmericFilterState).polished.filter { it.isSelected }.map { it.name }
-			val selectedTurmericType = (_filtersState.value as TurmericFilterState).type.filter { it.isSelected }.map { it.name }
 			Log.d(TAG, "beforeFilters: ${_cropsState.value.crops}")
 			val filteredCrops = _cropsState.value.crops.filter { crop ->
 				val locationFilter = (selectedDistricts.isEmpty() || selectedDistricts.contains(crop.farmer.district)) &&
@@ -307,6 +305,9 @@ class HomeViewModel (
 				
 				when (filters){
 					is TurmericFilterState -> {
+						val selectedPolish = (_filtersState.value as TurmericFilterState).polished.filter { it.isSelected }.map { it.name }
+						val selectedTurmericType = (_filtersState.value as TurmericFilterState).type.filter { it.isSelected }.map { it.name }
+					
 						val polishFilter = (selectedPolish.isEmpty() || selectedPolish.contains((crop as Turmeric).polishType))
 						val turmericTypeFilter = (selectedTurmericType.isEmpty() || selectedTurmericType.contains((crop as Turmeric).turmericType))
 						locationFilter && verifiedFilter && harvestedFilter && varietyFilter && polishFilter && turmericTypeFilter

@@ -27,6 +27,7 @@ import com.example.markhetbuyerclient.authentication.presentation.state.GetStrea
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.core.presentation.components.CustomDropDown
 import com.example.markhetbuyerclient.core.presentation.components.CustomTextField
+import com.example.markhetbuyerclient.core.presentation.components.LoadingOverlay
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
@@ -37,13 +38,14 @@ fun AuthDetailsScreen(
 	onNextClick: (String, String, String, String) -> Unit,
 	onSuccess: () -> Unit,
 	authState: AuthenticationState,
-	getStreamTokenState: GetStreamTokenState,
 	getPincodeInfo: (String) -> Unit,
 	villageList: List<PincodeInfo> = emptyList(),
 ) {
 	val TAG = "UserDetailsScreen"
 //	var authActionType: AuthActionType = if (authState.auth.status == 404) AuthActionType.SIGN_UP else AuthActionType.LOGIN
-	
+	var loadingIndicator by remember {
+		mutableStateOf(false)
+	}
 	var name by remember { mutableStateOf("") }
 	var pincode by remember { mutableStateOf("") }
 	var village by remember { mutableStateOf("") }
@@ -62,10 +64,20 @@ fun AuthDetailsScreen(
 		mutableIntStateOf(0)
 	}
 	
-	LaunchedEffect(getStreamTokenState) {
-		if (getStreamTokenState.success) {
+	LaunchedEffect(authState) {
+		if (authState.success) {
 			Log.d(TAG, "signUpUserState: $authState")
+			loadingIndicator = false
 			onSuccess()
+		}else{
+			loadingIndicator = false
+		}
+	}
+	LaunchedEffect(authState.loading) {
+		if (authState.loading){
+			loadingIndicator = true
+		}else {
+			loadingIndicator = false
 		}
 	}
 	
@@ -77,113 +89,112 @@ fun AuthDetailsScreen(
 		}
 	}
 	
-	Column(
-		modifier = Modifier
-			.fillMaxSize()
-			.background(surfaceColor)
-			.padding(16.dp),
-		horizontalAlignment = Alignment.CenterHorizontally,
-		verticalArrangement = Arrangement.spacedBy(16.dp)
-	) {
-		Row(
+	Box {
+		Column(
 			modifier = Modifier
-				.fillMaxWidth()
+				.fillMaxSize()
+				.background(surfaceColor)
+				.padding(16.dp),
+			horizontalAlignment = Alignment.CenterHorizontally,
+			verticalArrangement = Arrangement.spacedBy(16.dp)
 		) {
-			IconButton(
-				modifier = Modifier,
-				
-				onClick = {
-				
-				}
+			Row(
+				modifier = Modifier
+					.fillMaxWidth()
 			) {
-				Icon(
-					imageVector = ImageVector.vectorResource(R.drawable.ic_back),
-					contentDescription = "Back",
-					tint = greyPrimary1
-				)
+				IconButton(
+					modifier = Modifier,
+					onClick = {}
+				) {
+//					Icon(
+//						imageVector = ImageVector.vectorResource(R.drawable.ic_back),
+//						contentDescription = "Back",
+//						tint = greyPrimary1
+//					)
+				}
 			}
+			
+			Text(
+				modifier = Modifier
+					.fillMaxWidth(),
+				text = stringResource(R.string.auth_details_heading),
+				style = MaterialTheme.typography.headlineMedium,
+				color = greyPrimary1,
+				textAlign = TextAlign.Left
+			)
+			
+			Text(
+				modifier = Modifier
+					.fillMaxWidth(),
+				text = stringResource(R.string.auth_details_subheading),
+				color = greySecondary4,
+				style = MaterialTheme.typography.headlineSmall,
+				textAlign = TextAlign.Left
+			)
+			
+			CustomTextField(
+				modifier = Modifier
+					.fillMaxWidth(),
+				value = name,
+				onValueChange = { name = it },
+				label = stringResource(R.string.name),
+				placeholder = stringResource(R.string.ph_name)
+			)
+			
+			CustomTextField(
+				modifier = Modifier
+					.fillMaxWidth(),
+				value = pincode,
+				onValueChange = {
+					if (it.length <= 6)
+						pincode = it
+				},
+				label = stringResource(R.string.pin_code),
+				placeholder = stringResource(R.string.ph_pincode),
+				keyboardOptions = KeyboardOptions.Default.copy(
+					keyboardType = KeyboardType.Number
+				),
+			)
+			
+			CustomDropDown(
+				menuList = villageList.map { it.village.toString() },
+				onValueChange = {
+					village = it
+				},
+				label = stringResource(R.string.village)
+			)
+			
+			FlowRow(
+				modifier = Modifier
+					.fillMaxWidth(),
+				horizontalArrangement = Arrangement.SpaceAround,
+				verticalArrangement = Arrangement.spacedBy(20.dp)
+			) {
+				cropList.forEachIndexed { i, crop ->
+					Log.d(TAG, "Language: ${(AppCompatDelegate.getApplicationLocales())}")
+					CropTile(
+						onClick = {
+							selectedCrop = crop
+							selectCropIndex = i
+						},
+						isSelected = i == selectCropIndex,
+						name = crop,
+					)
+				}
+			}
+			
+			Spacer(modifier = Modifier.weight(1f))
+			
+			CustomButton(
+				modifier = Modifier
+					.fillMaxWidth(),
+				text = stringResource(R.string.register),
+				onClick = {
+					onNextClick(name, pincode, selectedCrop, village)
+				}
+			)
 		}
-		
-		Text(
-			modifier = Modifier
-				.fillMaxWidth(),
-			text = "Enter your personal details",
-			style = MaterialTheme.typography.headlineMedium,
-			color = greyPrimary1,
-			textAlign = TextAlign.Left
-		)
-		
-		Text(
-			modifier = Modifier
-				.fillMaxWidth(),
-			text = "We will use these details to create your account",
-			color = greySecondary4,
-			style = MaterialTheme.typography.headlineSmall,
-			textAlign = TextAlign.Left
-		)
-		
-		CustomTextField(
-			modifier = Modifier
-				.fillMaxWidth(),
-			value = name,
-			onValueChange = { name = it },
-			label = stringResource(R.string.name),
-			placeholder = stringResource(R.string.enter_your_name)
-		)
-		
-		CustomTextField(
-			modifier = Modifier
-				.fillMaxWidth(),
-			value = pincode,
-			onValueChange = {
-				if (it.length <= 6)
-					pincode = it
-			},
-			label = stringResource(R.string.pin_code),
-			placeholder = stringResource(R.string.pin_code),
-			keyboardOptions = KeyboardOptions.Default.copy(
-				keyboardType = KeyboardType.Number
-			),
-		)
-		
-		CustomDropDown(
-			menuList = villageList.map { it.village.toString() },
-			onValueChange = {
-				village = it
-			},
-			label = "Village"
-		)
-		
-		FlowRow (
-			modifier = Modifier
-				.fillMaxWidth(),
-//			maxItemsInEachRow = 2,
-			horizontalArrangement = Arrangement.SpaceAround,
-			verticalArrangement = Arrangement.spacedBy(20.dp)
-		){
-			cropList.forEachIndexed { i, crop ->
-				Log.d(TAG, "Language: ${(AppCompatDelegate.getApplicationLocales())}")
-				CropTile(
-					onClick = {
-						selectedCrop = crop
-						selectCropIndex = i
-					},
-					isSelected = i == selectCropIndex,
-					name = crop,
-				)
-			}
-		}
-		
-		Spacer(modifier = Modifier.weight(1f))
-		
-		CustomButton(
-			modifier = Modifier
-				.fillMaxWidth(),
-			text = stringResource(R.string.register),
-			onClick = {
-				onNextClick(name, pincode, selectedCrop, village)
-			}
-		)
+		LoadingOverlay(isLoading = loadingIndicator)
 	}
 }
 
@@ -194,7 +205,6 @@ private fun AuthDetailsScreenPreview() {
 		onNextClick = { a, b, c, d -> },
 		onSuccess = { },
 		authState = AuthenticationState(),
-		getStreamTokenState = GetStreamTokenState(),
 		getPincodeInfo = {  },
 		villageList = emptyList(),
 	)

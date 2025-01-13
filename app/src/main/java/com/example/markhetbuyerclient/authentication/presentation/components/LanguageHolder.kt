@@ -90,7 +90,7 @@ fun getLanguageText(language: Language): String {
 		"en" -> "En"
 		"hi" -> "हिं"
 		"ta" -> "த"
-		"ka" -> "ಕ"
+		"kn" -> "ಕ"
 		else -> "English"
 	}
 }

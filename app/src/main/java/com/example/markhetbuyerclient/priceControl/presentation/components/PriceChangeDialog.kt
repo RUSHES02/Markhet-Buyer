@@ -25,12 +25,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
+import com.example.markhetbuyerclient.home.domain.BananaFilters
+import com.example.markhetbuyerclient.home.domain.DryCoconutFilters
+import com.example.markhetbuyerclient.home.domain.TenderCocFilters
+import com.example.markhetbuyerclient.home.domain.TurmericFilters
+import com.example.markhetbuyerclient.priceControl.domain.modal.Price
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greyPrimary3
@@ -42,18 +46,45 @@ fun PriceChangeDialog(
 	onDismiss: () -> Unit,
 	updatePrice: (String, Double) -> Unit,
 	priceState: UpdateDetailState,
-	price: Double,
-	focusRequester: FocusRequester
+	priceObjectList: List<Price>,
+	focusRequester: FocusRequester,
+	cropType: CropTypes
 ) {
 	
 	val TAG = "PriceChangeDialog"
+	val varietyList = when (cropType) {
+		CropTypes.TENDER_COCONUT -> {
+			TenderCocFilters.varietyList
+		}
+		CropTypes.DRY_COCONUT -> {
+			DryCoconutFilters.varietyList
+		}
+		CropTypes.TURMERIC -> {
+			TurmericFilters.varietyList
+		}
+		CropTypes.BANANA -> {
+			BananaFilters.varietyList
+		}
+	}
+	val originalPriceMap = remember(priceObjectList) {
+		priceObjectList.associateBy({ it.cropVariety }, { it.price })
+	}
 	
-	var priceValue by remember { mutableStateOf(TextFieldValue(price.toString())) }
+	var priceObjectList by remember { mutableStateOf(priceObjectList) }
 	LaunchedEffect(priceState) {
 		if (priceState.success){
 			onDismiss()
 		}
 	}
+	LaunchedEffect(varietyList, cropType) {
+		priceObjectList = varietyList
+			.map { variety ->
+				priceObjectList.find { it.cropVariety == variety }
+					?: Price(cropType = cropType, cropVariety = variety)
+			}
+			.sortedByDescending { it.price }
+	}
+	
 	
 	Dialog(
 		onDismissRequest = {
@@ -106,22 +137,29 @@ fun PriceChangeDialog(
 				)
 			}
 			
-			PriceController(
-				modifier = Modifier
-					.fillMaxWidth(),
-				price = priceValue.text.toDouble(),
-				focusRequester = focusRequester,
-				onPriceChange = {price ->
-					priceValue = TextFieldValue(price.toString())
-				},
-			)
+			priceObjectList.forEachIndexed { i, price ->
+				PriceController(
+					modifier = Modifier
+						.fillMaxWidth(),
+					priceObject = price,
+					focusRequester = focusRequester,
+					onPriceChange = {priceValue ->
+						priceObjectList[i].price = priceValue.toDouble()
+					},
+				)
+			}
 			
 			CustomButton(
 				modifier = Modifier
 					.fillMaxWidth(),
 				text = "Done",
 				onClick = {
-					updatePrice("Naati", priceValue.text.toDouble())
+					priceObjectList.forEach { price ->
+						val originalPrice = originalPriceMap[price.cropVariety] ?: 0.0
+						if (price.price != originalPrice) {
+							updatePrice(price.cropVariety, price.price)
+						}
+					}
 					onDismiss()
 				}
 			)
@@ -136,7 +174,15 @@ private fun PriceChangeDialogPreview() {
 		onDismiss = { },
 		updatePrice = { a, b -> },
 		priceState = UpdateDetailState(),
-		price = 26.3,
+		priceObjectList = listOf(
+			Price(
+				cropType = CropTypes.TENDER_COCONUT,
+				cropVariety = "Naati",
+				id = "TODO()",
+				price = 23.0
+			)
+		),
 		focusRequester = FocusRequester(),
+		cropType = CropTypes.TENDER_COCONUT,
 	)
 }

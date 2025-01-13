@@ -143,10 +143,9 @@ fun HomeScreen(
 				updatePrice(variety, price)
 			},
 			priceState = updatedPriceState,
-			price = if (dailyPriceState.price.priceList.isNotEmpty())
-				dailyPriceState.price.priceList[0].price
-			else 0.00,
+			priceObjectList = dailyPriceState.priceList,
 			focusRequester = focusRequester,
+			cropType = cropType
 		)
 		LaunchedEffect(Unit) {
 			focusRequester.requestFocus()
@@ -155,7 +154,7 @@ fun HomeScreen(
 	LaunchedEffect(dailyPriceState) {
 		if (dailyPriceState.success){
 //			getDailyPrice()
-			Log.d(TAG, "updatedDailyPrice: ${dailyPriceState.price.priceList}")
+			Log.d(TAG, "updatedDailyPrice: ${dailyPriceState.priceList}")
 		}
 	}
 	

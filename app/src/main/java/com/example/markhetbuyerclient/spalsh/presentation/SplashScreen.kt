@@ -20,7 +20,7 @@ fun SplashScreen(
 	verifyTokenState: VerifyTokenState,
 	navController: NavController
 ) {
-	LaunchedEffect(verifyTokenState.success) {
+	LaunchedEffect(verifyTokenState) {
 		if (!verifyTokenState.loading) {
 			if (verifyTokenState.success) {
 				Log.d("SplashScreen", "Navigating to AppNavGraph")

@@ -58,7 +58,7 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 fun BananaDto.toBanana(): Banana {
 	return Banana(
 		cropId = id,
-		isReadyToHarvest = isReadyToHarvest,
+		isReadyToHarvest = isReadyToHarvest == true,
 		variety = bananaVariety,
 		farmer = farm.toFarmer(),
 		score = score,

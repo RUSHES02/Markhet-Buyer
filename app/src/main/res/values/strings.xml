@@ -1,28 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Markhet Buyer</string>
-    <string name="login">Login</string>
-    <string name="phone_number">Phone Number</string>
-    <string name="enter_your_phone_number">Enter your phone number</string>
-    <string name="don_t_have_an_account_sign_in">Don\'t have an account? Sign In.</string>
-    <string name="verify_otp">Verify OTP</string>
-    <string name="otp_code">OTP Code</string>
-    <string name="enter_otp">Enter OTP</string>
-    <string name="verify">Verify</string>
     <string name="register">Register</string>
-    <string name="enter_your_name">Enter your name</string>
-    <string name="already_have_an_account_login">Already have an account? Login.</string>
     <string name="mobile_number">Mobile Number</string>
     <string name="language">Language</string>
     <string name="next">Next</string>
-    <string name="select_language">Select Language</string>
-    <string name="choose_a_language">Choose a language</string>
     <string name="name">Name</string>
-    <string name="send_otp">Send Otp</string>
-    <string name="select_a_crop">Select a Crop</string>
     <string name="select_preferred_language">Select preferred language</string>
     <string name="welcome_to_markhet_buyer_app">Welcome to Markhet Buyer App</string>
     <string name="submit">Submit</string>
     <string name="pin_code">Pin Code</string>
-    <string name="let_s_get_to_know_you">Let\'s get to know you</string>
+    <string name="select_lang">Please select your preferred language</string>
+    <string name="log_in_heading">Welcome to Markhet Buyer App</string>
+    <string name="log_in_subheading">Log in to get access to nearby farmers</string>
+    <string name="label_mob">Mobile No.</string>
+    <string name="pholder_mob">eg. 9876543210</string>
+    <string name="des_mob">You will receive calls from farmers on this number</string>
+    <string name="switch_to_farmer">Want to get Farmer App?</string>
+    <string name="click_here">Click here</string>
+    <string name="otp_heading">Enter 4 digit code</string>
+    <string name="otp_subheading">We sent you an code on the number %1$s</string>
+    <string name="resend_otp">Resend will be available in</string>
+    <string name="didnt_receive_otp">Didn’t receive a code?</string>
+    <string name="resend">Resend</string>
+    <string name="auth_details_heading">Enter your personal details</string>
+    <string name="auth_details_subheading">We will use these details to create your account</string>
+    <string name="ph_name">eg. Ramesh</string>
+    <string name="ph_pincode">eg. 560100</string>
+    <string name="village">Village</string>
+    <string name="verify">Verify</string>
+
+    <string name="invalid_otp">Invalid OTP</string>
 </resources>
