@@ -48,7 +48,7 @@ fun PriceController(
 	modifier: Modifier = Modifier,
 	priceObject: Price,
 	onPriceChange: (Double) -> Unit,
-	focusRequester: FocusRequester,
+//	focusRequester: FocusRequester,
 ) {
 	val unitMap = mapOf(
 		CropTypes.TENDER_COCONUT to "nut",
@@ -57,10 +57,11 @@ fun PriceController(
 		CropTypes.BANANA to "kg"
 	)
 	
-	var price by remember { mutableStateOf(if (priceObject.price == 0.0) "" else priceObject.toString()) }
+	var price by remember { mutableStateOf(if (priceObject.price == 0.0) "" else priceObject.price.toString()) }
 	val floatRegex = remember { Regex("^\\d*(\\.\\d{0,2})?\$") }
 	LaunchedEffect(price) {
-		onPriceChange(price.toDouble())
+		if (price.isNotEmpty())
+			onPriceChange(price.toDouble())
 	}
 	Column(
 		verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -77,7 +78,7 @@ fun PriceController(
 		Row(
 			modifier = modifier,
 			horizontalArrangement = Arrangement.SpaceEvenly,
-			verticalAlignment = Alignment.CenterVertically
+			verticalAlignment = Alignment.Top
 		) {
 			Icon(
 				imageVector = Icons.Default.Remove,
@@ -90,7 +91,7 @@ fun PriceController(
 			)
 			
 			Row (
-				verticalAlignment = Alignment.CenterVertically,
+				verticalAlignment = Alignment.Top,
 				horizontalArrangement = Arrangement.spacedBy(4.dp)
 			){
 				Icon(
@@ -100,31 +101,44 @@ fun PriceController(
 					contentDescription = "",
 					tint = secondaryColor1
 				)
-				BasicTextField(
-					value = price,
-					onValueChange = {
-						if (it.isNotEmpty() && it.matches(floatRegex)) {
-							price = it
-						}
-					},
-					keyboardOptions = KeyboardOptions.Default.copy(
-						keyboardType = KeyboardType.Number
-					),
-					cursorBrush = SolidColor(secondaryColor1),
-					textStyle = MaterialTheme.typography.titleMedium.copy(
-						color = secondaryColor1,
-						textAlign = TextAlign.Center
-					),
-					modifier = Modifier
-						.clip(RoundedCornerShape(20f))
-						.background(secondaryColor2Trans2)
-						.focusable()
-						.focusRequester(focusRequester)
-						.padding(
-							vertical = 8.dp,
-							horizontal = 16.dp
+				Column(
+					horizontalAlignment = Alignment.CenterHorizontally,
+					verticalArrangement = Arrangement.spacedBy(4.dp)
+				) {
+					BasicTextField(
+						value = price,
+						onValueChange = {
+							if (it.isNotEmpty() && it.matches(floatRegex)) {
+								price = it
+							} else if (it.isEmpty()) {
+								price = ""
+							}
+						},
+						keyboardOptions = KeyboardOptions.Default.copy(
+							keyboardType = KeyboardType.Number
 						),
-				)
+						cursorBrush = SolidColor(secondaryColor1),
+						textStyle = MaterialTheme.typography.titleMedium.copy(
+							color = secondaryColor1,
+							textAlign = TextAlign.Center
+						),
+						modifier = Modifier
+							.clip(RoundedCornerShape(20f))
+							.background(secondaryColor2Trans2)
+							//						.focusRequester(focusRequester)
+							//						.focusable()
+							.padding(
+								vertical = 8.dp,
+								horizontal = 16.dp
+							),
+					)
+					
+					Text(
+						text = unitMap[priceObject.cropType].toString(),
+						style = MaterialTheme.typography.bodyLarge,
+						color = greySecondary4
+					)
+				}
 			}
 			
 			Icon(
@@ -137,12 +151,6 @@ fun PriceController(
 					}
 			)
 		}
-		
-		Text(
-			text = unitMap[priceObject.cropType].toString(),
-			style = MaterialTheme.typography.bodyLarge,
-			color = greySecondary4
-		)
 	}
 }
 
@@ -159,6 +167,6 @@ private fun PriceControlPreview(){
 			price = 45.6
 		),
 		onPriceChange = {},
-		focusRequester = FocusRequester(),
+//		focusRequester = FocusRequester(),
 	)
 }

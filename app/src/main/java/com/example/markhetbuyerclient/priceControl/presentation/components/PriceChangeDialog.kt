@@ -47,7 +47,7 @@ fun PriceChangeDialog(
 	updatePrice: (String, Double) -> Unit,
 	priceState: UpdateDetailState,
 	priceObjectList: List<Price>,
-	focusRequester: FocusRequester,
+//	focusRequester: FocusRequester,
 	cropType: CropTypes
 ) {
 	
@@ -142,7 +142,7 @@ fun PriceChangeDialog(
 					modifier = Modifier
 						.fillMaxWidth(),
 					priceObject = price,
-					focusRequester = focusRequester,
+//					focusRequester = focusRequester,
 					onPriceChange = {priceValue ->
 						priceObjectList[i].price = priceValue.toDouble()
 					},
@@ -182,7 +182,7 @@ private fun PriceChangeDialogPreview() {
 				price = 23.0
 			)
 		),
-		focusRequester = FocusRequester(),
+//		focusRequester = FocusRequester(),
 		cropType = CropTypes.TENDER_COCONUT,
 	)
 }

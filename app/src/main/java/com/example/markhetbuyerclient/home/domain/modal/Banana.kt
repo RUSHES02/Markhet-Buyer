@@ -1,5 +1,7 @@
 package com.example.markhetbuyerclient.home.domain.modal
 
+import android.content.Context
+import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.core.presentation.mapper.CropTransformer
 import com.example.markhetbuyerclient.core.presentation.modal.CropOverviewUi
 import com.example.markhetbuyerclient.home.presentation.modals.FarmOptHolderUi
@@ -22,7 +24,7 @@ data class Banana(
 	val tarShape: String? = null,
 	val tarWeight: Double? = null,
 	val infoTags: List<String>? = emptyList<String>(),
-	):Crop(), CropTransformer{
+):Crop(), CropTransformer{
 	override fun setDistance(distance: Double): Banana = copy(distance = distance)
 	
 	override fun setScore(): Banana {
@@ -32,15 +34,15 @@ data class Banana(
 		)
 	}
 	
-	override fun toCropOverviewUi(): CropOverviewUi {
+	override fun toCropOverviewUi(context: Context): CropOverviewUi {
 		return CropOverviewUi(
 			name = extractName(),
 			isFarmVerified = farmer.isFarmVerified,
-			qty = if (numberOfTreesRTH != null) "$numberOfTreesRTH Plants"
+			qty = if (numberOfTreesRTH != null) "$numberOfTreesRTH " + context.getString(R.string.plants)
 			else "--",
 			subHeading = subHeadingList(variety),
 			village = farmer.village,
-			distance = "$distance km Away",
+			distance = "$distance " + context.getString(R.string.km_away),
 			info = infoTags,
 			cropId = cropId
 		)
@@ -54,12 +56,12 @@ data class Banana(
 		)
 	}
 	
-	override fun toMapMarkerUi(): MapMarkerUi {
+	override fun toMapMarkerUi(context: Context): MapMarkerUi {
 		return MapMarkerUi(
 			latitude = farmer.coordinates.latitude,
 			longitude = farmer.coordinates.longitude,
 			distance = "$distance km",
-			qty = if (numberOfTreesRTH != null) "$numberOfTreesRTH Plants"
+			qty = if (numberOfTreesRTH != null) "$numberOfTreesRTH " + context.getString(R.string.plants)
 			else "--",
 			cropId = cropId
 		)

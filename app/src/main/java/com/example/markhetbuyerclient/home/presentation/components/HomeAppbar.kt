@@ -37,6 +37,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -102,23 +103,23 @@ fun HomeAppbar(
 			horizontalArrangement = Arrangement.spacedBy(16.dp),
 			verticalAlignment = Alignment.CenterVertically
 		) {
-			Row(
-				modifier = Modifier
-					.wrapContentHeight()
-					.clickable {
-						priceChange()
-					},
-				verticalAlignment = Alignment.CenterVertically,
-				horizontalArrangement = Arrangement.spacedBy(2.dp)
-			) {
-				if (dailyPriceState.loading){
-					Box(
-						modifier = Modifier
-							.width(80.dp)
-							.height(35.dp)
-							.then(ShimmerEffect())
-					)
-				}else {
+			if (dailyPriceState.loading){
+				Box(
+					modifier = Modifier
+						.width(80.dp)
+						.height(35.dp)
+						.then(ShimmerEffect())
+				)
+			}else {
+				Row(
+					modifier = Modifier
+						.wrapContentHeight()
+						.clickable {
+							priceChange()
+						},
+					verticalAlignment = Alignment.CenterVertically,
+					horizontalArrangement = Arrangement.spacedBy(2.dp)
+				) {
 					Image(
 						modifier = Modifier
 							.size(35.dp),
@@ -132,7 +133,7 @@ fun HomeAppbar(
 						horizontalAlignment = Alignment.Start
 					) {
 						Text(
-							text = "Today",
+							text = stringResource(R.string.today),
 							color = greySecondary3,
 							style = MaterialTheme.typography.bodySmall,
 						)
@@ -167,12 +168,12 @@ fun HomeAppbar(
 				horizontalAlignment = Alignment.CenterHorizontally
 			) {
 				Text(
-					text = "You're on",
+					text = stringResource(R.string.you_re_on),
 					color = greySecondary3,
 					style = MaterialTheme.typography.labelSmall
 				)
 				Text(
-					text = "Free Plan",
+					text = stringResource(R.string.free_plan),
 					color = greySecondary2,
 					style = MaterialTheme.typography.titleLarge
 				)
@@ -201,7 +202,7 @@ fun HomeAppbar(
 				)
 				
 				Text(
-					text = "Filter by",
+					text = stringResource(R.string.filter_by),
 					color = greyPrimary2,
 					style = MaterialTheme.typography.titleSmall
 				)
@@ -237,7 +238,7 @@ fun HomeAppbar(
 						toFilterPage()
 					}
 					.padding(8.dp),
-				text = "More",
+				text = stringResource(R.string.more),
 				style = MaterialTheme.typography.labelMedium,
 				color = greySecondary3
 			)

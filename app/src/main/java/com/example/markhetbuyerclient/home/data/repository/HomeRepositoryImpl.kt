@@ -33,7 +33,7 @@ class HomeRepositoryImpl(
 ): HomeRepository {
 	
 	private val TAG = "HOME REPO"
-	override suspend fun getTenderCoconuts(
+	override suspend fun getCropList(
 		page: Int,
 		limit: Int
 	): Result<List<Crop>, NetworkError> {

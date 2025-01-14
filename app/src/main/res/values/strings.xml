@@ -31,4 +31,21 @@
     <string name="verify">Verify</string>
 
     <string name="invalid_otp">Invalid OTP</string>
+    <string name="today">Today</string>
+    <string name="you_re_on">You\'re on</string>
+    <string name="free_plan">Free Plan</string>
+    <string name="filter_by">Filter by</string>
+    <string name="more">More</string>
+    <string name="choose_date_heading">Choose a date to Book farm</string>
+    <string name="cont">Continue</string>
+    <string name="reserve_farm">Reserve Farm</string>
+    <string name="date_warning">Please select a valid date</string>
+    <string name="ready_to_harvest_on">Ready to Harvest on</string>
+    <string name="this_week">This Week</string>
+    <string name="ready_now">Ready Now</string>
+    <string name="plants">Plants</string>
+    <string name="km_away">" km Away"</string>
+    <string name="nuts">Nuts</string>
+    <string name="trees">Trees</string>
+    <string name="farm_details">Farm Details</string>
 </resources>

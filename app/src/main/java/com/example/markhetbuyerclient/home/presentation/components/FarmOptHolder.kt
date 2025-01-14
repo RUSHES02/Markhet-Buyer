@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -64,7 +65,7 @@ fun FarmOptHolder(
 		) {
 			if (farmOptHolderUi.readyToHarvest) {
 				Text(
-					text = "Ready to Harvest on",
+					text = stringResource(R.string.ready_to_harvest_on),
 					style = MaterialTheme.typography.bodySmall,
 					color = greySecondary2
 				)
@@ -74,13 +75,13 @@ fun FarmOptHolder(
 			) {
 				if (farmOptHolderUi.readyToHarvest) {
 					Tag(
-						text = "This Week"
+						text = stringResource(R.string.this_week)
 					)
 				}
 				if (farmOptHolderUi.distress) {
 					Tag(
 						bgColor = accentColor2,
-						text = "Ready Now"
+						text = stringResource(R.string.ready_now)
 					)
 				}
 			}

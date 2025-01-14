@@ -1,12 +1,11 @@
 package com.example.markhetbuyerclient.home.domain.modal
 
+import android.content.Context
 import com.example.markhetbuyerclient.core.presentation.mapper.CropTransformer
 import com.example.markhetbuyerclient.core.presentation.modal.CropOverviewUi
 import com.example.markhetbuyerclient.home.presentation.modals.FarmOptHolderUi
 import com.example.markhetbuyerclient.home.presentation.modals.MapMarkerUi
-import kotlin.div
-import kotlin.text.toInt
-import kotlin.times
+import com.example.markhetbuyerclient.R
 
 data class TenderCoconut(
 	override val cropId: String,
@@ -37,20 +36,20 @@ data class TenderCoconut(
 		)
 	}
 	
-	override fun toCropOverviewUi(): CropOverviewUi {
+	override fun toCropOverviewUi(context: Context): CropOverviewUi {
 		return CropOverviewUi(
 			name = extractName(),
 			isFarmVerified = farmer.isFarmVerified,
 			qty = if (numberOfNuts != null) {
-				"$numberOfNuts Nuts"
+				"$numberOfNuts " + context.getString(R.string.nuts)
 			} else if (numberOfTrees != null)  {
-				"$numberOfTrees Trees"
+				"$numberOfTrees " + context.getString(R.string.trees)
 			} else {
 				"--"
 			},
 			subHeading = subHeadingList(variety),
 			village = farmer.village,
-			distance = "$distance km Away",
+			distance = "$distance " + context.getString(R.string.km_away),
 			info = infoTags,
 			cropId = cropId
 		)
@@ -65,15 +64,15 @@ data class TenderCoconut(
 		)
 	}
 	
-	override fun toMapMarkerUi(): MapMarkerUi {
+	override fun toMapMarkerUi(context: Context): MapMarkerUi {
 		return MapMarkerUi(
 			latitude = farmer.coordinates.latitude,
 			longitude = farmer.coordinates.longitude,
-			distance = "$distance km",
+			distance = "$distance " + context.getString(R.string.km_away),
 			qty = if (numberOfTrees != null) {
-				"$numberOfTrees Trees"
+				"$numberOfTrees " + context.getString(R.string.trees)
 			} else if (numberOfNuts != null) {
-				"$numberOfNuts Nuts"
+				"$numberOfNuts " + context.getString(R.string.nuts)
 			} else {
 				"----"
 			},

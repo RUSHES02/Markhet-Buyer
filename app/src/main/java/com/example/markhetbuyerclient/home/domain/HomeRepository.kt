@@ -4,12 +4,10 @@ import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.core.domain.util.NetworkError
 import com.example.markhetbuyerclient.core.domain.util.Result
 import com.example.markhetbuyerclient.home.domain.modal.Crop
-import com.example.markhetbuyerclient.home.presentation.state.FiltersState
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
 
 interface HomeRepository {
-	suspend fun getTenderCoconuts(page: Int, limit: Int): Result<List<Crop>, NetworkError>
+	suspend fun getCropList(page: Int, limit: Int): Result<List<Crop>, NetworkError>
 	suspend fun getBuyerDetails(): Flow<Buyer>
 	suspend fun getCropById(id: String): Result<Crop, NetworkError>
 }

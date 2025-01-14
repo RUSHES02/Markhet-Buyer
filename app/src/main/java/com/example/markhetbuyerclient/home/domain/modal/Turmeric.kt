@@ -1,5 +1,7 @@
 package com.example.markhetbuyerclient.home.domain.modal
 
+import android.content.Context
+import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.core.presentation.mapper.CropTransformer
 import com.example.markhetbuyerclient.core.presentation.modal.CropOverviewUi
 import com.example.markhetbuyerclient.home.presentation.modals.FarmOptHolderUi
@@ -33,14 +35,14 @@ data class Turmeric(
 		)
 	}
 	
-	override fun toCropOverviewUi(): CropOverviewUi {
+	override fun toCropOverviewUi(context: Context): CropOverviewUi {
 		return CropOverviewUi(
 			name = extractName(),
 			isFarmVerified = farmer.isFarmVerified,
 			qty = getQty(),
 			subHeading = subHeadingList(),
 			village = farmer.village,
-			distance = "$distance km Away",
+			distance = "$distance " + context.getString(R.string.km_away),
 			info = infoTags,
 			cropId = cropId
 		)
@@ -54,7 +56,7 @@ data class Turmeric(
 		)
 	}
 	
-	override fun toMapMarkerUi(): MapMarkerUi {
+	override fun toMapMarkerUi(context: Context): MapMarkerUi {
 		return MapMarkerUi(
 			latitude = farmer.coordinates.latitude,
 			longitude = farmer.coordinates.longitude,

@@ -218,7 +218,7 @@ class HomeViewModel (
 			_filterCrops.update { it.copy(isLoading = loading)}
 		},
 		onRequest = { nextPage ->
-			homeRepository.getTenderCoconuts(nextPage, 10)
+			homeRepository.getCropList(nextPage, 10)
 		},
 		getNextKey = {
 			_cropsState.value.page + 1

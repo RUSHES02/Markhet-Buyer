@@ -144,12 +144,12 @@ fun HomeScreen(
 			},
 			priceState = updatedPriceState,
 			priceObjectList = dailyPriceState.priceList,
-			focusRequester = focusRequester,
+//			focusRequester = focusRequester,
 			cropType = cropType
 		)
-		LaunchedEffect(Unit) {
-			focusRequester.requestFocus()
-		}
+//		LaunchedEffect(Unit) {
+//			focusRequester.requestFocus()
+//		}
 	}
 	LaunchedEffect(dailyPriceState) {
 		if (dailyPriceState.success){
@@ -255,7 +255,7 @@ fun HomeScreen(
 		}
 	}
 	
-	LaunchedEffect(isFirstSession) {
+	LaunchedEffect(isFirstSession, dailyPriceState) {
 		if(isFirstSession && dailyPriceState.success){
 			priceEditDialog = true
 		}
