@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -100,7 +101,7 @@ fun FarmsList(
 					verticalArrangement = Arrangement.spacedBy(10.dp),
 				) {
 					items(crops.value.size) { i ->
-						val crop = crops.value[i].toCropHolderUi()
+						val crop = crops.value[i].toCropHolderUi(context)
 						if (i >= filteredCropsState.crops.size - 1 && !filteredCropsState.endReached && !filteredCropsState.isLoading) {
 							loadNextCrops()
 						}
@@ -163,11 +164,11 @@ private fun FarmsNotPresent(
 			modifier = Modifier
 				.width(220.dp),
 			painter = painterResource(R.drawable.img_no_farms),
-			contentDescription = "No Farms",
+			contentDescription = stringResource(R.string.no_farms_head),
 			contentScale = ContentScale.Crop
 		)
 		Text(
-			text = "We couldn’t find any farms matching your request. Stay tuned for updates",
+			text = stringResource(R.string.no_farms_des),
 			style = MaterialTheme.typography.bodyMedium,
 			textAlign = TextAlign.Center,
 			color = greyPrimary3

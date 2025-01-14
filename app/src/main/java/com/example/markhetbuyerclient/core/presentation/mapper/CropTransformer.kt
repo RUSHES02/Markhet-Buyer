@@ -7,6 +7,6 @@ import com.example.markhetbuyerclient.home.presentation.modals.MapMarkerUi
 
 interface CropTransformer {
 	fun toCropOverviewUi(context: Context): CropOverviewUi
-	fun toCropHolderUi(): FarmOptHolderUi
+	fun toCropHolderUi(context: Context): FarmOptHolderUi
 	fun toMapMarkerUi(context: Context): MapMarkerUi
 }

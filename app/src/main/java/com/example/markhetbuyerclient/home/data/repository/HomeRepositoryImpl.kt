@@ -1,6 +1,7 @@
 package com.example.markhetbuyerclient.home.data.repository
 
 import android.util.Log
+import androidx.appcompat.app.AppCompatDelegate
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import com.example.markhetbuyerclient.core.data.local.dao.BuyerDao
 import com.example.markhetbuyerclient.core.data.local.mapper.toBuyer
@@ -65,6 +66,7 @@ class HomeRepositoryImpl(
 	}
 	
 	override suspend fun getCropById(id: String): Result<Crop, NetworkError> {
+		AppCompatDelegate.getApplicationLocales()
 		val cropType = cropTypeManager.getCropType()
 		val response = homeDataSource
 			.getCropById(

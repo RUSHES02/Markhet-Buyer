@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.bookings.presentation.modals
 
+import android.content.Context
 import com.example.markhetbuyerclient.core.presentation.modal.CropOverviewUi
 import com.example.markhetbuyerclient.bookings.domain.modal.Booking
 import com.example.markhetbuyerclient.home.domain.modal.Crop
@@ -17,7 +18,7 @@ data class BookingUi(
 	val crop: CropOverviewUi
 )
 
-fun <crop: Crop>Booking<crop>.toBookingUi(): BookingUi {
+fun <crop: Crop>Booking<crop>.toBookingUi(context: Context): BookingUi {
 	return BookingUi(
 		createdAt = createdAt,
 		reservationId = reservationId,
@@ -25,6 +26,6 @@ fun <crop: Crop>Booking<crop>.toBookingUi(): BookingUi {
 		reservationDate = getFriendlyDate(reservationDate),
 		status = status,
 		updatedAt = updatedAt,
-		crop = crop!!.toCropOverviewUi()
+		crop = crop!!.toCropOverviewUi(context)
 	)
 }

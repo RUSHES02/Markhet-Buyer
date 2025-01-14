@@ -10,8 +10,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.bookings.presentation.modals.BookingUi
 import com.example.markhetbuyerclient.core.presentation.components.CropOverview
 import com.example.markhetbuyerclient.core.presentation.components.Tag
@@ -35,7 +37,7 @@ fun BookingsOverview(
 			horizontalArrangement = Arrangement.spacedBy(4.dp)
 		) {
 			Text(
-				text = "Booking for ",
+				text = stringResource(R.string.booking_for),
 				style = MaterialTheme.typography.bodySmall,
 				color = greySecondary2
 			)

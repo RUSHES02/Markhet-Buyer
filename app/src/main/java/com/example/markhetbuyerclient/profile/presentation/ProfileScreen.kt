@@ -34,6 +34,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -57,10 +58,7 @@ import com.example.markhetbuyerclient.ui.theme.surfaceColor
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
-	updateMobileNumber: (String) -> Unit = {},
-	mobileState: UpdateDetailState,
-	updatePrice: (String, Double) -> Unit,
-	priceState: UpdateDetailState,
+	toBookings: () -> Unit,
 	updateLanguage: (String) -> Unit = {},
 	languageState: UpdateDetailState,
 	buyerDetails: Buyer?,
@@ -76,38 +74,11 @@ fun ProfileScreen(
 	
 	Log.d(TAG, "ProfileScreen: $buyerDetails")
 	
-	var mobileEditDialog by remember {
-		mutableStateOf(false)
-	}
-	if (mobileEditDialog){
-		ChangeNumberDialog(
-			onDismissRequest = {
-				mobileEditDialog = false
-			},
-			updateNumber = { mobile ->
-				updateMobileNumber(mobile)
-			},
-			mobileState = mobileState,
-			mobileNumber = buyerDetails!!.mobileNumber!!
-		)
-	}
-	
 	var priceEditDialog by remember {
 		mutableStateOf(false)
 	}
 //	val focusRequester = remember { FocusRequester() }
 	if(priceEditDialog){
-//		PriceChangeDialog(
-//			onDismiss = {
-//				priceEditDialog = false
-//			},
-//			updatePrice = {variety, price ->
-//				updatePrice(variety, price)
-//			},
-//			priceState = priceState,
-//			priceList = 26.3,
-//			focusRequester = focusRequester
-//		)
 		LaunchedEffect(Unit) {
 			focusRequester.requestFocus()
 		}
@@ -145,7 +116,7 @@ fun ProfileScreen(
 	Scaffold(
 		topBar = {
 			CustomAppBar(
-				title = "Profile"
+				title = stringResource(R.string.profile)
 			)
 		}
 	) { innerPadding ->
@@ -169,7 +140,7 @@ fun ProfileScreen(
 					modifier = Modifier
 						.size(80.dp)
 						.clip(RoundedCornerShape(20f))
-						.background(primaryColor3 )
+						.background(primaryColor3)
 						.fillMaxSize(),
 					painter = painterResource(R.drawable.img_user),
 					contentDescription = "",
@@ -190,7 +161,7 @@ fun ProfileScreen(
 						horizontalArrangement = Arrangement.spacedBy(2.dp)
 					) {
 						Text(
-							text = "Verified",
+							text = stringResource(R.string.verified),
 							style = MaterialTheme.typography.titleSmall,
 							color = greySecondary4
 						)
@@ -210,23 +181,23 @@ fun ProfileScreen(
 				verticalArrangement = Arrangement.spacedBy(4.dp)
 			){
 				ProfileOptions(
-					name = "Change Language",
+					name = stringResource(R.string.change_language),
 					onClick = {
 						languageEditDialog = true
 					}
 				)
 				ProfileOptions(
-					name = "Change Price",
+					name = stringResource(R.string.change_price),
 					onClick = {
 						priceEditDialog = true
 					}
 				)
 				ProfileOptions(
-					name = "Your Bookings",
+					name = stringResource(R.string.your_bookings),
 					onClick = {}
 				)
 				ProfileOptions(
-					name = "Logout",
+					name = stringResource(R.string.logout),
 					onClick = {
 						logOutDialog = true
 					}
@@ -239,12 +210,12 @@ fun ProfileScreen(
 				horizontalArrangement = Arrangement.spacedBy(4.dp)
 			) {
 				Text(
-					text = "Need Help?",
+					text = stringResource(R.string.need_help),
 					style = MaterialTheme.typography.bodyMedium,
 					color = greySecondary1
 				)
 				Text(
-					text = "Call Us",
+					text = stringResource(R.string.call_us),
 					style = MaterialTheme.typography.bodyMedium,
 					fontWeight = FontWeight.SemiBold,
 					color = secondaryColor1
@@ -258,10 +229,7 @@ fun ProfileScreen(
 @Composable
 private fun ProfileScreenPreview() {
 	ProfileScreen(
-		updateMobileNumber = { },
-		mobileState = UpdateDetailState(),
-		updatePrice = {a, b -> },
-		priceState = UpdateDetailState(),
+		toBookings = {},
 		updateLanguage = { },
 		languageState = UpdateDetailState(),
 		buyerDetails = Buyer(

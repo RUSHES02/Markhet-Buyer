@@ -67,4 +67,34 @@
     <string name="price_control_heading">At what price will you buy today?</string>
     <string name="select_your_preferred_price_per_nut">Select your preferred price per nut</string>
     <string name="done">Done</string>
+    <string name="profile">Profile</string>
+    <string name="verified">Verified</string>
+    <string name="change_language">Change Language</string>
+    <string name="change_price">Change Price</string>
+    <string name="your_bookings">Your Bookings</string>
+    <string name="logout">Logout</string>
+    <string name="need_help">Need Help?</string>
+    <string name="call_us">Call Us</string>
+    <string name="confirm">Confirm</string>
+    <string name="logout_heading">Are You Sure You Want to Log Out?</string>
+    <string name="logout_subheading">You will need to log in again to access your account.</string>
+    <string name="cancel">Cancel</string>
+    <string name="booking_details">Booking Details</string>
+    <string name="call_farmer">Call Farmer</string>
+    <string name="cancel_booking">Cancel Booking</string>
+    <string name="no_bookings">Looks like you haven’t made any bookings yet. Start exploring farms now!</string>
+    <string name="no_farms_head">No Farms</string>
+    <string name="no_farms_des">We couldn’t find any farms matching your request. Stay tuned for updates</string>
+    <string name="booking_preference">Booking Preference</string>
+    <string name="booking_date">Booking Date</string>
+    <string name="price">Price ?</string>
+    <string name="select_price_sub">Select your preferred price per nut</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="other">Other</string>
+    <string name="after_days">After %1$d day(s)</string>
+    <string name="booking_initiated">We sent your request to the farmer. Waiting for him to respond.</string>
+    <string name="track_order_details">Track Order Details</string>
+    <string name="find_more_farms">Find More Farms</string>
+    <string name="booking_for">"Booking for "</string>
+
 </resources>

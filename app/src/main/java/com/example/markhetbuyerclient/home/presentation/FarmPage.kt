@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -56,6 +57,7 @@ fun FarmPage(
 	cropType: CropTypes,
 	goToReservation: () -> Unit
 ) {
+	val context = LocalContext.current
 	var crop by remember(cropState) {
 		mutableStateOf<Crop?>(cropState.crop)
 	}
@@ -70,7 +72,7 @@ fun FarmPage(
 		isLoading = cropState.loading
 	}
 	
-	val farmUi = crop?.toCropHolderUi()
+	val farmUi = crop?.toCropHolderUi(context)
 	Box(
 		modifier = Modifier
 			.fillMaxSize()

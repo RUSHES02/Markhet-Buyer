@@ -24,13 +24,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.bookings.presentation.components.BookingCreatedDialog
 import com.example.markhetbuyerclient.bookings.presentation.state.BookingState
+import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.core.presentation.components.CustomAppBar
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.home.presentation.components.DatePickerDialog
@@ -38,6 +41,7 @@ import com.example.markhetbuyerclient.home.presentation.components.FilterTag
 import com.example.markhetbuyerclient.home.presentation.modals.FilterTagUi
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BookingsNavGraph
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.HomeNavGraph
+import com.example.markhetbuyerclient.priceControl.domain.modal.Price
 import com.example.markhetbuyerclient.priceControl.presentation.components.PriceController
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
@@ -76,31 +80,31 @@ fun CreateBookingScreen(
 	}
 	var dates = listOf<FilterTagUi>(
 		FilterTagUi(
-			name = "Today",
+			name = stringResource(R.string.today),
 			isSelected = false
 		),
 		FilterTagUi(
-			name = "Tomorrow",
+			name = stringResource(R.string.tomorrow),
 			isSelected = false
 		),
 		FilterTagUi(
-			name = "After 1 day",
+			name = stringResource(R.string.after_days, 1),
 			isSelected = false
 		),
 		FilterTagUi(
-			name = "After 2 day",
+			name = stringResource(R.string.after_days, 2),
 			isSelected = false
 		),
 		FilterTagUi(
-			name = "After 3 day",
+			name = stringResource(R.string.after_days, 3),
 			isSelected = false
 		),
 		FilterTagUi(
-			name = "After 4 day",
+			name = stringResource(R.string.after_days, 4),
 			isSelected = false
 		),
 		FilterTagUi(
-			name = "Other",
+			name = stringResource(R.string.other),
 			isSelected = false
 		)
 	)
@@ -139,7 +143,7 @@ fun CreateBookingScreen(
 			.fillMaxSize(),
 		topBar = {
 			CustomAppBar(
-				title = "Booking Preference",
+				title = stringResource(R.string.booking_preference),
 				onBackClick = {
 					navController.popBackStack()
 				},
@@ -161,7 +165,7 @@ fun CreateBookingScreen(
 				verticalArrangement = Arrangement.spacedBy(16.dp)
 			) {
 				Text(
-					text = "When do you want to book the farm?",
+					text = stringResource(R.string.booking_date),
 					style = MaterialTheme.typography.headlineMedium,
 					color = greyPrimary1,
 					textAlign = TextAlign.Left
@@ -200,28 +204,31 @@ fun CreateBookingScreen(
 				verticalArrangement = Arrangement.spacedBy(16.dp)
 			) {
 				Text(
-					text = "At what price do you want to buy it ?",
+					text = stringResource(R.string.price),
 					style = MaterialTheme.typography.headlineMedium,
 					color = greyPrimary1,
 					textAlign = TextAlign.Left
 				)
 				
 				Text(
-					text = "Select your preferred price per nut",
+					text = stringResource(R.string.select_price_sub),
 					color = greySecondary4,
 					style = MaterialTheme.typography.headlineSmall,
 					textAlign = TextAlign.Left
 				)
 				
-//				PriceController(
-//					modifier = Modifier
-//						.fillMaxWidth(),
-//					priceObject = reservationPrice,
-//					focusRequester = focusRequester,
-//					onPriceChange = { price ->
-//						reservationPrice = price
-//					},
-//				)
+				PriceController(
+					modifier = Modifier
+						.fillMaxWidth(),
+					priceObject = Price(
+						price = reservationPrice,
+						cropType = CropTypes.TENDER_COCONUT,
+						cropVariety = ""
+					),
+					onPriceChange = { priceValue ->
+						reservationPrice = priceValue.toDouble()
+					},
+				)
 			}
 			
 			Spacer(modifier = Modifier.weight(1f))
@@ -229,7 +236,7 @@ fun CreateBookingScreen(
 			CustomButton(
 				modifier = Modifier
 					.fillMaxWidth(),
-				text = "Confirm",
+				text = stringResource(R.string.confirm),
 				onClick = {
 					createReservation(
 						cropId,

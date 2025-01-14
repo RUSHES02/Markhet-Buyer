@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -39,6 +40,7 @@ import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
+import com.example.markhetbuyerclient.R
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -99,7 +101,7 @@ fun LanguageChangeDialog(
 			Text(
 				modifier = Modifier
 					.fillMaxWidth(),
-				text = "Please select your preferred language",
+				text = stringResource(R.string.select_lang),
 				style = MaterialTheme.typography.headlineMedium,
 				color = greyPrimary1,
 				textAlign = TextAlign.Left
@@ -136,7 +138,7 @@ fun LanguageChangeDialog(
 			) {
 				
 				CustomButton(
-					text = "Confirm",
+					text = stringResource(R.string.confirm),
 					onClick = {
 						updateLanguage(selectedLanguage)
 					},

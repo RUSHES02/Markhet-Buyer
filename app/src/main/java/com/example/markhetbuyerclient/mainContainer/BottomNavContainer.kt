@@ -26,20 +26,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.navigation.NavHost
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.markhetbuyerclient.R
-import com.example.markhetbuyerclient.authentication.di.authModule
 import com.example.markhetbuyerclient.bookings.presentation.navigation.bookingsNavGraph
 import com.example.markhetbuyerclient.calls.presentation.CallLogScreen
 import com.example.markhetbuyerclient.core.presentation.navigation.AuthenticationGraph
 import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
 import com.example.markhetbuyerclient.home.presentation.navigation.homeNavGraph
-import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BottomNavGraph
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BottomNavScreens
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.CallLogScreen
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.HomeNavGraph
@@ -147,8 +144,6 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 				composable<ProfileScreen> { entry ->
 					val profileViewModel: ProfileViewModel =
 						entry.sharedViewModel<ProfileViewModel>(navController)
-					val mobileState = profileViewModel.updatePhoneNumber.collectAsState()
-					val priceState = profileViewModel.updatePrice.collectAsState()
 					val languageState = profileViewModel.updateLanguage.collectAsState()
 					val buyerDetails = profileViewModel.buyerFlow.value
 					val logoutState = profileViewModel.logoutState.collectAsState().value
@@ -164,12 +159,15 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 					}
 					
 					ProfileScreen(
-						updateMobileNumber = profileViewModel::updateMobileNumber,
-						mobileState = mobileState.value,
-						updatePrice = { variety, price ->
-							profileViewModel.updatePrice(variety = variety, price = price)
+						toBookings = {
+							navController.navigate(bottomNavScreenList[2].route) {
+								popUpTo(navController.graph.findStartDestination().id) {
+									saveState = true
+								}
+								launchSingleTop = true
+								restoreState = true
+							}
 						},
-						priceState = priceState.value,
 						updateLanguage = profileViewModel::updateLanguage,
 						languageState = languageState.value,
 						buyerDetails = buyerDetails,

@@ -19,9 +19,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.core.presentation.components.ButtonType
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
@@ -58,7 +60,7 @@ fun LogOutDialog(
 				Icon(
 					modifier = Modifier
 						.size(24.dp)
-						.clickable{
+						.clickable {
 							onDismiss()
 						},
 					imageVector = Icons.Default.Close,
@@ -72,7 +74,7 @@ fun LogOutDialog(
 					.fillMaxWidth()
 			) {
 				Text(
-					text = "Are You Sure You Want to Log Out?",
+					text = stringResource(R.string.logout_heading),
 					color = greyPrimary1,
 					style = MaterialTheme.typography.headlineMedium
 				)
@@ -83,7 +85,7 @@ fun LogOutDialog(
 					.fillMaxWidth()
 			) {
 				Text(
-					text = "You will need to log in again to access your account.",
+					text = stringResource(R.string.logout_subheading),
 					color = greySecondary4,
 					style = MaterialTheme.typography.headlineSmall
 				)
@@ -94,7 +96,7 @@ fun LogOutDialog(
 				horizontalArrangement = Arrangement.spacedBy(16.dp)
 			) {
 				CustomButton(
-					text = "Log Out",
+					text = stringResource(R.string.logout),
 					onClick = {
 						logout()
 					},
@@ -104,7 +106,7 @@ fun LogOutDialog(
 				)
 				
 				CustomButton(
-					text = "Cancel",
+					text = stringResource(R.string.cancel),
 					onClick = {
 						onDismiss()
 					},

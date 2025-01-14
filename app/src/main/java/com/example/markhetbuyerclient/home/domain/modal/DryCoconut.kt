@@ -60,11 +60,11 @@ data class DryCoconut(
 		return subHeadingList
 	}
 	
-	override fun toCropHolderUi(): FarmOptHolderUi {
+	override fun toCropHolderUi(context: Context): FarmOptHolderUi {
 		return FarmOptHolderUi(
 			readyToHarvest = isHarvested,
 			distress = false,
-			crop = toCropOverviewUi(),
+			crop = toCropOverviewUi(context),
 			farmerId = farmer.farmerId
 		)
 	}

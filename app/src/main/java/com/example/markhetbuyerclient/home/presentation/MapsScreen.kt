@@ -67,7 +67,7 @@ fun MapsScreen(
 	
 	val cropList: List<Crop> = filteredCropsState?.crops ?: emptyList()
 	val mapMarkers = cropList.map { crop ->
-		crop.toMapMarkerUi()
+		crop.toMapMarkerUi(context)
 	}
 
 	Log.d(TAG, "mapMarkers: $mapMarkers")

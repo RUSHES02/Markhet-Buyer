@@ -35,6 +35,8 @@ import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.ui.theme.dangerColor
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun BookingDetailsScreen(
@@ -44,19 +46,19 @@ fun BookingDetailsScreen(
 	getReservationById: (String) -> Unit,
 	reservationState: BookingState
 ) {
-	
+	val context = LocalContext.current
 	LaunchedEffect(Unit) {
 		getReservationById(reservationId)
 	}
 	val TAG = "BookingDetailsScreen"
 	val booking by remember(reservationState.data) {
-		mutableStateOf(reservationState.data?.toBookingUi())
+		mutableStateOf(reservationState.data?.toBookingUi(context))
 	}
 	
 	Scaffold(
 		topBar = {
 			CustomAppBar(
-				title = "Booking Details",
+				title = stringResource(R.string.booking_details),
 				onBackClick = {
 					navController.popBackStack()
 				}
@@ -93,7 +95,7 @@ fun BookingDetailsScreen(
 							horizontalArrangement = Arrangement.spacedBy(16.dp)
 						) {
 							CustomButton(
-								text = "Call Farmer",
+								text = stringResource(R.string.call_farmer),
 								icon = R.drawable.ic_outline_call,
 								onClick = {},
 								buttonType = ButtonType.SECONDARY,
@@ -101,15 +103,15 @@ fun BookingDetailsScreen(
 									.weight(1f)
 							)
 							
-							CustomButton(
-								text = "Farm Location",
-								icon = R.drawable.ic_location,
-								onClick = {
-								
-								},
-								modifier = Modifier
-									.weight(1f)
-							)
+//							CustomButton(
+//								text = "Farm Location",
+//								icon = R.drawable.ic_location,
+//								onClick = {
+//
+//								},
+//								modifier = Modifier
+//									.weight(1f)
+//							)
 						}
 						
 						Button(
@@ -130,14 +132,13 @@ fun BookingDetailsScreen(
 								verticalAlignment = Alignment.CenterVertically
 							) {
 								Text(
-									text = "Cancel Booking",
+									text = stringResource(R.string.cancel_booking),
 									color = dangerColor,
 									style = MaterialTheme.typography.labelMedium
 								)
 							}
 						}
 					}
-					
 				}
 			}
 		}
