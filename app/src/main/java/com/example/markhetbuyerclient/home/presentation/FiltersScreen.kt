@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.home.presentation
 
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,10 +18,12 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.core.presentation.components.CustomAppBar
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
@@ -50,41 +53,43 @@ fun FiltersScreen(
 	applyFilters: () -> Unit,
 	filtersState: FiltersState
 ) {
+	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	val districtList = filtersState.districts.toMutableList()
 	val talukList = filtersState.taluks.toMutableList()
 	val varietyFilterList = filtersState.varieties.toMutableList()
 	var harvestFilter = filtersState.harvested
-	harvestFilter = if (cropType == CropTypes.DRY_COCONUT) harvestFilter.copy(name = "Harvested") else harvestFilter
-	var verifiedFilter = filtersState.verified
+	harvestFilter = if (cropType == CropTypes.DRY_COCONUT) harvestFilter.copy(name = stringResource(R.string.harvested))
+		else harvestFilter.copy(name = stringResource(R.string.ready_to_harvest))
+	var verifiedFilter = filtersState.verified.copy(name = stringResource(R.string.verified_farmer))
 	val polishedFilterList = (filtersState as? TurmericFilterState)?.polished?.toMutableList() ?: mutableListOf()
 	val typeFilterList = (filtersState as? TurmericFilterState)?.type?.toMutableList() ?: mutableListOf()
 	
 	val locationList = when (cropType) {
-		CropTypes.TENDER_COCONUT -> TenderCocFilters.districtList
-		CropTypes.DRY_COCONUT -> DryCoconutFilters.districtList
-		CropTypes.TURMERIC -> TurmericFilters.districtList
-		CropTypes.BANANA -> BananaFilters.districtList
-	}.map {
+		CropTypes.TENDER_COCONUT -> TenderCocFilters.districtMap[lngTag]
+		CropTypes.DRY_COCONUT -> DryCoconutFilters.districtMap[lngTag]
+		CropTypes.TURMERIC -> TurmericFilters.districtMap[lngTag]
+		CropTypes.BANANA -> BananaFilters.districtMap[lngTag]
+	}!!.map {
 		FilterTagUi(name = it, category = FilterCategory.DISTRICT, isSelected = false)
 	}.toMutableList().apply {
 		addAll(
 			when (cropType) {
-				CropTypes.TENDER_COCONUT -> TenderCocFilters.talukList
-				CropTypes.DRY_COCONUT -> DryCoconutFilters.talukList
-				CropTypes.TURMERIC -> TurmericFilters.talukList
-				CropTypes.BANANA -> BananaFilters.talukList
-			}.map {
+				CropTypes.TENDER_COCONUT -> TenderCocFilters.talukMap[lngTag]
+				CropTypes.DRY_COCONUT -> DryCoconutFilters.talukMap[lngTag]
+				CropTypes.TURMERIC -> TurmericFilters.talukMap[lngTag]
+				CropTypes.BANANA -> BananaFilters.talukMap[lngTag]
+			}!!.map {
 				FilterTagUi(name = it, category = FilterCategory.TALUK, isSelected = false)
 			}
 		)
 	}
 	
 	val varietyList = when (cropType) {
-		CropTypes.TENDER_COCONUT -> TenderCocFilters.varietyList
-		CropTypes.DRY_COCONUT -> DryCoconutFilters.varietyList
-		CropTypes.TURMERIC -> TurmericFilters.varietyList
-		CropTypes.BANANA -> BananaFilters.varietyList
-	}.map {
+		CropTypes.TENDER_COCONUT -> TenderCocFilters.varietyMap[lngTag]
+		CropTypes.DRY_COCONUT -> DryCoconutFilters.varietyMap[lngTag]
+		CropTypes.TURMERIC -> TurmericFilters.varietyMap[lngTag]
+		CropTypes.BANANA -> BananaFilters.varietyMap[lngTag]
+	}!!.map {
 		FilterTagUi(name = it, category = FilterCategory.VARIETY, isSelected = false)
 	}.toMutableList()
 	
@@ -92,7 +97,7 @@ fun FiltersScreen(
 		modifier = Modifier.fillMaxSize(),
 		topBar = {
 			CustomAppBar(
-				title = "Filters",
+				title = stringResource(R.string.filters),
 				onBackClick = { navController.popBackStack() }
 			)
 		}
@@ -107,7 +112,7 @@ fun FiltersScreen(
 			verticalArrangement = Arrangement.spacedBy(25.dp)
 		) {
 			CategoryFilter(
-				category = "Location",
+				category = stringResource(R.string.location),
 				list = locationList,
 				onAddFilter = { tag, selected ->
 					if (tag.category == FilterCategory.DISTRICT) {
@@ -122,7 +127,7 @@ fun FiltersScreen(
 			
 			if (varietyList.size > 1) {
 				CategoryFilter(
-					category = "Crop Variety",
+					category = stringResource(R.string.crop_variety),
 					list = varietyList,
 					onAddFilter = { tag, selected ->
 						if (selected) varietyList.add(tag.copy(isSelected = true))
@@ -132,14 +137,14 @@ fun FiltersScreen(
 			}
 			
 			if (cropType == CropTypes.TURMERIC) {
-				val polishedList = TurmericFilters.polishTypeList.map {
+				val polishedList = TurmericFilters.polishTypeMap[lngTag]!!.map {
 					FilterTagUi(name = it, category = FilterCategory.OTHER, isSelected = false)
 				}.toMutableList()
-				val typeList = TurmericFilters.turmericTypeList.map {
+				val typeList = TurmericFilters.turmericTypeMap[lngTag]!!.map {
 					FilterTagUi(name = it, category = FilterCategory.OTHER, isSelected = false)
 				}.toMutableList()
 				CategoryFilter(
-					category = "Polish Type",
+					category = stringResource(R.string.polish_type),
 					list =  polishedList ,
 					onAddFilter = { tag, selected ->
 						if (selected) polishedFilterList.add(tag.copy(isSelected = true))
@@ -148,7 +153,7 @@ fun FiltersScreen(
 				)
 				
 				CategoryFilter(
-					category = "Turmeric Type",
+					category = stringResource(R.string.turmeric_type),
 					list = typeList,
 					onAddFilter = { tag, selected ->
 						if (selected) typeFilterList.add(tag.copy(isSelected = true))
@@ -158,7 +163,7 @@ fun FiltersScreen(
 			}
 			
 			CategoryFilter(
-				category = "Is Farm Verified",
+				category = stringResource(R.string.is_farm_verified),
 				list = mutableListOf(verifiedFilter),
 				onAddFilter = { tag, selected ->
 					verifiedFilter = verifiedFilter.copy(isSelected = selected)
@@ -166,7 +171,9 @@ fun FiltersScreen(
 			)
 			
 			CategoryFilter(
-				category = if (cropType != CropTypes.DRY_COCONUT) "Is Crop Ready To Harvest" else "Is Harvested",
+				category = if (cropType != CropTypes.DRY_COCONUT) stringResource(R.string.is_crop_ready_to_harvest) else stringResource(
+					R.string.is_harvested
+				),
 				list = mutableListOf(harvestFilter),
 				onAddFilter = { tag, selected ->
 					harvestFilter = harvestFilter.copy(isSelected = selected)
@@ -177,7 +184,7 @@ fun FiltersScreen(
 			
 			CustomButton(
 				modifier = Modifier.fillMaxWidth(),
-				text = "Apply Filters",
+				text = stringResource(R.string.apply_filters),
 				onClick = {
 					setHarvestedFilter(harvestFilter.isSelected)
 					setVerifiedFilter(verifiedFilter.isSelected)

@@ -95,5 +95,16 @@
     <string name="booking_initiated">हमने आपके अनुरोध को किसान को भेज दिया है। प्रतिक्रिया का इंतजार कर रहे हैं।</string>
     <string name="track_order_details">आर्डर ट्रैक विवरण</string>
     <string name="find_more_farms">अधिक खेतों को ढूंढें</string>
-
+    <string name="booking_for">के लिए बुकिंग</string>
+    <string name="filters">फ़िल्टर</string>
+    <string name="location">स्थान</string>
+    <string name="crop_variety">फसल की विविधता</string>
+    <string name="polish_type">पॉलिश प्रकार</string>
+    <string name="is_farm_verified">क्या फार्म सत्यापित है</string>
+    <string name="is_crop_ready_to_harvest">क्या फसल कटाई के लिए तैयार है</string>
+    <string name="is_harvested">क्या कटाई हो चुकी है</string>
+    <string name="apply_filters">फ़िल्टर लागू करें</string>
+    <string name="harvested">कटाई हो चुकी</string>
+    <string name="ready_to_harvest">कटाई के लिए तैयार</string>
+    <string name="verified_farmer">सत्यापित किसान</string>
 </resources>

@@ -95,5 +95,16 @@
     <string name="booking_initiated">நாங்கள் உங்கள் கோரிக்கையை விவசாயியிடம் அனுப்பினோம். பதிலை எதிர்நோக்குகிறோம்.</string>
     <string name="track_order_details">ஆர்டர் விவரங்களைத் தட்டச்சு செய்யவும்</string>
     <string name="find_more_farms">மேலும் தோட்டங்களை கண்டறியவும்</string>
-
+    <string name="booking_for">முன்பதிவு</string>
+    <string name="filters">வடிகட்டிகள்</string>
+    <string name="location">இடம்</string>
+    <string name="crop_variety">பயிரின் வகை</string>
+    <string name="polish_type">பாலிஷ் வகை</string>
+    <string name="is_farm_verified">பண்ணை சரிபார்க்கப்பட்டதா</string>
+    <string name="is_crop_ready_to_harvest">பயிர் அறுவடைக்கு தயார்?</string>
+    <string name="is_harvested">அறுவடை செய்யப்பட்டதா</string>
+    <string name="apply_filters">வடிகட்டிகளை பயன்படுத்தவும்</string>
+    <string name="harvested">அறுவடை செய்யப்பட்டது</string>
+    <string name="ready_to_harvest">அறுவடை செய்ய தயாராக உள்ளது</string>
+    <string name="verified_farmer">சரிபார்க்கப்பட்ட விவசாயி</string>
 </resources>

@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -68,15 +69,18 @@ fun HomeAppbar(
 	toFilterPage: () -> Unit,
 	filterState: FiltersState
 ) {
+	val context = LocalContext.current
 	var harvestFilter by remember {
 		mutableStateOf(filterState.harvested)
 	}
 	LaunchedEffect(filterState.harvested) {
 		harvestFilter = filterState.harvested
+		harvestFilter = if (cropType == CropTypes.DRY_COCONUT) harvestFilter.copy(name = context.getString(R.string.harvested))
+		else harvestFilter.copy(name = context.getString(R.string.ready_to_harvest))
 	}
 	
 	var verifiedFilter by remember {
-		mutableStateOf(filterState.verified)
+		mutableStateOf(filterState.verified.copy(name = context.getString(R.string.verified_farmer)))
 	}
 	LaunchedEffect(filterState.verified) {
 		verifiedFilter = filterState.verified

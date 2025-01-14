@@ -53,7 +53,7 @@ fun LanguageChangeDialog(
 		Language("English", "en"),
 		Language("Hindi", "hi"),
 		Language("Tamil", "ta"),
-		Language("Kanada", "ka")
+		Language("Kanada", "kn")
 	)
 	val TAG = "LanguageDialog"
 	var selectedLanguage by remember { mutableStateOf(AppCompatDelegate.getApplicationLocales().toLanguageTags()) }

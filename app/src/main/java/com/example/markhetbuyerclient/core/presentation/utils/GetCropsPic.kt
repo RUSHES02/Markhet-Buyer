@@ -67,6 +67,6 @@ fun getCropName(cropType: CropTypes): String{
 	}
 }
 
-fun getCropName(cropType: CropTypes, language: String): String? {
-	return cropTypeMap[cropType]?.get(language)
+fun getCropName(cropType: CropTypes, language: String): String {
+	return cropTypeMap[cropType]?.get(language)!!
 }

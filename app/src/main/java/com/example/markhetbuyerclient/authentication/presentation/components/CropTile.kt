@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.authentication.presentation.components
 
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -34,6 +35,7 @@ fun CropTile(
 	isSelected: Boolean = false,
 	name: String
 ) {
+	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	Column(
 		horizontalAlignment = Alignment.CenterHorizontally,
 		verticalArrangement = Arrangement.spacedBy(6.dp)

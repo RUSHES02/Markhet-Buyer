@@ -28,6 +28,8 @@ import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.core.presentation.components.CustomDropDown
 import com.example.markhetbuyerclient.core.presentation.components.CustomTextField
 import com.example.markhetbuyerclient.core.presentation.components.LoadingOverlay
+import com.example.markhetbuyerclient.core.presentation.utils.getCropName
+import com.example.markhetbuyerclient.core.presentation.utils.getCropType
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
@@ -41,6 +43,7 @@ fun AuthDetailsScreen(
 	getPincodeInfo: (String) -> Unit,
 	villageList: List<PincodeInfo> = emptyList(),
 ) {
+	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	val TAG = "UserDetailsScreen"
 //	var authActionType: AuthActionType = if (authState.auth.status == 404) AuthActionType.SIGN_UP else AuthActionType.LOGIN
 	var loadingIndicator by remember {
@@ -178,7 +181,7 @@ fun AuthDetailsScreen(
 							selectCropIndex = i
 						},
 						isSelected = i == selectCropIndex,
-						name = crop,
+						name = getCropName(getCropType(crop), lngTag),
 					)
 				}
 			}

@@ -96,5 +96,15 @@
     <string name="track_order_details">Track Order Details</string>
     <string name="find_more_farms">Find More Farms</string>
     <string name="booking_for">"Booking for "</string>
-
+    <string name="filters">Filters</string>
+    <string name="location">Location</string>
+    <string name="crop_variety">Crop Variety</string>
+    <string name="polish_type">Polish Type</string>
+    <string name="is_farm_verified">Is Farm Verified</string>
+    <string name="is_crop_ready_to_harvest">Is Crop Ready To Harvest</string>
+    <string name="is_harvested">Is Harvested</string>
+    <string name="apply_filters">Apply Filters</string>
+    <string name="harvested">Harvested</string>
+    <string name="ready_to_harvest">Ready to Harvest</string>
+    <string name="verified_farmer">Verified farmer</string>
 </resources>

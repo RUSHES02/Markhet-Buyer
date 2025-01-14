@@ -356,7 +356,6 @@ private fun TurmericDetails(turmeric: Turmeric){
 				)
 			)
 		}
-		
 	}
 }
 

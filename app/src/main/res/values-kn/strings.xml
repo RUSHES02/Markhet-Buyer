@@ -95,5 +95,16 @@
     <string name="booking_initiated">ನಾವು ನಿಮ್ಮ ವಿನಂತಿಯನ್ನು ಕೃಷಿಕನಿಗೆ ಕಳುಹಿಸಿದ್ದೇವೆ. ಪ್ರತಿಕ್ರಿಯೆಗಾಗಿ ಕಾಯುತ್ತಿದ್ದೇವೆ.</string>
     <string name="track_order_details">ಆರ್ಡರ್ ಟ್ರ್ಯಾಕ್ ವಿವರಗಳು</string>
     <string name="find_more_farms">ಮತ್ತಷ್ಟು ಕೃಷಿಪೇಟಿಗಳನ್ನು ಹುಡುಕಿ</string>
-
+    <string name="booking_for">ಬುಕ್ಕಿಂಗ್</string>
+    <string name="filters">ಫಿಲ್ಟರ್‌ಗಳು</string>
+    <string name="location">ಸ್ಥಳ</string>
+    <string name="crop_variety">ಬೆಳೆ ವೈವಿಧ್ಯತೆ</string>
+    <string name="polish_type">ಪಾಲಿಶ್ ಪ್ರಕಾರ</string>
+    <string name="is_farm_verified">ಕೃಷಿ ಶಾಖೆ ದೃಢೀಕರಿಸಬೇಕಾ</string>
+    <string name="is_crop_ready_to_harvest">ಬೆಳೆ ಕಟಾವುಗೆ ಸಿದ್ಧವಿದೆಯೆ?</string>
+    <string name="is_harvested">ಕಟಾವು ಮುಗಿದಿದೆಯೆ?</string>
+    <string name="apply_filters">ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಅನ್ವಯಿಸಿ</string>
+    <string name="harvested">ಕಟಾವು ಮುಗಿದಿದೆ</string>
+    <string name="ready_to_harvest">ಕಟಾವುಗೆ ಸಿದ್ಧವಾಗಿದೆ</string>
+    <string name="verified_farmer">ದೃಢೀಕೃತ ರೈತ</string>
 </resources>
