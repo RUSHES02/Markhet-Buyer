@@ -24,10 +24,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.home.domain.BananaFilters
@@ -109,7 +110,7 @@ fun PriceChangeDialog(
 				Icon(
 					modifier = Modifier
 						.size(24.dp)
-						.clickable{
+						.clickable {
 							onDismiss()
 						},
 					imageVector = Icons.Default.Close,
@@ -120,7 +121,7 @@ fun PriceChangeDialog(
 			
 			Row {
 				Text(
-					text = "At what price do you want to buy your crop ?",
+					text = stringResource(R.string.price_control_heading),
 					color = greyPrimary1,
 					style = MaterialTheme.typography.headlineMedium
 				)
@@ -131,7 +132,7 @@ fun PriceChangeDialog(
 					.fillMaxWidth()
 			) {
 				Text(
-					text = "Select your preferred price per nut",
+					text = stringResource(R.string.select_your_preferred_price_per_nut),
 					color = greySecondary4,
 					style = MaterialTheme.typography.headlineSmall
 				)
@@ -152,7 +153,7 @@ fun PriceChangeDialog(
 			CustomButton(
 				modifier = Modifier
 					.fillMaxWidth(),
-				text = "Done",
+				text = stringResource(R.string.done),
 				onClick = {
 					priceObjectList.forEach { price ->
 						val originalPrice = originalPriceMap[price.cropVariety] ?: 0.0

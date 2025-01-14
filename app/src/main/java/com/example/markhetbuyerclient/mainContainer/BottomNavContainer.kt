@@ -32,6 +32,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.authentication.di.authModule
 import com.example.markhetbuyerclient.bookings.presentation.navigation.bookingsNavGraph
 import com.example.markhetbuyerclient.calls.presentation.CallLogScreen
@@ -54,6 +55,18 @@ import com.example.markhetbuyerclient.ui.theme.surfaceColor
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 fun BottomNavContainer(parentNavHost: NavHostController){
+	val context = LocalContext.current
+	
+	fun getTabName(name: String): String{
+		return when (name){
+			"Home" -> context.getString(R.string.home)
+			"Calls" -> context.getString(R.string.calls)
+			"Bookings" -> context.getString(R.string.bookings)
+			"Me" -> context.getString(R.string.me)
+			else -> ""
+		}
+	}
+	
 	val TAG = "BottomNavContainer"
 	val bottomNavScreenList = listOf(
 		BottomNavScreens.Home,
@@ -62,7 +75,6 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 		BottomNavScreens.Profile
 	)
 	val navController = rememberNavController()
-	val context = LocalContext.current
 	Scaffold(
 		bottomBar = {
 			NavigationBar(
@@ -98,7 +110,7 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 						},
 						label = {
 							Text(
-								text = screen.name,
+								text = getTabName(screen.name),
 								style = MaterialTheme.typography.titleSmall,
 								fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
 							)

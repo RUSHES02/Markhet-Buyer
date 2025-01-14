@@ -2,7 +2,6 @@ package com.example.markhetbuyerclient.priceControl.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,21 +26,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.markhetbuyerclient.R
+import com.example.markhetbuyerclient.core.domain.CropTypes
+import com.example.markhetbuyerclient.priceControl.domain.modal.Price
 import com.example.markhetbuyerclient.ui.theme.greySecondary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
 import com.example.markhetbuyerclient.ui.theme.secondaryColor1
 import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans2
-import com.example.markhetbuyerclient.R
-import com.example.markhetbuyerclient.core.domain.CropTypes
-import com.example.markhetbuyerclient.priceControl.domain.modal.Price
 
 @Composable
 fun PriceController(

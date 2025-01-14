@@ -19,5 +19,7 @@ data class FarmerDto(
     val pincode: String? = null,
     val taluk: String? = null,
     val updatedAt: String? = null,
-    val village: String? = null
+    val village: String? = null,
+    val preferredPaymentModes: List<String>? = emptyList<String>(),
+    val knownLanguages: List<String>? = emptyList<String>(),
 )

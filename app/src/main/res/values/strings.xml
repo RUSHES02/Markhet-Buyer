@@ -48,4 +48,23 @@
     <string name="nuts">Nuts</string>
     <string name="trees">Trees</string>
     <string name="farm_details">Farm Details</string>
+    <string name="home">Home</string>
+    <string name="calls">Calls</string>
+    <string name="bookings">Bookings</string>
+    <string name="me">Me</string>
+    <string name="about_farm">About Farm</string>
+    <string name="no_of_coconut_trees">No. of Coconut Trees</string>
+    <string name="variety_of_tc">Variety of Tender Coconut</string>
+    <string name="last_harvest_date">Last Harvest Date</string>
+    <string name="nuts_from_last_harvest">Nuts from last harvest</string>
+    <string name="average_height_of_trees">Average height of trees</string>
+    <string name="variety_of_dc">Variety of Dry Coconut</string>
+    <string name="fingers_quantity">Fingers Quantity</string>
+    <string name="bulb_quantity">Bulb Quantity</string>
+    <string name="turmeric_type">Turmeric Type</string>
+    <string name="polish_type_of_turmeric">Polish Type of Turmeric</string>
+    <string name="preferred_payment_mode">Preferred Payment Mode</string>
+    <string name="price_control_heading">At what price will you buy today?</string>
+    <string name="select_your_preferred_price_per_nut">Select your preferred price per nut</string>
+    <string name="done">Done</string>
 </resources>

@@ -12,4 +12,6 @@ data class Farmer(
 	val isFarmerVerified: Boolean = false,
 	val language: String? = null,
 	val farmerName: String = "",
+	val preferredPaymentModes: List<String> = emptyList<String>(),
+	val knownLanguages: List<String> = emptyList<String>(),
 )

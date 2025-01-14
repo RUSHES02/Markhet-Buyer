@@ -123,7 +123,9 @@ fun FarmDto.toFarmer(): Farmer{
 		farmerId = user?.id ?: "",
 		isFarmerVerified = user?.isVerified == true,
 		language = user?.language,
-		farmerName = user?.name ?: ""
+		farmerName = user?.name ?: "",
+		preferredPaymentModes = user?.preferredPaymentModes ?: emptyList<String>(),
+		knownLanguages = user?.knownLanguages ?: emptyList<String>(),
 	)
 }
 

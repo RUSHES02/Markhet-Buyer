@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -104,7 +105,7 @@ fun FarmPage(
 						) {
 							if (farmUi.readyToHarvest) {
 								Text(
-									text = "Ready to Harvest on",
+									text = stringResource(R.string.ready_to_harvest_on),
 									style = MaterialTheme.typography.bodySmall,
 									color = greySecondary4
 								)
@@ -114,13 +115,13 @@ fun FarmPage(
 							) {
 								if (farmUi.readyToHarvest) {
 									Tag(
-										text = "This Week"
+										text = stringResource(R.string.this_week)
 									)
 								}
 								if (farmUi.distress) {
 									Tag(
 										bgColor = accentColor2,
-										text = "Ready Now"
+										text = stringResource(R.string.ready_now)
 									)
 								}
 							}
@@ -143,7 +144,7 @@ fun FarmPage(
 						horizontalArrangement = Arrangement.spacedBy(16.dp)
 					) {
 						CustomButton(
-							text = "Call",
+							text = stringResource(R.string.calls),
 							icon = R.drawable.ic_outline_call,
 							onClick = {},
 							buttonType = ButtonType.SECONDARY,
@@ -152,7 +153,7 @@ fun FarmPage(
 						)
 						
 						CustomButton(
-							text = "Reserve",
+							text = stringResource(R.string.reserve_farm),
 							icon = R.drawable.ic_reserve,
 							onClick = {
 								goToReservation()
@@ -166,7 +167,7 @@ fun FarmPage(
 					
 					Column {
 						Text(
-							text = "About Farm",
+							text = stringResource(R.string.about_farm),
 							lineHeight = 24.sp,
 							fontSize = 16.sp,
 							color = greySecondary2
@@ -188,6 +189,35 @@ fun FarmPage(
 							else -> {}
 						}
 					}
+					
+					Column {
+						Text(
+							text = "About farmer",
+							lineHeight = 24.sp,
+							fontSize = 16.sp,
+							color = greySecondary2
+						)
+						crop?.farmer?.knownLanguages?.let {
+							if (it.isEmpty()) {
+								FarmDetailHolder(
+									farmDetail = FarmDetail(
+										label = crop?.farmer?.knownLanguages.toString(),
+										subHeading = stringResource(R.string.no_of_coconut_trees)
+									)
+								)
+							}
+						}
+						crop?.farmer?.preferredPaymentModes?.let {
+							if (it.isEmpty()) {
+								FarmDetailHolder(
+									farmDetail = FarmDetail(
+										label = crop?.farmer?.preferredPaymentModes.toString(),
+										subHeading = stringResource(R.string.preferred_payment_mode)
+									)
+								)
+							}
+						}
+					}
 				}
 			}
 		}
@@ -200,8 +230,8 @@ private fun TenderCoconutDetails(tenderCoconut: TenderCoconut){
 		if (tenderCoconut.numberOfTrees != null) {
 			FarmDetailHolder(
 				farmDetail = FarmDetail(
-					label = "${tenderCoconut.numberOfTrees} Trees",
-					subHeading = "No. of Coconut Trees"
+					label = "${tenderCoconut.numberOfTrees} " + stringResource(R.string.trees),
+					subHeading = stringResource(R.string.no_of_coconut_trees)
 				)
 			)
 		}
@@ -210,7 +240,7 @@ private fun TenderCoconutDetails(tenderCoconut: TenderCoconut){
 			FarmDetailHolder(
 				farmDetail = FarmDetail(
 					label = "${tenderCoconut.variety}",
-					subHeading = "Variety of Tender Coconut"
+					subHeading = stringResource(R.string.variety_of_tc)
 				)
 			)
 		}
@@ -219,7 +249,7 @@ private fun TenderCoconutDetails(tenderCoconut: TenderCoconut){
 			FarmDetailHolder(
 				farmDetail = FarmDetail(
 					label = "${tenderCoconut.lastHarvestDate}",
-					subHeading = "Last Harvest Date"
+					subHeading = stringResource(R.string.last_harvest_date)
 				)
 			)
 		}
@@ -227,8 +257,8 @@ private fun TenderCoconutDetails(tenderCoconut: TenderCoconut){
 		if (tenderCoconut.nutsFromLastHarvest != null){
 			FarmDetailHolder(
 				farmDetail = FarmDetail(
-					label = "${tenderCoconut.nutsFromLastHarvest} Nuts",
-					subHeading = "Nuts from last harvest"
+					label = "${tenderCoconut.nutsFromLastHarvest} " + stringResource(R.string.nuts),
+					subHeading = stringResource(R.string.nuts_from_last_harvest)
 				)
 			)
 		}
@@ -237,7 +267,7 @@ private fun TenderCoconutDetails(tenderCoconut: TenderCoconut){
 			FarmDetailHolder(
 				farmDetail = FarmDetail(
 					label = "${tenderCoconut.heightOfTree} ft",
-					subHeading = "Average height of trees"
+					subHeading = stringResource(R.string.average_height_of_trees)
 				)
 			)
 		}
@@ -251,8 +281,8 @@ private fun DryCoconutDetails(dryCoconut: DryCoconut){
 		if (dryCoconut.numberOfTrees != null) {
 			FarmDetailHolder(
 				farmDetail = FarmDetail(
-					label = "${dryCoconut.numberOfTrees} Trees",
-					subHeading = "No. of Coconut Trees"
+					label = "${dryCoconut.numberOfTrees} " + stringResource(R.string.trees),
+					subHeading = stringResource(R.string.no_of_coconut_trees)
 				)
 			)
 		}
@@ -261,7 +291,7 @@ private fun DryCoconutDetails(dryCoconut: DryCoconut){
 			FarmDetailHolder(
 				farmDetail = FarmDetail(
 					label = "${dryCoconut.variety}",
-					subHeading = "Variety of Dry Coconut"
+					subHeading = stringResource(R.string.variety_of_dc)
 				)
 			)
 		}
@@ -269,8 +299,8 @@ private fun DryCoconutDetails(dryCoconut: DryCoconut){
 		if (dryCoconut.numberOfNutsAvailable != null){
 			FarmDetailHolder(
 				farmDetail = FarmDetail(
-					label = "${dryCoconut.numberOfNutsAvailable} Nuts",
-					subHeading = "Nuts from last harvest"
+					label = "${dryCoconut.numberOfNutsAvailable} " + stringResource(R.string.nuts),
+					subHeading = stringResource(R.string.nuts_from_last_harvest)
 				)
 			)
 		}
@@ -293,7 +323,7 @@ private fun TurmericDetails(turmeric: Turmeric){
 			FarmDetailHolder(
 				farmDetail = FarmDetail(
 					label = getQty(turmeric.fingerQuantity),
-					subHeading = "Fingers Quantity"
+					subHeading = stringResource(R.string.fingers_quantity)
 				)
 			)
 		}
@@ -302,7 +332,7 @@ private fun TurmericDetails(turmeric: Turmeric){
 			FarmDetailHolder(
 				farmDetail = FarmDetail(
 					label = getQty(turmeric.bulbQuantity),
-					subHeading = "Bulb Quantity"
+					subHeading = stringResource(R.string.bulb_quantity)
 				)
 			)
 		}
@@ -311,7 +341,7 @@ private fun TurmericDetails(turmeric: Turmeric){
 			FarmDetailHolder(
 				farmDetail = FarmDetail(
 					label = "${turmeric.turmericType}",
-					subHeading = "Turmeric Type"
+					subHeading = stringResource(R.string.turmeric_type)
 				)
 			)
 		}
@@ -320,7 +350,7 @@ private fun TurmericDetails(turmeric: Turmeric){
 			FarmDetailHolder(
 				farmDetail = FarmDetail(
 					label = "${turmeric.polishType}",
-					subHeading = "Polish Type of Turmeric"
+					subHeading = stringResource(R.string.polish_type_of_turmeric)
 				)
 			)
 		}
