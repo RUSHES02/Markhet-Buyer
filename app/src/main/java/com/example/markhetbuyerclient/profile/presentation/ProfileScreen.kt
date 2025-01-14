@@ -40,8 +40,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetbuyerclient.R
+import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.core.presentation.components.CustomAppBar
+import com.example.markhetbuyerclient.home.presentation.state.GetDailyPriceState
 import com.example.markhetbuyerclient.priceControl.presentation.components.PriceChangeDialog
 import com.example.markhetbuyerclient.profile.presentation.components.ChangeNumberDialog
 import com.example.markhetbuyerclient.profile.presentation.components.LanguageChangeDialog
@@ -60,7 +62,11 @@ import com.example.markhetbuyerclient.ui.theme.surfaceColor
 fun ProfileScreen(
 	toBookings: () -> Unit,
 	updateLanguage: (String) -> Unit = {},
+	cropType: CropTypes,
 	languageState: UpdateDetailState,
+	dailyPriceState: GetDailyPriceState,
+	updatePrice: (String, Double) -> Unit,
+	updatedPriceState: UpdateDetailState,
 	buyerDetails: Buyer?,
 	logout: () -> Unit,
 	getBuyerDetails: () -> Unit
@@ -79,9 +85,18 @@ fun ProfileScreen(
 	}
 //	val focusRequester = remember { FocusRequester() }
 	if(priceEditDialog){
-		LaunchedEffect(Unit) {
-			focusRequester.requestFocus()
-		}
+		PriceChangeDialog(
+			onDismiss = {
+				priceEditDialog = false
+			},
+			updatePrice = { variety, price ->
+				updatePrice(variety, price)
+			},
+			priceState = updatedPriceState,
+			priceObjectList = dailyPriceState.priceList,
+//			focusRequester = focusRequester,
+			cropType = cropType
+		)
 	}
 	
 	var languageEditDialog by remember {
@@ -194,7 +209,9 @@ fun ProfileScreen(
 				)
 				ProfileOptions(
 					name = stringResource(R.string.your_bookings),
-					onClick = {}
+					onClick = {
+						toBookings()
+					}
 				)
 				ProfileOptions(
 					name = stringResource(R.string.logout),
@@ -237,6 +254,10 @@ private fun ProfileScreenPreview() {
 			isVerified = true
 		),
 		logout = {},
-		getBuyerDetails = {}
+		getBuyerDetails = {},
+		dailyPriceState = GetDailyPriceState(),
+		updatePrice = { a, b -> },
+		updatedPriceState = UpdateDetailState(),
+		cropType = CropTypes.TENDER_COCONUT
 	)
 }

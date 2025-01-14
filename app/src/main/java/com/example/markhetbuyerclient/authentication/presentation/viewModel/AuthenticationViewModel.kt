@@ -286,8 +286,6 @@ class AuthenticationViewModel(
 								fcmToken = fcmToken
 							)
 							cropTypeManager.saveCropType(auth.buyer.crops)
-//							getStreamToken()
-							saveUser()
 							getCoordinates(auth.buyer.village!!)
 							priceRepository.getDailyPrice()
 							Log.d(TAG, "Login: Success")
@@ -299,6 +297,7 @@ class AuthenticationViewModel(
 									state = auth.status
 								)
 							}
+							saveUser()
 						}else{
 							_authenticationState.update {
 								it.copy(
@@ -353,7 +352,6 @@ class AuthenticationViewModel(
 							fcmToken = fcmToken
 						)
 						cropTypeManager.saveCropType(auth.buyer.crops)
-						saveUser()
 						getCoordinates(village = auth.buyer.village ?: "")
 //						getStreamToken()
 							Log.d(TAG, "SignUp: Success")
@@ -364,6 +362,8 @@ class AuthenticationViewModel(
 								auth = auth,
 							)
 						}
+						saveUser()
+						
 					}
 					.onError {
 						_authenticationState.update {
@@ -429,6 +429,7 @@ class AuthenticationViewModel(
 
 	private fun saveUser(){
 		viewModelScope.launch(Dispatchers.IO) {
+			Log.d(TAG, "saveUser: ${_authenticationState.value.auth.buyer}")
 			authenticationRepository.saveUser(
 				buyer = _authenticationState.value.auth.buyer
 			)

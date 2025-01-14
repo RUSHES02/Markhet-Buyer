@@ -1,5 +1,8 @@
 package com.example.markhetbuyerclient.priceControl.presentation.components
 
+import android.nfc.Tag
+import android.util.Log
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -51,20 +54,21 @@ fun PriceChangeDialog(
 //	focusRequester: FocusRequester,
 	cropType: CropTypes
 ) {
-	
+	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	val TAG = "PriceChangeDialog"
 	val varietyList = when (cropType) {
 		CropTypes.TENDER_COCONUT -> {
-			TenderCocFilters.varietyList
+			Log.d(TAG, "varietyList: $lngTag")
+			TenderCocFilters.varietyMap[lngTag]
 		}
 		CropTypes.DRY_COCONUT -> {
-			DryCoconutFilters.varietyList
+			DryCoconutFilters.varietyMap[lngTag]
 		}
 		CropTypes.TURMERIC -> {
-			TurmericFilters.varietyList
+			TurmericFilters.varietyMap[lngTag]
 		}
 		CropTypes.BANANA -> {
-			BananaFilters.varietyList
+			BananaFilters.varietyMap[lngTag]
 		}
 	}
 	val originalPriceMap = remember(priceObjectList) {
@@ -78,7 +82,8 @@ fun PriceChangeDialog(
 		}
 	}
 	LaunchedEffect(varietyList, cropType) {
-		priceObjectList = varietyList
+		Log.d(TAG, "$varietyList || $priceObjectList || ${AppCompatDelegate.getApplicationLocales().toLanguageTags()}")
+		priceObjectList = varietyList!!
 			.map { variety ->
 				priceObjectList.find { it.cropVariety == variety }
 					?: Price(cropType = cropType, cropVariety = variety)

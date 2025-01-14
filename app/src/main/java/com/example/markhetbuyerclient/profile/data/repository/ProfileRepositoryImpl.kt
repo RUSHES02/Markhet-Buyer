@@ -43,8 +43,8 @@ class ProfileRepositoryImpl(
 		return response
 	}
 	
-	override suspend fun getBuyerDetails(): Flow<Buyer> {
-		return buyerDao.getBuyerDetails().map { it.toBuyer() }
+	override suspend fun getBuyerDetails(): Buyer {
+		return buyerDao.getBuyerDetails().first().toBuyer()
 	}
 	
 	override suspend fun logoutUser(deviceId: String, userId: String): Result<Unit, NetworkError> {

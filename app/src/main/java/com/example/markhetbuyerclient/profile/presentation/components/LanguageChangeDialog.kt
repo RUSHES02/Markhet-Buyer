@@ -122,12 +122,11 @@ fun LanguageChangeDialog(
 							AppCompatDelegate.setApplicationLocales(
 								LocaleListCompat.forLanguageTags(language.code)
 							)
-							selectedLanguage =
-								AppCompatDelegate.getApplicationLocales().toLanguageTags()
+							selectedLanguage = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 							Log.d(TAG, "Language: ${language.code} || $selectedLanguage")
 						},
 						width = 100,
-						isSelected = i == selected,
+						isSelected = selectedLanguage == language.code,
 						language = language
 					)
 				}

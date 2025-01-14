@@ -52,7 +52,13 @@ fun LanguageScreen(
 	val loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	var selectedLanguage by remember { mutableStateOf(AppCompatDelegate.getApplicationLocales().toLanguageTags()) }
+	var selectedLanguage by remember {
+		mutableStateOf(
+			AppCompatDelegate.getApplicationLocales()
+				.toLanguageTags()
+				.takeIf { it.isNotBlank() } ?: "en"
+		)
+	}
 	
 	Box {
 		Column(
@@ -87,8 +93,7 @@ fun LanguageScreen(
 							AppCompatDelegate.setApplicationLocales(
 								LocaleListCompat.forLanguageTags(language.code)
 							)
-							selectedLanguage =
-								AppCompatDelegate.getApplicationLocales().toLanguageTags()
+							selectedLanguage = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 							Log.d(TAG, "Language: ${language.code} || $selectedLanguage")
 						},
 						isSelected = selectedLanguage == language.code,

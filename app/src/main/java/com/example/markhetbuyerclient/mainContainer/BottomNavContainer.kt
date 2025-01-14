@@ -147,6 +147,8 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 					val languageState = profileViewModel.updateLanguage.collectAsState()
 					val buyerDetails = profileViewModel.buyerFlow.value
 					val logoutState = profileViewModel.logoutState.collectAsState().value
+					val dailyPriceState = profileViewModel.getDailyPrice.collectAsState().value
+					val updateDetailState = profileViewModel.updatePrice.collectAsState().value
 					LaunchedEffect(logoutState) {
 						if (logoutState.success){
 							Log.d(TAG, "logout: success")
@@ -168,6 +170,12 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 								restoreState = true
 							}
 						},
+						cropType = profileViewModel.cropType,
+						dailyPriceState = dailyPriceState,
+						updatePrice = { variety, price ->
+							profileViewModel.updatePrice(price = price, variety = variety)
+						},
+						updatedPriceState = updateDetailState,
 						updateLanguage = profileViewModel::updateLanguage,
 						languageState = languageState.value,
 						buyerDetails = buyerDetails,

@@ -5,12 +5,15 @@ import android.util.Log
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import com.example.markhetbuyerclient.core.data.local.TokenManager
 import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.core.domain.util.ErrorEvent
 import com.example.markhetbuyerclient.core.domain.util.onError
 import com.example.markhetbuyerclient.core.domain.util.onSuccess
 import com.example.markhetbuyerclient.core.presentation.utils.ChatHelper
+import com.example.markhetbuyerclient.core.presentation.utils.getCropName
+import com.example.markhetbuyerclient.home.presentation.state.GetDailyPriceState
 import com.example.markhetbuyerclient.priceControl.domain.PriceRepository
 import com.example.markhetbuyerclient.profile.domain.ProfileRepository
 import com.example.markhetbuyerclient.profile.presentation.state.LogoutState
@@ -26,58 +29,58 @@ import kotlinx.coroutines.launch
 class ProfileViewModel(
 	private val profileRepository: ProfileRepository,
 	private val tokenManager: TokenManager,
+	cropTypeManager: CropTypeManager,
 	private val priceRepository: PriceRepository
 ): ViewModel() {
 	
 	private val TAG = "ProfileVM"
-	
+	val cropType = cropTypeManager.getCropType()
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
 	
-	var buyerFlow = mutableStateOf<Buyer?>(null)
-		private set
-	
-//	init {
-//		// Collect the flow from repository and update the state
-//		getBuyerDetails()
-//	}
+	private val _buyerFlow = MutableStateFlow(Buyer())
+	val buyerFlow = _buyerFlow.asStateFlow()
+	init {
+		// Collect the flow from repository and update the state
+		getBuyerDetails()
+		getDailyPrice()
+	}
 	
 	fun getBuyerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {
-			profileRepository.getBuyerDetails().collect { buyer ->
-				buyerFlow.value = buyer
-			}
+			_buyerFlow.value = profileRepository.getBuyerDetails()
 			Log.d(TAG, "getBuyerDetails: ${buyerFlow.value}")
 		}
 	}
 	
-	private val _updatePhoneNumber = MutableStateFlow(UpdateDetailState())
-	val updatePhoneNumber = _updatePhoneNumber.asStateFlow()
-	fun updateMobileNumber(mobileNumber: String){
-		if (buyerFlow.value?.mobileNumber != mobileNumber) {
-			viewModelScope.launch(Dispatchers.IO)  {
-				_updatePhoneNumber.update { it.copy(loading = true) }
-				profileRepository
-					.updateMobileNumber(mobileNumber)
-					.onSuccess {
-						_updatePhoneNumber.update {
-							it.copy(
-								success = true,
-								loading = false
-							)
-						}
+	private val _getDailyPrice = MutableStateFlow(GetDailyPriceState())
+	val getDailyPrice = _getDailyPrice.asStateFlow()
+	fun getDailyPrice(){
+		viewModelScope.launch(Dispatchers.IO){
+			_getDailyPrice.update { it.copy(loading = true) }
+			_updatePrice.update { it.copy(loading = true, success = false) }
+			priceRepository
+				.getDailyPrice()
+				.onSuccess { priceList ->
+					_getDailyPrice.update {
+						it.copy(
+							priceList = priceList,
+							loading = false,
+							success = true
+						)
 					}
-					.onError {
-						_updatePhoneNumber.update {
-							it.copy(
-								loading = false,
-								success = false
-							)
-						}
-						_events.send(ErrorEvent.Error(it))
-						Log.d(TAG, "SendOtp: Error")
+					Log.d(TAG, "GetDailyPrice: $priceList")
+				}
+				.onError {
+					_getDailyPrice.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
 					}
-			}
+					_events.send(ErrorEvent.Error(it))
+					Log.d(TAG, "GetDailyPrice: Error")
+				}
 		}
 	}
 	
@@ -85,10 +88,11 @@ class ProfileViewModel(
 	val updatePrice = _updatePrice.asStateFlow()
 	fun updatePrice(price: Double, variety: String){
 		viewModelScope.launch(Dispatchers.IO)  {
+			_updatePrice.update { it.copy(loading = true, success = false) }
 			val storedPrice = priceRepository.getPriceByVariety(variety)
 			if (storedPrice == null){
 				priceRepository
-					.createDailyPrice(variety, variety, price)
+					.createDailyPrice(getCropName(cropType), variety, price)
 					.onSuccess {
 						_updatePrice.update {
 							it.copy(
@@ -96,6 +100,8 @@ class ProfileViewModel(
 								loading = false
 							)
 						}
+						getDailyPrice()
+						Log.d(TAG, "UpdatedPrice: $it")
 					}
 					.onError {
 						_updatePrice.update {
@@ -105,7 +111,7 @@ class ProfileViewModel(
 							)
 						}
 						_events.send(ErrorEvent.Error(it))
-						Log.d(TAG, "SendOtp: Error")
+						Log.d(TAG, "UpdatedPrice: Error")
 					}
 			} else {
 				priceRepository
@@ -117,6 +123,8 @@ class ProfileViewModel(
 								loading = false
 							)
 						}
+						getDailyPrice()
+						Log.d(TAG, "UpdatedPrice: $it")
 					}
 					.onError {
 						_updatePrice.update {
@@ -141,7 +149,7 @@ class ProfileViewModel(
 				profileRepository
 					.updateLanguage(language)
 					.onSuccess {
-						_updatePhoneNumber.update {
+						_updateLanguage.update {
 							it.copy(
 								success = true,
 								loading = false
