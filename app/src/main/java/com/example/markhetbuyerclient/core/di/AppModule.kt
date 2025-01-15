@@ -1,12 +1,10 @@
 package com.example.markhetbuyerclient.core.di
 
-import android.content.Context
 import androidx.room.Room
 import com.example.markhetbuyerclient.BuildConfig
-import com.example.markhetbuyerclient.MarkhetBuyerApp
 import com.example.markhetbuyerclient.core.data.local.BuyerCoordinateManager
-import com.example.markhetbuyerclient.core.data.local.LastSessionManager
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
+import com.example.markhetbuyerclient.core.data.local.LastSessionManager
 import com.example.markhetbuyerclient.core.data.local.TokenManager
 import com.example.markhetbuyerclient.core.data.local.dao.BuyerDao
 import com.example.markhetbuyerclient.core.data.local.database.AppDatabase
@@ -23,8 +21,8 @@ import org.koin.dsl.bind
 import org.koin.dsl.module
 
 val appModule = module {
-	single { (context: Context) ->
-		MixpanelAPI.getInstance(context, BuildConfig.MIXPANEL, false)
+	single {
+		MixpanelAPI.getInstance(androidContext(), BuildConfig.MIXPANEL, false)
 	}
 	singleOf(::TokenManager)
 	singleOf(::CropTypeManager)
