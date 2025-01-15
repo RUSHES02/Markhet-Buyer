@@ -1,7 +1,6 @@
 package com.example.markhetbuyerclient.mainContainer
 
 import android.os.Build
-import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,8 +13,6 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
@@ -28,27 +25,20 @@ import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.bookings.presentation.navigation.bookingsNavGraph
-import com.example.markhetbuyerclient.calls.presentation.CallLogScreen
 import com.example.markhetbuyerclient.calls.presentation.navigation.callNavGraph
-import com.example.markhetbuyerclient.core.presentation.navigation.AuthenticationGraph
-import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
 import com.example.markhetbuyerclient.home.presentation.navigation.homeNavGraph
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.BottomNavScreens
-import com.example.markhetbuyerclient.mainContainer.presentation.navigation.CallLogScreen
 import com.example.markhetbuyerclient.mainContainer.presentation.navigation.HomeNavGraph
-import com.example.markhetbuyerclient.mainContainer.presentation.navigation.MainContainer
-import com.example.markhetbuyerclient.mainContainer.presentation.navigation.ProfileScreen
-import com.example.markhetbuyerclient.profile.presentation.ProfileScreen
-import com.example.markhetbuyerclient.profile.presentation.viewModel.ProfileViewModel
+import com.example.markhetbuyerclient.profile.presentation.navigation.profileNavGraph
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary2
 import com.example.markhetbuyerclient.ui.theme.secondaryColor1
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
+import kotlin.collections.get
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
@@ -127,7 +117,7 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 	){ innerPadding ->
 		Box (
 			modifier = Modifier
-				.padding(bottom = innerPadding.calculateBottomPadding())
+				.padding(innerPadding)
 		){
 			NavHost(
 				modifier = Modifier,
@@ -140,50 +130,19 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 			
 				bookingsNavGraph(navController)
 				
-				composable<ProfileScreen> { entry ->
-					val profileViewModel: ProfileViewModel =
-						entry.sharedViewModel<ProfileViewModel>(navController)
-					val languageState = profileViewModel.updateLanguage.collectAsState()
-					val buyerDetails = profileViewModel.buyerFlow.value
-					val logoutState = profileViewModel.logoutState.collectAsState().value
-					val dailyPriceState = profileViewModel.getDailyPrice.collectAsState().value
-					val updateDetailState = profileViewModel.updatePrice.collectAsState().value
-					LaunchedEffect(logoutState) {
-						if (logoutState.success){
-							Log.d(TAG, "logout: success")
-							parentNavHost.navigate(AuthenticationGraph){
-								popUpTo(MainContainer){
-									inclusive = true
-								}
+				profileNavGraph(
+					navController = navController,
+					parentNavHost = parentNavHost,
+					toBookings = {
+						navController.navigate(bottomNavScreenList[2].route) {
+							popUpTo(navController.graph.findStartDestination().id) {
+								saveState = true
 							}
+							launchSingleTop = true
+							restoreState = true
 						}
 					}
-					
-					ProfileScreen(
-						toBookings = {
-							navController.navigate(bottomNavScreenList[2].route) {
-								popUpTo(navController.graph.findStartDestination().id) {
-									saveState = true
-								}
-								launchSingleTop = true
-								restoreState = true
-							}
-						},
-						cropType = profileViewModel.cropType,
-						dailyPriceState = dailyPriceState,
-						updatePrice = { variety, price ->
-							profileViewModel.updatePrice(price = price, variety = variety)
-						},
-						updatedPriceState = updateDetailState,
-						updateLanguage = profileViewModel::updateLanguage,
-						languageState = languageState.value,
-						buyerDetails = buyerDetails,
-						logout = {
-							profileViewModel.logout(context)
-						 },
-						getBuyerDetails = profileViewModel::getBuyerDetails
-					)
-				}
+				)
 			}
 		}
 	}

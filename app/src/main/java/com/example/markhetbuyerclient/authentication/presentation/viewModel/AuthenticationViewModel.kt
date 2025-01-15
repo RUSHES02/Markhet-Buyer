@@ -388,6 +388,7 @@ class AuthenticationViewModel(
 						latitude = coordinate.latitude,
 						longitude = coordinate.longitude
 					)
+					Log.d(TAG, "Coordinates: ${coordinate}")
 				}
 				.onError {
 					_events.send(ErrorEvent.Error(it))

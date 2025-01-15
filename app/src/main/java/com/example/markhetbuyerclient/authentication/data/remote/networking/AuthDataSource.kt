@@ -98,8 +98,8 @@ class AuthDataSource(
 	
 	suspend fun getCoordinates(address: String): Result<Coordinates, NetworkError>{
 		return safeCall<GetCoordinatesDto> {
-			httpClient.post(
-				urlString = constructUrl("/auth/refresh")
+			httpClient.get(
+				urlString = constructUrl("/locations/coordinates")
 			){
 				parameter("address", address)
 			}

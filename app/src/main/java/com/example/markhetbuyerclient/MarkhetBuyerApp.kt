@@ -24,24 +24,6 @@ import org.koin.core.context.GlobalContext
 import org.koin.core.logger.Level
 
 class MarkhetBuyerApp: Application() {
-	var client: StreamVideo? = null
-	
-	fun initVideoClient(user: Buyer, token: String) {
-		client = StreamVideoBuilder(
-			context = applicationContext,
-			apiKey = BuildConfig.STREAM_API_KEY,
-			user = User(
-				id = user.id!!,
-				name = user.name,
-				type = UserType.Authenticated
-			),
-			token = token,
-			loggingLevel = LoggingLevel(priority = Priority.DEBUG),
-			geo = GEO.GlobalEdgeNetwork,
-		).build()
-
-		Log.d("GetStreamIO", "initVideoClient: $client")
-	}
 	
 	override fun onCreate() {
 		super.onCreate()

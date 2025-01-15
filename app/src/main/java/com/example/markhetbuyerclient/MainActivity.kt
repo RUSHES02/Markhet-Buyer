@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
@@ -30,6 +31,7 @@ import com.example.markhetbuyerclient.core.data.fcm.createNotificationChannel
 import com.example.markhetbuyerclient.core.data.local.TokenManager
 import com.example.markhetbuyerclient.core.domain.CoreRepository
 import com.example.markhetbuyerclient.core.presentation.navigation.RootNavigationGraph
+import com.example.markhetbuyerclient.core.presentation.utils.ChatHelper
 import com.example.markhetbuyerclient.ui.theme.MarkhetBuyerClientTheme
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
@@ -48,14 +50,14 @@ class MainActivity : AppCompatActivity() {
 		WindowCompat.setDecorFitsSystemWindows(window, false)
 		AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO) // Forces light mode
 		setContent {
+			val context = LocalContext.current
 			var tokenManager: TokenManager = koinInject()
 			var coreRepository: CoreRepository = koinInject()
 			var fetchedFcmToken by remember {
 				mutableStateOf("")
 			}
-			
 			val list = AppSignatureHashHelper(this).appSignatures
-			Log.d(TAG, "onCreate: $list")
+			Log.d(TAG, "App signature: $list")
 
 			LaunchedEffect(fetchedFcmToken) {
 				if (tokenManager.getFcmToken() != fetchedFcmToken){
@@ -84,7 +86,7 @@ class MainActivity : AppCompatActivity() {
 					RootNavigationGraph(
 						navController = rememberNavController(),
 						modifier = Modifier
-							.padding(innerPadding)
+						
 					)
 				}
 			}

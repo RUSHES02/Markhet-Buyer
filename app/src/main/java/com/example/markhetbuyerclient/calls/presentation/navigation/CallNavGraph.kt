@@ -8,13 +8,13 @@ import androidx.navigation.navigation
 import com.example.markhetbuyerclient.calls.presentation.CallLogScreen
 import com.example.markhetbuyerclient.calls.presentation.viewModel.CallsViewModel
 import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
-import com.example.markhetbuyerclient.mainContainer.presentation.navigation.CallLogScreen
+import com.example.markhetbuyerclient.mainContainer.presentation.navigation.CallNavGraph
 import kotlinx.serialization.Serializable
 
 fun NavGraphBuilder.callNavGraph(
 	navController: NavHostController
 ){
-	navigation<CallLogScreen>(
+	navigation<CallNavGraph>(
 		startDestination = CallLog,
 	){
 		composable<CallLog> {

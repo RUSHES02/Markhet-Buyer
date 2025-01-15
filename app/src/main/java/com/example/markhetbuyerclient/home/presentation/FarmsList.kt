@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -87,68 +88,52 @@ fun FarmsList(
 			.fillMaxWidth()
 			.background(surfaceColor)
 	) {
-		if (filteredCropsState.isLoading) {
-			FarmOptHolderLoading(
-				modifier = Modifier
-					.fillMaxWidth()
-					.padding(horizontal = 16.dp),
-			)
-		} else {
-			if (crops.value.isNotEmpty()) {
-				LazyColumn(
-					state = lazyListState,
+		LazyColumn(
+			state = lazyListState,
+			modifier = Modifier
+				.fillMaxWidth()
+				.padding(horizontal = 16.dp),
+			verticalArrangement = Arrangement.spacedBy(10.dp),
+		) {
+			items(crops.value.size) { i ->
+				val crop = crops.value[i].toCropHolderUi(context)
+				if (i >= filteredCropsState.crops.size - 1 && !filteredCropsState.endReached && !filteredCropsState.isLoading) {
+					loadNextCrops()
+				}
+				Log.d(TAG, "FarmsList: $crop")
+				FarmOptHolder(
+					farmOptHolderUi = crop,
 					modifier = Modifier
-						.fillMaxWidth()
-						.padding(horizontal = 16.dp),
-					verticalArrangement = Arrangement.spacedBy(10.dp),
-				) {
-					items(crops.value.size) { i ->
-						val crop = crops.value[i].toCropHolderUi(context)
-						if (i >= filteredCropsState.crops.size - 1 && !filteredCropsState.endReached && !filteredCropsState.isLoading) {
-							loadNextCrops()
-						}
-						Log.d(TAG, "FarmsList: $crop")
-						if (!isLoading) {
-							FarmOptHolder(
-								farmOptHolderUi = crop,
-								modifier = Modifier
-									.fillMaxWidth(),
-								onClick = { cropId ->
-									onFarmClick(cropId)
-								},
-								createCall = { farmerId, cropId ->
-									createCall(farmerId, cropId)
-								}
-							)
-						} else {
-							FarmOptHolderLoading(
-								modifier = Modifier
-									.fillMaxWidth()
-									.padding(horizontal = 16.dp),
-							)
-						}
+						.fillMaxWidth(),
+					onClick = { cropId ->
+						onFarmClick(cropId)
+					},
+					createCall = { farmerId, cropId ->
+						createCall(farmerId, cropId)
 					}
-					
-					item {
-						if (filteredCropsState.isLoading) {
-							Row(
-								modifier = Modifier
-									.fillMaxWidth()
-									.padding(8.dp),
-								horizontalArrangement = Arrangement.Center
-							) {
-								FarmOptHolderLoading(
-								
-								)
-							}
-						}
+				)
+			}
+			
+			if (filteredCropsState.isLoading) {
+				item {
+					Row(
+						modifier = Modifier
+							.fillMaxWidth()
+							.padding(8.dp),
+						horizontalArrangement = Arrangement.Center
+					) {
+						FarmOptHolderLoading()
 					}
 				}
-			}else {
-				FarmsNotPresent(
-					modifier = Modifier
-						.align(Alignment.Center)
-				)
+			}
+			if (crops.value.isEmpty() && !filteredCropsState.isLoading){
+				item{
+					FarmsNotPresent(
+						modifier = Modifier
+							.align(Alignment.Center)
+							.fillMaxSize()
+					)
+				}
 			}
 		}
 	}

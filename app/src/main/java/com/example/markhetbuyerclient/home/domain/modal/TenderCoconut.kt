@@ -49,7 +49,7 @@ data class TenderCoconut(
 			},
 			subHeading = subHeadingList(variety),
 			village = farmer.village,
-			distance = "$distance " + context.getString(R.string.km_away),
+			distance = "$distance km",
 			info = infoTags,
 			cropId = cropId
 		)
@@ -68,7 +68,7 @@ data class TenderCoconut(
 		return MapMarkerUi(
 			latitude = farmer.coordinates.latitude,
 			longitude = farmer.coordinates.longitude,
-			distance = "$distance " + context.getString(R.string.km_away),
+			distance = "$distance km",
 			qty = if (numberOfTrees != null) {
 				"$numberOfTrees " + context.getString(R.string.trees)
 			} else if (numberOfNuts != null) {

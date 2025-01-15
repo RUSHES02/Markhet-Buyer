@@ -42,7 +42,7 @@ data class Banana(
 			else "--",
 			subHeading = subHeadingList(variety),
 			village = farmer.village,
-			distance = "$distance " + context.getString(R.string.km_away),
+			distance = "$distance km",
 			info = infoTags,
 			cropId = cropId
 		)

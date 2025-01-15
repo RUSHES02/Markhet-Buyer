@@ -19,11 +19,11 @@ sealed class BottomNavScreens<T>(
 	)
 	
 	@Serializable
-	data object Calls: BottomNavScreens<CallLogScreen>(
+	data object Calls: BottomNavScreens<CallNavGraph>(
 		name = "Calls",
 		unselectedIcon = R.drawable.ic_outline_call,
 		selectedIcon = R.drawable.ic_filled_call,
-		route = CallLogScreen
+		route = CallNavGraph
 	)
 	
 	@Serializable
@@ -35,10 +35,10 @@ sealed class BottomNavScreens<T>(
 	)
 	
 	@Serializable
-	data object Profile: BottomNavScreens<ProfileScreen>(
+	data object Profile: BottomNavScreens<ProfileNavGraph>(
 		name = "Me",
 		unselectedIcon = R.drawable.ic_outline_me,
 		selectedIcon = R.drawable.ic_filled_me,
-		route = ProfileScreen
+		route = ProfileNavGraph
 	)
 }

@@ -102,6 +102,7 @@ fun HomeScreen(
 	goToReservation: (String) -> Unit,
 	serviceNumberState: ServiceNumState,
 	createCall: (String, CropTypes, String) -> Unit,
+	clearServiceNumState: () -> Unit
 ) {
 	val TAG = "HomeScreen"
 	val context = LocalContext.current
@@ -306,6 +307,7 @@ fun HomeScreen(
 				data = Uri.parse("tel:$serviceNumber")
 			}
 			context.startActivity(dialIntent)
+			clearServiceNumState()
 		}
 	}
 	LaunchedEffect(serviceNumberState.loading) {
@@ -509,5 +511,6 @@ private fun HomeScreenPreview() {
 		checkFirstSession = TODO(),
 		serviceNumberState = TODO(),
 		createCall = TODO(),
+		clearServiceNumState = TODO(),
 	)
 }

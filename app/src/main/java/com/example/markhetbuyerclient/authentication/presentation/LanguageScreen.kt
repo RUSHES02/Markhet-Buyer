@@ -107,6 +107,9 @@ fun LanguageScreen(
 					.fillMaxWidth(),
 				text = stringResource(R.string.submit),
 				onClick = {
+					AppCompatDelegate.setApplicationLocales(
+						LocaleListCompat.forLanguageTags(selectedLanguage)
+					)
 					onNextClick(languageList[selected].code)
 				}
 			)

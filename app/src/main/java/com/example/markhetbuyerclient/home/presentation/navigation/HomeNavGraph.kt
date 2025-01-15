@@ -92,7 +92,8 @@ fun NavGraphBuilder.homeNavGraph(
 						cropType = cropType,
 						cropId = cropId
 					)
-				}
+				},
+				clearServiceNumState = homeViewModel::clearServiceState,
 			)
 		}
 		

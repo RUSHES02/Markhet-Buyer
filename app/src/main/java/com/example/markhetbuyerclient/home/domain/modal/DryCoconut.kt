@@ -44,7 +44,7 @@ data class DryCoconut(
 			else "--",
 			subHeading = subHeadingList(),
 			village = farmer.village,
-			distance = "$distance " + context.getString(R.string.km_away),
+			distance = "$distance km",
 			info = infoTags,
 			cropId = cropId
 		)

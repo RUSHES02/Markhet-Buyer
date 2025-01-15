@@ -84,6 +84,7 @@ fun HomeAppbar(
 	}
 	LaunchedEffect(filterState.verified) {
 		verifiedFilter = filterState.verified
+		verifiedFilter = verifiedFilter.copy(name = context.getString(R.string.verified_farmer))
 	}
 	val price by remember(dailyPriceState.priceList) {
 		mutableDoubleStateOf(if (dailyPriceState.priceList.isNotEmpty())

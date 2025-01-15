@@ -13,6 +13,7 @@ import com.example.markhetbuyerclient.core.domain.util.onError
 import com.example.markhetbuyerclient.core.domain.util.onSuccess
 import com.example.markhetbuyerclient.core.presentation.utils.ChatHelper
 import com.example.markhetbuyerclient.core.presentation.utils.getCropName
+import com.example.markhetbuyerclient.home.presentation.state.GetCropListState
 import com.example.markhetbuyerclient.home.presentation.state.GetDailyPriceState
 import com.example.markhetbuyerclient.priceControl.domain.PriceRepository
 import com.example.markhetbuyerclient.profile.domain.ProfileRepository
@@ -21,8 +22,11 @@ import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailSta
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -37,18 +41,28 @@ class ProfileViewModel(
 	val cropType = cropTypeManager.getCropType()
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
-	init {
-		// Collect the flow from repository and update the state
-		getBuyerDetails()
-		getDailyPrice()
-	}
 	
 	private val _buyerFlow = MutableStateFlow(Buyer())
-	val buyerFlow = _buyerFlow.asStateFlow()
-	fun getBuyerDetails(){
+	val buyerFlow = _buyerFlow
+		.onStart {
+			getBuyerDetails()
+			getDailyPrice()
+		}
+		.stateIn(
+			scope = viewModelScope,
+			started = SharingStarted.WhileSubscribed(5000L),
+			initialValue = Buyer()
+		)
+	
+	fun getBuyerDetails() {
 		viewModelScope.launch(Dispatchers.IO) {
-			_buyerFlow.value = profileRepository.getBuyerDetails()
-			Log.d(TAG, "getBuyerDetails: ${buyerFlow.value}")
+			try {
+				val buyer = profileRepository.getBuyerDetails()
+				Log.d(TAG, "Buyer ${buyer}")
+				_buyerFlow.update { buyer }
+			} catch (e: Exception) {
+				Log.e(TAG, "Error fetching buyer details", e)
+			}
 		}
 	}
 	

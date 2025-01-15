@@ -20,10 +20,6 @@ import org.koin.dsl.bind
 import org.koin.dsl.module
 
 val appModule = module {
-	factory {
-		val app = androidContext().applicationContext as MarkhetBuyerApp
-		app.client
-	}
 	singleOf(::TokenManager)
 	singleOf(::CropTypeManager)
 	singleOf(::LastSessionManager)
