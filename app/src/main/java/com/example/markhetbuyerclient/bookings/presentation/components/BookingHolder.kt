@@ -57,7 +57,7 @@ fun BookingHolder(
 			StatusTag(status = bookingUi.status)
 			
 			Text(
-				text = "Booking ID: ${bookingUi.reservationId}",
+				text = "Booking ID: ${bookingUi.reservationId.slice(0..5)}",
 				style = MaterialTheme.typography.bodySmall,
 				color = greySecondary4
 			)

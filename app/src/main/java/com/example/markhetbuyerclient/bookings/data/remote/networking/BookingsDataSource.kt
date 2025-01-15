@@ -13,6 +13,7 @@ import com.example.markhetbuyerclient.core.data.networking.cropJson
 import com.example.markhetbuyerclient.core.domain.util.map
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
+import io.ktor.client.request.headers
 import io.ktor.client.request.patch
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
@@ -46,17 +47,26 @@ class BookingsDataSource(
 		return safeCall<String> {
 			httpClient.patch(
 				urlString = constructUrl("/reservations/${id}")
-			)
+			){
+				headers{
+					append("Accept-Language", "en")
+				}
+			}
 		}.map {
 			cropJson.decodeFromString(BookingDto.serializer(), it)
+			
 		}
 	}
 
-	suspend fun getTenderReservationsReservations(): Result<BookingListDto, NetworkError>{
+	suspend fun getReservations(): Result<BookingListDto, NetworkError>{
 		return safeCall<String> {
 			httpClient.get(
 				urlString = constructUrl("/reservations")
-			)
+			){
+				headers{
+					append("Accept-Language", "en")
+				}
+			}
 		}.map {
 			cropJson.decodeFromString(BookingListDto.serializer(), it)
 		}

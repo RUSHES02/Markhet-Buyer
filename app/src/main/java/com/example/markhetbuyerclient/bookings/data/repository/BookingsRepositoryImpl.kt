@@ -6,7 +6,6 @@ import com.example.markhetbuyerclient.bookings.data.remote.request.CreateReserva
 import com.example.markhetbuyerclient.bookings.domain.BookingsRepository
 import com.example.markhetbuyerclient.bookings.domain.modal.Booking
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
-import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.core.domain.util.NetworkError
 import com.example.markhetbuyerclient.core.domain.util.Result
 import com.example.markhetbuyerclient.core.domain.util.map
@@ -47,7 +46,7 @@ class BookingsRepositoryImpl(
 	}
 	
 	override suspend fun getBookingList(): Result<List<Booking<out Crop>>, NetworkError> {
-		val response = bookingsDataSource.getTenderReservationsReservations().map { it.data.map { it.toReservation() } }
+		val response = bookingsDataSource.getReservations().map { it.data.map { it.toReservation() } }
 		return response
 	}
 }
