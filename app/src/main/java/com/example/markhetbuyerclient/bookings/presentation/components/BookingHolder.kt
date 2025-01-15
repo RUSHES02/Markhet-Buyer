@@ -37,7 +37,8 @@ import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans1
 fun BookingHolder(
 	modifier: Modifier = Modifier,
 	bookingUi : BookingUi,
-	onClick: (String) -> Unit
+	onClick: (String) -> Unit,
+	createCall: (String, String) -> Unit,
 ) {
 	Column(
 		modifier = modifier
@@ -90,7 +91,12 @@ fun BookingHolder(
 					modifier = Modifier
 						.clip(CircleShape)
 						.background(secondaryColor2Trans1),
-					onClick = { }
+					onClick = {
+						createCall(
+							bookingUi.farmerId,
+							bookingUi.crop.cropId
+						)
+					}
 				) {
 					Icon(
 						imageVector = ImageVector.vectorResource(id = R.drawable.ic_call),
@@ -117,10 +123,13 @@ private fun BookingHolderPreview() {
 			crop = CropOverviewUi(
 				name = "TODO()",
 				qty = "TODO()",
-				cropId = "TODO()"
-			),
-			
-			),
-		onClick = {  }
+				cropId = "TODO()",
+				
+				),
+			farmerId = "TODO()",
+		),
+		onClick = { },
+		modifier = TODO(),
+		createCall = { a, b-> },
 	)
 }

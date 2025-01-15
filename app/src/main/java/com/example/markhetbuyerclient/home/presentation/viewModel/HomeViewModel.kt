@@ -193,7 +193,9 @@ class HomeViewModel (
 			CropTypes.TURMERIC -> {
 				_filtersState.value = TurmericFilterState()
 			}
-			CropTypes.BANANA -> TODO()
+			CropTypes.BANANA -> {
+				_filtersState.value = BananaFilterState()
+			}
 		}
 	}
 	private val _cropsState = MutableStateFlow(GetCropListState<Crop>())
@@ -457,7 +459,6 @@ class HomeViewModel (
 	private val _callState = MutableStateFlow(CreateCallState())
 	fun createCall(
 		toId: String,
-		cropType: CropTypes,
 		cropId: String
 	) {
 		viewModelScope.launch(Dispatchers.IO) {

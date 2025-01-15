@@ -86,10 +86,9 @@ fun NavGraphBuilder.homeNavGraph(
 						)
 				},
 				serviceNumberState = serviceNumberState,
-				createCall = { toId, cropType, cropId ->
+				createCall = { toId, cropId ->
 					homeViewModel.createCall(
 						toId = toId,
-						cropType = cropType,
 						cropId = cropId
 					)
 				},
@@ -133,15 +132,23 @@ fun NavGraphBuilder.homeNavGraph(
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
 			val cropState = homeViewModel.getCropState.collectAsState().value
 			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
+			val serviceNumberState = homeViewModel.serviceCallState.collectAsState().value
 			val args = entry.toRoute<FarmDetails>()
 			FarmDetailsScreen(
 				cropId = args.cropId,
-				cropType = homeViewModel.cropType,
 				getCropById = { id ->
 					homeViewModel.getCropById(id)
 				},
 				cropState = cropState,
 				navController = navController,
+				serviceNumberState = serviceNumberState,
+				createCall = { toId, cropId ->
+					homeViewModel.createCall(
+						toId = toId,
+						cropId = cropId
+					)
+				},
+				clearServiceNumState = homeViewModel::clearServiceState,
 				buyerPrice = buyerPrice.priceList
 					.filter { it.cropVariety == cropState.crop?.variety }
 					.firstOrNull()?.price ?: 0.0

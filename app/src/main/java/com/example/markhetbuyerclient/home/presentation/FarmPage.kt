@@ -1,5 +1,7 @@
 package com.example.markhetbuyerclient.home.presentation
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,11 +31,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.markhetbuyerclient.R
-import com.example.markhetbuyerclient.core.domain.CropTypes
+import com.example.markhetbuyerclient.calls.presentation.state.ServiceNumState
 import com.example.markhetbuyerclient.core.presentation.components.ButtonType
 import com.example.markhetbuyerclient.core.presentation.components.CropOverview
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.core.presentation.components.FarmDetailHolder
+import com.example.markhetbuyerclient.core.presentation.components.LoadingOverlay
 import com.example.markhetbuyerclient.core.presentation.components.Tag
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.domain.modal.DryCoconut
@@ -54,8 +57,10 @@ fun FarmPage(
 	id: String,
 	getCropById: (String) -> Unit,
 	cropState: GetCropState<Crop>,
-	cropType: CropTypes,
-	goToReservation: () -> Unit
+	goToReservation: () -> Unit,
+	serviceNumberState: ServiceNumState,
+	createCall: (String, String) -> Unit,
+	clearServiceNumState: () -> Unit
 ) {
 	val context = LocalContext.current
 	var crop by remember(cropState) {
@@ -70,6 +75,26 @@ fun FarmPage(
 	
 	LaunchedEffect(cropState.loading) {
 		isLoading = cropState.loading
+	}
+	
+	var loadingIndicator by remember {
+		mutableStateOf(false)
+	}
+	var serviceNumber by remember(serviceNumberState) {
+		mutableStateOf(serviceNumberState.data)
+	}
+	LaunchedEffect(serviceNumberState) {
+		if (serviceNumberState.success) {
+			serviceNumber = serviceNumberState.data
+			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
+				data = Uri.parse("tel:$serviceNumber")
+			}
+			context.startActivity(dialIntent)
+			clearServiceNumState()
+		}
+	}
+	LaunchedEffect(serviceNumberState.loading) {
+		loadingIndicator = serviceNumberState.loading
 	}
 	
 	val farmUi = crop?.toCropHolderUi(context)
@@ -148,7 +173,12 @@ fun FarmPage(
 						CustomButton(
 							text = stringResource(R.string.calls),
 							icon = R.drawable.ic_outline_call,
-							onClick = {},
+							onClick = {
+								createCall(
+									crop!!.farmer.farmerId,
+									crop!!.cropId
+								)
+							},
 							buttonType = ButtonType.SECONDARY,
 							modifier = Modifier
 								.weight(1f)
@@ -223,6 +253,7 @@ fun FarmPage(
 				}
 			}
 		}
+		LoadingOverlay(loadingIndicator)
 	}
 }
 
@@ -367,7 +398,9 @@ fun FarmPagePreview() {
 		getCropById = { },
 		cropState = GetCropState<Crop>(),
 		modifier = Modifier,
-		cropType = CropTypes.TENDER_COCONUT,
-		goToReservation = {  },
+		goToReservation = { },
+		serviceNumberState = ServiceNumState(),
+		createCall = { a, b -> },
+		clearServiceNumState = {  },
 	)
 }

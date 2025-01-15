@@ -101,7 +101,7 @@ fun HomeScreen(
 	onCropClick: (String) -> Unit,
 	goToReservation: (String) -> Unit,
 	serviceNumberState: ServiceNumState,
-	createCall: (String, CropTypes, String) -> Unit,
+	createCall: (String, String) -> Unit,
 	clearServiceNumState: () -> Unit
 ) {
 	val TAG = "HomeScreen"
@@ -311,11 +311,7 @@ fun HomeScreen(
 		}
 	}
 	LaunchedEffect(serviceNumberState.loading) {
-		if (serviceNumberState.loading) {
-			loadingIndicator = true
-		}else {
-			loadingIndicator = false
-		}
+		loadingIndicator = serviceNumberState.loading
 	}
 	
 	Box {
@@ -345,7 +341,7 @@ fun HomeScreen(
 								},
 								loading = cropsState.isLoading,
 								createCall = { farmerId, cropId ->
-									createCall(farmerId, cropType, cropId)
+									createCall(farmerId, cropId)
 								},
 							)
 						} else {
@@ -356,10 +352,14 @@ fun HomeScreen(
 									getCropById(id)
 								},
 								cropState = selectedCropState,
-								cropType = cropType,
 								goToReservation = {
 									goToReservation(selectedCropId)
-								}
+								},
+								serviceNumberState = serviceNumberState,
+								createCall = { toId, cropId ->
+									createCall(toId, cropId)
+								},
+								clearServiceNumState = clearServiceNumState,
 							)
 						}
 					}

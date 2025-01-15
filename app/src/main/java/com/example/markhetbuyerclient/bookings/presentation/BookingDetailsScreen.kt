@@ -1,5 +1,7 @@
 package com.example.markhetbuyerclient.bookings.presentation
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,8 +37,10 @@ import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.ui.theme.dangerColor
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import com.example.markhetbuyerclient.calls.presentation.state.ServiceNumState
 
 @Composable
 fun BookingDetailsScreen(
@@ -44,7 +48,10 @@ fun BookingDetailsScreen(
 	modifier: Modifier = Modifier,
 	reservationId: String,
 	getReservationById: (String) -> Unit,
-	reservationState: BookingState
+	reservationState: BookingState,
+	serviceNumberState: ServiceNumState,
+	createCall: (String, String) -> Unit,
+	clearServiceNumState: () -> Unit
 ) {
 	val context = LocalContext.current
 	LaunchedEffect(Unit) {
@@ -53,6 +60,24 @@ fun BookingDetailsScreen(
 	val TAG = "BookingDetailsScreen"
 	val booking by remember(reservationState.data) {
 		mutableStateOf(reservationState.data?.toBookingUi(context))
+	}
+	
+	var loadingIndicator by remember {
+		mutableStateOf(false)
+	}
+	var serviceNumber by remember(serviceNumberState) {
+		mutableStateOf(serviceNumberState.data)
+	}
+	
+	LaunchedEffect(serviceNumberState) {
+		if (serviceNumberState.success) {
+			serviceNumber = serviceNumberState.data
+			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
+				data = Uri.parse("tel:$serviceNumber")
+			}
+			context.startActivity(dialIntent)
+			clearServiceNumState()
+		}
 	}
 	
 	Scaffold(
@@ -82,6 +107,9 @@ fun BookingDetailsScreen(
 					BookingHolder(
 						bookingUi = booking!!,
 						onClick = {},
+						createCall = { toId, cropId ->
+							createCall(toId, cropId)
+						},
 					)
 					
 					BookingStatusBar(

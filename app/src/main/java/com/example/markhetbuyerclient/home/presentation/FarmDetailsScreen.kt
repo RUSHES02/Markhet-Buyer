@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.markhetbuyerclient.R
+import com.example.markhetbuyerclient.calls.presentation.state.ServiceNumState
 import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.core.presentation.components.CustomAppBar
 import com.example.markhetbuyerclient.home.domain.modal.Crop
@@ -32,11 +33,13 @@ import com.example.markhetbuyerclient.ui.theme.surfaceColor
 @Composable
 fun FarmDetailsScreen(
 	cropId: String,
-	cropType: CropTypes,
 	getCropById: (String) -> Unit,
 	cropState: GetCropState<Crop>,
 	navController: NavController,
 	buyerPrice: Double = 0.0,
+	serviceNumberState: ServiceNumState,
+	createCall: (String, String) -> Unit,
+	clearServiceNumState: () -> Unit
 ) {
 	Scaffold(
 		modifier = Modifier,
@@ -59,7 +62,6 @@ fun FarmDetailsScreen(
 				getCropById(id)
 			},
 			cropState = cropState,
-			cropType = cropType,
 			goToReservation ={
 				navController
 					.navigate(
@@ -68,7 +70,12 @@ fun FarmDetailsScreen(
 							initialPrice = buyerPrice
 						)
 					)
-			}
+			},
+			serviceNumberState = serviceNumberState,
+			createCall = { toId, cropId ->
+				createCall(toId, cropId)
+			},
+			clearServiceNumState = clearServiceNumState,
 		)
 	}
 }
@@ -78,10 +85,12 @@ fun FarmDetailsScreen(
 private fun FarmDetailsScreenPreview() {
 	FarmDetailsScreen(
 		cropId = "",
-		cropType = CropTypes.TENDER_COCONUT,
 		getCropById = { },
 		cropState = GetCropState<Crop>(),
 		navController = rememberNavController(),
-		buyerPrice = 5.30
+		buyerPrice = 5.30,
+		serviceNumberState = ServiceNumState(),
+		createCall = { a, b -> },
+		clearServiceNumState = {  },
 	)
 }

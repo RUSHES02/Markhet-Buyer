@@ -1,5 +1,7 @@
 package com.example.markhetbuyerclient.bookings.presentation
 
+import android.content.Intent
+import android.net.Uri
 import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -38,7 +40,9 @@ import com.example.markhetbuyerclient.bookings.presentation.components.BookingHo
 import com.example.markhetbuyerclient.bookings.presentation.modals.BookingUi
 import com.example.markhetbuyerclient.bookings.presentation.modals.toBookingUi
 import com.example.markhetbuyerclient.bookings.presentation.state.BookingListState
+import com.example.markhetbuyerclient.calls.presentation.state.ServiceNumState
 import com.example.markhetbuyerclient.core.presentation.components.CustomAppBar
+import com.example.markhetbuyerclient.core.presentation.components.LoadingOverlay
 import com.example.markhetbuyerclient.ui.theme.greyPrimary3
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
 
@@ -47,7 +51,10 @@ import com.example.markhetbuyerclient.ui.theme.surfaceColor
 fun BookingsScreen(
 	modifier: Modifier = Modifier,
 	bookingsListState: BookingListState,
-	selectBooking: (String) -> Unit
+	selectBooking: (String) -> Unit,
+	serviceNumberState: ServiceNumState,
+	createCall: (String, String) -> Unit,
+	clearServiceNumState: () -> Unit
 ) {
 	val context = LocalContext.current
 	val TAG = "BookingsScreen"
@@ -59,6 +66,24 @@ fun BookingsScreen(
 		if (bookingsListState.success) {
 			bookingList = bookingsListState.data.map { it.toBookingUi(context) }
 			Log.d(TAG, "BookingsScreen: $bookingList")
+		}
+	}
+	
+	var loadingIndicator by remember {
+		mutableStateOf(false)
+	}
+	var serviceNumber by remember(serviceNumberState) {
+		mutableStateOf(serviceNumberState.data)
+	}
+	
+	LaunchedEffect(serviceNumberState) {
+		if (serviceNumberState.success) {
+			serviceNumber = serviceNumberState.data
+			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
+				data = Uri.parse("tel:$serviceNumber")
+			}
+			context.startActivity(dialIntent)
+			clearServiceNumState()
 		}
 	}
 	
@@ -102,10 +127,15 @@ fun BookingsScreen(
 							onClick = { reservationId ->
 								selectBooking(reservationId)
 							},
+							createCall = { toId, cropId ->
+								createCall(toId, cropId)
+							},
 						)
 					}
 				}
 			}
+			
+			LoadingOverlay(loadingIndicator)
 		}
 	}
 }
@@ -116,7 +146,10 @@ private fun BookingsScreenPreview() {
 	BookingsScreen(
 		modifier = Modifier,
 		bookingsListState = BookingListState(),
-		selectBooking = {  },
+		selectBooking = { },
+		serviceNumberState = ServiceNumState(),
+		createCall = { a, b -> },
+		clearServiceNumState = {  },
 	)
 }
 

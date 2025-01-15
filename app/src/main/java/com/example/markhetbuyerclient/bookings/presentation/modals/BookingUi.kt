@@ -14,6 +14,7 @@ data class BookingUi(
 	val price: String,
 	val reservationDate: String,
 	val status: BookingStatus,
+	val farmerId: String,
 	val updatedAt: String,
 	val crop: CropOverviewUi
 )
@@ -26,6 +27,7 @@ fun <crop: Crop>Booking<crop>.toBookingUi(context: Context): BookingUi {
 		reservationDate = getFriendlyDate(reservationDate),
 		status = status,
 		updatedAt = updatedAt,
-		crop = crop!!.toCropOverviewUi(context)
+		crop = crop!!.toCropOverviewUi(context),
+		farmerId = crop.farmer.farmerId
 	)
 }
