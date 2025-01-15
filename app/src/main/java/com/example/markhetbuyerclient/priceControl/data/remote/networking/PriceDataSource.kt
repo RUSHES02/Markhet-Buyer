@@ -37,13 +37,13 @@ class PriceDataSource(
 		}.map { it.toPriceUpdate() }
 	}
 	
-	suspend fun getDailyPrice(): Result<PriceList, NetworkError>{
+	suspend fun getDailyPrice(language: String): Result<PriceList, NetworkError>{
 		return safeCall<GetDailyPriceDto> {
 			httpClient.get(
 				urlString = constructUrl("/daily-prices")
 			){
 				headers{
-					append("Accept-Language", "en")
+					append("Accept-Language", language)
 				}
 			}
 		}.map { it.toPriceList() }

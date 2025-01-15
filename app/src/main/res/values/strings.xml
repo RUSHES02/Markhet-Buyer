@@ -29,7 +29,6 @@
     <string name="ph_pincode">eg. 560100</string>
     <string name="village">Village</string>
     <string name="verify">Verify</string>
-
     <string name="invalid_otp">Invalid OTP</string>
     <string name="today">Today</string>
     <string name="you_re_on">You\'re on</string>

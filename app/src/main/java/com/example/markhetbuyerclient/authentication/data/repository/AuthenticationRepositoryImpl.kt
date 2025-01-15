@@ -1,6 +1,7 @@
 package com.example.markhetbuyerclient.authentication.data.repository
 
 import android.util.Log
+import androidx.appcompat.app.AppCompatDelegate
 import com.example.markhetbuyerclient.authentication.data.remote.networking.AuthDataSource
 import com.example.markhetbuyerclient.authentication.data.remote.request.LoginRequest
 import com.example.markhetbuyerclient.authentication.data.remote.request.SendOtpRequest
@@ -88,7 +89,8 @@ class AuthenticationRepositoryImpl(
 	}
 	
 	override suspend fun getPincodeInfo(pincode: String): Result<PincodeInfoList, NetworkError> {
-		val response = authDataSource.getPincodeInfo(pincode)
+		val language = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+		val response = authDataSource.getPincodeInfo(pincode = pincode, language = language)
 		return  response
 	}
 	

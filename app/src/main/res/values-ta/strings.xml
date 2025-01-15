@@ -29,7 +29,6 @@
     <string name="ph_pincode">உதா. 560100</string>
     <string name="village">கிராமம்</string>
     <string name="verify">சரிபார்க்கவும்</string>
-
     <string name="invalid_otp">தவறான ஓடிபி</string>
     <string name="today">இன்று</string>
     <string name="you_re_on">நீங்கள் செயலில் உள்ளீர்கள்</string>
@@ -107,4 +106,7 @@
     <string name="harvested">அறுவடை செய்யப்பட்டது</string>
     <string name="ready_to_harvest">அறுவடை செய்ய தயாராக உள்ளது</string>
     <string name="verified_farmer">சரிபார்க்கப்பட்ட விவசாயி</string>
+    <string name="missed">கழிந்தது</string>
+    <string name="outgoing">வெளியேறும்</string>
+    <string name="incoming">உள்வரும்</string>
 </resources>

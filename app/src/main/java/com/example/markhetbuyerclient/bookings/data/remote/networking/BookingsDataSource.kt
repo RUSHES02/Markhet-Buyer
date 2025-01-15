@@ -43,13 +43,13 @@ class BookingsDataSource(
 		}
 	}
 	
-	suspend fun getBookingById(id: String): Result<BookingDto, NetworkError> {
+	suspend fun getBookingById(id: String, language: String): Result<BookingDto, NetworkError> {
 		return safeCall<String> {
 			httpClient.patch(
 				urlString = constructUrl("/reservations/${id}")
 			){
 				headers{
-					append("Accept-Language", "en")
+					append("Accept-Language", language)
 				}
 			}
 		}.map {
@@ -58,13 +58,13 @@ class BookingsDataSource(
 		}
 	}
 
-	suspend fun getReservations(): Result<BookingListDto, NetworkError>{
+	suspend fun getReservations(language: String): Result<BookingListDto, NetworkError>{
 		return safeCall<String> {
 			httpClient.get(
 				urlString = constructUrl("/reservations")
 			){
 				headers{
-					append("Accept-Language", "en")
+					append("Accept-Language", language)
 				}
 			}
 		}.map {
