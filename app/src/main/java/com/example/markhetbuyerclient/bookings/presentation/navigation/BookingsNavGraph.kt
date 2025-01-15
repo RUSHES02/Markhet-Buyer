@@ -23,17 +23,24 @@ fun NavGraphBuilder.bookingsNavGraph(
 		composable<BookingsListScreen> {
 			val bookingsViewModel: BookingsViewModel = it.sharedViewModel<BookingsViewModel>(navController)
 			val bookingListState = bookingsViewModel.bookingsListState.collectAsState().value
+			val serviceNumberState = bookingsViewModel.serviceCallState.collectAsState().value
 			BookingsScreen(
 				bookingsListState = bookingListState,
 				selectBooking = { reservationId ->
 					navController.navigate(BookingsDetails(reservationId))
-				}
+				},
+				serviceNumberState = serviceNumberState,
+				createCall = { toId, cropId ->
+					bookingsViewModel.createCall(toId = toId, cropId = cropId)
+				},
+				clearServiceNumState = bookingsViewModel::clearServiceState,
 			)
 		}
 		
 		composable<BookingsDetails> {
 			val bookingsViewModel: BookingsViewModel = it.sharedViewModel<BookingsViewModel>(navController)
 			val bookingState = bookingsViewModel.getReservationByIdState.collectAsState().value
+			val serviceNumberState = bookingsViewModel.serviceCallState.collectAsState().value
 			val args = it.toRoute<BookingsDetails>()
 			BookingDetailsScreen(
 				navController = navController,
@@ -41,7 +48,12 @@ fun NavGraphBuilder.bookingsNavGraph(
 				getReservationById = { reservationId ->
 					bookingsViewModel.getReservationById(reservationId)
 				},
-				reservationState = bookingState
+				reservationState = bookingState,
+				serviceNumberState = serviceNumberState,
+				createCall = { toId, cropId ->
+					bookingsViewModel.createCall(toId = toId, cropId = cropId)
+				},
+				clearServiceNumState = bookingsViewModel::clearServiceState,
 			)
 		}
 	}
