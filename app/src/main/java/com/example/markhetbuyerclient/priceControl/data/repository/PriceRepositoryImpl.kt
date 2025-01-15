@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.priceControl.data.repository
 
+import androidx.appcompat.app.AppCompatDelegate
 import com.example.markhetbuyerclient.core.domain.util.NetworkError
 import com.example.markhetbuyerclient.core.domain.util.Result
 import com.example.markhetbuyerclient.core.presentation.utils.NetworkMonitor
@@ -46,9 +47,10 @@ class PriceRepositoryImpl(
 	}
 	
 	override suspend fun getDailyPrice(): Result<List<Price>, NetworkError> {
+		val language = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 		val isConnected = networkMonitor.isConnected.first()
 		return if (isConnected) {
-			val response = priceDataSource.getDailyPrice()
+			val response = priceDataSource.getDailyPrice(language = language)
 			when (response) {
 				is Result.Success -> {
 					response.data.priceList.forEach {price ->

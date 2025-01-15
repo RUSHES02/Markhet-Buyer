@@ -29,7 +29,6 @@
     <string name="ph_pincode">ಉದಾ. 560100</string>
     <string name="village">ಗ್ರಾಮ</string>
     <string name="verify">ಪರಿಶೀಲಿಸಿ</string>
-
     <string name="invalid_otp">ಅಮಾನ್ಯವಾದ ಒಟಿಪಿ</string>
     <string name="today">ಇಂದು</string>
     <string name="you_re_on">ನೀವು ಚಾಲು ಮಾಡಿದ್ದೀರಿ</string>
@@ -107,4 +106,7 @@
     <string name="harvested">ಕಟಾವು ಮುಗಿದಿದೆ</string>
     <string name="ready_to_harvest">ಕಟಾವುಗೆ ಸಿದ್ಧವಾಗಿದೆ</string>
     <string name="verified_farmer">ದೃಢೀಕೃತ ರೈತ</string>
+    <string name="missed">ಕಳೆದುಹೋದ</string>
+    <string name="outgoing">ಹೊರಹೊಗೆಯ</string>
+    <string name="incoming">ಒಳಹೊಗೆಯ</string>
 </resources>

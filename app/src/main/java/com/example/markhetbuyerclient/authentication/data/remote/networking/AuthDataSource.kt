@@ -62,13 +62,13 @@ class AuthDataSource(
 		}.map { it.toAuth() }
 	}
 	
-	suspend fun getPincodeInfo(pincode: String): Result<PincodeInfoList, NetworkError> {
+	suspend fun getPincodeInfo(pincode: String, language: String): Result<PincodeInfoList, NetworkError> {
 		return safeCall<PinCodeResponseDto> {
 			httpClient.get(
 				urlString = constructUrl("/locations/$pincode")
 			){
 				headers{
-					append("Accept-Language", "en")
+					append("Accept-Language", language)
 				}
 			}
 		}.map { it.toPinCodeResponse() }

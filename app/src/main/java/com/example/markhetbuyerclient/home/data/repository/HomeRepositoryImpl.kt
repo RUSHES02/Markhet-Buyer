@@ -38,12 +38,14 @@ class HomeRepositoryImpl(
 		page: Int,
 		limit: Int
 	): Result<List<Crop>, NetworkError> {
+		val language = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 		val cropType = cropTypeManager.getCropType()
 		val response = homeDataSource
 			.getCropsList(
 				crop = getCropName(cropType),
 				page = page,
-				limit = limit
+				limit = limit,
+				language = language
 			)
 			.map{ response ->
 				response.data.mapNotNull { cropDto ->
@@ -66,12 +68,13 @@ class HomeRepositoryImpl(
 	}
 	
 	override suspend fun getCropById(id: String): Result<Crop, NetworkError> {
-		AppCompatDelegate.getApplicationLocales()
+		val language = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 		val cropType = cropTypeManager.getCropType()
 		val response = homeDataSource
 			.getCropById(
 				crop = getCropName(cropType),
-				id = id
+				id = id,
+				language = language
 			)
 			.map { crop ->
 				when (crop.data) {

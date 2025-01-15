@@ -1,14 +1,14 @@
 package com.example.markhetbuyerclient.calls.data.remote.dto
 
+import com.example.markhetbuyerclient.core.data.networking.CropDtoSerializer
 import com.example.markhetbuyerclient.home.data.remote.dto.CropDto
-import kotlinx.serialization.Polymorphic
 import kotlinx.serialization.Serializable
 
 @Serializable
 data class CallDto(
     val from: CallUserDto? = null,
     val to: CallUserDto? = null,
-    @Polymorphic val crop: CropDto,
+    val crop: @Serializable(with = CropDtoSerializer::class) CropDto,
     val answered: Boolean? = null,
     val callId: String? = null,
     val callToNumber: String? = null,

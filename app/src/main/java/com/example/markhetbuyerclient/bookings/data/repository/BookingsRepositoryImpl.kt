@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.bookings.data.repository
 
+import androidx.appcompat.app.AppCompatDelegate
 import com.example.markhetbuyerclient.bookings.data.remote.mapper.toReservation
 import com.example.markhetbuyerclient.bookings.data.remote.networking.BookingsDataSource
 import com.example.markhetbuyerclient.bookings.data.remote.request.CreateReservationRequest
@@ -41,12 +42,14 @@ class BookingsRepositoryImpl(
 	override suspend fun getBookingById(
 		cropId: String,
 	): Result<Booking<out Crop>, NetworkError> {
-		val response = bookingsDataSource.getBookingById(cropId).map { it.toReservation() }
+		val language = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+		val response = bookingsDataSource.getBookingById(id = cropId, language = language).map { it.toReservation() }
 		return response
 	}
 	
 	override suspend fun getBookingList(): Result<List<Booking<out Crop>>, NetworkError> {
-		val response = bookingsDataSource.getReservations().map { it.data.map { it.toReservation() } }
+		val language = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+		val response = bookingsDataSource.getReservations(language = language).map { it.data.map { it.toReservation() } }
 		return response
 	}
 }

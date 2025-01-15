@@ -13,13 +13,14 @@ import com.example.markhetbuyerclient.home.domain.modal.Turmeric
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 
 fun Call<Crop>.toCallHolderUi(context: Context): CallHolderUi {
 	fun extractName(): String {
 		return when(callType){
-			CallType.MISSED -> from.name?.split("")[0] ?: "--"
-			CallType.DIALED -> to.name?.split("")[0] ?: "--"
-			CallType.RECEIVED -> from.name?.split("")[0] ?: "--"
+			CallType.MISSED -> from.name?.split(" ")[0] ?: "--"
+			CallType.DIALED -> to.name?.split(" ")[0] ?: "--"
+			CallType.RECEIVED -> from.name?.split(" ")[0] ?: "--"
 		}
 	}
 	fun getQty(): String {
@@ -56,14 +57,21 @@ fun Call<Crop>.toCallHolderUi(context: Context): CallHolderUi {
 	}
 	fun getVillage(): String {
 		return when(callType){
-			CallType.MISSED -> from.village.split("")[0]
-			CallType.DIALED -> to.village.split("")[0]
-			CallType.RECEIVED -> from.village.split("")[0]
+			CallType.MISSED -> from.village
+			CallType.DIALED -> to.village
+			CallType.RECEIVED -> from.village
 		}
 	}
 	fun getTimestamp(): String {
-		val dateFormat = SimpleDateFormat("MMMM dd, yyyy, h:mm a", Locale.getDefault())
-		return dateFormat.format(Date(createdAt))
+		val inputDateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
+		inputDateFormat.timeZone = TimeZone.getTimeZone("UTC")
+		val outputDateFormat = SimpleDateFormat("MMMM dd, yyyy, h:mm a", Locale.getDefault())
+		return try {
+			val date = inputDateFormat.parse(createdAt!!) ?: return "Invalid Date"
+			outputDateFormat.format(date)
+		} catch (e: Exception) {
+			"Invalid Date"
+		}
 	}
 	fun getFarmerId(): String {
 		return when(callType){

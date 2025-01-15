@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.bookings.data.remote.dto
 
+import com.example.markhetbuyerclient.core.data.networking.CropDtoSerializer
 import com.example.markhetbuyerclient.home.data.remote.dto.CropDto
 import kotlinx.serialization.Polymorphic
 import kotlinx.serialization.Serializable
@@ -12,5 +13,5 @@ data class BookingDto(
 	val reservationDate: String,
 	val status: String,
 	val updatedAt: String,
-	@Polymorphic val crop: CropDto
+	val crop: @Serializable(with = CropDtoSerializer::class) CropDto
 )

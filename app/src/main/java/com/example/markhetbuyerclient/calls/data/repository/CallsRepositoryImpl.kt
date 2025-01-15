@@ -1,6 +1,7 @@
 package com.example.markhetbuyerclient.calls.data.repository
 
 import android.util.Log
+import androidx.appcompat.app.AppCompatDelegate
 import com.example.markhetbuyerclient.calls.data.remote.mapper.toCall
 import com.example.markhetbuyerclient.calls.data.remote.networking.CallDataSource
 import com.example.markhetbuyerclient.calls.data.remote.request.CreateCallRequest
@@ -12,6 +13,7 @@ import com.example.markhetbuyerclient.core.domain.util.Result
 import com.example.markhetbuyerclient.core.domain.util.map
 import com.example.markhetbuyerclient.core.presentation.utils.getCropName
 import com.example.markhetbuyerclient.home.domain.modal.Crop
+import io.ktor.http.ContentType
 
 class CallsRepositoryImpl(
 	private val callDataSource: CallDataSource
@@ -36,8 +38,9 @@ class CallsRepositoryImpl(
 	}
 	
 	override suspend fun getCallRecords(page: Int, limit: Int): Result<List<Call<out Crop>>, NetworkError> {
+		val language = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 		val response = callDataSource
-			.getCallLogs(page, limit)
+			.getCallLogs(page, limit, language = language)
 			.map { it.data
 				.map { it.toCall() }}
 		return response

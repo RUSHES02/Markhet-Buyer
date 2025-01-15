@@ -37,7 +37,7 @@ class CallDataSource(
 		}
 	}
 	
-	suspend fun getCallLogs(page: Int, limit: Int): Result<CallRecordResponse, NetworkError> {
+	suspend fun getCallLogs(page: Int, limit: Int, language: String): Result<CallRecordResponse, NetworkError> {
 		Log.d(TAG, "getCall")
 		
 		return safeCall<String> {
@@ -48,7 +48,7 @@ class CallDataSource(
 				parameter("page", page)
 				parameter("limit", limit)
 				headers{
-					append("Accept-Language", "en")
+					append("Accept-Language", language)
 				}
 			}
 		}.map {

@@ -29,7 +29,6 @@
     <string name="ph_pincode">उदा. 560100</string>
     <string name="village">गांव</string>
     <string name="verify">सत्यापित करें</string>
-
     <string name="invalid_otp">अमान्य ओटीपी</string>
     <string name="today">आज</string>
     <string name="you_re_on">आप सक्रिय हैं</string>
@@ -107,4 +106,7 @@
     <string name="harvested">कटाई हो चुकी</string>
     <string name="ready_to_harvest">कटाई के लिए तैयार</string>
     <string name="verified_farmer">सत्यापित किसान</string>
+    <string name="missed">चूका हुआ</string>
+    <string name="outgoing">आउटगोइंग</string>
+    <string name="incoming">इनकमिंग</string>
 </resources>

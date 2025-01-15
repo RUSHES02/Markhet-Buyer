@@ -21,7 +21,8 @@ class HomeDataSource(
 	suspend fun getCropsList(
 		crop: String,
 		page: Int,
-		limit: Int
+		limit: Int,
+		language: String
 	): Result<GetCropsListDto, NetworkError> {
 		return safeCall<String> {
 			httpClient.get(
@@ -31,7 +32,7 @@ class HomeDataSource(
 				parameter("page", page)
 				parameter("limit", limit)
 				headers{
-					append("Accept-Language", "en")
+					append("Accept-Language", language)
 				}
 			}
 		}.map {
@@ -42,6 +43,7 @@ class HomeDataSource(
 	suspend fun getCropById(
 		crop: String,
 		id: String,
+		language: String
 	): Result<GetCropDto, NetworkError> {
 		return safeCall<String> {
 			httpClient.get(
@@ -49,7 +51,7 @@ class HomeDataSource(
 			){
 				parameter("cropName", crop)
 				headers{
-					append("Accept-Language", "en")
+					append("Accept-Language", language)
 				}
 			}
 		}.map {
