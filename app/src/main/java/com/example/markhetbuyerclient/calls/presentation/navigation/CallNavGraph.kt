@@ -31,7 +31,8 @@ fun NavGraphBuilder.callNavGraph(
 						cropType = cropType,
 						cropId = cropId
 					)
-				}
+				},
+				clearServiceNumber = callsViewModel::clearServiceState
 			)
 		}
 	}

@@ -15,6 +15,8 @@ import com.example.markhetbuyerclient.core.domain.util.NetworkError
 import com.example.markhetbuyerclient.core.domain.util.Result
 import com.example.markhetbuyerclient.core.domain.util.onError
 import com.example.markhetbuyerclient.core.domain.util.onSuccess
+import com.example.markhetbuyerclient.core.presentation.utils.DistanceCalculator
+import com.example.markhetbuyerclient.core.presentation.utils.DistanceCalculator.roundToTwoDecimalPlaces
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.profile.domain.ProfileRepository
 import kotlinx.coroutines.Dispatchers
@@ -71,8 +73,14 @@ class CallsViewModel(
 				.onSuccess { items ->
 					_callRecordState.update {
 						val buyerCoordinates = coordinateManager.getCoordinates()
+						val updatedItems = items.map { item ->
+							item.copy(distance =DistanceCalculator.haversine(
+								buyerCoordinates,
+								item.farmCoords
+							).roundToTwoDecimalPlaces())
+						}
 						it.copy(
-							calls = (_callRecordState.value.calls + items),
+							calls = (_callRecordState.value.calls + updatedItems),
 							page = _callRecordState.value.page + 1,
 							endReached = items.isEmpty(),
 							isLoading = false,
@@ -158,6 +166,16 @@ class CallsViewModel(
 						)
 					}
 				}
+		}
+	}
+	
+	fun clearServiceState(){
+		_serviceCallState.update {
+			it.copy(
+				loading = false,
+				success = false,
+				data = ""
+			)
 		}
 	}
 }

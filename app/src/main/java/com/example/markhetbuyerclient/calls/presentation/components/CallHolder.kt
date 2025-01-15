@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.calls.domain.modal.CallType
 import com.example.markhetbuyerclient.calls.presentation.modals.CallHolderUi
+import com.example.markhetbuyerclient.core.data.local.BuyerCoordinateManager
 import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.ui.theme.greyPrimary3
 import com.example.markhetbuyerclient.ui.theme.greySecondary2
@@ -42,11 +43,13 @@ fun CallHolder(
 	callHolderUi: CallHolderUi,
 	createCall: (String, CropTypes, String) -> Unit,
 ) {
+	val buyerCoordinates = BuyerCoordinateManager
+	
 	Row(
 		modifier = modifier
 			.height(IntrinsicSize.Min),
 		verticalAlignment = Alignment.CenterVertically,
-		horizontalArrangement = Arrangement.spacedBy(8.dp)
+		horizontalArrangement = Arrangement.spacedBy(4.dp)
 	) {
 		Box(
 			modifier = Modifier
@@ -66,6 +69,7 @@ fun CallHolder(
 		Column(
 			modifier = Modifier
 				.weight(1f),
+			verticalArrangement = Arrangement.spacedBy(4.dp)
 		){
 			Row(
 				modifier = Modifier
@@ -176,7 +180,8 @@ private fun CallHolderPreview() {
 			timeStamp = "55:55:55",
 			cropId = "TODO()",
 			cropType = CropTypes.TENDER_COCONUT,
-			farmerId = "TODO()"
+			farmerId = "TODO()",
+			date = null
 		),
 		createCall = {b, c, d -> },
 	)

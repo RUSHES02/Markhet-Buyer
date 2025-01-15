@@ -11,7 +11,8 @@ import com.example.markhetbuyerclient.home.domain.modal.DryCoconut
 import com.example.markhetbuyerclient.home.domain.modal.TenderCoconut
 import com.example.markhetbuyerclient.home.domain.modal.Turmeric
 import java.text.SimpleDateFormat
-import java.util.Date
+import java.time.LocalDate
+import java.time.ZonedDateTime
 import java.util.Locale
 import java.util.TimeZone
 
@@ -65,7 +66,7 @@ fun Call<Crop>.toCallHolderUi(context: Context): CallHolderUi {
 	fun getTimestamp(): String {
 		val inputDateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
 		inputDateFormat.timeZone = TimeZone.getTimeZone("UTC")
-		val outputDateFormat = SimpleDateFormat("MMMM dd, yyyy, h:mm a", Locale.getDefault())
+		val outputDateFormat = SimpleDateFormat("h:mm a", Locale.getDefault())
 		return try {
 			val date = inputDateFormat.parse(createdAt!!) ?: return "Invalid Date"
 			outputDateFormat.format(date)
@@ -80,12 +81,21 @@ fun Call<Crop>.toCallHolderUi(context: Context): CallHolderUi {
 			CallType.RECEIVED -> from.id
 		}
 	}
+	fun parseToLocalDate(): LocalDate? {
+		return try {
+			val zonedDateTime = ZonedDateTime.parse(createdAt)
+			zonedDateTime.toLocalDate()
+		} catch (e: Exception) {
+			null
+		}
+	}
 	return CallHolderUi(
 		name = extractName(),
 		qty = getQty(),
 		village = getVillage(),
-		distance = "",
+		distance = "$distance km",
 		callType = callType,
+		date = parseToLocalDate(),
 		timeStamp = getTimestamp(),
 		cropId = cropId,
 		cropType = cropType,

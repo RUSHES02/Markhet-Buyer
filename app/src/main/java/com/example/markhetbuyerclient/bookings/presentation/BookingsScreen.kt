@@ -86,7 +86,9 @@ fun BookingsScreen(
 			clearServiceNumState()
 		}
 	}
-	
+	LaunchedEffect(serviceNumberState.loading) {
+		loadingIndicator = serviceNumberState.loading
+	}
 	Scaffold(
 		topBar = {
 			CustomAppBar(

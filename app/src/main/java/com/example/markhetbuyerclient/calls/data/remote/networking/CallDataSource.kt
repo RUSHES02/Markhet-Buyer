@@ -44,7 +44,7 @@ class CallDataSource(
 			httpClient.get(
 				urlString = constructUrl("/calls")
 			){
-				parameter("callType", "dialed")
+//				parameter("callType", "dialed")
 				parameter("page", page)
 				parameter("limit", limit)
 				headers{

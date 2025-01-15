@@ -109,4 +109,6 @@
     <string name="missed">Missed</string>
     <string name="outgoing">Outgoing</string>
     <string name="incoming">Incoming</string>
+    <string name="problem_call_us">Problem? Call Us</string>
+    <string name="yesterday">Yesterday</string>
 </resources>

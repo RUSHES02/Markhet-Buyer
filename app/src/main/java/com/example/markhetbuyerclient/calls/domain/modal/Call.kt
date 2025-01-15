@@ -8,6 +8,7 @@ data class Call<crop: Crop>(
 	val from: Caller = Caller(),
 	val to: Caller = Caller(),
 	val cropId: String = "",
+	val distance: Double = 0.0,
 	val cropType: CropTypes = CropTypes.TENDER_COCONUT,
 	val farmCoords: Coordinates = Coordinates(0.0, 0.0),
 	val answered: Boolean = false,
