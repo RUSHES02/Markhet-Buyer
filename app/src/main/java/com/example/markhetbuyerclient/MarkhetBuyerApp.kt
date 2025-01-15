@@ -4,6 +4,7 @@ import android.app.Application
 import android.util.Log
 import com.example.markhetbuyerclient.authentication.di.authModule
 import com.example.markhetbuyerclient.bookings.di.bookingsModule
+import com.example.markhetbuyerclient.calls.di.callsModule
 import com.example.markhetbuyerclient.core.di.appModule
 import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.home.di.homeModule
@@ -54,7 +55,8 @@ class MarkhetBuyerApp: Application() {
 				homeModule,
 				priceModule,
 				bookingsModule,
-				splashModule
+				splashModule,
+				callsModule
 			)
 		}
 //		KotlinStreamLogger.installPlatformStreamLogger(minPriority = Priority.DEBUG, maxTagLength = 23)

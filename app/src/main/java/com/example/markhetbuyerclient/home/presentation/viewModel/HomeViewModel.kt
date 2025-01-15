@@ -4,6 +4,9 @@ import android.util.Log
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.markhetbuyerclient.calls.domain.CallsRepository
+import com.example.markhetbuyerclient.calls.presentation.state.CreateCallState
+import com.example.markhetbuyerclient.calls.presentation.state.ServiceNumState
 import com.example.markhetbuyerclient.core.data.local.BuyerCoordinateManager
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import com.example.markhetbuyerclient.core.data.local.LastSessionManager
@@ -50,7 +53,8 @@ class HomeViewModel (
 	cropTypeManager: CropTypeManager,
 	private val lastSessionManager: LastSessionManager,
 	private val priceRepository: PriceRepository,
-	private val coordinateManager: BuyerCoordinateManager
+	private val coordinateManager: BuyerCoordinateManager,
+	private val callsRepository: CallsRepository,
 ): ViewModel() {
 	
 	private val TAG = "HOME VIEW MODEL"
@@ -445,6 +449,77 @@ class HomeViewModel (
 						)
 					}
 					_events.send(ErrorEvent.Error(it))
+				}
+		}
+	}
+	
+	private val _callState = MutableStateFlow(CreateCallState())
+	fun createCall(
+		toId: String,
+		cropType: CropTypes,
+		cropId: String
+	) {
+		viewModelScope.launch(Dispatchers.IO) {
+			_callState.update { it.copy(loading = true) }
+			_serviceCallState.update { it.copy(loading = true) }
+			callsRepository
+				.createCall(
+					fromId = buyerFlow.value!!.id!!,
+					toId = toId,
+					cropType = cropType,
+					cropId = cropId
+				)
+				.onSuccess {call ->
+					_callState.update {
+						it.copy(
+							loading = false,
+							success = true,
+							data = call
+						)
+					}
+					Log.d(TAG, "createCall: $call")
+					getServiceNum()
+				}
+				.onError {
+					_callState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+					_serviceCallState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
+		}
+	}
+	
+	private val _serviceCallState = MutableStateFlow(ServiceNumState())
+	val serviceCallState = _serviceCallState.asStateFlow()
+	private fun getServiceNum(){
+		viewModelScope.launch(Dispatchers.IO) {
+			callsRepository
+				.getServiceNumber()
+				.onSuccess { number ->
+					_serviceCallState.update {
+						it.copy(
+							loading = false,
+							success = true,
+							data = number
+						)
+					}
+					Log.d(TAG, "getServiceNum: $number")
+				}
+				.onError {
+					_serviceCallState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
 				}
 		}
 	}

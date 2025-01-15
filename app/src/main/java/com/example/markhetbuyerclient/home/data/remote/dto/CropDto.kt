@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 sealed class CropDto {
-	abstract val farm: FarmDto
+	abstract val farm: FarmDto?
 	abstract val id: String
 	abstract val isReadyToHarvest: Boolean?
 	abstract val score: Int

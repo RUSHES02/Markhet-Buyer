@@ -2,12 +2,14 @@ package com.example.markhetbuyerclient.home.data.remote.mapper
 
 import com.example.markhetbuyerclient.home.data.remote.dto.BananaDto
 import com.example.markhetbuyerclient.home.data.remote.dto.CoordinatesDto
+import com.example.markhetbuyerclient.home.data.remote.dto.CropDto
 import com.example.markhetbuyerclient.home.data.remote.dto.DryCoconutDto
 import com.example.markhetbuyerclient.home.data.remote.dto.FarmDto
 import com.example.markhetbuyerclient.home.data.remote.dto.TenderCoconutDto
 import com.example.markhetbuyerclient.home.data.remote.dto.TurmericDto
 import com.example.markhetbuyerclient.home.domain.modal.Banana
 import com.example.markhetbuyerclient.home.domain.modal.Coordinates
+import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.domain.modal.DryCoconut
 import com.example.markhetbuyerclient.home.domain.modal.Farmer
 import com.example.markhetbuyerclient.home.domain.modal.TenderCoconut

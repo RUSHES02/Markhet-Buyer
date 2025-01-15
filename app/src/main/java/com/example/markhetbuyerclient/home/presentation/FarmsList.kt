@@ -42,6 +42,7 @@ import com.example.markhetbuyerclient.home.presentation.state.GetCropListState
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
 import kotlinx.coroutines.launch
 import com.example.markhetbuyerclient.R
+import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.ui.theme.greyPrimary3
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -51,7 +52,8 @@ fun FarmsList(
 	sheetState: SheetState,
 	filteredCropsState: GetCropListState<Crop>,
 	loading: Boolean,
-	onFarmClick: (String) -> Unit
+	onFarmClick: (String) -> Unit,
+	createCall: (String, String) -> Unit,
 ) {
 	
 	val lazyListState = rememberLazyListState()
@@ -114,6 +116,9 @@ fun FarmsList(
 								onClick = { cropId ->
 									onFarmClick(cropId)
 								},
+								createCall = { farmerId, cropId ->
+									createCall(farmerId, cropId)
+								}
 							)
 						} else {
 							FarmOptHolderLoading(

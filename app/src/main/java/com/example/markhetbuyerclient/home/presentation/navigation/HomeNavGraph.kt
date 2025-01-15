@@ -40,6 +40,7 @@ fun NavGraphBuilder.homeNavGraph(
 			val filtersState = homeViewModel.filtersState.collectAsState().value
 			val cropState = homeViewModel.getCropState.collectAsState().value
 			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
+			val serviceNumberState = homeViewModel.serviceCallState.collectAsState().value
 			HomeScreen(
 				modifier = Modifier
 					.padding(),
@@ -83,6 +84,14 @@ fun NavGraphBuilder.homeNavGraph(
 									.firstOrNull()?.price ?: 0.0
 							)
 						)
+				},
+				serviceNumberState = serviceNumberState,
+				createCall = { toId, cropType, cropId ->
+					homeViewModel.createCall(
+						toId = toId,
+						cropType = cropType,
+						cropId = cropId
+					)
 				}
 			)
 		}

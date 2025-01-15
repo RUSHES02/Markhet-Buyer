@@ -6,15 +6,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,17 +25,45 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.markhetbuyerclient.R
+import com.example.markhetbuyerclient.calls.domain.modal.CallType
+import com.example.markhetbuyerclient.calls.presentation.modals.CallHolderUi
+import com.example.markhetbuyerclient.core.domain.CropTypes
+import com.example.markhetbuyerclient.ui.theme.greyPrimary3
+import com.example.markhetbuyerclient.ui.theme.greySecondary2
+import com.example.markhetbuyerclient.ui.theme.greySecondary4
+import com.example.markhetbuyerclient.ui.theme.secondaryColor1
+import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans1
+import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans2
 
 @Composable
-fun CallHolder() {
+fun CallHolder(
+	modifier: Modifier = Modifier,
+	callHolderUi: CallHolderUi,
+	createCall: (String, CropTypes, String) -> Unit,
+) {
 	Row(
-		modifier = Modifier
-			.fillMaxWidth()
+		modifier = modifier
 			.height(IntrinsicSize.Min),
+		verticalAlignment = Alignment.CenterVertically,
+		horizontalArrangement = Arrangement.spacedBy(8.dp)
 	) {
-		Column (
+		Box(
+			modifier = Modifier
+				.clip(CircleShape)
+				.aspectRatio(1f)
+				.background(secondaryColor2Trans2)
+				.padding(6.dp),
+			contentAlignment = Alignment.Center
+		){
+			Text(
+				text = callHolderUi.name[0].toString(),
+				style = MaterialTheme.typography.headlineMedium,
+				color = secondaryColor1
+			)
+		}
+		
+		Column(
 			modifier = Modifier
 				.weight(1f),
 		){
@@ -43,24 +73,22 @@ fun CallHolder() {
 				horizontalArrangement = Arrangement.spacedBy(4.dp),
 				verticalAlignment = Alignment.CenterVertically
 			) {
-//				Text(
-//					text = "Manish",
-//					lineHeight = 24.sp,
-//					fontSize = 16.sp,
-//					color = neutral5
-//				)
-//				
-//				VerticalDivider(
-//					thickness = 2.dp,
-//					color = Color.Black,
-//				)
-//				
-//				Text(
-//					text = "50000 Trees",
-//					lineHeight = 24.sp,
-//					fontSize = 14.sp,
-//					color = neutral5
-//				)
+				Text(
+					text = callHolderUi.name,
+					style = MaterialTheme.typography.labelMedium,
+					color = greyPrimary3
+				)
+				if (callHolderUi.qty.isNotEmpty()) {
+					VerticalDivider(
+						thickness = 2.dp,
+						color = greyPrimary3,
+					)
+					Text(
+						text = callHolderUi.qty,
+						style = MaterialTheme.typography.titleMedium,
+						color = greyPrimary3
+					)
+				}
 			}
 			
 			Row(
@@ -69,45 +97,66 @@ fun CallHolder() {
 				horizontalArrangement = Arrangement.spacedBy(4.dp),
 				verticalAlignment = Alignment.CenterVertically
 			) {
-//				Text(
-//					text = "Village",
-//					lineHeight = 24.sp,
-//					fontSize = 16.sp,
-//					color = greyDark
-//				)
-//
-//				Box(
-//					modifier = Modifier
-//						.padding(horizontal = 2.dp)
-//						.size(3.dp)
-//						.background(color = greyDark, shape = CircleShape)
-//				)
-//
-//				Text(
-//					text = "0.3 km Away",
-//					lineHeight = 24.sp,
-//					fontSize = 16.sp,
-//					color = greyDark
-//				)
+				Text(
+					text = callHolderUi.village,
+					style = MaterialTheme.typography.titleMedium,
+					color = greySecondary2
+				)
+				
+				Box(
+					modifier = Modifier
+						.padding(horizontal = 2.dp)
+						.size(3.dp)
+						.background(color = greySecondary2, shape = CircleShape)
+				)
+				
+				Text(
+					text = callHolderUi.distance,
+					style = MaterialTheme.typography.titleMedium,
+					color = greySecondary2
+				)
+			}
+			
+			Row(
+				modifier = Modifier
+					.height(IntrinsicSize.Min),
+				horizontalArrangement = Arrangement.spacedBy(4.dp),
+				verticalAlignment = Alignment.CenterVertically
+			) {
+				CallTag(
+					callType = callHolderUi.callType,
+				)
+				
+				Text(
+					text = callHolderUi.timeStamp,
+					style = MaterialTheme.typography.bodySmall,
+					color = greySecondary4
+				)
 			}
 		}
 		
 		Column (
 			modifier = Modifier
-				
 				.fillMaxHeight(),
 			verticalArrangement = Arrangement.Center,
 			horizontalAlignment = Alignment.End
 		){
 			IconButton(
 				modifier = Modifier
-					.clip(CircleShape),
-//					.background(backgroundDefault),
-				onClick = { }
+					.clip(CircleShape)
+					.background(secondaryColor2Trans1),
+				onClick = {
+					createCall(
+						callHolderUi.farmerId,
+						callHolderUi.cropType,
+						callHolderUi.cropId
+					)
+				}
 			) {
 				Icon(
 					imageVector = ImageVector.vectorResource(id = R.drawable.ic_call),
-					contentDescription = "Call"
+					contentDescription = "Call",
+					tint = secondaryColor1
 				)
 			}
 		}
@@ -117,5 +166,18 @@ fun CallHolder() {
 @Preview
 @Composable
 private fun CallHolderPreview() {
-	CallHolder()
+	CallHolder(
+		callHolderUi = CallHolderUi(
+			name = "Abhijaan",
+			qty = "500 Trees",
+			village = "Village",
+			distance = "26 km",
+			callType = CallType.MISSED,
+			timeStamp = "55:55:55",
+			cropId = "TODO()",
+			cropType = CropTypes.TENDER_COCONUT,
+			farmerId = "TODO()"
+		),
+		createCall = {b, c, d -> },
+	)
 }

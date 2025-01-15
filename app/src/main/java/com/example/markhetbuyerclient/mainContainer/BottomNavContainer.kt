@@ -34,6 +34,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.bookings.presentation.navigation.bookingsNavGraph
 import com.example.markhetbuyerclient.calls.presentation.CallLogScreen
+import com.example.markhetbuyerclient.calls.presentation.navigation.callNavGraph
 import com.example.markhetbuyerclient.core.presentation.navigation.AuthenticationGraph
 import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
 import com.example.markhetbuyerclient.home.presentation.navigation.homeNavGraph
@@ -135,9 +136,7 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 			) {
 				homeNavGraph(navController)
 				
-				composable<CallLogScreen> {
-					CallLogScreen()
-				}
+				callNavGraph(navController)
 			
 				bookingsNavGraph(navController)
 				

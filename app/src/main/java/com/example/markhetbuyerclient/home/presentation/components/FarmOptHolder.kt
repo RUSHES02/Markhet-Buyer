@@ -28,6 +28,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetbuyerclient.R
+import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.core.presentation.components.CropOverview
 import com.example.markhetbuyerclient.core.presentation.components.Tag
 import com.example.markhetbuyerclient.home.presentation.modals.FarmOptHolderUi
@@ -42,7 +43,8 @@ import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans1
 fun FarmOptHolder(
 	modifier: Modifier = Modifier,
 	farmOptHolderUi: FarmOptHolderUi,
-	onClick: (String) -> Unit
+	onClick: (String) -> Unit,
+	createCall: (String, String) -> Unit,
 ) {
 	Column (
 		modifier = modifier
@@ -108,7 +110,12 @@ fun FarmOptHolder(
 					modifier = Modifier
 						.clip(CircleShape)
 						.background(secondaryColor2Trans1),
-					onClick = { }
+					onClick = {
+						createCall(
+							farmOptHolderUi.farmerId,
+							farmOptHolderUi.crop.cropId
+						)
+					}
 				) {
 					Icon(
 						imageVector = ImageVector.vectorResource(id = R.drawable.ic_call),
@@ -134,5 +141,6 @@ private fun FarmOptHolderPreview() {
 			farmerId = TODO()
 		),
 		onClick = { },
+		createCall = { a, b -> },
 	)
 }

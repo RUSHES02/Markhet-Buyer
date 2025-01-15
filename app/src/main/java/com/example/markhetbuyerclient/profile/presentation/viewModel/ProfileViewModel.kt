@@ -37,15 +37,14 @@ class ProfileViewModel(
 	val cropType = cropTypeManager.getCropType()
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
-	
-	private val _buyerFlow = MutableStateFlow(Buyer())
-	val buyerFlow = _buyerFlow.asStateFlow()
 	init {
 		// Collect the flow from repository and update the state
 		getBuyerDetails()
 		getDailyPrice()
 	}
 	
+	private val _buyerFlow = MutableStateFlow(Buyer())
+	val buyerFlow = _buyerFlow.asStateFlow()
 	fun getBuyerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {
 			_buyerFlow.value = profileRepository.getBuyerDetails()

@@ -14,5 +14,4 @@ val priceModule = module{
 	singleOf(::PriceRepositoryImpl).bind<PriceRepository>()
 //	viewModelOf(::AuthenticationViewModel)
 	single<PriceDao> { get<AppDatabase>().priceDao }
-	
 }

@@ -1,7 +1,9 @@
 package com.example.markhetbuyerclient.home.presentation
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
@@ -47,7 +49,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import com.example.markhetbuyerclient.calls.presentation.state.ServiceNumState
 import com.example.markhetbuyerclient.core.domain.CropTypes
+import com.example.markhetbuyerclient.core.presentation.components.LoadingOverlay
 import com.example.markhetbuyerclient.home.domain.modal.Crop
 import com.example.markhetbuyerclient.home.presentation.components.HomeAppbar
 import com.example.markhetbuyerclient.home.presentation.state.BottomSheetType
@@ -95,7 +99,9 @@ fun HomeScreen(
 	getCropById: (String) -> Unit,
 	selectedCropState: GetCropState<Crop>,
 	onCropClick: (String) -> Unit,
-	goToReservation: (String) -> Unit
+	goToReservation: (String) -> Unit,
+	serviceNumberState: ServiceNumState,
+	createCall: (String, CropTypes, String) -> Unit,
 ) {
 	val TAG = "HomeScreen"
 	val context = LocalContext.current
@@ -286,149 +292,189 @@ fun HomeScreen(
 //				}
 			}
 	}
-	BottomSheetScaffold(
-		modifier = Modifier
-			.fillMaxSize()
-			.background(secondaryColor2),
-		scaffoldState = scaffoldState,
-		sheetPeekHeight = screenHeight * 0.20f,
-		sheetContainerColor = surfaceColor,
-		sheetContent = {
-			Box(
-				modifier = Modifier
-					.fillMaxWidth()
-					.fillMaxHeight(0.70f)
-					.clip(RoundedCornerShape(20f)),
-				contentAlignment = Alignment.TopEnd
-			) {
-				if (cropsState != null) {
-					if (bottomSheetType == BottomSheetType.FARM_LIST) {
-						FarmsList(
-							sheetState = sheetState,
-							loadNextCrops = getFarms,
-							filteredCropsState = filteredCropsState,
-							onFarmClick = { cropId ->
-								onCropClick(cropId)
-							},
-							loading = cropsState.isLoading,
-						)
-					}else {
-						FarmPage(
-							modifier = Modifier,
-							id = selectedCropId,
-							getCropById = {id ->
-								getCropById(id)
-							},
-							cropState = selectedCropState,
-							cropType = cropType,
-							goToReservation ={
-								goToReservation(selectedCropId)
-							}
-						)
-					}
-				}
+	
+	var loadingIndicator by remember {
+		mutableStateOf(false)
+	}
+	var serviceNumber by remember(serviceNumberState) {
+		mutableStateOf(serviceNumberState.data)
+	}
+	LaunchedEffect(serviceNumberState) {
+		if (serviceNumberState.success) {
+			serviceNumber = serviceNumberState.data
+			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
+				data = Uri.parse("tel:$serviceNumber")
 			}
-		},
-		sheetDragHandle = {
-			BottomSheetDefaults.DragHandle(
-				color = secondaryColor2
-			)
-		},
-		topBar = {
-			HomeAppbar(
-				modifier = Modifier
-					.fillMaxWidth(),
-				dailyPriceState = dailyPriceState,
-				priceChange = {
-					priceEditDialog = true
-				},
-				onHarvestFilter = { selected ->
-					setHarvestedFilter(selected)
-					applyFilters()
-				},
-				onVerifiedFilter = { selected ->
-					setVerifiedFilter(selected)
-					applyFilters()
-				},
-				toFilterPage = {
-					toFilterPage()
-				},
-				filterState = filtersState,
-				cropType = cropType
-			)
+			context.startActivity(dialIntent)
 		}
-	) {innerPadding ->
-		Box(
+	}
+	LaunchedEffect(serviceNumberState.loading) {
+		if (serviceNumberState.loading) {
+			loadingIndicator = true
+		}else {
+			loadingIndicator = false
+		}
+	}
+	
+	Box {
+		BottomSheetScaffold(
 			modifier = Modifier
 				.fillMaxSize()
-		){
-			MapsScreen(
-				modifier = Modifier,
-				cameraPositionState = cameraPositionState,
-				isPermissionGranted = locationPermission.allPermissionsGranted,
-				filteredCropsState = filteredCropsState,
-				onMarkerSelected = { selectedCrop ->
-					Log.d(TAG, "onMarkerSelected: ${scaffoldState.bottomSheetState.currentValue}")
-					selectedCropId = selectedCrop
-					coroutineScope.launch {
-						sheetState.expand()
-						Log.d(TAG, "onMarkerSelected: ${scaffoldState.bottomSheetState.currentValue}")
-					}
-					Log.d(TAG, "onMarkerSelected: $selectedCrop")
-				},
-				cropType = cropType
-			)
-			
-			Row(
-				modifier = Modifier
-					.fillMaxWidth()
-					.offset(y = (bottomSheetHeight - 170.dp))
-					.padding(horizontal = 16.dp),
-				horizontalArrangement = Arrangement.End,
-				verticalAlignment = Alignment.Bottom
-			) {
-				FloatingActionButton(
-					onClick = {
-						coroutineScope.launch {
-							sheetState.partialExpand()
-						}
-						if (locationPermission.allPermissionsGranted) {
-							if (isFineLocationGranted && isCoarseLocationGranted){
-								fusedLocationClient.getCurrentLocation(
-									Priority.PRIORITY_HIGH_ACCURACY,
-									null
-								).addOnSuccessListener{ location ->
-									if (location != null) {
-										val newLatLng = LatLng(location.latitude, location.longitude)
-										coroutineScope.launch {
-											cameraPositionState.animate(
-												CameraUpdateFactory.newLatLngZoom(newLatLng, 12f),
-												durationMs = 1000
-											)
-										}
-										isCameraAtCurrentLocation = true
-									}
+				.background(secondaryColor2),
+			scaffoldState = scaffoldState,
+			sheetPeekHeight = screenHeight * 0.20f,
+			sheetContainerColor = surfaceColor,
+			sheetContent = {
+				Box(
+					modifier = Modifier
+						.fillMaxWidth()
+						.fillMaxHeight(0.70f)
+						.clip(RoundedCornerShape(20f)),
+					contentAlignment = Alignment.TopEnd
+				) {
+					if (cropsState != null) {
+						if (bottomSheetType == BottomSheetType.FARM_LIST) {
+							FarmsList(
+								sheetState = sheetState,
+								loadNextCrops = getFarms,
+								filteredCropsState = filteredCropsState,
+								onFarmClick = { cropId ->
+									onCropClick(cropId)
+								},
+								loading = cropsState.isLoading,
+								createCall = { farmerId, cropId ->
+									createCall(farmerId, cropType, cropId)
+								},
+							)
+						} else {
+							FarmPage(
+								modifier = Modifier,
+								id = selectedCropId,
+								getCropById = { id ->
+									getCropById(id)
+								},
+								cropState = selectedCropState,
+								cropType = cropType,
+								goToReservation = {
+									goToReservation(selectedCropId)
 								}
-							}
-						}else{
-							locationPermission.launchMultiplePermissionRequest()
+							)
 						}
-					},
-					shape = CircleShape,
-					containerColor = Color.White,
-					contentColor = if (locationPermission.allPermissionsGranted) Color.Black else greySecondary3,
-					content = {
-						Icon(
-							imageVector = if (isCameraAtCurrentLocation) Icons.Outlined.MyLocation
-							else Icons.Outlined.LocationSearching,
-							tint = if (isCameraAtCurrentLocation) secondaryColor1
-							else Color.Black,
-							contentDescription = ""
-						)
 					}
+				}
+			},
+			sheetDragHandle = {
+				BottomSheetDefaults.DragHandle(
+					color = secondaryColor2
+				)
+			},
+			topBar = {
+				HomeAppbar(
+					modifier = Modifier
+						.fillMaxWidth(),
+					dailyPriceState = dailyPriceState,
+					priceChange = {
+						priceEditDialog = true
+					},
+					onHarvestFilter = { selected ->
+						setHarvestedFilter(selected)
+						applyFilters()
+					},
+					onVerifiedFilter = { selected ->
+						setVerifiedFilter(selected)
+						applyFilters()
+					},
+					toFilterPage = {
+						toFilterPage()
+					},
+					filterState = filtersState,
+					cropType = cropType
 				)
 			}
+		) { innerPadding ->
+			Box(
+				modifier = Modifier
+					.fillMaxSize()
+			) {
+				MapsScreen(
+					modifier = Modifier,
+					cameraPositionState = cameraPositionState,
+					isPermissionGranted = locationPermission.allPermissionsGranted,
+					filteredCropsState = filteredCropsState,
+					onMarkerSelected = { selectedCrop ->
+						Log.d(
+							TAG,
+							"onMarkerSelected: ${scaffoldState.bottomSheetState.currentValue}"
+						)
+						selectedCropId = selectedCrop
+						coroutineScope.launch {
+							sheetState.expand()
+							Log.d(
+								TAG,
+								"onMarkerSelected: ${scaffoldState.bottomSheetState.currentValue}"
+							)
+						}
+						Log.d(TAG, "onMarkerSelected: $selectedCrop")
+					},
+					cropType = cropType
+				)
+				
+				Row(
+					modifier = Modifier
+						.fillMaxWidth()
+						.offset(y = (bottomSheetHeight - 170.dp))
+						.padding(horizontal = 16.dp),
+					horizontalArrangement = Arrangement.End,
+					verticalAlignment = Alignment.Bottom
+				) {
+					FloatingActionButton(
+						onClick = {
+							coroutineScope.launch {
+								sheetState.partialExpand()
+							}
+							if (locationPermission.allPermissionsGranted) {
+								if (isFineLocationGranted && isCoarseLocationGranted) {
+									fusedLocationClient.getCurrentLocation(
+										Priority.PRIORITY_HIGH_ACCURACY,
+										null
+									).addOnSuccessListener { location ->
+										if (location != null) {
+											val newLatLng =
+												LatLng(location.latitude, location.longitude)
+											coroutineScope.launch {
+												cameraPositionState.animate(
+													CameraUpdateFactory.newLatLngZoom(
+														newLatLng,
+														12f
+													),
+													durationMs = 1000
+												)
+											}
+											isCameraAtCurrentLocation = true
+										}
+									}
+								}
+							} else {
+								locationPermission.launchMultiplePermissionRequest()
+							}
+						},
+						shape = CircleShape,
+						containerColor = Color.White,
+						contentColor = if (locationPermission.allPermissionsGranted) Color.Black else greySecondary3,
+						content = {
+							Icon(
+								imageVector = if (isCameraAtCurrentLocation) Icons.Outlined.MyLocation
+								else Icons.Outlined.LocationSearching,
+								tint = if (isCameraAtCurrentLocation) secondaryColor1
+								else Color.Black,
+								contentDescription = ""
+							)
+						}
+					)
+				}
+			}
 		}
+		LoadingOverlay(isLoading = loadingIndicator)
 	}
 }
 
@@ -461,5 +507,7 @@ private fun HomeScreenPreview() {
 		dailyPriceState = TODO(),
 		getDailyPrice = TODO(),
 		checkFirstSession = TODO(),
+		serviceNumberState = TODO(),
+		createCall = TODO(),
 	)
 }

@@ -107,4 +107,7 @@
     <string name="harvested">Harvested</string>
     <string name="ready_to_harvest">Ready to Harvest</string>
     <string name="verified_farmer">Verified farmer</string>
+    <string name="missed">Missed</string>
+    <string name="outgoing">Outgoing</string>
+    <string name="incoming">Incoming</string>
 </resources>
