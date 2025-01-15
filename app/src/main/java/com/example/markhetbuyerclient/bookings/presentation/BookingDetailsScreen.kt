@@ -54,7 +54,9 @@ fun BookingDetailsScreen(
 	reservationState: BookingState,
 	serviceNumberState: ServiceNumState,
 	createCall: (String, String) -> Unit,
-	clearServiceNumState: () -> Unit
+	clearServiceNumState: () -> Unit,
+	cancelBookings: (String) -> Unit,
+	updateReservationState: BookingState
 ) {
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
@@ -88,6 +90,12 @@ fun BookingDetailsScreen(
 	}
 	LaunchedEffect(serviceNumberState.loading) {
 		loadingIndicator = serviceNumberState.loading
+	}
+	LaunchedEffect(updateReservationState.loading) {
+		loadingIndicator = updateReservationState.loading
+	}
+	LaunchedEffect(updateReservationState.success) {
+		navController.popBackStack()
 	}
 	Scaffold(
 		topBar = {
@@ -159,6 +167,7 @@ fun BookingDetailsScreen(
 						
 						Button(
 							onClick = {
+								cancelBookings(booking!!.reservationId)
 								mixPanel.track("Reservation", JSONObject().apply {
 									put("action", "Cancel")
 								})

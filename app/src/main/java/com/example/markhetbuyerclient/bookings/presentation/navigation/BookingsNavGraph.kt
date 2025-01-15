@@ -41,6 +41,7 @@ fun NavGraphBuilder.bookingsNavGraph(
 			val bookingsViewModel: BookingsViewModel = it.sharedViewModel<BookingsViewModel>(navController)
 			val bookingState = bookingsViewModel.getReservationByIdState.collectAsState().value
 			val serviceNumberState = bookingsViewModel.serviceCallState.collectAsState().value
+			val updateReservationState = bookingsViewModel.updateReservationState.collectAsState().value
 			val args = it.toRoute<BookingsDetails>()
 			BookingDetailsScreen(
 				navController = navController,
@@ -54,6 +55,10 @@ fun NavGraphBuilder.bookingsNavGraph(
 					bookingsViewModel.createCall(toId = toId, cropId = cropId)
 				},
 				clearServiceNumState = bookingsViewModel::clearServiceState,
+				cancelBookings = { reservationId ->
+					bookingsViewModel.cancelReservation(reservationId)
+				},
+				updateReservationState = updateReservationState
 			)
 		}
 	}

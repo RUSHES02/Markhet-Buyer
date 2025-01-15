@@ -114,6 +114,34 @@ class BookingsViewModel(
 		}
 	}
 	
+	private val _updateReservationState = MutableStateFlow(BookingState())
+	val updateReservationState = _updateReservationState.asStateFlow()
+	fun cancelReservation(reservationId: String){
+		viewModelScope.launch(Dispatchers.IO){
+			_updateReservationState.update { it.copy(loading = true) }
+			bookingsRepository
+				.updateBooking(reservationId)
+				.onSuccess { booking ->
+					_updateReservationState.update {
+						it.copy(
+							loading = false,
+							success = true,
+							data = booking
+						)
+					}
+					Log.d(TAG, "cancelReservation: ${booking}")
+				}
+				.onError {
+					_updateReservationState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
+		}
+	}
+	
 	private val _callState = MutableStateFlow(CreateCallState())
 	fun createCall(
 		toId: String,

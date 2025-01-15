@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import com.example.markhetbuyerclient.bookings.data.remote.mapper.toReservation
 import com.example.markhetbuyerclient.bookings.data.remote.networking.BookingsDataSource
 import com.example.markhetbuyerclient.bookings.data.remote.request.CreateReservationRequest
+import com.example.markhetbuyerclient.bookings.data.remote.request.UpdateReservationRequest
 import com.example.markhetbuyerclient.bookings.domain.BookingsRepository
 import com.example.markhetbuyerclient.bookings.domain.modal.Booking
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
@@ -35,8 +36,15 @@ class BookingsRepositoryImpl(
 		return response
 	}
 	
-	override suspend fun updateBooking(): Result<Booking<out Crop>, NetworkError> {
-		TODO("Not yet implemented")
+	override suspend fun updateBooking(reservationId: String): Result<Booking<out Crop>, NetworkError> {
+		val response = bookingsDataSource.updateReservation(
+			id = reservationId,
+			request = UpdateReservationRequest(
+				status = "CANCELLED"
+			)
+		).map { it.data.toReservation() }
+		
+		return response
 	}
 	
 	override suspend fun getBookingById(
