@@ -44,6 +44,9 @@ import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greyPrimary3
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
+import com.mixpanel.android.mpmetrics.MixpanelAPI
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @Composable
 fun PriceChangeDialog(
@@ -55,6 +58,7 @@ fun PriceChangeDialog(
 	cropType: CropTypes
 ) {
 	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+	val mixPanel: MixpanelAPI = koinInject()
 	val TAG = "PriceChangeDialog"
 	val varietyList = when (cropType) {
 		CropTypes.TENDER_COCONUT -> {
@@ -164,6 +168,9 @@ fun PriceChangeDialog(
 						val originalPrice = originalPriceMap[price.cropVariety] ?: 0.0
 						if (price.price != originalPrice) {
 							updatePrice(price.cropVariety, price.price)
+							mixPanel.track("PriceChange", JSONObject().apply {
+								put("variety", price.cropVariety)
+							})
 						}
 					}
 					onDismiss()

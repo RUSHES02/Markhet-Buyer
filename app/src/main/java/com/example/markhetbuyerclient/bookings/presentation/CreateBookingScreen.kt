@@ -46,6 +46,9 @@ import com.example.markhetbuyerclient.priceControl.presentation.components.Price
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
+import com.mixpanel.android.mpmetrics.MixpanelAPI
+import org.json.JSONObject
+import org.koin.compose.koinInject
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -65,6 +68,7 @@ fun CreateBookingScreen(
 	val formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd")
 	var showDatePicker by remember { mutableStateOf(false) }
 	var reservationPrice by remember { mutableStateOf(initialPrice) }
+	val mixPanel: MixpanelAPI = koinInject()
 	
 	val focusRequester = remember { FocusRequester() }
 	if (showDatePicker){
@@ -243,6 +247,9 @@ fun CreateBookingScreen(
 						reservationPrice,
 						selectedDate.format(formatter)
 					)
+					mixPanel.track("Reservation", JSONObject().apply {
+						put("action", "Confirm")
+					})
 				}
 			)
 		}

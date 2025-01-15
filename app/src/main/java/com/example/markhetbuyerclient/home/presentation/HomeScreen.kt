@@ -73,7 +73,11 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.rememberCameraPositionState
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import kotlinx.coroutines.launch
+import org.json.JSONObject
+import org.koin.compose.koinInject
+import org.slf4j.MDC.put
 import kotlin.math.abs
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
@@ -106,6 +110,7 @@ fun HomeScreen(
 ) {
 	val TAG = "HomeScreen"
 	val context = LocalContext.current
+	val mixPanel: MixpanelAPI = koinInject()
 
 	val sheetState = rememberStandardBottomSheetState(
 		initialValue = SheetValue.Expanded,
@@ -263,8 +268,25 @@ fun HomeScreen(
 	}
 	
 	LaunchedEffect(isFirstSession, dailyPriceState) {
-		if(isFirstSession && dailyPriceState.success){
+		if (isFirstSession && dailyPriceState.success) {
 			priceEditDialog = true
+			mixPanel.track("Page", JSONObject().apply {
+				put("name", "Home")
+				put("firstSession", true)
+			})
+		}
+	}
+	LaunchedEffect(isFirstSession) {
+		if (isFirstSession){
+			mixPanel.track("Page", JSONObject().apply {
+				put("name", "Home")
+				put("firstSession", true)
+			})
+		}else {
+			mixPanel.track("Page", JSONObject().apply {
+				put("name", "Home")
+				put("firstSession", false)
+			})
 		}
 	}
 	
@@ -287,6 +309,13 @@ fun HomeScreen(
 				Log.d(TAG, "sheetOffset: $value")
 				if (value == SheetValue.PartiallyExpanded){
 					selectedCropId = ""
+					mixPanel.track("Page", JSONObject().apply {
+						put("name", "MapView")
+					})
+				}else {
+					mixPanel.track("Page", JSONObject().apply {
+						put("name", "FarmList")
+					})
 				}
 //				if (value == SheetValue.Hidden){
 //					sheetState.partialExpand()
@@ -338,13 +367,24 @@ fun HomeScreen(
 								filteredCropsState = filteredCropsState,
 								onFarmClick = { cropId ->
 									onCropClick(cropId)
+									mixPanel.track("Page", JSONObject().apply {
+										put("name", "FarmDetails")
+										put("source", "FarmHolder")
+									})
 								},
 								loading = cropsState.isLoading,
 								createCall = { farmerId, cropId ->
 									createCall(farmerId, cropId)
+									mixPanel.track("Call", JSONObject().apply {
+										put("source", "FarmHolder")
+									})
 								},
 							)
 						} else {
+							mixPanel.track("Page", JSONObject().apply {
+								put("name", "FarmDetails")
+								put("source", "MapMarker")
+							})
 							FarmPage(
 								modifier = Modifier,
 								id = selectedCropId,

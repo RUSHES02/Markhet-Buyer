@@ -1,19 +1,15 @@
 package com.example.markhetbuyerclient.authentication.presentation.viewModel
 
-import android.app.Application
 import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.markhetbuyerclient.MarkhetBuyerApp
 import com.example.markhetbuyerclient.authentication.domain.AuthenticationRepository
 import com.example.markhetbuyerclient.authentication.domain.modal.PincodeInfo
 import com.example.markhetbuyerclient.authentication.presentation.state.AuthenticationState
-import com.example.markhetbuyerclient.authentication.presentation.state.GetStreamTokenState
 import com.example.markhetbuyerclient.authentication.presentation.state.OnBoardingUserSate
 import com.example.markhetbuyerclient.authentication.presentation.state.OtpState
 import com.example.markhetbuyerclient.authentication.presentation.state.SendOtpState
-import com.example.markhetbuyerclient.authentication.presentation.state.VoiceSdkConnectState
 import com.example.markhetbuyerclient.core.data.local.BuyerCoordinateManager
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
 import com.example.markhetbuyerclient.core.data.local.TokenManager
@@ -22,6 +18,7 @@ import com.example.markhetbuyerclient.core.domain.util.onError
 import com.example.markhetbuyerclient.core.domain.util.onSuccess
 import com.example.markhetbuyerclient.core.presentation.utils.ChatHelper
 import com.example.markhetbuyerclient.priceControl.domain.PriceRepository
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,9 +32,9 @@ class AuthenticationViewModel(
 	private val authenticationRepository: AuthenticationRepository,
 	private val priceRepository: PriceRepository,
 	private val tokenManager: TokenManager,
-	private val app: Application,
 	private val cropTypeManager: CropTypeManager,
-	private val coordinateManager: BuyerCoordinateManager
+	private val coordinateManager: BuyerCoordinateManager,
+	private val mixpanel: MixpanelAPI
 ): ViewModel() {
 	private val TAG = "AuthVM"
 //	private var client: StreamVideo? = null
@@ -298,6 +295,11 @@ class AuthenticationViewModel(
 								)
 							}
 							saveUser()
+							mixpanel.identify(auth.buyer.id, true)
+							mixpanel.people.set("name", auth.buyer.name)
+							mixpanel.people.set("mobileNumber", auth.buyer.mobileNumber)
+							mixpanel.people.set("village", auth.buyer.village)
+							mixpanel.people.set("language", auth.buyer.language)
 						}else{
 							_authenticationState.update {
 								it.copy(
@@ -353,8 +355,7 @@ class AuthenticationViewModel(
 						)
 						cropTypeManager.saveCropType(auth.buyer.crops)
 						getCoordinates(village = auth.buyer.village ?: "")
-//						getStreamToken()
-							Log.d(TAG, "SignUp: Success")
+						Log.d(TAG, "SignUp: Success")
 						_authenticationState.update {
 							it.copy(
 								loading = false,
@@ -363,7 +364,11 @@ class AuthenticationViewModel(
 							)
 						}
 						saveUser()
-						
+						mixpanel.identify(auth.buyer.id, true)
+						mixpanel.people.set("name", auth.buyer.name)
+						mixpanel.people.set("mobileNumber", auth.buyer.mobileNumber)
+						mixpanel.people.set("village", auth.buyer.village)
+						mixpanel.people.set("language", auth.buyer.language)
 					}
 					.onError {
 						_authenticationState.update {
@@ -388,7 +393,7 @@ class AuthenticationViewModel(
 						latitude = coordinate.latitude,
 						longitude = coordinate.longitude
 					)
-					Log.d(TAG, "Coordinates: ${coordinate}")
+					Log.d(TAG, "Coordinates: $coordinate")
 				}
 				.onError {
 					_events.send(ErrorEvent.Error(it))
@@ -396,37 +401,6 @@ class AuthenticationViewModel(
 				}
 		}
 	}
-	
-//	private val _getStreamTokenState = MutableStateFlow(GetStreamTokenState())
-//	val getStreamTokenState = _getStreamTokenState.asStateFlow()
-//	private fun getStreamToken(){
-//		viewModelScope.launch(Dispatchers.IO) {
-//			_getStreamTokenState.update { it.copy(loading = true) }
-//			authenticationRepository
-//				.getStreamToken()
-//				.onSuccess {streamToken ->
-//					_getStreamTokenState.update {
-//						it.copy(
-//							loading = false,
-//							success = true,
-//							data = streamToken
-//						)
-//					}
-//					connectToVoiceSdk()
-//					Log.d(TAG, streamToken.token)
-//				}
-//				.onError {
-//					_getStreamTokenState.update {
-//						it.copy(
-//							loading = false,
-//							success = false
-//						)
-//					}
-//					_events.send(ErrorEvent.Error(it))
-//					Log.d(TAG, "StreamToken: Error ${it.message}")
-//				}
-//		}
-//	}
 
 	private fun saveUser(){
 		viewModelScope.launch(Dispatchers.IO) {
@@ -436,13 +410,4 @@ class AuthenticationViewModel(
 			)
 		}
 	}
-//	private val _voiceConnectState = MutableStateFlow(VoiceSdkConnectState())
-//	private fun connectToVoiceSdk(){
-//		(app as MarkhetBuyerApp).initVideoClient(
-//			user = _authenticationState.value.auth.buyer,
-//			token = _getStreamTokenState.value.data!!.token
-//		)
-//		Log.d("GetStreamIO", "initVideoClient:")
-//		_voiceConnectState.update { it.copy(isConnected = true) }
-//	}
 }

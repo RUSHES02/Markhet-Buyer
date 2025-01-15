@@ -49,6 +49,9 @@ import com.example.markhetbuyerclient.home.presentation.state.GetCropState
 import com.example.markhetbuyerclient.ui.theme.accentColor2
 import com.example.markhetbuyerclient.ui.theme.greySecondary2
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
+import com.mixpanel.android.mpmetrics.MixpanelAPI
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -63,6 +66,7 @@ fun FarmPage(
 	clearServiceNumState: () -> Unit
 ) {
 	val context = LocalContext.current
+	val mixPanel: MixpanelAPI = koinInject()
 	var crop by remember(cropState) {
 		mutableStateOf<Crop?>(cropState.crop)
 	}
@@ -178,6 +182,9 @@ fun FarmPage(
 									crop!!.farmer.farmerId,
 									crop!!.cropId
 								)
+								mixPanel.track("Call", JSONObject().apply {
+									put("source", "FarmHolder")
+								})
 							},
 							buttonType = ButtonType.SECONDARY,
 							modifier = Modifier
@@ -189,6 +196,9 @@ fun FarmPage(
 							icon = R.drawable.ic_reserve,
 							onClick = {
 								goToReservation()
+								mixPanel.track("Reservation", JSONObject().apply {
+									put("action", "Initiated")
+								})
 							},
 							modifier = Modifier
 								.weight(1f)
@@ -223,30 +233,34 @@ fun FarmPage(
 					}
 					
 					Column {
-						Text(
-							text = "About farmer",
-							lineHeight = 24.sp,
-							fontSize = 16.sp,
-							color = greySecondary2
-						)
-						crop?.farmer?.knownLanguages?.let {
-							if (it.isEmpty()) {
-								FarmDetailHolder(
-									farmDetail = FarmDetail(
-										label = crop?.farmer?.knownLanguages.toString(),
-										subHeading = stringResource(R.string.no_of_coconut_trees)
+						if ((crop?.farmer?.knownLanguages?.isNotEmpty() == true)) {
+							Text(
+								text = "About farmer",
+								lineHeight = 24.sp,
+								fontSize = 16.sp,
+								color = greySecondary2
+							)
+							crop?.farmer?.knownLanguages?.let {
+								if (it.isEmpty()) {
+									FarmDetailHolder(
+										farmDetail = FarmDetail(
+											label = crop?.farmer?.knownLanguages.toString(),
+											subHeading = stringResource(R.string.no_of_coconut_trees)
+										)
 									)
-								)
+								}
 							}
 						}
-						crop?.farmer?.preferredPaymentModes?.let {
-							if (it.isEmpty()) {
-								FarmDetailHolder(
-									farmDetail = FarmDetail(
-										label = crop?.farmer?.preferredPaymentModes.toString(),
-										subHeading = stringResource(R.string.preferred_payment_mode)
+						if (crop?.farmer?.preferredPaymentModes?.isNotEmpty() == true) {
+							crop?.farmer?.preferredPaymentModes?.let {
+								if (it.isEmpty()) {
+									FarmDetailHolder(
+										farmDetail = FarmDetail(
+											label = crop?.farmer?.preferredPaymentModes.toString(),
+											subHeading = stringResource(R.string.preferred_payment_mode)
+										)
 									)
-								)
+								}
 							}
 						}
 					}

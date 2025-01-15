@@ -34,6 +34,7 @@ android {
 		buildConfigField("String", "BASE_URL", "\"${properties.getProperty("BASE_URL")}\"")
 		buildConfigField("String", "MAPS_API_KEY", "\"${properties.getProperty("MAPS_API_KEY")}\"")
 		buildConfigField("String", "PINCODE_URL", "\"${properties.getProperty("PINCODE_URL")}\"")
+		buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("MIXPANEL")}\"")
 	}
 	
 	buildTypes {
@@ -113,4 +114,6 @@ dependencies {
 	kapt(libs.androidx.room.compiler)
 	//gson
 	implementation(libs.gson)
+	//mixpanel
+	implementation(libs.mixpanel.android)
 }

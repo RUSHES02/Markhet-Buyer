@@ -41,6 +41,9 @@ import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailSta
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
 import com.example.markhetbuyerclient.R
+import com.mixpanel.android.mpmetrics.MixpanelAPI
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -55,6 +58,8 @@ fun LanguageChangeDialog(
 		Language("Tamil", "ta"),
 		Language("Kanada", "kn")
 	)
+	val mixPanel: MixpanelAPI = koinInject()
+	
 	val TAG = "LanguageDialog"
 	var selectedLanguage by remember { mutableStateOf(AppCompatDelegate.getApplicationLocales().toLanguageTags()) }
 	var selected by remember {
@@ -140,6 +145,7 @@ fun LanguageChangeDialog(
 					text = stringResource(R.string.confirm),
 					onClick = {
 						updateLanguage(selectedLanguage)
+						mixPanel.people.set("language", selectedLanguage)
 					},
 					modifier = Modifier
 						.weight(1f)

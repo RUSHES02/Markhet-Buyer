@@ -37,6 +37,7 @@ import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans1
 fun BookingHolder(
 	modifier: Modifier = Modifier,
 	bookingUi : BookingUi,
+	callButton: Boolean = true,
 	onClick: (String) -> Unit,
 	createCall: (String, String) -> Unit,
 ) {
@@ -81,28 +82,30 @@ fun BookingHolder(
 				bookingUi = bookingUi,
 			)
 			
-			Column (
-				modifier = Modifier
-					.fillMaxHeight(),
-				verticalArrangement = Arrangement.Center,
-				horizontalAlignment = Alignment.End
-			){
-				IconButton(
+			if (callButton) {
+				Column(
 					modifier = Modifier
-						.clip(CircleShape)
-						.background(secondaryColor2Trans1),
-					onClick = {
-						createCall(
-							bookingUi.farmerId,
-							bookingUi.crop.cropId
+						.fillMaxHeight(),
+					verticalArrangement = Arrangement.Center,
+					horizontalAlignment = Alignment.End
+				) {
+					IconButton(
+						modifier = Modifier
+							.clip(CircleShape)
+							.background(secondaryColor2Trans1),
+						onClick = {
+							createCall(
+								bookingUi.farmerId,
+								bookingUi.crop.cropId
+							)
+						}
+					) {
+						Icon(
+							imageVector = ImageVector.vectorResource(id = R.drawable.ic_call),
+							contentDescription = "Call",
+							tint = secondaryColor1
 						)
 					}
-				) {
-					Icon(
-						imageVector = ImageVector.vectorResource(id = R.drawable.ic_call),
-						contentDescription = "Call",
-						tint = secondaryColor1
-					)
 				}
 			}
 		}

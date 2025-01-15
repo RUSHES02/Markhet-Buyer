@@ -56,6 +56,9 @@ import com.example.markhetbuyerclient.ui.theme.greySecondary4
 import com.example.markhetbuyerclient.ui.theme.primaryColor3
 import com.example.markhetbuyerclient.ui.theme.secondaryColor1
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
+import com.mixpanel.android.mpmetrics.MixpanelAPI
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -73,9 +76,13 @@ fun ProfileScreen(
 ) {
 	val TAG = "ProfileScreen"
 	val focusRequester = remember { FocusRequester() }
+	val mixPanel: MixpanelAPI = koinInject()
 	
 	LaunchedEffect(Unit) {
 		getBuyerDetails()
+		mixPanel.track("Page", JSONObject().apply {
+			put("name", "Profile")
+		})
 	}
 	
 	Log.d(TAG, "ProfileScreen: $buyerDetails")

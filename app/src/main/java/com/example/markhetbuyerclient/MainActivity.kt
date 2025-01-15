@@ -33,17 +33,20 @@ import com.example.markhetbuyerclient.core.domain.CoreRepository
 import com.example.markhetbuyerclient.core.presentation.navigation.RootNavigationGraph
 import com.example.markhetbuyerclient.core.presentation.utils.ChatHelper
 import com.example.markhetbuyerclient.ui.theme.MarkhetBuyerClientTheme
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
 class MainActivity : AppCompatActivity() {
 	private lateinit var tokenReceiver: BroadcastReceiver
+//	private lateinit var mixPanel: MixpanelAPI
 	
 	@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 		
 		val TAG = "MainActivity"
+//		mixPanel = MixpanelAPI.getInstance(this, BuildConfig.MIXPANEL, false)
 		
 		createNotificationChannel()
 		enableEdgeToEdge()
@@ -86,7 +89,6 @@ class MainActivity : AppCompatActivity() {
 					RootNavigationGraph(
 						navController = rememberNavController(),
 						modifier = Modifier
-						
 					)
 				}
 			}

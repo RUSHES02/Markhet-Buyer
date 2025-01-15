@@ -45,6 +45,9 @@ import com.example.markhetbuyerclient.core.presentation.components.CustomAppBar
 import com.example.markhetbuyerclient.core.presentation.components.LoadingOverlay
 import com.example.markhetbuyerclient.ui.theme.greyPrimary3
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
+import com.mixpanel.android.mpmetrics.MixpanelAPI
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -57,11 +60,16 @@ fun BookingsScreen(
 	clearServiceNumState: () -> Unit
 ) {
 	val context = LocalContext.current
+	val mixPanel: MixpanelAPI = koinInject()
 	val TAG = "BookingsScreen"
 	var bookingList by remember {
 		mutableStateOf(emptyList<BookingUi>())
 	}
-	
+	LaunchedEffect(Unit) {
+		mixPanel.track("Page", JSONObject().apply {
+			put("name", "Bookings")
+		})
+	}
 	LaunchedEffect(bookingsListState) {
 		if (bookingsListState.success) {
 			bookingList = bookingsListState.data.map { it.toBookingUi(context) }
@@ -131,6 +139,9 @@ fun BookingsScreen(
 							},
 							createCall = { toId, cropId ->
 								createCall(toId, cropId)
+								mixPanel.track("Call", JSONObject().apply {
+									put("source", "BookingHolder")
+								})
 							},
 						)
 					}

@@ -37,6 +37,9 @@ import com.example.markhetbuyerclient.core.presentation.components.LoadingOverla
 import com.example.markhetbuyerclient.home.presentation.components.FarmOptHolderLoading
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
+import com.mixpanel.android.mpmetrics.MixpanelAPI
+import org.json.JSONObject
+import org.koin.compose.koinInject
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
@@ -50,7 +53,13 @@ fun CallLogScreen(
 ) {
 	val TAG = "CallLogScreen"
 	val context = LocalContext.current
+	val mixPanel: MixpanelAPI = koinInject()
 	
+	LaunchedEffect(Unit) {
+		mixPanel.track("Page", JSONObject().apply {
+			put("name", "Calls")
+		})
+	}
 	var callRecordList = remember(callRecordsState.calls) {
 		mutableStateOf(
 			callRecordsState
@@ -143,6 +152,9 @@ fun CallLogScreen(
 						callHolderUi = call,
 						createCall = { toId, cropType, cropId ->
 							createCall(toId, cropType, cropId)
+							mixPanel.track("Call", JSONObject().apply {
+								put("source", "CallHolder")
+							})
 						},
 					)
 				}

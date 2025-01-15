@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -64,6 +65,7 @@ fun OtpTextBox(
 	Box(
 		modifier = modifier
 			.size(80.dp)
+			.wrapContentHeight()
 			.border(
 				1.dp,
 				color = when {
@@ -101,6 +103,7 @@ fun OtpTextBox(
 				keyboardType = KeyboardType.NumberPassword
 			),
 			modifier = Modifier
+				.wrapContentHeight()
 				.padding(10.dp)
 				.focusRequester(focusRequester)
 				.onFocusChanged {

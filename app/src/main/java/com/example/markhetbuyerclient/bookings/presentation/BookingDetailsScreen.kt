@@ -41,6 +41,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.example.markhetbuyerclient.calls.presentation.state.ServiceNumState
+import com.mixpanel.android.mpmetrics.MixpanelAPI
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @Composable
 fun BookingDetailsScreen(
@@ -54,8 +57,12 @@ fun BookingDetailsScreen(
 	clearServiceNumState: () -> Unit
 ) {
 	val context = LocalContext.current
+	val mixPanel: MixpanelAPI = koinInject()
 	LaunchedEffect(Unit) {
 		getReservationById(reservationId)
+		mixPanel.track("Page", JSONObject().apply {
+			put("name", "BookingDetails")
+		})
 	}
 	val TAG = "BookingDetailsScreen"
 	val booking by remember(reservationState.data) {
@@ -108,9 +115,10 @@ fun BookingDetailsScreen(
 				if (booking != null) {
 					BookingHolder(
 						bookingUi = booking!!,
+						callButton = false,
 						onClick = {},
 						createCall = { toId, cropId ->
-							createCall(toId, cropId)
+						
 						},
 					)
 					
@@ -127,7 +135,12 @@ fun BookingDetailsScreen(
 							CustomButton(
 								text = stringResource(R.string.call_farmer),
 								icon = R.drawable.ic_outline_call,
-								onClick = {},
+								onClick = {
+									createCall(booking!!.farmerId, booking!!.crop.cropId)
+									mixPanel.track("Call", JSONObject().apply {
+										put("source", "BookingDetails")
+									})
+								},
 								buttonType = ButtonType.SECONDARY,
 								modifier = Modifier
 									.weight(1f)
@@ -146,7 +159,9 @@ fun BookingDetailsScreen(
 						
 						Button(
 							onClick = {
-							
+								mixPanel.track("Reservation", JSONObject().apply {
+									put("action", "Cancel")
+								})
 							},
 							modifier = modifier
 								.fillMaxWidth()
