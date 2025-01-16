@@ -109,4 +109,6 @@
     <string name="missed">ಕಳೆದುಹೋದ</string>
     <string name="outgoing">ಹೊರಹೊಗೆಯ</string>
     <string name="incoming">ಒಳಹೊಗೆಯ</string>
+    <string name="problem_call_us">ಸಮಸ್ಯೆ? ನಮಗೆ ಕರೆ ಮಾಡಿ</string>
+    <string name="yesterday">ನಿನ್ನೆ</string>
 </resources>

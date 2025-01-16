@@ -2,6 +2,7 @@ package com.example.markhetbuyerclient.bookings.presentation
 
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -58,15 +59,17 @@ fun BookingDetailsScreen(
 	cancelBookings: (String) -> Unit,
 	updateReservationState: BookingState
 ) {
+	val TAG = "BookingDetailsScreen"
+	
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
 	LaunchedEffect(Unit) {
 		getReservationById(reservationId)
-		mixPanel.track("Page", JSONObject().apply {
-			put("name", "BookingDetails")
-		})
+//		mixPanel.track("Page", JSONObject().apply {
+//			put("name", "BookingDetails")
+//		})
+		Log.d(TAG, "Triggered")
 	}
-	val TAG = "BookingDetailsScreen"
 	val booking by remember(reservationState.data) {
 		mutableStateOf(reservationState.data?.toBookingUi(context))
 	}
@@ -95,7 +98,9 @@ fun BookingDetailsScreen(
 		loadingIndicator = updateReservationState.loading
 	}
 	LaunchedEffect(updateReservationState.success) {
-		navController.popBackStack()
+		if (updateReservationState.success){
+			navController.popBackStack()
+		}
 	}
 	Scaffold(
 		topBar = {
@@ -120,6 +125,7 @@ fun BookingDetailsScreen(
 					.verticalScroll(rememberScrollState()),
 				verticalArrangement = Arrangement.spacedBy(16.dp)
 			) {
+				Log.d(TAG, "Column")
 				if (booking != null) {
 					BookingHolder(
 						bookingUi = booking!!,

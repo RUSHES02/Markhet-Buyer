@@ -35,16 +35,7 @@ class BookingsViewModel(
 	val cropType = cropTypeManager.getCropType()
 	
 	private val _buyerFlow = MutableStateFlow(Buyer())
-	val buyerFlow = _buyerFlow
-		.onStart {
-			getBuyerDetails()
-		}
-		.stateIn(
-			scope = viewModelScope,
-			started = SharingStarted.WhileSubscribed(5000L),
-			initialValue = Buyer()
-		)
-	
+	val buyerFlow = _buyerFlow.asStateFlow()
 	fun getBuyerDetails() {
 		viewModelScope.launch(Dispatchers.IO) {
 			try {
@@ -61,6 +52,7 @@ class BookingsViewModel(
 	val bookingsListState = _bookingsListState
 		.onStart {
 			getReservations()
+			getBuyerDetails()
 		}
 		.stateIn(
 			scope = viewModelScope,
@@ -152,7 +144,7 @@ class BookingsViewModel(
 			_serviceCallState.update { it.copy(loading = true) }
 			callsRepository
 				.createCall(
-					fromId = buyerFlow.value!!.id!!,
+					fromId = buyerFlow.value.id!!,
 					toId = toId,
 					cropType = cropType,
 					cropId = cropId

@@ -270,10 +270,6 @@ fun HomeScreen(
 	LaunchedEffect(isFirstSession, dailyPriceState) {
 		if (isFirstSession && dailyPriceState.success) {
 			priceEditDialog = true
-			mixPanel.track("Page", JSONObject().apply {
-				put("name", "Home")
-				put("firstSession", true)
-			})
 		}
 	}
 	LaunchedEffect(isFirstSession) {

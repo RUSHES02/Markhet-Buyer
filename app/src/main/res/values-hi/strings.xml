@@ -109,4 +109,6 @@
     <string name="missed">चूका हुआ</string>
     <string name="outgoing">आउटगोइंग</string>
     <string name="incoming">इनकमिंग</string>
+    <string name="problem_call_us">समस्या? हमें कॉल करें</string>
+    <string name="yesterday">कल</string>
 </resources>
