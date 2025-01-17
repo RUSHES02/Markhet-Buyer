@@ -16,6 +16,7 @@ import com.example.markhetbuyerclient.authentication.data.remote.request.LoginRe
 import com.example.markhetbuyerclient.authentication.data.remote.request.RefreshTokenRequest
 import com.example.markhetbuyerclient.authentication.data.remote.request.SendOtpRequest
 import com.example.markhetbuyerclient.authentication.data.remote.request.SignUpRequest
+import com.example.markhetbuyerclient.authentication.data.remote.request.UpdateFcmRequest
 import com.example.markhetbuyerclient.authentication.domain.modal.Auth
 import com.example.markhetbuyerclient.authentication.domain.modal.PincodeInfoList
 import com.example.markhetbuyerclient.authentication.domain.modal.RefreshToken
@@ -31,6 +32,7 @@ import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.headers
 import io.ktor.client.request.parameter
+import io.ktor.client.request.patch
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
@@ -111,5 +113,15 @@ class AuthDataSource(
 				urlString = constructUrl("/users/get-stream/token")
 			)
 		}.map { it.toStreamToken() }
+	}
+	
+	suspend fun updateFcmToken(id: String, request: UpdateFcmRequest): Result<Unit, NetworkError> {
+		return safeCall {
+			httpClient.patch(
+				urlString = constructUrl("/users/$id/fcm-token")
+			){
+				setBody(request)
+			}
+		}
 	}
 }

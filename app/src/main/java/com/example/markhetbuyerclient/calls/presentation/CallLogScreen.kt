@@ -34,6 +34,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.markhetbuyerclient.BuildConfig
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.calls.presentation.components.CallHolder
 import com.example.markhetbuyerclient.calls.presentation.components.CallHolderLoader
@@ -128,7 +129,12 @@ fun CallLogScreen(
 						modifier = Modifier
 							.fillMaxWidth(),
 						text = stringResource(R.string.problem_call_us),
-						onClick = {},
+						onClick = {
+							val dialIntent = Intent(Intent.ACTION_DIAL).apply {
+								data = Uri.parse("tel:${BuildConfig.CUS_SER}")
+							}
+							context.startActivity(dialIntent)
+						},
 						icon = R.drawable.ic_customer_sup
 					)
 				}

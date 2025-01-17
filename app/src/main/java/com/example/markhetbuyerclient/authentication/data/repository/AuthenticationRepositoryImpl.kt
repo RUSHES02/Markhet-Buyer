@@ -6,10 +6,10 @@ import com.example.markhetbuyerclient.authentication.data.remote.networking.Auth
 import com.example.markhetbuyerclient.authentication.data.remote.request.LoginRequest
 import com.example.markhetbuyerclient.authentication.data.remote.request.SendOtpRequest
 import com.example.markhetbuyerclient.authentication.data.remote.request.SignUpRequest
+import com.example.markhetbuyerclient.authentication.data.remote.request.UpdateFcmRequest
 import com.example.markhetbuyerclient.authentication.domain.modal.Auth
 import com.example.markhetbuyerclient.authentication.domain.AuthenticationRepository
 import com.example.markhetbuyerclient.core.domain.modal.Buyer
-import com.example.markhetbuyerclient.authentication.domain.modal.PincodeInfo
 import com.example.markhetbuyerclient.authentication.domain.modal.PincodeInfoList
 import com.example.markhetbuyerclient.authentication.domain.modal.SendOtp
 import com.example.markhetbuyerclient.authentication.domain.modal.StreamToken
@@ -18,6 +18,7 @@ import com.example.markhetbuyerclient.core.data.local.mapper.toBuyerEntity
 import com.example.markhetbuyerclient.core.domain.util.NetworkError
 import com.example.markhetbuyerclient.core.domain.util.Result
 import com.example.markhetbuyerclient.home.domain.modal.Coordinates
+import java.net.URLEncoder
 
 const val TAG = "AuthenticationRepository"
 
@@ -29,9 +30,11 @@ class AuthenticationRepositoryImpl(
 	val TAG = "AuthenticationRepository"
 	
 	override suspend fun sendOtp(mobileNumber: String): Result<SendOtp, NetworkError> {
+		val encodedTemplate = URLEncoder.encode("Markhet+Buyer", "UTF-8")
 		val response = authDataSource.sendOtp(
 			SendOtpRequest(
-				mobileNumber = mobileNumber
+				mobileNumber = mobileNumber,
+				template = encodedTemplate
 			)
 		)
 		Log.d(TAG, "SendOtp: $response")
@@ -52,6 +55,20 @@ class AuthenticationRepositoryImpl(
 		)
 		Log.d(TAG, "Login: $response")
 		
+		return response
+	}
+	
+	override suspend fun updateFcmToken(
+		buyerId: String,
+		fcmToken: String
+	): Result<Unit, NetworkError> {
+		val response = authDataSource
+			.updateFcmToken(
+				id = buyerId,
+				request = UpdateFcmRequest(
+					fcmToken = fcmToken
+				)
+			)
 		return response
 	}
 	

@@ -39,6 +39,8 @@ interface AuthenticationRepository {
 		pincode: String
 	): Result<PincodeInfoList, NetworkError>
 	
+	suspend fun updateFcmToken(buyerId: String, fcmToken: String): Result<Unit, NetworkError>
+	
 	suspend fun getCoordinates(address: String): Result<Coordinates, NetworkError>
 	
 	suspend fun getStreamToken(): Result<StreamToken, NetworkError>

@@ -36,11 +36,13 @@ android {
 		buildConfigField("String", "MAPS_API_KEY", "\"${properties.getProperty("MAPS_API_KEY")}\"")
 		buildConfigField("String", "PINCODE_URL", "\"${properties.getProperty("PINCODE_URL")}\"")
 		buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("MIXPANEL")}\"")
+		buildConfigField("String", "CUS_SER", "\"${properties.getProperty("CUS_SER")}\"")
 	}
 	
 	buildTypes {
 		release {
-			isMinifyEnabled = false
+			isMinifyEnabled = true
+			isShrinkResources = true
 			proguardFiles(
 				getDefaultProguardFile("proguard-android-optimize.txt"),
 				"proguard-rules.pro"

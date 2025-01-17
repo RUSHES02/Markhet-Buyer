@@ -1,5 +1,7 @@
 package com.example.markhetbuyerclient.home.presentation.components
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -21,6 +23,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
@@ -42,6 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.markhetbuyerclient.BuildConfig
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.core.presentation.components.ShimmerEffect
@@ -56,6 +61,7 @@ import com.example.markhetbuyerclient.ui.theme.greySecondary3
 import com.example.markhetbuyerclient.ui.theme.greyTertiary2
 import com.example.markhetbuyerclient.ui.theme.infoColor
 import com.example.markhetbuyerclient.ui.theme.secondaryColor1
+import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans1
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
 
 @Composable
@@ -183,11 +189,25 @@ fun HomeAppbar(
 					style = MaterialTheme.typography.titleLarge
 				)
 			}
-			Icon(
-				imageVector = ImageVector.vectorResource(R.drawable.ic_customer_sup),
-				contentDescription = "Customer Support",
-				tint = secondaryColor1
-			)
+			IconButton(
+				onClick = {
+					val dialIntent = Intent(Intent.ACTION_DIAL).apply {
+						data = Uri.parse("tel:${BuildConfig.CUS_SER}")
+					}
+					context.startActivity(dialIntent)
+				},
+				colors = IconButtonDefaults.iconButtonColors(
+					containerColor = secondaryColor2Trans1
+				)
+			) {
+				Icon(
+					modifier = Modifier
+						.size(16.dp),
+					imageVector = ImageVector.vectorResource(R.drawable.ic_customer_sup),
+					contentDescription = "Customer Support",
+					tint = secondaryColor1
+				)
+			}
 		}
 		
 		Row(

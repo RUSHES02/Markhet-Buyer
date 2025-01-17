@@ -134,6 +134,13 @@ class AuthenticationViewModel(
 		return currentFocusedIndex
 	}
 	
+	private val _isOtpLoading = MutableStateFlow(false)
+	val isOtpLoading = _isOtpLoading.asStateFlow()
+	
+	fun setLoaderVisibility(isVisible: Boolean) {
+		_isOtpLoading.update { isVisible }
+	}
+	
 	private val _sendOtpState = MutableStateFlow(SendOtpState())
 	val sendOtpState = _sendOtpState.asStateFlow()
 	fun sendOtp(
@@ -304,6 +311,7 @@ class AuthenticationViewModel(
 									state = auth.status
 								)
 							}
+							updateFcmToken(buyerId = auth.buyer.id!!, fcmToken = fcmToken)
 							saveUser()
 							mixpanel.identify(auth.buyer.id, true)
 							mixpanel.people.set("name", auth.buyer.name)
@@ -411,7 +419,16 @@ class AuthenticationViewModel(
 				}
 		}
 	}
-
+	
+	private suspend fun updateFcmToken(buyerId: String, fcmToken: String){
+		Log.d(TAG, "fcm token, $buyerId || $fcmToken")
+		authenticationRepository
+			.updateFcmToken(
+				buyerId = buyerId,
+				fcmToken = fcmToken
+			)
+	}
+	
 	private fun saveUser(){
 		viewModelScope.launch(Dispatchers.IO) {
 			Log.d(TAG, "saveUser: ${_authenticationState.value.auth.buyer}")

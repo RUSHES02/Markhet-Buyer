@@ -19,3 +19,13 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+-keep class com.example.markhetbuyerclient.authentication.data.remote.dto.* { *; }
+-keep class com.example.markhetbuyerclient.bookings.data.remote.dto.* { *; }
+-keep class com.example.markhetbuyerclient.calls.data.remote.dto.* { *; }
+-keep class com.example.markhetbuyerclient.home.data.remote.dto.* { *; }
+-keep class com.example.markhetbuyerclient.priceControl.data.remote.dto.* { *; }
+-keep class com.example.markhetbuyerclient.profile.data.remote.dto.* { *; }
+
+-dontwarn org.slf4j.impl.StaticLoggerBinder
+

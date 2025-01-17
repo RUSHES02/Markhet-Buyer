@@ -1,6 +1,8 @@
 package com.example.markhetbuyerclient.authentication.presentation
 
 import android.content.Context
+import android.content.IntentFilter
+import android.os.Build
 import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -32,6 +34,7 @@ import com.example.markhetbuyerclient.authentication.presentation.components.Otp
 import com.example.markhetbuyerclient.authentication.presentation.state.AuthenticationState
 import com.example.markhetbuyerclient.authentication.presentation.state.OtpState
 import com.example.markhetbuyerclient.authentication.presentation.state.SendOtpState
+import com.example.markhetbuyerclient.authentication.presentation.utils.SmsBroadcastReceiver
 import com.example.markhetbuyerclient.authentication.presentation.viewModel.OtpAction
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.core.presentation.components.LoadingOverlay
@@ -39,6 +42,7 @@ import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
+import com.google.android.gms.auth.api.phone.SmsRetriever
 import kotlinx.coroutines.delay
 import java.util.Locale
 
@@ -56,7 +60,9 @@ fun OtpScreen(
 	focusRequesters: List<FocusRequester>,
 	onAction: (OtpAction) -> Unit,
 	modifier: Modifier = Modifier,
-	clearOtpState: () -> Unit
+	clearOtpState: () -> Unit,
+	otpLoadingState: Boolean,
+	setLoading: (Boolean) -> Unit
 ) {
 	var otpCode by remember { mutableStateOf("") }
 	val context = LocalContext.current
@@ -83,8 +89,11 @@ fun OtpScreen(
 	
 	LaunchedEffect(sendOtpState) {
 		if (sendOtpState.success){
-			timer = 5
+			timer = 60
 		}
+	}
+	LaunchedEffect(otpLoadingState) {
+		loadingIndicator = otpLoadingState
 	}
 	LaunchedEffect(authenticationState.loading) {
 		if (authenticationState.loading){
@@ -105,39 +114,37 @@ fun OtpScreen(
 		}
 	}
 	
-//	SmsRetriever.getClient(context).startSmsRetriever()
-	
-//	LaunchedEffect(sendOtpState) {
-//		if (sendOtpState.success){
-//			onSuccess()
-//		}
-//	}
-	
-//	DisposableEffect(context) {
-//		val broadcastReceiver = SmsBroadcastReceiver().apply {
-//			setListener (
-//				object : SmsBroadcastReceiver.SmsListener {
-//					override fun onSmsReceived(message: String) {
-//						otpCode = message
-//					}
-//
-//					override fun onSmsTimeOut() {
-//						TODO("Not yet implemented")
-//					}
-//
-//				}
-//			)
-//		}
-//		val intentFilter = IntentFilter(SmsRetriever.SMS_RETRIEVED_ACTION)
-//		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-//			context.registerReceiver(broadcastReceiver, intentFilter, Context.RECEIVER_EXPORTED)
-//		}
-//		onDispose {
-//			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-//				context.unregisterReceiver(broadcastReceiver)
-//			}
-//		}
-//	}
+	SmsRetriever.getClient(context).startSmsRetriever()
+
+	DisposableEffect(context) {
+		val broadcastReceiver = SmsBroadcastReceiver().apply {
+			setListener (
+				object : SmsBroadcastReceiver.SmsListener {
+					override fun onSmsReceived(message: String) {
+						message.forEachIndexed { i, code ->
+							onAction(OtpAction.OnEnterNumber(code.digitToInt(), i))
+						}
+						Log.d(TAG, "otp retrieved: $message")
+						otpCode = message
+						onVerifyClick(context, otpCode)
+					}
+
+					override fun onSmsTimeOut() {
+						TODO("Not yet implemented")
+					}
+				}
+			)
+		}
+		val intentFilter = IntentFilter(SmsRetriever.SMS_RETRIEVED_ACTION)
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+			context.registerReceiver(broadcastReceiver, intentFilter, Context.RECEIVER_EXPORTED)
+		}
+		onDispose {
+			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+				context.unregisterReceiver(broadcastReceiver)
+			}
+		}
+	}
 	
 	Box {
 		AuthBgScreen()
@@ -317,7 +324,9 @@ private fun OtpScreenPreview() {
 		onResendOtp = TODO(),
 		mobileNumber = TODO(),
 		onBack = {},
-		clearOtpState = {5}
+		clearOtpState = { 5 },
+		otpLoadingState = false,
+		setLoading = {}
 	)
 }
 

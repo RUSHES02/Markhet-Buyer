@@ -80,6 +80,7 @@ fun NavGraphBuilder.authenticationGraph(
 			val focusManager = LocalFocusManager.current
 			val keyboardManager = LocalSoftwareKeyboardController.current
 			val mobileNumber = authenticationViewModel.onBoardingUserState.collectAsState().value.user.mobileNumber
+			val otpLoading = authenticationViewModel.isOtpLoading.collectAsState().value
 			ObserveAsEvents(events = authenticationViewModel.events) {event ->
 				when (event) {
 					is ErrorEvent.Error -> {
@@ -144,7 +145,11 @@ fun NavGraphBuilder.authenticationGraph(
 					}
 					authenticationViewModel.onAction(action)
 				},
-				clearOtpState = authenticationViewModel::clearOTPState
+				clearOtpState = authenticationViewModel::clearOTPState,
+				otpLoadingState = otpLoading,
+				setLoading = {
+					authenticationViewModel.setLoaderVisibility(it)
+				}
 			)
 		}
 		

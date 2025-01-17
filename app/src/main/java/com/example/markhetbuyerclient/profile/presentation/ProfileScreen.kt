@@ -1,8 +1,11 @@
 package com.example.markhetbuyerclient.profile.presentation
 
+import android.content.Intent
+import android.net.Uri
 import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -30,22 +33,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.markhetbuyerclient.BuildConfig
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.core.domain.CropTypes
 import com.example.markhetbuyerclient.core.domain.modal.Buyer
 import com.example.markhetbuyerclient.core.presentation.components.CustomAppBar
 import com.example.markhetbuyerclient.home.presentation.state.GetDailyPriceState
 import com.example.markhetbuyerclient.priceControl.presentation.components.PriceChangeDialog
-import com.example.markhetbuyerclient.profile.presentation.components.ChangeNumberDialog
 import com.example.markhetbuyerclient.profile.presentation.components.LanguageChangeDialog
 import com.example.markhetbuyerclient.profile.presentation.components.LogOutDialog
 import com.example.markhetbuyerclient.profile.presentation.components.ProfileOptions
@@ -75,7 +78,7 @@ fun ProfileScreen(
 	getBuyerDetails: () -> Unit
 ) {
 	val TAG = "ProfileScreen"
-	val focusRequester = remember { FocusRequester() }
+	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
 	
 	LaunchedEffect(Unit) {
@@ -231,6 +234,13 @@ fun ProfileScreen(
 			Spacer(modifier = Modifier.weight(1f))
 			
 			Row(
+				modifier = Modifier
+					.clickable{
+						val dialIntent = Intent(Intent.ACTION_DIAL).apply {
+							data = Uri.parse("tel:${BuildConfig.CUS_SER}")
+						}
+						context.startActivity(dialIntent)
+					},
 				horizontalArrangement = Arrangement.spacedBy(4.dp)
 			) {
 				Text(
