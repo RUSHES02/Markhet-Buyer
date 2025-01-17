@@ -2,7 +2,6 @@ package com.example.markhetbuyerclient.profile.presentation.viewModel
 
 import android.content.Context
 import android.util.Log
-import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.markhetbuyerclient.core.data.local.CropTypeManager
@@ -13,7 +12,6 @@ import com.example.markhetbuyerclient.core.domain.util.onError
 import com.example.markhetbuyerclient.core.domain.util.onSuccess
 import com.example.markhetbuyerclient.core.presentation.utils.ChatHelper
 import com.example.markhetbuyerclient.core.presentation.utils.getCropName
-import com.example.markhetbuyerclient.home.presentation.state.GetCropListState
 import com.example.markhetbuyerclient.home.presentation.state.GetDailyPriceState
 import com.example.markhetbuyerclient.priceControl.domain.PriceRepository
 import com.example.markhetbuyerclient.profile.domain.ProfileRepository
