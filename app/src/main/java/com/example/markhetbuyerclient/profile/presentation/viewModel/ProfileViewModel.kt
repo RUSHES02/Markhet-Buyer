@@ -168,6 +168,7 @@ class ProfileViewModel(
 								loading = false
 							)
 						}
+						clearLanguageState()
 					}
 					.onError {
 						_updateLanguage.update {
@@ -183,6 +184,15 @@ class ProfileViewModel(
 		}
 	}
 	
+	
+	private fun clearLanguageState(){
+		_updateLanguage.update {
+			it.copy(
+				loading = true,
+				success = false,
+			)
+		}
+	}
 	private val _logoutState = MutableStateFlow(LogoutState())
 	val logoutState = _logoutState.asStateFlow()
 	fun logout(context: Context) {
