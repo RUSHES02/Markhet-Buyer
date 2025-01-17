@@ -69,12 +69,15 @@ fun MobileNumScreen(
 	val dialogPadding = imeInsets.asPaddingValues()
 	
 	LaunchedEffect(Unit) {
-		delay(1000)
+		delay(8000)
 		transitionState.targetState = true
 	}
 	
 	Box {
-		AuthBgScreen()
+		AuthBgScreen(
+			modifier = Modifier
+				.fillMaxSize()
+		)
 		AnimatedVisibility(
 			visible = transitionState.targetState,
 			enter = fadeIn(
