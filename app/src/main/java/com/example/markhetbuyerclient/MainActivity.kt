@@ -12,7 +12,6 @@ import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -31,23 +30,28 @@ import com.example.markhetbuyerclient.core.data.fcm.createNotificationChannel
 import com.example.markhetbuyerclient.core.data.local.TokenManager
 import com.example.markhetbuyerclient.core.domain.CoreRepository
 import com.example.markhetbuyerclient.core.presentation.navigation.RootNavigationGraph
-import com.example.markhetbuyerclient.core.presentation.utils.ChatHelper
 import com.example.markhetbuyerclient.ui.theme.MarkhetBuyerClientTheme
-import com.mixpanel.android.mpmetrics.MixpanelAPI
+import com.google.android.play.core.appupdate.AppUpdateManager
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory
+import com.google.android.play.core.install.model.AppUpdateType
+import com.google.android.play.core.install.model.UpdateAvailability
+import com.google.android.play.core.ktx.isFlexibleUpdateAllowed
+import com.google.android.play.core.ktx.isImmediateUpdateAllowed
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
 class MainActivity : AppCompatActivity() {
 	private lateinit var tokenReceiver: BroadcastReceiver
-//	private lateinit var mixPanel: MixpanelAPI
+	private lateinit var appUpdateManager: AppUpdateManager
+	private val updateType = AppUpdateType.IMMEDIATE
 	
 	@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 		
 		val TAG = "MainActivity"
-//		mixPanel = MixpanelAPI.getInstance(this, BuildConfig.MIXPANEL, false)
-		
+		appUpdateManager = AppUpdateManagerFactory.create(applicationContext)
+		checkForUpdates()
 		createNotificationChannel()
 		enableEdgeToEdge()
 		WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -91,6 +95,49 @@ class MainActivity : AppCompatActivity() {
 						modifier = Modifier
 					)
 				}
+			}
+		}
+	}
+	
+	override fun onResume() {
+		super.onResume()
+		// Check if there's an update in progress and resume it
+		appUpdateManager.appUpdateInfo.addOnSuccessListener { info ->
+			if (info.updateAvailability() == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS) {
+				appUpdateManager.startUpdateFlowForResult(
+					info,
+					AppUpdateType.IMMEDIATE,
+					this,
+					123
+				)
+			}
+		}
+	}
+	
+	private fun checkForUpdates() {
+		appUpdateManager.appUpdateInfo.addOnSuccessListener {info ->
+			val isUpdateAvailable = info.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE
+			val isUpdateAllowed = when(updateType){
+				AppUpdateType.IMMEDIATE -> info.isImmediateUpdateAllowed
+				AppUpdateType.FLEXIBLE -> info.isFlexibleUpdateAllowed
+				else -> false
+			}
+			if (isUpdateAllowed && isUpdateAvailable) {
+				appUpdateManager.startUpdateFlowForResult(
+					info,
+					updateType,
+					this,
+					123
+				)
+			}
+		}
+	}
+	
+	override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+		super.onActivityResult(requestCode, resultCode, data)
+		if (resultCode == 123){
+			if (resultCode != RESULT_OK){
+				println("Something went wrong updating...")
 			}
 		}
 	}

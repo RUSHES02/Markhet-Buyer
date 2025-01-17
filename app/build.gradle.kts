@@ -118,4 +118,7 @@ dependencies {
 	implementation(libs.gson)
 	//mixpanel
 	implementation(libs.mixpanel.android)
+	//in app updates
+	implementation(libs.app.update)
+	implementation(libs.app.update.ktx)
 }
