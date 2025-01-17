@@ -8,6 +8,7 @@ plugins {
 	alias(libs.plugins.google.gms.google.services)
 //	alias(libs.plugins.androidx.room)
 	id("kotlin-kapt")
+	alias(libs.plugins.google.firebase.crashlytics)
 }
 
 android {
@@ -70,6 +71,7 @@ dependencies {
 	implementation(libs.androidx.material3)
 	implementation(libs.firebase.messaging)
 	implementation(libs.androidx.runner)
+	implementation(libs.firebase.crashlytics)
 	testImplementation(libs.junit)
 	androidTestImplementation(libs.androidx.junit)
 	androidTestImplementation(libs.androidx.espresso.core)

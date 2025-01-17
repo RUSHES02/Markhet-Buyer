@@ -2,13 +2,19 @@ package com.example.markhetbuyerclient.calls.presentation
 
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
@@ -20,9 +26,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.calls.presentation.components.CallHolder
@@ -36,6 +46,8 @@ import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.core.presentation.components.LoadingOverlay
 import com.example.markhetbuyerclient.home.presentation.components.FarmOptHolderLoading
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
+import com.example.markhetbuyerclient.ui.theme.greyPrimary3
+import com.example.markhetbuyerclient.ui.theme.secondaryColor2
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import org.json.JSONObject
@@ -94,9 +106,6 @@ fun CallLogScreen(
 		topBar = {
 			CustomAppBar(
 				title = stringResource(R.string.calls),
-				onBackClick = {
-				
-				},
 			)
 		}
 	) { innerPadding ->
@@ -109,8 +118,10 @@ fun CallLogScreen(
 				state = lazyListState,
 				modifier = Modifier
 					.fillMaxWidth()
+					.fillMaxHeight()
 					.padding(horizontal = 16.dp),
 				verticalArrangement = Arrangement.spacedBy(24.dp),
+				horizontalAlignment = Alignment.CenterHorizontally
 			) {
 				item{
 					CustomButton(
@@ -163,17 +174,45 @@ fun CallLogScreen(
 					item {
 						CallHolderLoader(
 							modifier = Modifier
-								.fillMaxWidth()
+								.fillMaxSize()
 						)
 					}
 				}
-				if (callRecordList.value.isEmpty() && !callRecordsState.isLoading){
-					item{
-					
-					}
-				}
+			}
+			if (callRecordList.value.isEmpty() && !callRecordsState.isLoading){
+				CallsNotPresent(
+					modifier = Modifier
+						.align(Alignment.Center)
+				)
 			}
 			LoadingOverlay(loadingIndicator)
 		}
+	}
+}
+
+@Composable
+private fun CallsNotPresent(
+	modifier: Modifier = Modifier
+){
+	Column(
+		modifier = modifier
+			.width(IntrinsicSize.Min)
+			.padding(horizontal = 16.dp),
+		verticalArrangement = Arrangement.spacedBy(10.dp),
+		horizontalAlignment = Alignment.CenterHorizontally
+	) {
+		Image(
+			modifier = Modifier
+				.width(220.dp),
+			painter = painterResource(R.drawable.img_no_farms),
+			contentDescription = stringResource(R.string.no_farms_head),
+			contentScale = ContentScale.Crop
+		)
+		Text(
+			text = stringResource(R.string.no_call_log),
+			style = MaterialTheme.typography.bodyMedium,
+			textAlign = TextAlign.Center,
+			color = greyPrimary3
+		)
 	}
 }

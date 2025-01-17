@@ -1,6 +1,5 @@
 package com.example.markhetbuyerclient.priceControl.presentation.components
 
-import android.nfc.Tag
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
@@ -38,6 +37,8 @@ import com.example.markhetbuyerclient.home.domain.BananaFilters
 import com.example.markhetbuyerclient.home.domain.DryCoconutFilters
 import com.example.markhetbuyerclient.home.domain.TenderCocFilters
 import com.example.markhetbuyerclient.home.domain.TurmericFilters
+import com.example.markhetbuyerclient.home.domain.modal.Banana
+import com.example.markhetbuyerclient.home.presentation.utils.getEnglishTranslation
 import com.example.markhetbuyerclient.priceControl.domain.modal.Price
 import com.example.markhetbuyerclient.profile.presentation.state.UpdateDetailState
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
@@ -167,9 +168,15 @@ fun PriceChangeDialog(
 					priceObjectList.forEach { price ->
 						val originalPrice = originalPriceMap[price.cropVariety] ?: 0.0
 						if (price.price != originalPrice) {
-							updatePrice(price.cropVariety, price.price)
+							val map = when(cropType){
+								CropTypes.TENDER_COCONUT -> TenderCocFilters.varietyMap
+								CropTypes.DRY_COCONUT -> DryCoconutFilters.varietyMap
+								CropTypes.TURMERIC -> TurmericFilters.varietyMap
+								CropTypes.BANANA -> BananaFilters.varietyMap
+							}
+							updatePrice(getEnglishTranslation(map, price.cropVariety)!!, price.price)
 							mixPanel.track("PriceChange", JSONObject().apply {
-								put("variety", price.cropVariety)
+								put("variety", getEnglishTranslation(map, price.cropVariety)!!)
 							})
 						}
 					}

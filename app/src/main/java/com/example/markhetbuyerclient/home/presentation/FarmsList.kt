@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -93,6 +92,7 @@ fun FarmsList(
 				.fillMaxWidth()
 				.padding(horizontal = 16.dp),
 			verticalArrangement = Arrangement.spacedBy(10.dp),
+			horizontalAlignment = Alignment.CenterHorizontally
 		) {
 			items(crops.value.size) { i ->
 				val crop = crops.value[i].toCropHolderUi(context)
@@ -130,7 +130,6 @@ fun FarmsList(
 					FarmsNotPresent(
 						modifier = Modifier
 							.align(Alignment.Center)
-							.fillMaxSize()
 					)
 				}
 			}
@@ -148,6 +147,7 @@ private fun FarmsNotPresent(
 			.width(IntrinsicSize.Min)
 			.padding(horizontal = 16.dp),
 		verticalArrangement = Arrangement.spacedBy(10.dp),
+		horizontalAlignment = Alignment.CenterHorizontally
 	) {
 		Image(
 			modifier = Modifier

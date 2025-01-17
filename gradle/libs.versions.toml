@@ -33,6 +33,8 @@ playServicesLocation = "21.3.0"
 accompanistPermissions = "0.36.0"
 ksp = "2.0.20-1.0.25"
 androidx-sqlite = "2.5.0-alpha12"
+firebaseCrashlytics = "19.4.0"
+googleFirebaseCrashlytics = "3.0.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -89,6 +91,7 @@ exoplayer-ui = { module = "androidx.media3:media3-ui", version.ref = "exo_player
 media = { module = "androidx.media3:media3-common", version.ref = "exo_player"}
 accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanistPermissions" }
 play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "playServicesLocation" }
+firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashlytics", version.ref = "firebaseCrashlytics" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -98,6 +101,7 @@ kotlin_serialization = { id =  "org.jetbrains.kotlin.plugin.serialization", vers
 google-gms-google-services = { id = "com.google.gms.google-services", version.ref = "googleGmsGoogleServices" }
 #ksp = { id = "androidx.room", version.ref = "roomRuntime" }
 androidx-room = { id = "androidx.room", version.ref = "roomRuntime" }
+google-firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "googleFirebaseCrashlytics" }
 #ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
 

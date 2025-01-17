@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -104,7 +105,8 @@ fun OtpTextBox(
 			),
 			modifier = Modifier
 				.wrapContentHeight()
-				.padding(10.dp)
+				.aspectRatio(1f)
+				.padding(8.dp)
 				.focusRequester(focusRequester)
 				.onFocusChanged {
 					isFocused = it.isFocused
@@ -124,7 +126,7 @@ fun OtpTextBox(
 						text = "-",
 						textAlign = TextAlign.Center,
 						color = secondaryColor1,
-						style = MaterialTheme.typography.headlineLarge,
+						style = MaterialTheme.typography.headlineMedium,
 						modifier = Modifier
 							.fillMaxSize()
 							.wrapContentSize()

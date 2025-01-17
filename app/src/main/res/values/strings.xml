@@ -92,7 +92,7 @@
     <string name="other">Other</string>
     <string name="after_days">After %1$d day(s)</string>
     <string name="booking_initiated">We sent your request to the farmer. Waiting for him to respond.</string>
-    <string name="track_order_details">Track Order Details</string>
+    <string name="track_order_details">Track Orders</string>
     <string name="find_more_farms">Find More Farms</string>
     <string name="booking_for">"Booking for "</string>
     <string name="filters">Filters</string>
@@ -111,4 +111,8 @@
     <string name="incoming">Incoming</string>
     <string name="problem_call_us">Problem? Call Us</string>
     <string name="yesterday">Yesterday</string>
+    <string name="error_num">Enter Phone number correctly</string>
+    <string name="error_name">Please enter your name</string>
+    <string name="error_village">Please enter the farm village</string>
+    <string name="no_call_log">It seems you haven’t made any calls yet. Use call to communicate directly.</string>
 </resources>

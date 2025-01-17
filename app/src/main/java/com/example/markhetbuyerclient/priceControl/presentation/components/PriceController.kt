@@ -83,7 +83,7 @@ fun PriceController(
 				tint = greySecondary1,
 				modifier = Modifier
 					.clickable {
-						price = (price.toDoubleOrNull()?.plus(0.25) ?: 0.0).toString()
+						price = (price.toDoubleOrNull()?.minus(0.25) ?: 0.0).toString()
 					}
 			)
 			

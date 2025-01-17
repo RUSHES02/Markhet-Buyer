@@ -28,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -42,12 +41,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.example.markhetbuyerclient.MainActivity
 import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.authentication.presentation.state.SendOtpState
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.core.presentation.components.CustomTextField
-import com.example.markhetbuyerclient.core.presentation.components.LoadingOverlay
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
@@ -65,7 +62,7 @@ fun MobileNumScreen(
 	sendOtpState: SendOtpState
 ) {
 	var isVisible by remember { mutableStateOf(false) }
-	val context = LocalContext.current as MainActivity
+	val context = LocalContext.current
 	val transitionState = remember { MutableTransitionState(false) }
 	val animationSpec = tween<Float>(durationMillis = 3000, easing = LinearOutSlowInEasing)
 	val imeInsets = WindowInsets.ime
@@ -110,6 +107,7 @@ fun MobileNumScreen(
 						.fillMaxSize()
 						.padding(dialogPadding)
 						.background(Color.Transparent)
+						.windowInsetsPadding(WindowInsets.safeContent)
 						.padding(16.dp)
 				) {
 					Box(
@@ -135,7 +133,7 @@ fun MobileNumScreen(
 									val phoneNumberHint = Identity
 										.getSignInClient(context as Activity)
 										.getPhoneNumberFromIntent(result.data)
-									mobileNumber = phoneNumberHint.substring(3)
+									mobileNumber = phoneNumberHint.substring(3).takeLast(10)
 								} catch (e: Exception) {
 									Log.e(TAG, "Phone Number Hint failed $e")
 								}
@@ -176,6 +174,9 @@ fun MobileNumScreen(
 							getPhoneNumberHint()
 						}
 						
+						var errorNum by remember { 
+							mutableStateOf("")
+						}
 						Column(
 							modifier = Modifier
 								.fillMaxWidth()
@@ -228,6 +229,7 @@ fun MobileNumScreen(
 								placeholder = stringResource(R.string.pholder_mob),
 								description = stringResource(R.string.des_mob),
 								value = mobileNumber,
+								error = errorNum,
 								onValueChange = {
 									if (it.length <= 10)
 										mobileNumber = it
@@ -242,7 +244,12 @@ fun MobileNumScreen(
 									.fillMaxWidth(),
 								text = stringResource(R.string.submit),
 								onClick = {
-									onSendOtp(mobileNumber)
+									if (mobileNumber.length < 10) errorNum =
+										context.getString(R.string.error_num)
+									else {
+										onSendOtp(mobileNumber)
+										mobileNumber = ""
+									}
 								}
 							)
 							

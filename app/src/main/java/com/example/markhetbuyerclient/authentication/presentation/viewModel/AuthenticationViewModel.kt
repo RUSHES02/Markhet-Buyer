@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.markhetbuyerclient.authentication.domain.AuthenticationRepository
 import com.example.markhetbuyerclient.authentication.domain.modal.PincodeInfo
+import com.example.markhetbuyerclient.authentication.domain.modal.SendOtp
 import com.example.markhetbuyerclient.authentication.presentation.state.AuthenticationState
 import com.example.markhetbuyerclient.authentication.presentation.state.OnBoardingUserSate
 import com.example.markhetbuyerclient.authentication.presentation.state.OtpState
@@ -160,7 +161,8 @@ class AuthenticationViewModel(
 					_sendOtpState.update {
 						it.copy(
 							loading = false,
-							success = false
+							success = false,
+							data = SendOtp()
 						)
 					}
 					_events.send(ErrorEvent.Error(it))
@@ -169,6 +171,14 @@ class AuthenticationViewModel(
 		}
 	}
 	
+	fun clearOTPState(){
+		_sendOtpState.update {
+			it.copy(
+				loading = false,
+				success = false
+			)
+		}
+	}
 	private val _pincodeInfoList = MutableStateFlow<List<PincodeInfo>>(emptyList())
 	val pincodeInfoList: StateFlow<List<PincodeInfo>> = _pincodeInfoList
 	

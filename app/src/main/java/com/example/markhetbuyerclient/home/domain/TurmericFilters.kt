@@ -17,10 +17,10 @@ class TurmericFilters {
 		)
 		
 		val varietyMap = mapOf(
-			"en" to listOf("Erode", "Salem", "Pratibha", "Sangeli Selam"),
-			"hi" to listOf("इरोड", "सलेम", "प्रतिबा", "सांगली सेलम"),
-			"kn" to listOf("ಈರೋಡ್", "ಸೇಲಂ", "ಪ್ರತಿಭಾ", "ಸಾಂಗಲಿ ಸೇಲಂ"),
-			"ta" to listOf("ஈரோடு", "சேலம்", "பிரதிபா", "சங்கலி சேலம்")
+			"en" to listOf("Erode", "Salem", "Chamarajanagar", "Sangli"),
+			"hi" to listOf("इरोड", "सलेम", "प्रतिबा", "सांगली"),
+			"kn" to listOf("ಈರೋಡ್", "ಸೇಲಂ", "ಚಾಮರಾಜನಗರ", "ಸಂಗೇಲಿ"),
+			"ta" to listOf("ஈரோடு", "சேலம்", "சாமராஜநகர்", "சங்கேலி")
 		)
 		
 		val polishTypeMap = mapOf(

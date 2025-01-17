@@ -3,6 +3,7 @@ package com.example.markhetbuyerclient.core.presentation.components
 import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,6 +35,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.markhetbuyerclient.ui.theme.dangerColor
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary1
 import com.example.markhetbuyerclient.ui.theme.greyTertiary1
@@ -53,12 +55,16 @@ fun CustomDropDown(
 	readOnly: Boolean = false,
 	value: String = "",
 	onValueChange: (String) -> Unit,
+	error: String
 ) {
 	var menuExpanded by remember { mutableStateOf(false) }
 	var textFieldValue by remember { mutableStateOf(value) } // Manage user input locally
 	
 	val filteredMenuList = menuList.filter {
 		it.contains(textFieldValue, ignoreCase = true) // Filter based on user input
+	}
+	val errorLabel by remember(error) {
+		mutableStateOf(error)
 	}
 	
 	Log.d("CustomDropDown", "completeList: $menuList")
@@ -85,52 +91,68 @@ fun CustomDropDown(
 				.fillMaxWidth()
 				.wrapContentHeight()
 		) {
-			OutlinedTextField(
-				readOnly = readOnly,
-				modifier = Modifier
-					.menuAnchor()
-					.fillMaxWidth()
-					.wrapContentHeight(),
-				shape = RoundedCornerShape(20f),
-				maxLines = 1,
-				singleLine = true,
-				value = textFieldValue, // Bind to local state
-				onValueChange = { newValue ->
-					textFieldValue = newValue
-					onValueChange(newValue) // Send value to parent composable
-					menuExpanded = true // Open the dropdown while typing
-				},
-				textStyle = MaterialTheme.typography.titleSmall.copy(color = greyPrimary1),
-				placeholder = {
-					if (placeholder != null) {
-						Text(
-							modifier = Modifier
-								.wrapContentHeight(),
-							text = placeholder,
-							style = MaterialTheme.typography.titleSmall,
-							color = greyTertiary1
+			Column {
+				OutlinedTextField(
+					readOnly = readOnly,
+					modifier = Modifier
+						.menuAnchor()
+						.fillMaxWidth()
+						.wrapContentHeight(),
+					shape = RoundedCornerShape(20f),
+					maxLines = 1,
+					singleLine = true,
+					value = textFieldValue, // Bind to local state
+					onValueChange = { newValue ->
+						textFieldValue = newValue
+						onValueChange(newValue) // Send value to parent composable
+						menuExpanded = true // Open the dropdown while typing
+					},
+					textStyle = MaterialTheme.typography.titleSmall.copy(color = greyPrimary1),
+					placeholder = {
+						if (placeholder != null) {
+							Text(
+								modifier = Modifier
+									.wrapContentHeight(),
+								text = placeholder,
+								style = MaterialTheme.typography.titleSmall,
+								color = greyTertiary1
+							)
+						}
+					},
+					colors = OutlinedTextFieldDefaults.colors(
+						unfocusedContainerColor = primaryColor3,
+						unfocusedBorderColor = greyTertiary1,
+						unfocusedPlaceholderColor = greyTertiary1,
+						focusedContainerColor = primaryColor3,
+						focusedBorderColor = secondaryColor1,
+						cursorColor = secondaryColor1,
+						selectionColors = TextSelectionColors(
+							handleColor = secondaryColor1,
+							backgroundColor = secondaryColor2Trans1
+						)
+					
+					),
+					trailingIcon = {
+						Icon(
+							modifier = Modifier.scale(0.7f),
+							imageVector = if (menuExpanded) Icons.Outlined.KeyboardArrowUp else Icons.Outlined.KeyboardArrowDown,
+							contentDescription = "Toggle Dropdown",
+							tint = Color.Black
 						)
 					}
-				},
-				colors = OutlinedTextFieldDefaults.colors(
-					unfocusedContainerColor = primaryColor3,
-					unfocusedBorderColor = greyTertiary1,
-					unfocusedPlaceholderColor = greyTertiary1,
-					focusedContainerColor = primaryColor3,
-					focusedBorderColor = secondaryColor1,
-					cursorColor = secondaryColor1,
-					selectionColors = TextSelectionColors(handleColor = secondaryColor1, backgroundColor = secondaryColor2Trans1)
+				)
 				
-				),
-				trailingIcon = {
-					Icon(
-						modifier = Modifier.scale(0.7f),
-						imageVector = if (menuExpanded) Icons.Outlined.KeyboardArrowUp else Icons.Outlined.KeyboardArrowDown,
-						contentDescription = "Toggle Dropdown",
-						tint = Color.Black
+				if (errorLabel.isNotEmpty()) {
+					Text(
+						modifier = Modifier
+							.wrapContentHeight()
+							.padding(),
+						text = errorLabel,
+						style = MaterialTheme.typography.bodySmall,
+						color = dangerColor
 					)
 				}
-			)
+			}
 			
 			ExposedDropdownMenu(
 				modifier = Modifier
@@ -172,6 +194,8 @@ private fun CustomDropDownPreview(){
 		label = "Gender",
 		placeholder = "Name",
 		value = "",
-		menuList = listOf("Male", "Female")
-	) {}
+		menuList = listOf("Male", "Female"),
+		error = "",
+		onValueChange = {},
+	)
 }

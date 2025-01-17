@@ -180,7 +180,7 @@ private fun BookingsNotPresent(
 		Image(
 			modifier = Modifier
 				.width(220.dp),
-			painter = painterResource(R.drawable.img_no_bookings),
+			painter = painterResource(R.drawable.img_no_farms),
 			contentDescription = "No Farms",
 			contentScale = ContentScale.Crop
 		)

@@ -5,16 +5,14 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -23,7 +21,6 @@ import com.example.markhetbuyerclient.R
 import com.example.markhetbuyerclient.authentication.domain.modal.PincodeInfo
 import com.example.markhetbuyerclient.authentication.presentation.components.CropTile
 import com.example.markhetbuyerclient.authentication.presentation.state.AuthenticationState
-import com.example.markhetbuyerclient.authentication.presentation.state.GetStreamTokenState
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.core.presentation.components.CustomDropDown
 import com.example.markhetbuyerclient.core.presentation.components.CustomTextField
@@ -45,13 +42,16 @@ fun AuthDetailsScreen(
 ) {
 	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	val TAG = "UserDetailsScreen"
+	val context = LocalContext.current
 //	var authActionType: AuthActionType = if (authState.auth.status == 404) AuthActionType.SIGN_UP else AuthActionType.LOGIN
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
 	var name by remember { mutableStateOf("") }
+	var errorName by remember { mutableStateOf("") }
 	var pincode by remember { mutableStateOf("") }
 	var village by remember { mutableStateOf("") }
+	var errorVillage by remember { mutableStateOf("") }
 	var cropList = listOf(
 		"Tender Coconut",
 		"Turmeric",
@@ -62,6 +62,9 @@ fun AuthDetailsScreen(
 		mutableStateOf(
 			cropList.first()
 		)
+	}
+	var errorCrops by remember {
+		mutableStateOf("")
 	}
 	var selectCropIndex by remember {
 		mutableIntStateOf(0)
@@ -97,7 +100,8 @@ fun AuthDetailsScreen(
 			modifier = Modifier
 				.fillMaxSize()
 				.background(surfaceColor)
-				.padding(16.dp),
+				.padding(16.dp)
+				.windowInsetsPadding(WindowInsets.safeContent),
 			horizontalAlignment = Alignment.CenterHorizontally,
 			verticalArrangement = Arrangement.spacedBy(16.dp)
 		) {
@@ -141,7 +145,8 @@ fun AuthDetailsScreen(
 				value = name,
 				onValueChange = { name = it },
 				label = stringResource(R.string.name),
-				placeholder = stringResource(R.string.ph_name)
+				placeholder = stringResource(R.string.ph_name),
+				error = errorName
 			)
 			
 			CustomTextField(
@@ -164,7 +169,8 @@ fun AuthDetailsScreen(
 				onValueChange = {
 					village = it
 				},
-				label = stringResource(R.string.village)
+				label = stringResource(R.string.village),
+				error = errorVillage
 			)
 			
 			FlowRow(
@@ -193,7 +199,20 @@ fun AuthDetailsScreen(
 					.fillMaxWidth(),
 				text = stringResource(R.string.register),
 				onClick = {
-					onNextClick(name, pincode, selectedCrop, village)
+					errorName = if (name.isEmpty()) {
+						context.getString(R.string.error_name)
+					}else {
+						""
+					}
+					errorVillage = if (village.isEmpty()) {
+						context.getString(R.string.error_village)
+					}else {
+						""
+					}
+					
+					if (errorName.isEmpty() && errorVillage.isEmpty() && errorCrops.isEmpty()) {
+						onNextClick(name, pincode, selectedCrop, village)
+					}
 				}
 			)
 		}

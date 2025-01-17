@@ -169,6 +169,11 @@ fun HomeScreen(
 			Log.d(TAG, "updatedDailyPrice: ${dailyPriceState.priceList}")
 		}
 	}
+	LaunchedEffect(updatedPriceState.success) {
+		if (updatedPriceState.success){
+			getDailyPrice()
+		}
+	}
 	
 	val permissionFineLocation = Manifest.permission.ACCESS_FINE_LOCATION
 	val permissionCoarseLocation = Manifest.permission.ACCESS_FINE_LOCATION

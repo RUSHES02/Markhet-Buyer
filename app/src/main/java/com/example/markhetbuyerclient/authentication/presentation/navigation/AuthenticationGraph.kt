@@ -144,6 +144,7 @@ fun NavGraphBuilder.authenticationGraph(
 					}
 					authenticationViewModel.onAction(action)
 				},
+				clearOtpState = authenticationViewModel::clearOTPState
 			)
 		}
 		

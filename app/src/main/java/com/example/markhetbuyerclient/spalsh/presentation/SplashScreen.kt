@@ -1,19 +1,23 @@
 package com.example.markhetbuyerclient.spalsh.presentation
 
 import android.util.Log
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.navigation.NavController
 import com.example.markhetbuyerclient.core.presentation.navigation.AppNavGraph
 import com.example.markhetbuyerclient.core.presentation.navigation.AuthenticationGraph
 import com.example.markhetbuyerclient.core.presentation.navigation.SplashScreen
 import com.example.markhetbuyerclient.spalsh.presentation.state.VerifyTokenState
+import com.example.markhetbuyerclient.R
 
 @Composable
 fun SplashScreen(
@@ -42,6 +46,12 @@ fun SplashScreen(
 		horizontalAlignment = Alignment.CenterHorizontally,
 		verticalArrangement = Arrangement.Center
 	) {
-		Text(text = "Splash Screen")
+		Image(
+			modifier = Modifier
+				.fillMaxWidth(0.5f),
+			painter = painterResource(R.drawable.img_markhet),
+			contentDescription = "",
+			contentScale = ContentScale.Crop
+		)
 	}
 }

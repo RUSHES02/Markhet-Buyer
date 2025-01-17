@@ -24,6 +24,7 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.markhetbuyerclient.ui.theme.dangerColor
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
@@ -127,7 +128,7 @@ fun CustomTextField(
 					.padding(),
 				text = error,
 				style = MaterialTheme.typography.bodySmall,
-				color = greySecondary1
+				color = dangerColor
 			)
 		}
 		

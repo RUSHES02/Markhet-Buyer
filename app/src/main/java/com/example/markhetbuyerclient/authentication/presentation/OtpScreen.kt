@@ -2,9 +2,9 @@ package com.example.markhetbuyerclient.authentication.presentation
 
 import android.content.Context
 import android.util.Log
-import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -35,7 +35,6 @@ import com.example.markhetbuyerclient.authentication.presentation.state.SendOtpS
 import com.example.markhetbuyerclient.authentication.presentation.viewModel.OtpAction
 import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.core.presentation.components.LoadingOverlay
-import com.example.markhetbuyerclient.core.presentation.utils.ObserveAsEvents
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
@@ -56,7 +55,8 @@ fun OtpScreen(
 	state: OtpState,
 	focusRequesters: List<FocusRequester>,
 	onAction: (OtpAction) -> Unit,
-	modifier: Modifier = Modifier
+	modifier: Modifier = Modifier,
+	clearOtpState: () -> Unit
 ) {
 	var otpCode by remember { mutableStateOf("") }
 	val context = LocalContext.current
@@ -96,10 +96,12 @@ fun OtpScreen(
 			Log.d(TAG, "login process${authenticationState.state}")
 			loadingIndicator = false
 			onLoginSuccess()
+			clearOtpState()
 		}else if (authenticationState.state == 404){
 			Log.d(TAG, "signup process")
 			loadingIndicator = false
 			onVerifyOtpSuccess()
+			clearOtpState()
 		}
 	}
 	
@@ -153,6 +155,7 @@ fun OtpScreen(
 					.fillMaxSize()
 					.padding(dialogPadding)
 					.background(Color.Transparent)
+					.windowInsetsPadding(WindowInsets.safeContent)
 					.padding(16.dp)
 			) {
 				Box(
@@ -180,6 +183,7 @@ fun OtpScreen(
 								modifier = Modifier,
 								onClick = {
 									onBack()
+									clearOtpState()
 								}
 							) {
 								Icon(
@@ -212,10 +216,7 @@ fun OtpScreen(
 							modifier = Modifier
 								.padding(16.dp),
 							verticalAlignment = Alignment.CenterVertically,
-							horizontalArrangement = Arrangement.spacedBy(
-								8.dp,
-								Alignment.CenterHorizontally
-							)
+							horizontalArrangement = Arrangement.SpaceEvenly
 						) {
 							state.code.forEachIndexed { index, number ->
 								OtpTextBox(
@@ -315,7 +316,8 @@ private fun OtpScreenPreview() {
 		modifier = TODO(),
 		onResendOtp = TODO(),
 		mobileNumber = TODO(),
-		onBack = {}
+		onBack = {},
+		clearOtpState = {5}
 	)
 }
 

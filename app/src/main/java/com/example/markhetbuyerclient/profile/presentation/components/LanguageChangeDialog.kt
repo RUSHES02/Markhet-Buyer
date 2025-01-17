@@ -124,10 +124,7 @@ fun LanguageChangeDialog(
 					LanguageHolder(
 						onClick = {
 							selected = i
-							AppCompatDelegate.setApplicationLocales(
-								LocaleListCompat.forLanguageTags(language.code)
-							)
-							selectedLanguage = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+							selectedLanguage = language.code
 							Log.d(TAG, "Language: ${language.code} || $selectedLanguage")
 						},
 						width = 100,
@@ -146,6 +143,9 @@ fun LanguageChangeDialog(
 					onClick = {
 						updateLanguage(selectedLanguage)
 						mixPanel.people.set("language", selectedLanguage)
+						AppCompatDelegate.setApplicationLocales(
+							LocaleListCompat.forLanguageTags(selectedLanguage)
+						)
 					},
 					modifier = Modifier
 						.weight(1f)
