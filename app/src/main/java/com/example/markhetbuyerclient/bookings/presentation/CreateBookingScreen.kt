@@ -115,6 +115,11 @@ fun CreateBookingScreen(
 		BookingCreatedDialog(
 			onDismiss = {
 				bookingCreatedDialog = false
+				navController.navigate(HomeNavGraph){
+					popUpTo(HomeNavGraph){
+						inclusive = true
+					}
+				}
 			},
 			onCall = {
 			
