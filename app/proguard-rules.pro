@@ -20,18 +20,18 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 
--keep class com.example.markhetbuyerclient.authentication.data.remote.dto.* { *; }
--keep class com.example.markhetbuyerclient.authentication.data.remote.request.* { *; }
--keep class com.example.markhetbuyerclient.bookings.data.remote.dto.* { *; }
--keep class com.example.markhetbuyerclient.bookings.data.remote.request.* { *; }
--keep class com.example.markhetbuyerclient.calls.data.remote.dto.* { *; }
--keep class com.example.markhetbuyerclient.calls.data.remote.request.* { *; }
--keep class com.example.markhetbuyerclient.home.data.remote.dto.* { *; }
--keep class com.example.markhetbuyerclient.home.data.remote.request.* { *; }
--keep class com.example.markhetbuyerclient.priceControl.data.remote.dto.* { *; }
--keep class com.example.markhetbuyerclient.priceControl.data.remote.request.* { *; }
--keep class com.example.markhetbuyerclient.profile.data.remote.dto.* { *; }
--keep class com.example.markhetbuyerclient.profile.data.remote.request.* { *; }
+-keep class enp.oneroot.marketplace.authentication.data.remote.dto.* { *; }
+-keep class enp.oneroot.marketplace.authentication.data.remote.request.* { *; }
+-keep class enp.oneroot.marketplace.bookings.data.remote.dto.* { *; }
+-keep class enp.oneroot.marketplace.bookings.data.remote.request.* { *; }
+-keep class enp.oneroot.marketplace.calls.data.remote.dto.* { *; }
+-keep class enp.oneroot.marketplace.calls.data.remote.request.* { *; }
+-keep class enp.oneroot.marketplace.home.data.remote.dto.* { *; }
+-keep class enp.oneroot.marketplace.home.data.remote.request.* { *; }
+-keep class enp.oneroot.marketplace.priceControl.data.remote.dto.* { *; }
+-keep class enp.oneroot.marketplace.priceControl.data.remote.request.* { *; }
+-keep class enp.oneroot.marketplace.profile.data.remote.dto.* { *; }
+-keep class enp.oneroot.marketplace.profile.data.remote.request.* { *; }
 
 -dontwarn org.slf4j.impl.StaticLoggerBinder
 
