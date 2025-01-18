@@ -111,7 +111,6 @@ fun MobileNumScreen(
 						.padding(dialogPadding)
 						.background(Color.Transparent)
 						.windowInsetsPadding(WindowInsets.safeContent)
-						.padding(16.dp)
 				) {
 					Box(
 						modifier = Modifier

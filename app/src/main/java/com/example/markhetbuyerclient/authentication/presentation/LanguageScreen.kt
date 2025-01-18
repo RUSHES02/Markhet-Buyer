@@ -1,5 +1,6 @@
 package com.example.markhetbuyerclient.authentication.presentation
 
+import android.util.DisplayMetrics
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
@@ -25,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -63,13 +65,15 @@ fun LanguageScreen(
 				.takeIf { it.isNotBlank() } ?: "en"
 		)
 	}
+	val context = LocalContext.current
+	val displayMetrics = context.resources.displayMetrics.widthPixels
+	val resultingWidth = displayMetrics * 0.15f
 	
 	Box {
 		Column(
 			modifier = Modifier
 				.fillMaxSize()
 				.background(surfaceColor)
-				.padding(16.dp)
 				.statusBarsPadding()
 				.windowInsetsPadding(WindowInsets.safeContent),
 			horizontalAlignment = Alignment.CenterHorizontally,
@@ -103,7 +107,8 @@ fun LanguageScreen(
 							Log.d(TAG, "Language: ${language.code} || $selectedLanguage")
 						},
 						isSelected = selectedLanguage == language.code,
-						language = language
+						language = language,
+						width = resultingWidth
 					)
 				}
 			}

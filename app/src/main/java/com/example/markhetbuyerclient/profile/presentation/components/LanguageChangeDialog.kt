@@ -127,7 +127,7 @@ fun LanguageChangeDialog(
 							selectedLanguage = language.code
 							Log.d(TAG, "Language: ${language.code} || $selectedLanguage")
 						},
-						width = 100,
+						width = 100f,
 						isSelected = selectedLanguage == language.code,
 						language = language
 					)

@@ -41,7 +41,6 @@ private val  cropTypeMap = mapOf(
 	)
 )
 
-
 fun getCropType(cropName: String): CropTypes{
 	return when(cropName.uppercase()){
 		"TENDER COCONUT" -> CropTypes.TENDER_COCONUT
@@ -69,4 +68,10 @@ fun getCropName(cropType: CropTypes): String{
 
 fun getCropName(cropType: CropTypes, language: String): String {
 	return cropTypeMap[cropType]?.get(language)!!
+}
+
+fun getEnglishCropName(cropName: String, language: String): String? {
+	return cropTypeMap.entries.firstOrNull { (_, names) ->
+		names[language]?.equals(cropName, ignoreCase = true) == true
+	}?.value?.get("en")
 }

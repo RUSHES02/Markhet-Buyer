@@ -22,6 +22,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.markhetbuyerclient.core.presentation.utils.getCropName
 import com.example.markhetbuyerclient.core.presentation.utils.getCropType
 import com.example.markhetbuyerclient.core.presentation.utils.getCropsPic
 import com.example.markhetbuyerclient.ui.theme.greySecondary1
@@ -70,12 +71,12 @@ fun CropTile(
 					.fillMaxSize(),
 				painter = painterResource(id = getCropsPic(getCropType(name))),
 				contentScale = ContentScale.Crop,
-				contentDescription = name
+				contentDescription = getCropName(getCropType(name), lngTag)
 			)
 		}
 		
 		Text(
-			text = name,
+			text = getCropName(getCropType(name), lngTag),
 			color = if (isSelected) {
 				secondaryColor1
 			} else {

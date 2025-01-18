@@ -4,7 +4,9 @@ import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -95,32 +97,18 @@ fun AuthDetailsScreen(
 		}
 	}
 	
-	Box {
+	Box(
+		modifier = Modifier
+			.fillMaxSize()
+			.background(surfaceColor)
+			.windowInsetsPadding(WindowInsets.safeContent)
+	) {
 		Column(
 			modifier = Modifier
-				.fillMaxSize()
-				.background(surfaceColor)
-				.padding(16.dp)
-				.windowInsetsPadding(WindowInsets.safeContent),
+				.verticalScroll(rememberScrollState()),
 			horizontalAlignment = Alignment.CenterHorizontally,
 			verticalArrangement = Arrangement.spacedBy(16.dp)
 		) {
-			Row(
-				modifier = Modifier
-					.fillMaxWidth()
-			) {
-				IconButton(
-					modifier = Modifier,
-					onClick = {}
-				) {
-//					Icon(
-//						imageVector = ImageVector.vectorResource(R.drawable.ic_back),
-//						contentDescription = "Back",
-//						tint = greyPrimary1
-//					)
-				}
-			}
-			
 			Text(
 				modifier = Modifier
 					.fillMaxWidth(),
@@ -187,35 +175,35 @@ fun AuthDetailsScreen(
 							selectCropIndex = i
 						},
 						isSelected = i == selectCropIndex,
-						name = getCropName(getCropType(crop), lngTag),
+						name = crop,
 					)
 				}
 			}
 			
 			Spacer(modifier = Modifier.weight(1f))
-			
-			CustomButton(
-				modifier = Modifier
-					.fillMaxWidth(),
-				text = stringResource(R.string.register),
-				onClick = {
-					errorName = if (name.isEmpty()) {
-						context.getString(R.string.error_name)
-					}else {
-						""
-					}
-					errorVillage = if (village.isEmpty()) {
-						context.getString(R.string.error_village)
-					}else {
-						""
-					}
-					
-					if (errorName.isEmpty() && errorVillage.isEmpty() && errorCrops.isEmpty()) {
-						onNextClick(name, pincode, selectedCrop, village)
-					}
-				}
-			)
 		}
+		CustomButton(
+			modifier = Modifier
+				.fillMaxWidth()
+				.align(Alignment.BottomCenter),
+			text = stringResource(R.string.register),
+			onClick = {
+				errorName = if (name.isEmpty()) {
+					context.getString(R.string.error_name)
+				} else {
+					""
+				}
+				errorVillage = if (village.isEmpty()) {
+					context.getString(R.string.error_village)
+				} else {
+					""
+				}
+				
+				if (errorName.isEmpty() && errorVillage.isEmpty() && errorCrops.isEmpty()) {
+					onNextClick(name, pincode, selectedCrop, village)
+				}
+			}
+		)
 		LoadingOverlay(isLoading = loadingIndicator)
 	}
 }

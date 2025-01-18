@@ -45,7 +45,7 @@ fun AuthBgScreen(
 	
 	LaunchedEffect(key1 = pagerState) {
 		while (true) {
-			delay(1500)
+			delay(1700)
 			val nextPage = (pagerState.currentPage + 1) % pagerState.pageCount
 			pagerState.animateScrollToPage(nextPage)
 		}
@@ -68,8 +68,9 @@ fun AuthBgScreen(
 					Image(
 						painter = item,
 						contentDescription = "",
-						contentScale = ContentScale.Fit
+						contentScale = ContentScale.Crop
 					)
+					
 				}
 			}
 		}

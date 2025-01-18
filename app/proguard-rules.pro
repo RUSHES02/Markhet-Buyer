@@ -21,11 +21,17 @@
 #-renamesourcefileattribute SourceFile
 
 -keep class com.example.markhetbuyerclient.authentication.data.remote.dto.* { *; }
+-keep class com.example.markhetbuyerclient.authentication.data.remote.request.* { *; }
 -keep class com.example.markhetbuyerclient.bookings.data.remote.dto.* { *; }
+-keep class com.example.markhetbuyerclient.bookings.data.remote.request.* { *; }
 -keep class com.example.markhetbuyerclient.calls.data.remote.dto.* { *; }
+-keep class com.example.markhetbuyerclient.calls.data.remote.request.* { *; }
 -keep class com.example.markhetbuyerclient.home.data.remote.dto.* { *; }
+-keep class com.example.markhetbuyerclient.home.data.remote.request.* { *; }
 -keep class com.example.markhetbuyerclient.priceControl.data.remote.dto.* { *; }
+-keep class com.example.markhetbuyerclient.priceControl.data.remote.request.* { *; }
 -keep class com.example.markhetbuyerclient.profile.data.remote.dto.* { *; }
+-keep class com.example.markhetbuyerclient.profile.data.remote.request.* { *; }
 
 -dontwarn org.slf4j.impl.StaticLoggerBinder
 

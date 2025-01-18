@@ -18,6 +18,7 @@ import com.example.markhetbuyerclient.core.domain.util.ErrorEvent
 import com.example.markhetbuyerclient.core.domain.util.onError
 import com.example.markhetbuyerclient.core.domain.util.onSuccess
 import com.example.markhetbuyerclient.core.presentation.utils.ChatHelper
+import com.example.markhetbuyerclient.core.presentation.utils.getEnglishCropName
 import com.example.markhetbuyerclient.priceControl.domain.PriceRepository
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import kotlinx.coroutines.Dispatchers
@@ -254,7 +255,9 @@ class AuthenticationViewModel(
 					village = locationDetails.village,
 					district = locationDetails.district,
 					taluk = locationDetails.taluk,
-					crops = listOf(selectedCrop)
+					crops = listOf(getEnglishCropName(selectedCrop,
+						_onBoardingUserState.value.user.language
+					)!!)
 				)
 			)
 		}

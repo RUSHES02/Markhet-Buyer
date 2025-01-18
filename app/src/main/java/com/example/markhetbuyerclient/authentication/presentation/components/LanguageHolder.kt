@@ -23,16 +23,18 @@ import com.example.markhetbuyerclient.ui.theme.primaryColor2
 import com.example.markhetbuyerclient.ui.theme.secondaryColor1
 import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans1
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
+import kotlinx.coroutines.flow.Flow
 
 @Composable
 fun LanguageHolder(
+	modifier: Modifier = Modifier,
 	onClick: () -> Unit,
 	isSelected: Boolean = false,
 	language: Language,
-	width: Int = 150
+	width: Float = 150f
 ) {
 	Box(
-		modifier = Modifier
+		modifier = modifier
 			.width(width.dp)
 			.aspectRatio(1f)
 			.clip(RoundedCornerShape(40f))
