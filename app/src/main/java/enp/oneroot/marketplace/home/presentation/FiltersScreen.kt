@@ -1,0 +1,252 @@
+package enp.oneroot.marketplace.home.presentation
+
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
+import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.core.domain.CropTypes
+import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
+import enp.oneroot.marketplace.core.presentation.components.CustomButton
+import enp.oneroot.marketplace.home.domain.BananaFilters
+import enp.oneroot.marketplace.home.domain.DryCoconutFilters
+import enp.oneroot.marketplace.home.domain.TenderCocFilters
+import enp.oneroot.marketplace.home.domain.TurmericFilters
+import enp.oneroot.marketplace.home.domain.modal.FilterCategory
+import enp.oneroot.marketplace.home.presentation.components.FilterTag
+import enp.oneroot.marketplace.home.presentation.modals.FilterTagUi
+import enp.oneroot.marketplace.home.presentation.state.FiltersState
+import enp.oneroot.marketplace.home.presentation.state.TenderCoconutFilterState
+import enp.oneroot.marketplace.home.presentation.state.TurmericFilterState
+import enp.oneroot.marketplace.ui.theme.greySecondary1
+import enp.oneroot.marketplace.ui.theme.surfaceColor
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FiltersScreen(
+	navController: NavController,
+	cropType: CropTypes,
+	setHarvestedFilter: (Boolean) -> Unit,
+	setVerifiedFilter: (Boolean) -> Unit,
+	setLocationFilter: (List<FilterTagUi>, List<FilterTagUi>) -> Unit,
+	setVarietyFilter: (List<FilterTagUi>) -> Unit,
+	setTurmericFilter: (List<FilterTagUi>, List<FilterTagUi>) -> Unit,
+	applyFilters: () -> Unit,
+	filtersState: FiltersState
+) {
+	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+	val districtList = filtersState.districts.toMutableList()
+	val talukList = filtersState.taluks.toMutableList()
+	val varietyFilterList = filtersState.varieties.toMutableList()
+	var harvestFilter = filtersState.harvested
+	harvestFilter = if (cropType == CropTypes.DRY_COCONUT) harvestFilter.copy(name = stringResource(R.string.harvested))
+		else harvestFilter.copy(name = stringResource(R.string.ready_to_harvest))
+	var verifiedFilter = filtersState.verified.copy(name = stringResource(R.string.verified_farmer))
+	val polishedFilterList = (filtersState as? TurmericFilterState)?.polished?.toMutableList() ?: mutableListOf()
+	val typeFilterList = (filtersState as? TurmericFilterState)?.type?.toMutableList() ?: mutableListOf()
+	
+	val locationList = when (cropType) {
+		CropTypes.TENDER_COCONUT -> TenderCocFilters.districtMap[lngTag]
+		CropTypes.DRY_COCONUT -> DryCoconutFilters.districtMap[lngTag]
+		CropTypes.TURMERIC -> TurmericFilters.districtMap[lngTag]
+		CropTypes.BANANA -> BananaFilters.districtMap[lngTag]
+	}!!.map {
+		FilterTagUi(name = it, category = FilterCategory.DISTRICT, isSelected = false)
+	}.toMutableList().apply {
+		addAll(
+			when (cropType) {
+				CropTypes.TENDER_COCONUT -> TenderCocFilters.talukMap[lngTag]
+				CropTypes.DRY_COCONUT -> DryCoconutFilters.talukMap[lngTag]
+				CropTypes.TURMERIC -> TurmericFilters.talukMap[lngTag]
+				CropTypes.BANANA -> BananaFilters.talukMap[lngTag]
+			}!!.map {
+				FilterTagUi(name = it, category = FilterCategory.TALUK, isSelected = false)
+			}
+		)
+	}
+	
+	val varietyList = when (cropType) {
+		CropTypes.TENDER_COCONUT -> TenderCocFilters.varietyMap[lngTag]
+		CropTypes.DRY_COCONUT -> DryCoconutFilters.varietyMap[lngTag]
+		CropTypes.TURMERIC -> TurmericFilters.varietyMap[lngTag]
+		CropTypes.BANANA -> BananaFilters.varietyMap[lngTag]
+	}!!.map {
+		FilterTagUi(name = it, category = FilterCategory.VARIETY, isSelected = false)
+	}.toMutableList()
+	
+	Scaffold(
+		modifier = Modifier.fillMaxSize(),
+		topBar = {
+			CustomAppBar(
+				title = stringResource(R.string.filters),
+				onBackClick = { navController.popBackStack() }
+			)
+		}
+	) { innerPadding ->
+		Column(
+			modifier = Modifier
+				.fillMaxSize()
+				.background(surfaceColor)
+				.padding(innerPadding)
+				.padding(16.dp)
+				.verticalScroll(rememberScrollState()),
+			verticalArrangement = Arrangement.spacedBy(25.dp)
+		) {
+			CategoryFilter(
+				category = stringResource(R.string.location),
+				list = locationList,
+				onAddFilter = { tag, selected ->
+					if (tag.category == FilterCategory.DISTRICT) {
+						if (selected) districtList.add(tag.copy(isSelected = true))
+						else districtList.removeAll { it.name == tag.name }
+					} else {
+						if (selected) talukList.add(tag.copy(isSelected = true))
+						else talukList.removeAll { it.name == tag.name }
+					}
+				}
+			)
+			
+			if (varietyList.size > 1) {
+				CategoryFilter(
+					category = stringResource(R.string.crop_variety),
+					list = varietyList,
+					onAddFilter = { tag, selected ->
+						if (selected) varietyList.add(tag.copy(isSelected = true))
+						else varietyList.remove(tag.copy(isSelected = false))
+					}
+				)
+			}
+			
+			if (cropType == CropTypes.TURMERIC) {
+				val polishedList = TurmericFilters.polishTypeMap[lngTag]!!.map {
+					FilterTagUi(name = it, category = FilterCategory.OTHER, isSelected = false)
+				}.toMutableList()
+				val typeList = TurmericFilters.turmericTypeMap[lngTag]!!.map {
+					FilterTagUi(name = it, category = FilterCategory.OTHER, isSelected = false)
+				}.toMutableList()
+				CategoryFilter(
+					category = stringResource(R.string.polish_type),
+					list =  polishedList ,
+					onAddFilter = { tag, selected ->
+						if (selected) polishedFilterList.add(tag.copy(isSelected = true))
+						else polishedFilterList.remove(tag.copy(isSelected = false))
+					}
+				)
+				
+				CategoryFilter(
+					category = stringResource(R.string.turmeric_type),
+					list = typeList,
+					onAddFilter = { tag, selected ->
+						if (selected) typeFilterList.add(tag.copy(isSelected = true))
+						else typeFilterList.remove(tag.copy(isSelected = false))
+					}
+				)
+			}
+			
+			CategoryFilter(
+				category = stringResource(R.string.is_farm_verified),
+				list = mutableListOf(verifiedFilter),
+				onAddFilter = { tag, selected ->
+					verifiedFilter = verifiedFilter.copy(isSelected = selected)
+				}
+			)
+			
+			CategoryFilter(
+				category = if (cropType != CropTypes.DRY_COCONUT) stringResource(R.string.is_crop_ready_to_harvest) else stringResource(
+					R.string.is_harvested
+				),
+				list = mutableListOf(harvestFilter),
+				onAddFilter = { tag, selected ->
+					harvestFilter = harvestFilter.copy(isSelected = selected)
+				}
+			)
+			
+			Spacer(modifier = Modifier.weight(1f))
+			
+			CustomButton(
+				modifier = Modifier.fillMaxWidth(),
+				text = stringResource(R.string.apply_filters),
+				onClick = {
+					setHarvestedFilter(harvestFilter.isSelected)
+					setVerifiedFilter(verifiedFilter.isSelected)
+					setLocationFilter(districtList, talukList)
+					setVarietyFilter(varietyFilterList)
+					setTurmericFilter(polishedFilterList, typeFilterList)
+					applyFilters()
+					navController.popBackStack()
+				}
+			)
+		}
+	}
+}
+
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CategoryFilter(
+	category: String,
+	list: MutableList<FilterTagUi>,
+	onAddFilter: (FilterTagUi, Boolean) -> Unit,
+) {
+	Column(
+		modifier = Modifier
+			.fillMaxWidth(),
+		verticalArrangement = Arrangement
+			.spacedBy(16.dp),
+	) {
+		Text(
+			text = category,
+			style = MaterialTheme.typography.labelMedium,
+			color = greySecondary1
+		)
+	
+		FlowRow (
+			horizontalArrangement = Arrangement.spacedBy(8.dp),
+			verticalArrangement = Arrangement.spacedBy(8.dp)
+		){
+			list.forEach { tag ->
+				FilterTag(
+					filterTag = tag,
+					onClick = { selected ->
+						onAddFilter(tag, selected)
+					}
+				)
+			}
+		}
+	}
+}
+
+@Preview
+@Composable
+private fun FiltersScreenPreview() {
+	FiltersScreen(
+		cropType = CropTypes.TURMERIC,
+		setHarvestedFilter = { },
+		setVerifiedFilter = { },
+		setLocationFilter = { a, b -> },
+		setVarietyFilter = { },
+		applyFilters = { },
+		filtersState = TenderCoconutFilterState(),
+		navController = rememberNavController(),
+		setTurmericFilter = {a, b -> },
+	)
+}

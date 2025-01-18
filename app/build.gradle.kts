@@ -12,11 +12,11 @@ plugins {
 }
 
 android {
-	namespace = "com.example.markhetbuyerclient"
+	namespace = "enp.oneroot.marketplace"
 	compileSdk = 35
 	
 	defaultConfig {
-		applicationId = "com.example.markhetbuyerclient"
+		applicationId = "enp.oneroot.marketplace"
 		minSdk = 27
 		targetSdk = 35
 		versionCode = 1
