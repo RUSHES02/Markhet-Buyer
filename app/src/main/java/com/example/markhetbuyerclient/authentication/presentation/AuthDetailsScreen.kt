@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -27,8 +26,6 @@ import com.example.markhetbuyerclient.core.presentation.components.CustomButton
 import com.example.markhetbuyerclient.core.presentation.components.CustomDropDown
 import com.example.markhetbuyerclient.core.presentation.components.CustomTextField
 import com.example.markhetbuyerclient.core.presentation.components.LoadingOverlay
-import com.example.markhetbuyerclient.core.presentation.utils.getCropName
-import com.example.markhetbuyerclient.core.presentation.utils.getCropType
 import com.example.markhetbuyerclient.ui.theme.greyPrimary1
 import com.example.markhetbuyerclient.ui.theme.greySecondary4
 import com.example.markhetbuyerclient.ui.theme.surfaceColor
