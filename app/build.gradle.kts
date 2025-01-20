@@ -31,8 +31,6 @@ android {
 		android.buildFeatures.buildConfig = true
 		val properties = Properties()
 		properties.load(project.rootProject.file("local.properties").inputStream())
-		buildConfigField("String", "STREAM_API_KEY", "\"${properties.getProperty("STREAM_API_KEY")}\"")
-		buildConfigField("String", "BASE_URL", "\"${properties.getProperty("BASE_URL")}\"")
 		buildConfigField("String", "MAPS_API_KEY", "\"${properties.getProperty("MAPS_API_KEY")}\"")
 		buildConfigField("String", "PINCODE_URL", "\"${properties.getProperty("PINCODE_URL")}\"")
 		buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("MIXPANEL")}\"")
@@ -40,7 +38,15 @@ android {
 	}
 	
 	buildTypes {
+		debug {
+			val properties = Properties()
+			properties.load(project.rootProject.file("local.properties").inputStream())
+			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("DEV_URL")}\"")
+		}
 		release {
+			val properties = Properties()
+			properties.load(project.rootProject.file("local.properties").inputStream())
+			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("PROD_URL")}\"")
 			isMinifyEnabled = true
 			isShrinkResources = true
 			proguardFiles(

@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -27,8 +26,6 @@ import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.core.presentation.components.CustomDropDown
 import enp.oneroot.marketplace.core.presentation.components.CustomTextField
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
-import enp.oneroot.marketplace.core.presentation.utils.getCropName
-import enp.oneroot.marketplace.core.presentation.utils.getCropType
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.surfaceColor
@@ -100,8 +97,9 @@ fun AuthDetailsScreen(
 	Box(
 		modifier = Modifier
 			.fillMaxSize()
-			.background(surfaceColor)
-			.windowInsetsPadding(WindowInsets.safeContent)
+			.padding(horizontal = 16.dp)
+			.statusBarsPadding()
+			.windowInsetsPadding(WindowInsets.safeContent),
 	) {
 		Column(
 			modifier = Modifier

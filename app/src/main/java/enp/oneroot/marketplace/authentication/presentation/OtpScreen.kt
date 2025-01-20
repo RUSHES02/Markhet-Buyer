@@ -161,6 +161,7 @@ fun OtpScreen(
 				modifier = Modifier
 					.fillMaxSize()
 					.padding(dialogPadding)
+					.padding(horizontal = 16.dp)
 					.background(Color.Transparent)
 					.windowInsetsPadding(WindowInsets.safeContent)
 			) {

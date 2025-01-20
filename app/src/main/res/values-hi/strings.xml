@@ -111,4 +111,8 @@
     <string name="incoming">इनकमिंग</string>
     <string name="problem_call_us">समस्या? हमें कॉल करें</string>
     <string name="yesterday">कल</string>
+    <string name="error_num">कृपया सही फोन नंबर दर्ज करें</string>
+    <string name="error_name">कृपया अपना नाम दर्ज करें</string>
+    <string name="error_village">कृपया खेत गांव दर्ज करें</string>
+    <string name="no_call_log">ऐसा लगता है कि आपने अभी तक कोई कॉल नहीं की है। सीधे संवाद करने के लिए कॉल का उपयोग करें।</string>
 </resources>
