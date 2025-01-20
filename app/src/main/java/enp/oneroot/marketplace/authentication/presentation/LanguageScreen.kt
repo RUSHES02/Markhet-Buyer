@@ -12,7 +12,9 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContent
+import androidx.compose.foundation.layout.safeGestures
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +40,7 @@ import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
+import kotlin.code
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -74,7 +77,8 @@ fun LanguageScreen(
 				.fillMaxSize()
 				.background(surfaceColor)
 				.statusBarsPadding()
-				.windowInsetsPadding(WindowInsets.safeContent),
+				.padding(horizontal = 16.dp)
+				.windowInsetsPadding(WindowInsets.safeGestures),
 			horizontalAlignment = Alignment.CenterHorizontally,
 			verticalArrangement = Arrangement.SpaceBetween
 		) {
@@ -102,7 +106,8 @@ fun LanguageScreen(
 							AppCompatDelegate.setApplicationLocales(
 								LocaleListCompat.forLanguageTags(language.code)
 							)
-							selectedLanguage = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+							selectedLanguage =
+								AppCompatDelegate.getApplicationLocales().toLanguageTags()
 							Log.d(TAG, "Language: ${language.code} || $selectedLanguage")
 						},
 						isSelected = selectedLanguage == language.code,

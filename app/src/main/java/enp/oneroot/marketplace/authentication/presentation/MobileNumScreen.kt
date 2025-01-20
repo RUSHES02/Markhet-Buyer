@@ -110,6 +110,7 @@ fun MobileNumScreen(
 						.fillMaxSize()
 						.padding(dialogPadding)
 						.background(Color.Transparent)
+						.padding(horizontal = 16.dp)
 						.windowInsetsPadding(WindowInsets.safeContent)
 				) {
 					Box(
