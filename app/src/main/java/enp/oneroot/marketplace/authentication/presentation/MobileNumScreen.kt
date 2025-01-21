@@ -241,21 +241,7 @@ fun MobileNumScreen(
 									keyboardType = KeyboardType.Number
 								),
 							)
-							
-							CustomButton(
-								modifier = Modifier
-									.fillMaxWidth(),
-								text = stringResource(R.string.submit),
-								onClick = {
-									if (mobileNumber.length < 10) errorNum =
-										context.getString(R.string.error_num)
-									else {
-										onSendOtp(mobileNumber)
-										mobileNumber = ""
-									}
-								}
-							)
-							
+							Spacer(modifier = Modifier.weight(1f))
 							Row(
 								horizontalArrangement = Arrangement.spacedBy(4.dp)
 							) {
@@ -271,6 +257,19 @@ fun MobileNumScreen(
 									color = secondaryColor1
 								)
 							}
+							CustomButton(
+								modifier = Modifier
+									.fillMaxWidth(),
+								text = stringResource(R.string.submit),
+								onClick = {
+									if (mobileNumber.length < 10) errorNum =
+										context.getString(R.string.error_num)
+									else {
+										onSendOtp(mobileNumber)
+										mobileNumber = ""
+									}
+								}
+							)
 						}
 					}
 				}
