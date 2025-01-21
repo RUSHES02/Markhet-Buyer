@@ -120,9 +120,10 @@ object HttpClientFactory {
 						val accessToken = tokenManager.getAccessToken()
 						Log.d(TAG, "sendWithoutToken: $accessToken")
 						accessToken != null && (
-							request.url.host == "ec2-13-233-46-16.ap-south-1.compute.amazonaws.com" &&
-								request.url.port == 8000
-							)					}
+							request.url.host == "ec2-43-204-114-19.ap-south-1.compute.amazonaws.com" &&
+								request.url.port == 8001
+							)
+					}
 				}
 			}
 		}

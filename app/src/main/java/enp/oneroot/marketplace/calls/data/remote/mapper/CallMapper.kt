@@ -16,14 +16,15 @@ import enp.oneroot.marketplace.home.data.remote.mapper.toDryCoconut
 import enp.oneroot.marketplace.home.data.remote.mapper.toTenderCoconut
 import enp.oneroot.marketplace.home.data.remote.mapper.toTurmeric
 import enp.oneroot.marketplace.home.domain.modal.Crop
+import kotlin.to
 
 fun CallDto.toCall(): Call<out Crop> {
 	
 	fun getCallType(): CallType {
-		return if(answered == true){
-			if (to?.identity.equals("BUYER")) CallType.DIALED
-			else CallType.RECEIVED
-		}else CallType.MISSED
+		return if(!to?.identity.equals("BUYER")){
+			if (answered == true) CallType.RECEIVED
+			else CallType.MISSED
+		}else CallType.DIALED
 	}
 	
 	fun getCropType(): CropTypes {
@@ -35,9 +36,19 @@ fun CallDto.toCall(): Call<out Crop> {
 			null -> CropTypes.TENDER_COCONUT
 		}
 	}
+	
+	fun getBuyer(): Caller {
+		return if (to?.identity.equals("BUYER")) to!!.toCaller()
+		else from!!.toCaller()
+	}
+	fun getFarmer(): Caller {
+		return if (to?.identity.equals("BUYER")) from!!.toCaller()
+		else to!!.toCaller()
+	}
+	
 	return Call(
-		from = from!!.toCaller(),
-		to = to!!.toCaller(),
+		buyer = getBuyer(),
+		farmer = getFarmer(),
 		cropId = crop!!.id,
 		cropType = getCropType(),
 		farmCoords = crop.farm!!.coordinates.toCoordinates(),

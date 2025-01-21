@@ -18,11 +18,7 @@ import java.util.TimeZone
 
 fun Call<Crop>.toCallHolderUi(context: Context): CallHolderUi {
 	fun extractName(): String {
-		return when(callType){
-			CallType.MISSED -> from.name?.split(" ")[0] ?: "--"
-			CallType.DIALED -> to.name?.split(" ")[0] ?: "--"
-			CallType.RECEIVED -> from.name?.split(" ")[0] ?: "--"
-		}
+		return farmer.name?.split(" ")[0] ?: "--"
 	}
 	fun getQty(): String {
 		return when(crop){
@@ -57,11 +53,7 @@ fun Call<Crop>.toCallHolderUi(context: Context): CallHolderUi {
 		}
 	}
 	fun getVillage(): String {
-		return when(callType){
-			CallType.MISSED -> from.village
-			CallType.DIALED -> to.village
-			CallType.RECEIVED -> from.village
-		}
+		return farmer.village
 	}
 	fun getTimestamp(): String {
 		val inputDateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
@@ -75,11 +67,7 @@ fun Call<Crop>.toCallHolderUi(context: Context): CallHolderUi {
 		}
 	}
 	fun getFarmerId(): String {
-		return when(callType){
-			CallType.MISSED -> from.id
-			CallType.DIALED -> to.id
-			CallType.RECEIVED -> from.id
-		}
+		return farmer.id
 	}
 	fun parseToLocalDate(): LocalDate? {
 		return try {

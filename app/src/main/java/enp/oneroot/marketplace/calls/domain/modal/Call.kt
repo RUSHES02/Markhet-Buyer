@@ -5,8 +5,8 @@ import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.home.domain.modal.Crop
 
 data class Call<crop: Crop>(
-	val from: Caller = Caller(),
-	val to: Caller = Caller(),
+	val buyer: Caller = Caller(),
+	val farmer: Caller = Caller(),
 	val cropId: String = "",
 	val distance: Double = 0.0,
 	val cropType: CropTypes = CropTypes.TENDER_COCONUT,
