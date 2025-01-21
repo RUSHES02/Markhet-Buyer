@@ -99,6 +99,8 @@ dependencies {
 	implementation(libs.androidx.navigation.compose)
 	//kotlinx serialization
 	implementation(libs.kotlinx.serialization.json)
+	//stream video calling
+	implementation(libs.stream.video.android)
 	//lifecycle viewModel
 	implementation(libs.androidx.lifecycle.viewmodel)
 	//google play
