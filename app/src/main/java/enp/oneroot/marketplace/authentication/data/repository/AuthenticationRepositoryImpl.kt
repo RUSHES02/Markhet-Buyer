@@ -30,7 +30,7 @@ class AuthenticationRepositoryImpl(
 	val TAG = "AuthenticationRepository"
 	
 	override suspend fun sendOtp(mobileNumber: String): Result<SendOtp, NetworkError> {
-		val encodedTemplate = URLEncoder.encode("Markhet+Buyer", "UTF-8")
+		val encodedTemplate = URLEncoder.encode("MarkhetBuyer", "UTF-8")
 		val response = authDataSource.sendOtp(
 			SendOtpRequest(
 				mobileNumber = mobileNumber,

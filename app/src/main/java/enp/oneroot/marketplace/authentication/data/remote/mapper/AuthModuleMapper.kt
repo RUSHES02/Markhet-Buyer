@@ -58,6 +58,7 @@ fun BuyerDto?.toBuyer(): Buyer {
 		return Buyer(
 			id = it.id,
 			name = it.name,
+			identity = identity,
 			mobileNumber = it.mobileNumber,
 			district = it.district,
 			taluk = it.taluk,

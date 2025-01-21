@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.authentication.data.remote.networking
 
+import android.util.Log
 import enp.oneroot.marketplace.authentication.data.remote.dto.AuthenticateDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.GetCoordinatesDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.GetStreamTokenDto
@@ -43,6 +44,7 @@ class AuthDataSource(
 ) {
 	val TAG = "AuthDataSource"
 	suspend fun sendOtp(request: SendOtpRequest): Result<SendOtp, NetworkError> {
+		Log.d(TAG, "sendOptRequest: ${request}")
 		return safeCall<SendOtpDto> {
 			httpClient.post(
 				urlString = constructUrl("/otp/send")
