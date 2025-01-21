@@ -97,7 +97,6 @@ fun AuthDetailsScreen(
 	Box(
 		modifier = Modifier
 			.fillMaxSize()
-			.background(surfaceColor)
 			.padding(horizontal = 16.dp)
 			.statusBarsPadding()
 			.windowInsetsPadding(WindowInsets.safeContent),
