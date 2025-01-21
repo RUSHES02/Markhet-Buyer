@@ -47,11 +47,7 @@ class BookingsDataSource(
 		return safeCall<String> {
 			httpClient.patch(
 				urlString = constructUrl("/reservations/${id}")
-			){
-				headers{
-					append("Accept-Language", language)
-				}
-			}
+			)
 		}.map {
 			cropJson.decodeFromString(BookingDto.serializer(), it)
 			
@@ -62,11 +58,7 @@ class BookingsDataSource(
 		return safeCall<String> {
 			httpClient.get(
 				urlString = constructUrl("/reservations")
-			){
-				headers{
-					append("Accept-Language", language)
-				}
-			}
+			)
 		}.map {
 			cropJson.decodeFromString(BookingListDto.serializer(), it)
 		}

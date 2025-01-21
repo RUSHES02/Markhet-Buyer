@@ -70,11 +70,7 @@ class AuthDataSource(
 		return safeCall<PinCodeResponseDto> {
 			httpClient.get(
 				urlString = constructUrl("/locations/$pincode")
-			){
-				headers{
-					append("Accept-Language", language)
-				}
-			}
+			)
 		}.map { it.toPinCodeResponse() }
 	}
 	
