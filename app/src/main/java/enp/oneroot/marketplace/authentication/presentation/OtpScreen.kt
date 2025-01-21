@@ -287,19 +287,19 @@ fun OtpScreen(
 								)
 							}
 						}
-						
-						CustomButton(
-							modifier = Modifier
-								.fillMaxWidth(),
-							text = stringResource(R.string.verify),
-							onClick = {
-								var code = ""
-								state.code.forEach {
-									code += it
-								}
-								onVerifyClick(context, code)
-							}
-						)
+//
+//						CustomButton(
+//							modifier = Modifier
+//								.fillMaxWidth(),
+//							text = stringResource(R.string.verify),
+//							onClick = {
+//								var code = ""
+//								state.code.forEach {
+//									code += it
+//								}
+//								onVerifyClick(context, code)
+//							}
+//						)
 					}
 				}
 			}
