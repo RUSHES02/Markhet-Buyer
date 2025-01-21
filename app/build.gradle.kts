@@ -6,6 +6,7 @@ plugins {
 	alias(libs.plugins.kotlin.compose)
 	alias(libs.plugins.kotlin.serialization)
 	alias(libs.plugins.google.gms.google.services)
+//	alias(libs.plugins.androidx.room)
 	id("kotlin-kapt")
 	alias(libs.plugins.google.firebase.crashlytics)
 }
@@ -99,6 +100,10 @@ dependencies {
 	implementation(libs.androidx.navigation.compose)
 	//kotlinx serialization
 	implementation(libs.kotlinx.serialization.json)
+	//stream video calling
+	implementation(libs.stream.video.android)
+//	implementation(libs.stream.logger)
+//	debugImplementation(libs.stream.log.debug)
 	//lifecycle viewModel
 	implementation(libs.androidx.lifecycle.viewmodel)
 	//google play

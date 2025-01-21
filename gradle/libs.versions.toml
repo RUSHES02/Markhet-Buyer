@@ -25,6 +25,7 @@ playServicesMaps = "19.0.0"
 roomRuntime = "2.6.1"
 serialization = "1.7.3"
 stream_version = "1.0.20"
+stream_logger = "1.3.1"
 googleGmsGoogleServices = "4.4.2"
 firebaseMessaging = "24.1.0"
 lifecycleViewmodel = "2.8.2"
@@ -84,6 +85,8 @@ paging-compose = { module = "androidx.paging:paging-compose", version.ref = "pag
 play-services-auth = { module = "com.google.android.gms:play-services-auth", version.ref = "playServicesAuth" }
 play-services-maps = { module = "com.google.android.gms:play-services-maps", version.ref = "playServicesMaps" }
 stream-video_android = { module = "io.getstream:stream-video-android-core", version.ref = "stream_version" }
+stream_logger = { module = "io.getstream:stream-log", version.ref = "stream_logger" }
+stream_log_debug = { module = "io.getstream:stream-log-file", version.ref = "stream_logger" }
 firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging", version.ref = "firebaseMessaging" }
 androidx-lifecycle-viewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel", version.ref = "lifecycleViewmodel" }
 androidx-runner = { group = "androidx.test", name = "runner", version.ref = "runner" }
