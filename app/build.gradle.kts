@@ -6,7 +6,6 @@ plugins {
 	alias(libs.plugins.kotlin.compose)
 	alias(libs.plugins.kotlin.serialization)
 	alias(libs.plugins.google.gms.google.services)
-//	alias(libs.plugins.androidx.room)
 	id("kotlin-kapt")
 	alias(libs.plugins.google.firebase.crashlytics)
 }
