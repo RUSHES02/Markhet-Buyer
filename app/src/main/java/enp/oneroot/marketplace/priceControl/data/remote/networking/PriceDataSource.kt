@@ -41,11 +41,7 @@ class PriceDataSource(
 		return safeCall<GetDailyPriceDto> {
 			httpClient.get(
 				urlString = constructUrl("/daily-prices")
-			){
-				headers{
-					append("Accept-Language", language)
-				}
-			}
+			)
 		}.map { it.toPriceList() }
 	}
 	

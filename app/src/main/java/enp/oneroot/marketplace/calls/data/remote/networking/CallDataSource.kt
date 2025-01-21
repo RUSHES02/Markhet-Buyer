@@ -47,9 +47,6 @@ class CallDataSource(
 //				parameter("callType", "dialed")
 				parameter("page", page)
 				parameter("limit", limit)
-				headers{
-					append("Accept-Language", language)
-				}
 			}
 		}.map {
 			cropJson.decodeFromString(CallRecordResponse.serializer(), it)
