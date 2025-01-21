@@ -115,4 +115,7 @@
     <string name="error_name">ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ</string>
     <string name="error_village">ದಯವಿಟ್ಟು ಹಳ್ಳಿ ಹೆಸರು ನಮೂದಿಸಿ</string>
     <string name="no_call_log">ನೀವು ಇನ್ನೂ ಯಾವುದೇ ಕರೆಗಳನ್ನು ಮಾಡಿಲ್ಲವೆಂಬುದು ತೋರುತ್ತದೆ. ನೇರವಾಗಿ ಸಂವಹನ ಮಾಡಲು ಕರೆ ಬಳಸಿ.</string>
+    <string name="wrong_user_heading">ನೀವು ಖರೀದಿದಾರರ ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿ ಇದ್ದೀರಿ</string>
+    <string name="wrong_user_sub">ನೀವು ರೈತನಾಗಿ ಲಾಗಿನ್ ಮಾಡಲು ಪ್ರಯತ್ನಿಸುತ್ತಿರುವಂತೆ ತೋರುತ್ತದೆ. ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಪ್ರವೇಶಿಸಲು ರೈತ ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಬದಲಾಯಿಸಿ.</string>
+    <string name="go_to_farmer_app">ರೈತ ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಹೋಗಿ</string>
 </resources>

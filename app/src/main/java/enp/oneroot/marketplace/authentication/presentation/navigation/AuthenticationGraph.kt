@@ -21,6 +21,7 @@ import enp.oneroot.marketplace.authentication.presentation.AuthDetailsScreen
 import enp.oneroot.marketplace.authentication.presentation.LanguageScreen
 import enp.oneroot.marketplace.authentication.presentation.MobileNumScreen
 import enp.oneroot.marketplace.authentication.presentation.OtpScreen
+import enp.oneroot.marketplace.authentication.presentation.WrongUser
 import enp.oneroot.marketplace.authentication.presentation.viewModel.AuthenticationViewModel
 import enp.oneroot.marketplace.authentication.presentation.viewModel.OtpAction
 import enp.oneroot.marketplace.core.domain.util.ErrorEvent
@@ -127,6 +128,10 @@ fun NavGraphBuilder.authenticationGraph(
 					Log.d(TAG, "signup process")
 					navController.navigate(AuthDetailsScreen)
 				},
+				onWrongUser = {
+					Log.d(TAG, "signup process")
+					navController.navigate(WrongUser)
+				},
 				sendOtpState = sendOtpState,
 				authenticationState = authenticationState,
 				state = state,
@@ -177,6 +182,10 @@ fun NavGraphBuilder.authenticationGraph(
 				villageList = filteredVillages,
 			)
 		}
+		
+		composable<WrongUser>{
+			WrongUser()
+		}
 	}
 }
 
@@ -189,9 +198,11 @@ object AuthDetailsScreen
 @Serializable
 object OtpScreen
 
-
 @Serializable
 object LanguageScreen
+
+@Serializable
+object WrongUser
 
 enum class AuthActionType{
 	LOGIN,

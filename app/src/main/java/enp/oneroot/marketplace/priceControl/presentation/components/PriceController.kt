@@ -105,7 +105,7 @@ fun PriceController(
 					BasicTextField(
 						value = price,
 						onValueChange = {
-							if (it.isNotEmpty() && it.matches(floatRegex)) {
+							if (it.isNotEmpty() && it.matches(floatRegex) && it.toDouble() >= 0.0) {
 								price = it
 							} else if (it.isEmpty()) {
 								price = ""
