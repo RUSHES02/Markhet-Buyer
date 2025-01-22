@@ -217,6 +217,10 @@ fun HomeAppbar(
 			horizontalArrangement = Arrangement.spacedBy(8.dp)
 		) {
 			Row(
+				modifier = Modifier
+					.clickable{
+						toFilterPage()
+					},
 				verticalAlignment = Alignment.CenterVertically,
 				horizontalArrangement = Arrangement.spacedBy(4.dp)
 			) {

@@ -3,14 +3,14 @@ package enp.oneroot.marketplace.home.domain
 class TurmericFilters {
 	companion object{
 		val districtMap = mapOf(
-			"en" to listOf("Chamrasnager"),
+			"en" to listOf("Chamarajanagar"),
 			"hi" to listOf("चामराजनगर"),
-			"kn" to listOf("ಚಾಮರಾಜನಗರ"),
-			"ta" to listOf("சாமராச்நகர்")
+			"kn" to listOf("ಸಮರಾಜನಗರ"),
+			"ta" to listOf("ಸಮರಾಜನಗರ")
 		)
 		
 		val talukMap = mapOf(
-			"en" to listOf("Talvandi", "Gundlupete"),
+			"en" to listOf("Talvadi", "Gundlupete"),
 			"hi" to listOf("तलवंडी", "गुंडलुपेट"),
 			"kn" to listOf("ತಾಲ್ವಾಂಡಿ", "ಗುಂಡ್ಲುಪೇಟೆ"),
 			"ta" to listOf("தால்வண்டி", "குண்ட்லுபேட்டே")
@@ -18,8 +18,8 @@ class TurmericFilters {
 		
 		val varietyMap = mapOf(
 			"en" to listOf("Erode", "Salem", "Chamarajanagar", "Sangli"),
-			"hi" to listOf("इरोड", "सलेम", "प्रतिबा", "सांगली"),
-			"kn" to listOf("ಈರೋಡ್", "ಸೇಲಂ", "ಚಾಮರಾಜನಗರ", "ಸಂಗೇಲಿ"),
+			"hi" to listOf("इरोड", "सलेम", "चामराजनगर", "सांगली"),
+			"kn" to listOf("ಈರೋಡ್", "ಸೇಲಂ", "ಸಮರಾಜನಗರ", "ಸಂಗೇಲಿ"),
 			"ta" to listOf("ஈரோடு", "சேலம்", "சாமராஜநகர்", "சங்கேலி")
 		)
 		

@@ -233,7 +233,7 @@ fun HomeScreen(
 	}
 	
 	LaunchedEffect(Unit) {
-		if (notificationPermission.allPermissionsGranted) {
+		if (!notificationPermission.allPermissionsGranted) {
 			if (!isPostNotificationGranted){
 				notificationPermission.launchMultiplePermissionRequest()
 			}

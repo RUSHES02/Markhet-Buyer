@@ -45,6 +45,7 @@ fun AuthDetailsScreen(
 	var name by remember { mutableStateOf("") }
 	var errorName by remember { mutableStateOf("") }
 	var pincode by remember { mutableStateOf("") }
+	var errorPincode by remember { mutableStateOf("") }
 	var village by remember { mutableStateOf("") }
 	var errorVillage by remember { mutableStateOf("") }
 	var cropList = listOf(
@@ -135,19 +136,22 @@ fun AuthDetailsScreen(
 				},
 				label = stringResource(R.string.pin_code),
 				placeholder = stringResource(R.string.ph_pincode),
+				error = errorPincode,
 				keyboardOptions = KeyboardOptions.Default.copy(
 					keyboardType = KeyboardType.Number
 				),
 			)
 			
-			CustomDropDown(
-				menuList = villageList.map { it.village.toString() },
-				onValueChange = {
-					village = it
-				},
-				label = stringResource(R.string.village),
-				error = errorVillage
-			)
+			if (pincode.length == 6) {
+				CustomDropDown(
+					menuList = villageList.map { it.village.toString() },
+					onValueChange = {
+						village = it
+					},
+					label = stringResource(R.string.village),
+					error = errorVillage
+				)
+			}
 			
 			FlowRow(
 				modifier = Modifier
@@ -175,18 +179,10 @@ fun AuthDetailsScreen(
 				.align(Alignment.BottomCenter),
 			text = stringResource(R.string.register),
 			onClick = {
-				errorName = if (name.isEmpty()) {
-					context.getString(R.string.error_name)
-				} else {
-					""
-				}
-				errorVillage = if (village.isEmpty()) {
-					context.getString(R.string.error_village)
-				} else {
-					""
-				}
-				
-				if (errorName.isEmpty() && errorVillage.isEmpty() && errorCrops.isEmpty()) {
+				errorName = if (name.isEmpty()) context.getString(R.string.error_name) else ""
+				errorPincode = if (pincode.length < 6) context.getString(R.string.error_pincode) else  ""
+				errorVillage = if (village.isEmpty()) context.getString(R.string.error_village) else ""
+				if (errorName.isEmpty() && errorPincode.isEmpty() && errorVillage.isEmpty() && errorCrops.isEmpty()) {
 					onNextClick(name, pincode, selectedCrop, village)
 				}
 			}

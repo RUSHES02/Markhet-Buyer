@@ -42,7 +42,10 @@ import enp.oneroot.marketplace.ui.theme.greySecondary1
 import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 import com.google.android.gms.auth.api.phone.SmsRetriever
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import kotlinx.coroutines.delay
+import org.json.JSONObject
+import org.koin.compose.koinInject
 import java.util.Locale
 
 @Composable
@@ -64,6 +67,7 @@ fun OtpScreen(
 	otpLoadingState: Boolean,
 	setLoading: (Boolean) -> Unit
 ) {
+	val mixPanel: MixpanelAPI = koinInject()
 	var otpCode by remember { mutableStateOf("") }
 	val context = LocalContext.current
 	
@@ -88,6 +92,18 @@ fun OtpScreen(
 	LaunchedEffect(sendOtpState) {
 		if (sendOtpState.success){
 			timer = 60
+		}
+	}
+	LaunchedEffect(state.code) {
+		if (state.code.size == 4){
+			var code = ""
+			state.code.forEach {
+				code += it
+			}
+			onVerifyClick(context, code)
+			mixPanel.track("OtpPopulate", JSONObject().apply {
+				put("success", "false")
+			})
 		}
 	}
 	LaunchedEffect(otpLoadingState) {
@@ -122,6 +138,9 @@ fun OtpScreen(
 						}
 						otpCode = message
 						onVerifyClick(context, otpCode)
+						mixPanel.track("OtpPopulate", JSONObject().apply {
+							put("success", "true")
+						})
 					}
 
 					override fun onSmsTimeOut() {

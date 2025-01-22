@@ -55,7 +55,14 @@ class HomeRepositoryImpl(
 	}
 	
 	override suspend fun getBuyerDetails(): Flow<Buyer> {
-		return buyerDao.getBuyerDetails().map { it.toBuyer() }
+		return buyerDao.getBuyerDetails().map { entity ->
+			try {
+				entity.toBuyer()
+			} catch (e: NullPointerException) {
+				throw e
+			}
+		}.also {
+		}
 	}
 	
 	override suspend fun getCropById(id: String): Result<Crop, NetworkError> {

@@ -41,6 +41,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.google.android.gms.auth.api.identity.GetPhoneNumberHintIntentRequest
 import com.google.android.gms.auth.api.identity.Identity
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.authentication.presentation.state.SendOtpState
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
@@ -51,6 +52,8 @@ import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 import kotlinx.coroutines.delay
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @Composable
 fun MobileNumScreen(
@@ -103,6 +106,8 @@ fun MobileNumScreen(
 					dismissOnClickOutside = false
 				)
 			) {
+				val mixPanel: MixpanelAPI = koinInject()
+				
 				Box(
 					modifier = Modifier
 						.fillMaxSize()
@@ -132,6 +137,10 @@ fun MobileNumScreen(
 										.getSignInClient(context as Activity)
 										.getPhoneNumberFromIntent(result.data)
 									mobileNumber = phoneNumberHint.substring(3).takeLast(10)
+									mixPanel.track("MobilePopulate", JSONObject().apply {
+										put("success", "true")
+									})
+									
 								} catch (e: Exception) {
 								}
 							}
@@ -231,7 +240,7 @@ fun MobileNumScreen(
 									keyboardType = KeyboardType.Number
 								),
 							)
-							Spacer(modifier = Modifier.weight(1f))
+							Spacer(modifier = Modifier.size(20.dp))
 							Row(
 								horizontalArrangement = Arrangement.spacedBy(4.dp)
 							) {

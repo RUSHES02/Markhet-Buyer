@@ -77,6 +77,9 @@ object HttpClientFactory {
 								json(
 									json = Json {
 										ignoreUnknownKeys = true
+										prettyPrint = true
+										isLenient = true
+										encodeDefaults = true
 									}
 								)
 							}
@@ -114,9 +117,10 @@ object HttpClientFactory {
 					sendWithoutRequest { request ->
 						val accessToken = tokenManager.getAccessToken()
 						accessToken != null && (
-							request.url.host == "ec2-13-233-46-16.ap-south-1.compute.amazonaws.com" &&
-								request.url.port == 8000
-							)					}
+							request.url.host == "ec2-43-204-114-19.ap-south-1.compute.amazonaws.com" &&
+								request.url.port == 8001 || request.url.port == 8000
+							)
+					}
 				}
 			}
 		}
