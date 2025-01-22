@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
@@ -56,7 +55,6 @@ class MainActivity : AppCompatActivity() {
 		WindowCompat.setDecorFitsSystemWindows(window, false)
 		AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO) // Forces light mode
 		setContent {
-			val context = LocalContext.current
 			var tokenManager: TokenManager = koinInject()
 			var coreRepository: CoreRepository = koinInject()
 			var fetchedFcmToken by remember {

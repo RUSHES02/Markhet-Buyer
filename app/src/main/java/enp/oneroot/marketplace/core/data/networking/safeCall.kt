@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.core.data.networking
 
-import android.util.Log
 import enp.oneroot.marketplace.core.domain.util.NetworkError
 import enp.oneroot.marketplace.core.domain.util.Result
 import io.ktor.client.statement.HttpResponse

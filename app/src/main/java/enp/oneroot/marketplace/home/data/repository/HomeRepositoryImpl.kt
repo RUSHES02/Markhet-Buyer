@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.home.data.repository
 
-import androidx.appcompat.app.AppCompatDelegate
 import enp.oneroot.marketplace.core.data.local.CropTypeManager
 import enp.oneroot.marketplace.core.data.local.dao.BuyerDao
 import enp.oneroot.marketplace.core.data.local.mapper.toBuyer
@@ -34,14 +33,12 @@ class HomeRepositoryImpl(
 		page: Int,
 		limit: Int
 	): Result<List<Crop>, NetworkError> {
-		val language = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 		val cropType = cropTypeManager.getCropType()
 		val response = homeDataSource
 			.getCropsList(
 				crop = getCropName(cropType),
 				page = page,
 				limit = limit,
-				language = language
 			)
 			.map{ response ->
 				response.data.mapNotNull { cropDto ->

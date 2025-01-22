@@ -20,10 +20,7 @@ class CallDataSource(
 	private val httpClient: HttpClient
 ) {
 	
-	private val TAG = "CallDataSource"
-	
 	suspend fun createCall(request: CreateCallRequest): Result<CreateCallResponse, NetworkError> {
-		Log.d(TAG, "createCall")
 		return safeCall<String> {
 			httpClient.post(
 				urlString = constructUrl("/calls")
