@@ -45,7 +45,6 @@ fun PriceController(
 	modifier: Modifier = Modifier,
 	priceObject: Price,
 	onPriceChange: (Double) -> Unit,
-//	focusRequester: FocusRequester,
 ) {
 	val unitMap = mapOf(
 		CropTypes.TENDER_COCONUT to "nut",

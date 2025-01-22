@@ -35,8 +35,6 @@ class CallsViewModel(
 	private val profileRepository: ProfileRepository
 ): ViewModel() {
 	
-	private val TAG = "CallsVM"
-	
 	private val _buyerFlow = MutableStateFlow(Buyer())
 	fun getBuyerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {

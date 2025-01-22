@@ -17,8 +17,6 @@ import io.ktor.client.request.setBody
 class ProfileDataSource(
 	private val httpClient: HttpClient
 ) {
-	val TAG = "ProfileDataSource"
-	
 	suspend fun updatePhoneNumber(mobileNumber: String, id: String): Result<UpdateUser, NetworkError> {
 		return safeCall<UpdateUserDto> {
 			httpClient.patch(

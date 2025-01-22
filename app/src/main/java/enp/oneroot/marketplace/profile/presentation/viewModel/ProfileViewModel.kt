@@ -1,7 +1,6 @@
 package enp.oneroot.marketplace.profile.presentation.viewModel
 
 import android.content.Context
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import enp.oneroot.marketplace.core.data.local.CropTypeManager
@@ -35,7 +34,6 @@ class ProfileViewModel(
 	private val priceRepository: PriceRepository
 ): ViewModel() {
 	
-	private val TAG = "ProfileVM"
 	val cropType = cropTypeManager.getCropType()
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
@@ -56,10 +54,8 @@ class ProfileViewModel(
 		viewModelScope.launch(Dispatchers.IO) {
 			try {
 				val buyer = profileRepository.getBuyerDetails()
-				Log.d(TAG, "Buyer ${buyer}")
 				_buyerFlow.update { buyer }
 			} catch (e: Exception) {
-				Log.e(TAG, "Error fetching buyer details", e)
 			}
 		}
 	}
@@ -80,7 +76,6 @@ class ProfileViewModel(
 							success = true
 						)
 					}
-					Log.d(TAG, "GetDailyPrice: $priceList")
 				}
 				.onError {
 					_getDailyPrice.update {
@@ -90,7 +85,6 @@ class ProfileViewModel(
 						)
 					}
 					_events.send(ErrorEvent.Error(it))
-					Log.d(TAG, "GetDailyPrice: Error")
 				}
 		}
 	}
@@ -112,7 +106,6 @@ class ProfileViewModel(
 							)
 						}
 						getDailyPrice()
-						Log.d(TAG, "UpdatedPrice: $it")
 					}
 					.onError {
 						_updatePrice.update {
@@ -122,7 +115,6 @@ class ProfileViewModel(
 							)
 						}
 						_events.send(ErrorEvent.Error(it))
-						Log.d(TAG, "UpdatedPrice: Error")
 					}
 			} else {
 				priceRepository
@@ -134,8 +126,6 @@ class ProfileViewModel(
 								loading = false
 							)
 						}
-						getDailyPrice()
-						Log.d(TAG, "UpdatedPrice: $it")
 					}
 					.onError {
 						_updatePrice.update {
@@ -145,7 +135,6 @@ class ProfileViewModel(
 							)
 						}
 						_events.send(ErrorEvent.Error(it))
-						Log.d(TAG, "SendOtp: Error")
 					}
 			}
 		}
@@ -176,7 +165,6 @@ class ProfileViewModel(
 							)
 						}
 						_events.send(ErrorEvent.Error(it))
-						Log.d(TAG, "SendOtp: Error")
 					}
 			}
 		}
@@ -201,17 +189,15 @@ class ProfileViewModel(
 			profileRepository
 				.logoutUser(
 					deviceId = deviceId,
-					userId = buyerFlow.value?.id!!
+					userId = buyerFlow.value.id!!
 				)
 				.onSuccess {
-					Log.d(TAG, "logout: Success")
 					_logoutState.update { it.copy(
 						loading = false,
 						success = true
 					) }
 				}
 				.onError {
-					Log.d(TAG, "logout: $it")
 					_logoutState.update { it.copy(
 						loading = false,
 						success = false

@@ -16,8 +16,6 @@ class CreateBookingViewModel(
 	private val bookingsRepository: BookingsRepository
 ): ViewModel() {
 	
-	private val TAG = "CreateReservationVM"
-	
 	private val _createReservationState = MutableStateFlow(BookingState())
 	val createReservationState = _createReservationState.asStateFlow()
 	fun createReservation(

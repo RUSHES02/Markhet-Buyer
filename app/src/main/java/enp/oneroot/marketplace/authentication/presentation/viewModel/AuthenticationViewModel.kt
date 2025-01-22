@@ -1,7 +1,6 @@
 package enp.oneroot.marketplace.authentication.presentation.viewModel
 
 import android.content.Context
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import enp.oneroot.marketplace.authentication.domain.AuthenticationRepository
@@ -38,9 +37,6 @@ class AuthenticationViewModel(
 	private val coordinateManager: BuyerCoordinateManager,
 	private val mixpanel: MixpanelAPI
 ): ViewModel() {
-	private val TAG = "AuthVM"
-//	private var client: StreamVideo? = null
-	
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
 	
@@ -147,10 +143,8 @@ class AuthenticationViewModel(
 	fun sendOtp(
 		mobileNumber: String
 	){
-		Log.d(TAG, "SendOtp: 1")
 		viewModelScope.launch(Dispatchers.IO) {
 			_sendOtpState.update {  it.copy(loading = true) }
-			Log.d(TAG, "SendOtp: 2")
 			authenticationRepository
 				.sendOtp(
 					mobileNumber = mobileNumber
@@ -163,7 +157,6 @@ class AuthenticationViewModel(
 							success = true
 						)
 					}
-					Log.d(TAG, "SendOtp: ${result}, ${_sendOtpState.value}")
 				}
 				.onError {
 					_sendOtpState.update {
@@ -174,7 +167,6 @@ class AuthenticationViewModel(
 						)
 					}
 					_events.send(ErrorEvent.Error(it))
-					Log.d(TAG, "SendOtp: Error")
 				}
 		}
 	}
@@ -198,7 +190,6 @@ class AuthenticationViewModel(
 				)
 				.onSuccess { pincodeInfoList ->
 					_pincodeInfoList.value = pincodeInfoList.data
-					Log.d(TAG, "Pincode: ${pincodeInfoList.data}")
 				}
 				.onError {
 					_authenticationState.update {
@@ -208,7 +199,6 @@ class AuthenticationViewModel(
 						)
 					}
 					_events.send(ErrorEvent.Error(it))
-					Log.d(TAG, "Pincode: Error")
 				}
 		}
 	}
@@ -243,7 +233,6 @@ class AuthenticationViewModel(
 		pincode: String,
 		village: String
 	){
-		Log.d(TAG, "saveRegister: $name,")
 		val locationDetails = _pincodeInfoList.value.find {
 			it.village == village
 		}
@@ -261,7 +250,6 @@ class AuthenticationViewModel(
 				)
 			)
 		}
-		Log.d(TAG, "saveRegister: ${_onBoardingUserState.value}")
 		
 	}
 	
@@ -276,7 +264,6 @@ class AuthenticationViewModel(
 			
 			val fcmToken = ChatHelper.getFcmToken()
 			val deviceId = ChatHelper.getAndroidId(context)
-			Log.d(TAG, "FcmToken: $fcmToken || DeviceId: $deviceId")
 			
 			_onBoardingUserState.value.user.let { loginUser ->
 				authenticationRepository
@@ -286,7 +273,6 @@ class AuthenticationViewModel(
 						deviceId = deviceId
 					)
 					.onSuccess { auth ->
-						Log.d(TAG, "checkUser $auth")
 						_onBoardingUserState.update {
 							it.copy(
 								user = it.user.copy(
@@ -305,7 +291,6 @@ class AuthenticationViewModel(
 							cropTypeManager.saveCropType(auth.buyer.crops)
 							getCoordinates(auth.buyer.village!!)
 							priceRepository.getDailyPrice()
-							Log.d(TAG, "Login: Success")
 							_authenticationState.update {
 								it.copy(
 									loading = false,
@@ -340,7 +325,6 @@ class AuthenticationViewModel(
 							)
 						}
 						_events.send(ErrorEvent.Error(it))
-						Log.d(TAG, "Login: Error")
 					}
 			}
 		}
@@ -350,7 +334,6 @@ class AuthenticationViewModel(
 		viewModelScope.launch(Dispatchers.IO) {
 			_authenticationState.update { it.copy(loading = true) }
 			val fcmToken = ChatHelper.getFcmToken()
-			Log.d(TAG, "FcmToken: $fcmToken")
 			_onBoardingUserState.value.user.let { onBoardingUser ->
 				authenticationRepository
 					.signUpUser(
@@ -376,7 +359,6 @@ class AuthenticationViewModel(
 						)
 						cropTypeManager.saveCropType(auth.buyer.crops)
 						getCoordinates(village = auth.buyer.village ?: "")
-						Log.d(TAG, "SignUp: Success")
 						_authenticationState.update {
 							it.copy(
 								loading = false,
@@ -399,7 +381,6 @@ class AuthenticationViewModel(
 							)
 						}
 						_events.send(ErrorEvent.Error(it))
-						Log.d(TAG, "SignUp: Error")
 					}
 			}
 		}
@@ -414,17 +395,14 @@ class AuthenticationViewModel(
 						latitude = coordinate.latitude,
 						longitude = coordinate.longitude
 					)
-					Log.d(TAG, "Coordinates: $coordinate")
 				}
 				.onError {
 					_events.send(ErrorEvent.Error(it))
-					Log.d(TAG, "Coordinates: Error")
 				}
 		}
 	}
 	
 	private suspend fun updateFcmToken(buyerId: String, fcmToken: String){
-		Log.d(TAG, "fcm token, $buyerId || $fcmToken")
 		authenticationRepository
 			.updateFcmToken(
 				buyerId = buyerId,
@@ -434,7 +412,6 @@ class AuthenticationViewModel(
 	
 	private fun saveUser(){
 		viewModelScope.launch(Dispatchers.IO) {
-			Log.d(TAG, "saveUser: ${_authenticationState.value.auth.buyer}")
 			authenticationRepository.saveUser(
 				buyer = _authenticationState.value.auth.buyer
 			)

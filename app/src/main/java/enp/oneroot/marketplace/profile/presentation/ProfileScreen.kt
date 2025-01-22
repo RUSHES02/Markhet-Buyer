@@ -2,7 +2,6 @@ package enp.oneroot.marketplace.profile.presentation
 
 import android.content.Intent
 import android.net.Uri
-import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -42,6 +41,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.BuildConfig
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.domain.CropTypes
@@ -59,7 +59,6 @@ import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.primaryColor3
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
-import com.mixpanel.android.mpmetrics.MixpanelAPI
 import org.json.JSONObject
 import org.koin.compose.koinInject
 
@@ -77,7 +76,6 @@ fun ProfileScreen(
 	logout: () -> Unit,
 	getBuyerDetails: () -> Unit
 ) {
-	val TAG = "ProfileScreen"
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
 	
@@ -87,8 +85,6 @@ fun ProfileScreen(
 			put("name", "Profile")
 		})
 	}
-	
-	Log.d(TAG, "ProfileScreen: $buyerDetails")
 	
 	var priceEditDialog by remember {
 		mutableStateOf(false)

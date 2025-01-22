@@ -34,6 +34,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.BuildConfig
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.calls.presentation.components.CallHolder
@@ -45,12 +46,9 @@ import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
-import enp.oneroot.marketplace.home.presentation.components.FarmOptHolderLoading
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
-import enp.oneroot.marketplace.ui.theme.secondaryColor2
 import enp.oneroot.marketplace.ui.theme.surfaceColor
-import com.mixpanel.android.mpmetrics.MixpanelAPI
 import org.json.JSONObject
 import org.koin.compose.koinInject
 import java.time.LocalDate
@@ -64,7 +62,6 @@ fun CallLogScreen(
 	createCall: (String, CropTypes, String) -> Unit,
 	clearServiceNumber: () -> Unit
 ) {
-	val TAG = "CallLogScreen"
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
 	

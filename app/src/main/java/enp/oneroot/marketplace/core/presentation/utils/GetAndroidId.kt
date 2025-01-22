@@ -2,7 +2,6 @@ package enp.oneroot.marketplace.core.presentation.utils
 
 import android.content.Context
 import android.provider.Settings
-import android.util.Log
 import com.google.firebase.messaging.FirebaseMessaging
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -18,10 +17,8 @@ object ChatHelper {
 			FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
 				if (task.isSuccessful) {
 					val token = task.result
-					Log.d("FirebaseToken", "Token: $token")
 					continuation.resume(token) // Resume coroutine with the token
 				} else {
-					Log.e("CHAT HELPER", "Fetching FCM registration token failed", task.exception)
 					continuation.resumeWithException(task.exception ?: Exception("Unknown error"))
 				}
 			}

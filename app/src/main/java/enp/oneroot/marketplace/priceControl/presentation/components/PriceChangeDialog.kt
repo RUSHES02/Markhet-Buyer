@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.priceControl.presentation.components
 
-import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -30,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
@@ -37,7 +37,6 @@ import enp.oneroot.marketplace.home.domain.BananaFilters
 import enp.oneroot.marketplace.home.domain.DryCoconutFilters
 import enp.oneroot.marketplace.home.domain.TenderCocFilters
 import enp.oneroot.marketplace.home.domain.TurmericFilters
-import enp.oneroot.marketplace.home.domain.modal.Banana
 import enp.oneroot.marketplace.home.presentation.utils.getEnglishTranslation
 import enp.oneroot.marketplace.priceControl.domain.modal.Price
 import enp.oneroot.marketplace.profile.presentation.state.UpdateDetailState
@@ -45,7 +44,6 @@ import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.surfaceColor
-import com.mixpanel.android.mpmetrics.MixpanelAPI
 import org.json.JSONObject
 import org.koin.compose.koinInject
 
@@ -60,10 +58,8 @@ fun PriceChangeDialog(
 ) {
 	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	val mixPanel: MixpanelAPI = koinInject()
-	val TAG = "PriceChangeDialog"
 	val varietyList = when (cropType) {
 		CropTypes.TENDER_COCONUT -> {
-			Log.d(TAG, "varietyList: $lngTag")
 			TenderCocFilters.varietyMap[lngTag]
 		}
 		CropTypes.DRY_COCONUT -> {
@@ -87,7 +83,6 @@ fun PriceChangeDialog(
 		}
 	}
 	LaunchedEffect(varietyList, cropType) {
-		Log.d(TAG, "$varietyList || $priceObjectList || ${AppCompatDelegate.getApplicationLocales().toLanguageTags()}")
 		priceObjectList = varietyList!!
 			.map { variety ->
 				priceObjectList.find { it.cropVariety == variety }
@@ -174,9 +169,9 @@ fun PriceChangeDialog(
 								CropTypes.TURMERIC -> TurmericFilters.varietyMap
 								CropTypes.BANANA -> BananaFilters.varietyMap
 							}
-							updatePrice(getEnglishTranslation(map, price.cropVariety)!!, price.price)
+							updatePrice(getEnglishTranslation(map, price.cropVariety), price.price)
 							mixPanel.track("PriceChange", JSONObject().apply {
-								put("variety", getEnglishTranslation(map, price.cropVariety)!!)
+								put("variety", getEnglishTranslation(map, price.cropVariety))
 							})
 						}
 					}

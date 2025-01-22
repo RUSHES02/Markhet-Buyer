@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.core.presentation.components
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -22,7 +21,6 @@ fun LoadingOverlay(isLoading: Boolean) {
 	val interactionSource = remember { MutableInteractionSource() }
 	
 	if (isLoading) {
-		Log.d("Loading", "LoadingOverlay: $isLoading")
 		Box(
 			modifier = Modifier
 				.fillMaxSize()

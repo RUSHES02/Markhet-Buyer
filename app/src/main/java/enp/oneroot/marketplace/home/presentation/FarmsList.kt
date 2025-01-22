@@ -20,7 +20,6 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -68,9 +67,6 @@ fun FarmsList(
 	}
 	
 	val context = LocalContext.current
-	val isLoading by remember {
-		mutableStateOf(loading)
-	}
 	LaunchedEffect(Unit) {
 		snapshotFlow { lazyListState.firstVisibleItemIndex == 0 && lazyListState.firstVisibleItemScrollOffset == 0 }
 			.collect { isScrolledToTop ->

@@ -5,7 +5,6 @@ import java.util.*
 
 fun getFriendlyDate(dateString: String): String {
 	val inputFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-	val outputFormat = SimpleDateFormat("EEEE, d'th' MMM", Locale.getDefault()) // Default format for fallback
 	val ordinalSuffixes = arrayOf("th", "st", "nd", "rd", "th", "th", "th", "th", "th", "th")
 	try {
 		val date = inputFormat.parse(dateString)

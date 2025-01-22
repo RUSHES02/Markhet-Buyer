@@ -7,7 +7,6 @@ import enp.oneroot.marketplace.authentication.data.remote.request.UpdateFcmToken
 import enp.oneroot.marketplace.core.domain.util.NetworkError
 import enp.oneroot.marketplace.core.domain.util.Result
 import io.ktor.client.HttpClient
-import io.ktor.client.request.headers
 import io.ktor.client.request.patch
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody

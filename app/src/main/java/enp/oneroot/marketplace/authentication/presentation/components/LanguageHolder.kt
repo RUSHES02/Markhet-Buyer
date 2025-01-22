@@ -23,7 +23,6 @@ import enp.oneroot.marketplace.ui.theme.primaryColor2
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
-import kotlinx.coroutines.flow.Flow
 
 @Composable
 fun LanguageHolder(

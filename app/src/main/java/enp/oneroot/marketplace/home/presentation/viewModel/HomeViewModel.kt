@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.home.presentation.viewModel
 
-import android.util.Log
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -57,7 +56,6 @@ class HomeViewModel (
 	private val callsRepository: CallsRepository,
 ): ViewModel() {
 	
-	private val TAG = "HOME VIEW MODEL"
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
 	
@@ -70,7 +68,6 @@ class HomeViewModel (
 			homeRepository.getBuyerDetails().collect { buyer ->
 				buyerFlow.value = buyer
 			}
-			Log.d(TAG, "getBuyerDetails: ${buyerFlow.value}")
 		}
 	}
 	
@@ -82,11 +79,9 @@ class HomeViewModel (
 			val formatedDate = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault()).format(Date())
 			
 			if (lastDate != formatedDate) {
-				Log.d(TAG, "isFirstSessionIf: $lastDate || $formatedDate")
 				lastSessionManager.saveLastSession(formatedDate)
 				_isFirstSession.update { true }
 			} else {
-				Log.d(TAG, "isFirstSessionElse: $lastDate || $formatedDate")
 				_isFirstSession.update { false }
 			}
 		}
@@ -108,7 +103,6 @@ class HomeViewModel (
 							success = true
 						)
 					}
-					Log.d(TAG, "GetDailyPrice: $priceList")
 				}
 				.onError {
 					_getDailyPrice.update {
@@ -118,7 +112,6 @@ class HomeViewModel (
 						)
 					}
 					_events.send(ErrorEvent.Error(it))
-					Log.d(TAG, "GetDailyPrice: Error")
 				}
 		}
 	}
@@ -140,7 +133,6 @@ class HomeViewModel (
 							)
 						}
 						getDailyPrice()
-						Log.d(TAG, "UpdatedPrice: $it")
 					}
 					.onError {
 						_updatePrice.update {
@@ -150,7 +142,6 @@ class HomeViewModel (
 							)
 						}
 						_events.send(ErrorEvent.Error(it))
-						Log.d(TAG, "UpdatedPrice: Error")
 					}
 			} else {
 				priceRepository
@@ -163,7 +154,6 @@ class HomeViewModel (
 							)
 						}
 						getDailyPrice()
-						Log.d(TAG, "UpdatedPrice: $it")
 					}
 					.onError {
 						_updatePrice.update {
@@ -173,7 +163,6 @@ class HomeViewModel (
 							)
 						}
 						_events.send(ErrorEvent.Error(it))
-						Log.d(TAG, "SendOtp: Error")
 					}
 			}
 		}
@@ -291,7 +280,6 @@ class HomeViewModel (
 	fun getCrops(){
 		viewModelScope.launch{
 			paginator.loadNextItems()
-			Log.d(TAG,"Buyer Details: ${buyerFlow.value}")
 		}
 	}
 	
@@ -302,7 +290,6 @@ class HomeViewModel (
 			val selectedTaluks = _filtersState.value.taluks.filter { it.isSelected }.map { it.name }
 			val selectedVarieties = _filtersState.value.varieties.filter { it.isSelected }.map { it.name }
 			val filters = _filtersState.value
-			Log.d(TAG, "beforeFilters: ${_cropsState.value.crops}")
 			val filteredCrops = _cropsState.value.crops.filter { crop ->
 				val locationFilter = (selectedDistricts.isEmpty() || selectedDistricts.contains(crop.farmer.district)) &&
 					(selectedTaluks.isEmpty() || selectedTaluks.contains(crop.farmer.taluk))
@@ -324,7 +311,6 @@ class HomeViewModel (
 					}
 				}
 			}
-			Log.d(TAG, "applyFilters: ${_cropsState.value.crops} || $filteredCrops")
 			_filterCrops.update { it.copy(
 				crops = filteredCrops.distinctBy { it.cropId },
 				loading = false
@@ -479,7 +465,6 @@ class HomeViewModel (
 							data = call
 						)
 					}
-					Log.d(TAG, "createCall: $call")
 					getServiceNum()
 				}
 				.onError {
@@ -513,7 +498,6 @@ class HomeViewModel (
 							data = number
 						)
 					}
-					Log.d(TAG, "getServiceNum: $number")
 				}
 				.onError {
 					_serviceCallState.update {

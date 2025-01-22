@@ -22,7 +22,6 @@ class CoreRepositoryImpl(
 //				accessToken = accessToken
 			)
 		)
-		
 		return response
 	}
 	
@@ -37,7 +36,6 @@ class CoreRepositoryImpl(
 			),
 			userId = userId
 		)
-		
 		return response
 	}
 }

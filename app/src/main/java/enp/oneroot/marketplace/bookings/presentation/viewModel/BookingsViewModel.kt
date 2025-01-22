@@ -1,7 +1,5 @@
 package enp.oneroot.marketplace.bookings.presentation.viewModel
 
-import android.util.Log
-import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import enp.oneroot.marketplace.bookings.domain.BookingsRepository
@@ -31,7 +29,6 @@ class BookingsViewModel(
 	private val callsRepository: CallsRepository,
 ): ViewModel() {
 	
-	private val TAG = "BookingsViewModel"
 	val cropType = cropTypeManager.getCropType()
 	
 	private val _buyerFlow = MutableStateFlow(Buyer())
@@ -40,10 +37,8 @@ class BookingsViewModel(
 		viewModelScope.launch(Dispatchers.IO) {
 			try {
 				val buyer = profileRepository.getBuyerDetails()
-				Log.d(TAG, "Buyer ${buyer}")
 				_buyerFlow.update { buyer }
 			} catch (e: Exception) {
-				Log.e(TAG, "Error fetching buyer details", e)
 			}
 		}
 	}
@@ -73,7 +68,6 @@ class BookingsViewModel(
 							data = bookingList
 						)
 					}
-					Log.d(TAG, "getReservations: ${bookingList}")
 				}
 				.onError {
 					_bookingsListState.update {
@@ -94,8 +88,6 @@ class BookingsViewModel(
 		viewModelScope.launch(Dispatchers.IO) {
 			_getReservationByIdState.update { it.copy(loading = true) }
 			val selectedBooking = _bookingsListState.value.data.find { it.reservationId == reservationId }
-			Log.d(TAG, "getReservationById: ${reservationId}")
-			Log.d(TAG, "getReservationById: ${selectedBooking}")
 			_getReservationByIdState.update {
 				it.copy(
 					data = selectedBooking,
@@ -121,7 +113,6 @@ class BookingsViewModel(
 							data = booking
 						)
 					}
-					Log.d(TAG, "cancelReservation: ${booking}")
 				}
 				.onError {
 					_updateReservationState.update {
@@ -157,7 +148,6 @@ class BookingsViewModel(
 							data = call
 						)
 					}
-					Log.d(TAG, "createCall: $call")
 					getServiceNum()
 				}
 				.onError {
@@ -191,7 +181,6 @@ class BookingsViewModel(
 							data = number
 						)
 					}
-					Log.d(TAG, "getServiceNum: $number")
 				}
 				.onError {
 					_serviceCallState.update {

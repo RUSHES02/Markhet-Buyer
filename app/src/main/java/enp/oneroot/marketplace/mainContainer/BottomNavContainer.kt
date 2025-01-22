@@ -54,7 +54,6 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 		}
 	}
 	
-	val TAG = "BottomNavContainer"
 	val bottomNavScreenList = listOf(
 		BottomNavScreens.Home,
 		BottomNavScreens.Calls,

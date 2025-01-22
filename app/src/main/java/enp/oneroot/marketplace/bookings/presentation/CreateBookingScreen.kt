@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.bookings.presentation
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -189,7 +188,6 @@ fun CreateBookingScreen(
 								isSelected = i == selectedTag
 							),
 							onClick = {
-								Log.d("dateSelectedTag", selectedDate.format(formatter))
 								if (selectedTag == i) {
 									selectedTag = -1
 								} else {

@@ -10,8 +10,6 @@ import io.ktor.client.request.post
 class SplashDataSource(
 	private val httpClient: HttpClient,
 ) {
-	private val TAG = "Splash Data Source"
-	
 	suspend fun verifyToken(): Result<Unit, NetworkError> {
 		return safeCall {
 			httpClient.post(

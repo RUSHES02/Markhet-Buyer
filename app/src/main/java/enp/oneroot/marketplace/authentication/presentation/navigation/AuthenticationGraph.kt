@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.authentication.presentation.navigation
 
-import android.util.Log
 import android.widget.Toast
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -16,7 +15,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import enp.oneroot.marketplace.R
-import enp.oneroot.marketplace.authentication.presentation.AuthBgScreen
 import enp.oneroot.marketplace.authentication.presentation.AuthDetailsScreen
 import enp.oneroot.marketplace.authentication.presentation.LanguageScreen
 import enp.oneroot.marketplace.authentication.presentation.MobileNumScreen
@@ -37,8 +35,6 @@ fun NavGraphBuilder.authenticationGraph(
 	navigation<AuthenticationGraph>(
 		startDestination = LanguageScreen,
 	){
-		val TAG = "AuthGraph"
-		
 		composable<LanguageScreen> { entry ->
 			val authenticationViewModel: AuthenticationViewModel = entry.sharedViewModel<AuthenticationViewModel>(navController)
 			LanguageScreen(
@@ -121,15 +117,12 @@ fun NavGraphBuilder.authenticationGraph(
 					authenticationViewModel.saveMobileNumber(mobileNumber)
 				},
 				onLoginSuccess = {
-					Log.d(TAG, "login process")
 					navController.navigate(AppNavGraph)
 				},
 				onVerifyOtpSuccess = {
-					Log.d(TAG, "signup process")
 					navController.navigate(AuthDetailsScreen)
 				},
 				onWrongUser = {
-					Log.d(TAG, "signup process")
 					navController.navigate(WrongUser)
 				},
 				sendOtpState = sendOtpState,
@@ -203,8 +196,3 @@ object LanguageScreen
 
 @Serializable
 object WrongUser
-
-enum class AuthActionType{
-	LOGIN,
-	SIGN_UP
-}

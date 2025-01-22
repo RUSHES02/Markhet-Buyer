@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.authentication.data.remote.networking
 
-import android.util.Log
 import enp.oneroot.marketplace.authentication.data.remote.dto.AuthenticateDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.GetCoordinatesDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.GetStreamTokenDto
@@ -31,7 +30,6 @@ import enp.oneroot.marketplace.core.domain.util.map
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
-import io.ktor.client.request.headers
 import io.ktor.client.request.parameter
 import io.ktor.client.request.patch
 import io.ktor.client.request.post
@@ -42,9 +40,7 @@ import io.ktor.http.contentType
 class AuthDataSource(
 	private val httpClient: HttpClient
 ) {
-	val TAG = "AuthDataSource"
 	suspend fun sendOtp(request: SendOtpRequest): Result<SendOtp, NetworkError> {
-		Log.d(TAG, "sendOptRequest: ${request}")
 		return safeCall<SendOtpDto> {
 			httpClient.post(
 				urlString = constructUrl("/otp/send")
@@ -66,7 +62,7 @@ class AuthDataSource(
 		}.map { it.toAuth() }
 	}
 	
-	suspend fun getPincodeInfo(pincode: String, language: String): Result<PincodeInfoList, NetworkError> {
+	suspend fun getPincodeInfo(pincode: String): Result<PincodeInfoList, NetworkError> {
 		return safeCall<PinCodeResponseDto> {
 			httpClient.get(
 				urlString = constructUrl("/locations/$pincode")

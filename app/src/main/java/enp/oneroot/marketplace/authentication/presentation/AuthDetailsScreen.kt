@@ -1,7 +1,5 @@
 package enp.oneroot.marketplace.authentication.presentation
 
-import android.util.Log
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -39,8 +37,6 @@ fun AuthDetailsScreen(
 	getPincodeInfo: (String) -> Unit,
 	villageList: List<PincodeInfo> = emptyList(),
 ) {
-	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
-	val TAG = "UserDetailsScreen"
 	val context = LocalContext.current
 //	var authActionType: AuthActionType = if (authState.auth.status == 404) AuthActionType.SIGN_UP else AuthActionType.LOGIN
 	var loadingIndicator by remember {
@@ -71,7 +67,6 @@ fun AuthDetailsScreen(
 	
 	LaunchedEffect(authState) {
 		if (authState.success) {
-			Log.d(TAG, "signUpUserState: $authState")
 			loadingIndicator = false
 			onSuccess()
 		}else{
@@ -79,18 +74,12 @@ fun AuthDetailsScreen(
 		}
 	}
 	LaunchedEffect(authState.loading) {
-		if (authState.loading){
-			loadingIndicator = true
-		}else {
-			loadingIndicator = false
-		}
+		loadingIndicator = authState.loading
 	}
 	
 	LaunchedEffect(pincode) {
-		Log.d(TAG, "Pincode: $pincode")
 		if (pincode.length == 6) {
 			getPincodeInfo(pincode)
-			Log.d(TAG, "Pincode: $pincode fetched")
 		}
 	}
 	
@@ -167,7 +156,6 @@ fun AuthDetailsScreen(
 				verticalArrangement = Arrangement.spacedBy(20.dp)
 			) {
 				cropList.forEachIndexed { i, crop ->
-					Log.d(TAG, "Language: ${(AppCompatDelegate.getApplicationLocales())}")
 					CropTile(
 						onClick = {
 							selectedCrop = crop

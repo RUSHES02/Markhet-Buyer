@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.profile.data.repository
 
-import enp.oneroot.marketplace.authentication.domain.modal.Auth
 import enp.oneroot.marketplace.core.data.local.dao.BuyerDao
 import enp.oneroot.marketplace.core.data.local.entity.BuyerEntity
 import enp.oneroot.marketplace.core.data.local.mapper.toBuyer
