@@ -53,8 +53,8 @@ fun PriceChangeDialog(
 	updatePrice: (String, Double) -> Unit,
 	priceState: UpdateDetailState,
 	priceObjectList: List<Price>,
-//	focusRequester: FocusRequester,
-	cropType: CropTypes
+	cropType: CropTypes,
+	buyerId: String
 ) {
 	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	val mixPanel: MixpanelAPI = koinInject()
@@ -172,6 +172,8 @@ fun PriceChangeDialog(
 							updatePrice(getEnglishTranslation(map, price.cropVariety), price.price)
 							mixPanel.track("PriceChange", JSONObject().apply {
 								put("variety", getEnglishTranslation(map, price.cropVariety))
+								put("price", price.price)
+								put("buyerId", buyerId)
 							})
 						}
 					}
@@ -199,5 +201,6 @@ private fun PriceChangeDialogPreview() {
 		),
 //		focusRequester = FocusRequester(),
 		cropType = CropTypes.TENDER_COCONUT,
+		buyerId = ""
 	)
 }

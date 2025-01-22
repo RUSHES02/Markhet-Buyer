@@ -113,6 +113,7 @@ class BookingsViewModel(
 							data = booking
 						)
 					}
+					getReservations()
 				}
 				.onError {
 					_updateReservationState.update {

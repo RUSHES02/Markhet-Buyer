@@ -102,7 +102,7 @@ fun OtpScreen(
 			}
 			onVerifyClick(context, code)
 			mixPanel.track("OtpPopulate", JSONObject().apply {
-				put("success", "false")
+				put("success", false)
 			})
 		}
 	}
@@ -139,7 +139,7 @@ fun OtpScreen(
 						otpCode = message
 						onVerifyClick(context, otpCode)
 						mixPanel.track("OtpPopulate", JSONObject().apply {
-							put("success", "true")
+							put("success", true)
 						})
 					}
 

@@ -58,6 +58,7 @@ import com.google.maps.android.compose.rememberCameraPositionState
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.domain.CropTypes
+import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.presentation.components.HomeAppbar
@@ -82,6 +83,7 @@ import kotlin.math.abs
 @Composable
 fun HomeScreen(
 	modifier: Modifier = Modifier,
+	buyer: Buyer,
 	cropType: CropTypes,
 	checkFirstSession:() -> Unit,
 	isFirstSession: Boolean,
@@ -150,7 +152,8 @@ fun HomeScreen(
 			},
 			priceState = updatedPriceState,
 			priceObjectList = dailyPriceState.priceList,
-			cropType = cropType
+			cropType = cropType,
+			buyerId = buyer.id ?: ""
 		)
 
 	}
@@ -533,5 +536,6 @@ private fun HomeScreenPreview() {
 		serviceNumberState = TODO(),
 		createCall = TODO(),
 		clearServiceNumState = TODO(),
+		buyer = TODO(),
 	)
 }
