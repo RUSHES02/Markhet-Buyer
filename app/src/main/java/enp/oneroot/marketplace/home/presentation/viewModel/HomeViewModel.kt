@@ -222,7 +222,6 @@ class HomeViewModel (
 			val buyerCoordinates = coordinateManager.getCoordinates()
 			result
 				.onSuccess { items ->
-//					Log.d(TAG, "coordinates, buyer=${buyerCoordinates} || farmer=${items.first().farmer.coordinates}")
 					_cropsState.update {
 						it.copy(
 							crops = (_cropsState.value.crops + items)

@@ -103,19 +103,19 @@ fun CallHolder(
 					style = MaterialTheme.typography.titleMedium,
 					color = greySecondary2
 				)
+//
+//				Box(
+//					modifier = Modifier
+//						.padding(horizontal = 2.dp)
+//						.size(3.dp)
+//						.background(color = greySecondary2, shape = CircleShape)
+//				)
 				
-				Box(
-					modifier = Modifier
-						.padding(horizontal = 2.dp)
-						.size(3.dp)
-						.background(color = greySecondary2, shape = CircleShape)
-				)
-				
-				Text(
-					text = callHolderUi.distance,
-					style = MaterialTheme.typography.titleMedium,
-					color = greySecondary2
-				)
+//				Text(
+//					text = callHolderUi.distance,
+//					style = MaterialTheme.typography.titleMedium,
+//					color = greySecondary2
+//				)
 			}
 			
 			Row(

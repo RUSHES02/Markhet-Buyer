@@ -118,4 +118,5 @@
     <string name="wrong_user_heading">You\'re on the Buyer App</string>
     <string name="wrong_user_sub">It looks like you\'re trying to log in as a farmer. Switch to the Farmer App to access your account.</string>
     <string name="go_to_farmer_app">Go to Farmer App</string>
+    <string name="error_pincode">Please enter the pincode</string>
 </resources>

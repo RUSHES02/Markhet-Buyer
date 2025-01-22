@@ -35,9 +35,19 @@ fun CallDto.toCall(): Call<out Crop> {
 			null -> CropTypes.TENDER_COCONUT
 		}
 	}
+	
+	fun getBuyer(): Caller {
+		return if (to?.identity.equals("BUYER")) to!!.toCaller()
+		else from!!.toCaller()
+	}
+	fun getFarmer(): Caller {
+		return if (to?.identity.equals("BUYER")) from!!.toCaller()
+		else to!!.toCaller()
+	}
+	
 	return Call(
-		from = from!!.toCaller(),
-		to = to!!.toCaller(),
+		farmer = getFarmer(),
+		buyer = getBuyer(),
 		cropId = crop!!.id,
 		cropType = getCropType(),
 		farmCoords = crop.farm!!.coordinates.toCoordinates(),

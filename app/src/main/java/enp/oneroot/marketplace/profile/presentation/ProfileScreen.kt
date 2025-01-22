@@ -55,6 +55,7 @@ import enp.oneroot.marketplace.profile.presentation.components.ProfileOptions
 import enp.oneroot.marketplace.profile.presentation.state.UpdateDetailState
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary1
+import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.primaryColor3
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
@@ -89,7 +90,6 @@ fun ProfileScreen(
 	var priceEditDialog by remember {
 		mutableStateOf(false)
 	}
-//	val focusRequester = remember { FocusRequester() }
 	if(priceEditDialog){
 		PriceChangeDialog(
 			onDismiss = {
@@ -100,7 +100,6 @@ fun ProfileScreen(
 			},
 			priceState = updatedPriceState,
 			priceObjectList = dailyPriceState.priceList,
-//			focusRequester = focusRequester,
 			cropType = cropType
 		)
 	}
@@ -173,7 +172,16 @@ fun ProfileScreen(
 					style = MaterialTheme.typography.labelLarge,
 					color = greyPrimary3
 				)
-				
+				Text(
+					text = buyerDetails?.mobileNumber ?: "",
+					style = MaterialTheme.typography.bodyMedium,
+					color = greySecondary2
+				)
+				Text(
+					text = buyerDetails?.village ?: "",
+					style = MaterialTheme.typography.bodyMedium,
+					color = greySecondary2
+				)
 				if (buyerDetails?.isVerified == true) {
 					Row(
 						modifier = Modifier
