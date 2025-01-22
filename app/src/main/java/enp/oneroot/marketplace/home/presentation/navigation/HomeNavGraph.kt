@@ -32,6 +32,7 @@ fun NavGraphBuilder.homeNavGraph(
 	){
 		composable<HomeScreen> { entry ->
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
+			val buyerDetails = homeViewModel.buyerFlow.value
 			val filteredCropsState = homeViewModel.filterCrops.collectAsState().value
 			val dailyPriceState = homeViewModel.getDailyPrice.collectAsState().value
 			val updateDetailState = homeViewModel.updatePrice.collectAsState().value
@@ -45,6 +46,7 @@ fun NavGraphBuilder.homeNavGraph(
 				modifier = Modifier
 					.padding(),
 				cropType = homeViewModel.cropType,
+				buyer = buyerDetails!!,
 				checkFirstSession = homeViewModel::isFirstSession,
 				isFirstSession = isFirstSession,
 				getDailyPrice = homeViewModel::getDailyPrice,

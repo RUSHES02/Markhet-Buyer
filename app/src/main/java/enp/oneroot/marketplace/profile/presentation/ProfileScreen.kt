@@ -100,7 +100,8 @@ fun ProfileScreen(
 			},
 			priceState = updatedPriceState,
 			priceObjectList = dailyPriceState.priceList,
-			cropType = cropType
+			cropType = cropType,
+			buyerId = buyerDetails?.id ?: ""
 		)
 	}
 	

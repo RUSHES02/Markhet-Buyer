@@ -138,7 +138,7 @@ fun MobileNumScreen(
 										.getPhoneNumberFromIntent(result.data)
 									mobileNumber = phoneNumberHint.substring(3).takeLast(10)
 									mixPanel.track("MobilePopulate", JSONObject().apply {
-										put("success", "true")
+										put("success", true)
 									})
 									
 								} catch (e: Exception) {
