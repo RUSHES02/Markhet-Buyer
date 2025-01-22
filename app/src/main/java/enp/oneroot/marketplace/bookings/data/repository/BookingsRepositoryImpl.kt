@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.bookings.data.repository
 
-import androidx.appcompat.app.AppCompatDelegate
 import enp.oneroot.marketplace.bookings.data.remote.mapper.toReservation
 import enp.oneroot.marketplace.bookings.data.remote.networking.BookingsDataSource
 import enp.oneroot.marketplace.bookings.data.remote.request.CreateReservationRequest
@@ -50,14 +49,12 @@ class BookingsRepositoryImpl(
 	override suspend fun getBookingById(
 		cropId: String,
 	): Result<Booking<out Crop>, NetworkError> {
-		val language = AppCompatDelegate.getApplicationLocales().toLanguageTags()
-		val response = bookingsDataSource.getBookingById(id = cropId, language = language).map { it.toReservation() }
+		val response = bookingsDataSource.getBookingById(id = cropId).map { it.toReservation() }
 		return response
 	}
 	
 	override suspend fun getBookingList(): Result<List<Booking<out Crop>>, NetworkError> {
-		val language = AppCompatDelegate.getApplicationLocales().toLanguageTags()
-		val response = bookingsDataSource.getReservations(language = language).map { it.data.map { it.toReservation() } }
+		val response = bookingsDataSource.getReservations().map { it.data.map { it.toReservation() } }
 		return response
 	}
 }

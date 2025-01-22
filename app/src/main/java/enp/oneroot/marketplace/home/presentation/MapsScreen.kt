@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.home.presentation
 
-import android.util.Log
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -8,11 +7,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import enp.oneroot.marketplace.core.domain.CropTypes
-import enp.oneroot.marketplace.home.domain.modal.Crop
-import enp.oneroot.marketplace.home.domain.modal.toMapMarkerUi
-import enp.oneroot.marketplace.home.presentation.components.CustomMarker
-import enp.oneroot.marketplace.home.presentation.state.GetCropListState
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.LatLngBounds
@@ -24,6 +18,11 @@ import com.google.maps.android.compose.MapProperties
 import com.google.maps.android.compose.MapType
 import com.google.maps.android.compose.MapUiSettings
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.core.domain.CropTypes
+import enp.oneroot.marketplace.home.domain.modal.Crop
+import enp.oneroot.marketplace.home.domain.modal.toMapMarkerUi
+import enp.oneroot.marketplace.home.presentation.components.CustomMarker
+import enp.oneroot.marketplace.home.presentation.state.GetCropListState
 
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
@@ -35,8 +34,6 @@ fun MapsScreen(
 	onMarkerSelected: (String) -> Unit,
 	cropType: CropTypes
 ) {
-	
-	val TAG = "MapsScreen"
 	val context = LocalContext.current
 	val mapUiSettings by remember {
 		mutableStateOf(MapUiSettings(
@@ -69,8 +66,6 @@ fun MapsScreen(
 	val mapMarkers = cropList.map { crop ->
 		crop.toMapMarkerUi(context)
 	}
-
-	Log.d(TAG, "mapMarkers: $mapMarkers")
 	
 	GoogleMap(
 		modifier = modifier

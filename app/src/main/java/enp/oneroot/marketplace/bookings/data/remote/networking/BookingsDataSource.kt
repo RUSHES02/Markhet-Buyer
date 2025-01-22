@@ -13,7 +13,6 @@ import enp.oneroot.marketplace.core.data.networking.cropJson
 import enp.oneroot.marketplace.core.domain.util.map
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
-import io.ktor.client.request.headers
 import io.ktor.client.request.patch
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
@@ -21,8 +20,6 @@ import io.ktor.client.request.setBody
 class BookingsDataSource(
 	private val httpClient: HttpClient,
 ) {
-	private val TAG = "Bookings Data Source"
-	
 	suspend fun createReservation(request: CreateReservationRequest): Result<UpsertBookingDto, NetworkError> {
 		return safeCall<UpsertBookingDto> {
 			httpClient.post(
@@ -43,7 +40,7 @@ class BookingsDataSource(
 		}
 	}
 	
-	suspend fun getBookingById(id: String, language: String): Result<BookingDto, NetworkError> {
+	suspend fun getBookingById(id: String): Result<BookingDto, NetworkError> {
 		return safeCall<String> {
 			httpClient.patch(
 				urlString = constructUrl("/reservations/${id}")
@@ -54,7 +51,7 @@ class BookingsDataSource(
 		}
 	}
 
-	suspend fun getReservations(language: String): Result<BookingListDto, NetworkError>{
+	suspend fun getReservations(): Result<BookingListDto, NetworkError>{
 		return safeCall<String> {
 			httpClient.get(
 				urlString = constructUrl("/reservations")

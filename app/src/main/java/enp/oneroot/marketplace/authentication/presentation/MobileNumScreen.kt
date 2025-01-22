@@ -2,7 +2,6 @@ package enp.oneroot.marketplace.authentication.presentation
 
 import android.app.Activity
 import android.app.PendingIntent
-import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -31,7 +30,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
@@ -41,6 +39,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.google.android.gms.auth.api.identity.GetPhoneNumberHintIntentRequest
+import com.google.android.gms.auth.api.identity.Identity
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.authentication.presentation.state.SendOtpState
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
@@ -50,8 +50,6 @@ import enp.oneroot.marketplace.ui.theme.greySecondary1
 import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
-import com.google.android.gms.auth.api.identity.GetPhoneNumberHintIntentRequest
-import com.google.android.gms.auth.api.identity.Identity
 import kotlinx.coroutines.delay
 
 @Composable
@@ -61,10 +59,10 @@ fun MobileNumScreen(
 	onBackClick: () -> Unit,
 	sendOtpState: SendOtpState
 ) {
-	var isVisible by remember { mutableStateOf(false) }
+//	var isVisible by remember { mutableStateOf(false) }
 	val context = LocalContext.current
 	val transitionState = remember { MutableTransitionState(false) }
-	val animationSpec = tween<Float>(durationMillis = 3000, easing = LinearOutSlowInEasing)
+//	val animationSpec = tween<Float>(durationMillis = 3000, easing = LinearOutSlowInEasing)
 	val imeInsets = WindowInsets.ime
 	val dialogPadding = imeInsets.asPaddingValues()
 	
@@ -122,9 +120,6 @@ fun MobileNumScreen(
 								shape = RoundedCornerShape(40f)
 							)
 					) {
-						val TAG = "MOBILE NUM SCREEN"
-						
-						val keyboardController = LocalSoftwareKeyboardController.current
 						var mobileNumber by remember { mutableStateOf("") }
 						val focusRequester = remember { FocusRequester() }
 						
@@ -138,7 +133,6 @@ fun MobileNumScreen(
 										.getPhoneNumberFromIntent(result.data)
 									mobileNumber = phoneNumberHint.substring(3).takeLast(10)
 								} catch (e: Exception) {
-									Log.e(TAG, "Phone Number Hint failed $e")
 								}
 							}
 						
@@ -154,20 +148,16 @@ fun MobileNumScreen(
 												IntentSenderRequest.Builder(result).build()
 											)
 										} catch (e: Exception) {
-											Log.e("Phone", "Launching the PendingIntent failed $e")
 										}
 									}
 									.addOnFailureListener {
-										Log.e("Phone", "Phone Number Hint failed")
 									}
 							} catch (e: Exception) {
-								Log.e("Phone", "PhoneLoginScreen: Phone hint exception $e")
 							}
 						}
 						
 						LaunchedEffect(sendOtpState) {
 							if (sendOtpState.success) {
-								Log.d(TAG, "signUpUserState: $sendOtpState")
 								onSuccess()
 							}
 						}

@@ -28,7 +28,6 @@ import androidx.compose.ui.unit.dp
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.calls.domain.modal.CallType
 import enp.oneroot.marketplace.calls.presentation.modals.CallHolderUi
-import enp.oneroot.marketplace.core.data.local.BuyerCoordinateManager
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary2
@@ -43,8 +42,6 @@ fun CallHolder(
 	callHolderUi: CallHolderUi,
 	createCall: (String, CropTypes, String) -> Unit,
 ) {
-	val buyerCoordinates = BuyerCoordinateManager
-	
 	Row(
 		modifier = modifier
 			.height(IntrinsicSize.Min),

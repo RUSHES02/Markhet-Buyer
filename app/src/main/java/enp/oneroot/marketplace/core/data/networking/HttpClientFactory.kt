@@ -1,11 +1,8 @@
 package enp.oneroot.marketplace.core.data.networking
 
-import android.util.Log
 import enp.oneroot.marketplace.authentication.data.remote.dto.RefreshTokenDto
 import enp.oneroot.marketplace.authentication.data.remote.request.RefreshTokenRequest
 import enp.oneroot.marketplace.core.data.local.TokenManager
-import enp.oneroot.marketplace.core.domain.util.NetworkError
-import enp.oneroot.marketplace.core.domain.util.Result
 import enp.oneroot.marketplace.core.domain.util.onError
 import enp.oneroot.marketplace.core.domain.util.onSuccess
 import io.ktor.client.HttpClient
@@ -33,7 +30,6 @@ object HttpClientFactory {
 		engine: HttpClientEngine,
 		tokenManager: TokenManager,
 	): HttpClient {
-		val TAG = "HttpClientFactory"
 		
 		val client = HttpClient(engine){
 			install(Logging){
@@ -61,7 +57,6 @@ object HttpClientFactory {
 					loadTokens {
 						val accessToken: String? = tokenManager.getAccessToken()
 						val refreshToken = tokenManager.getRefreshToken()
-						Log.d(TAG, "sendWithToken: $accessToken")
 						
 						if (accessToken != null && refreshToken != null) {
 							BearerTokens(
@@ -86,7 +81,6 @@ object HttpClientFactory {
 								)
 							}
 						}
-						val response: Result<RefreshTokenDto, NetworkError> =
 							safeCall<RefreshTokenDto> {
 								refreshClient.post(
 									urlString = constructUrl("/auth/refresh")
@@ -119,7 +113,6 @@ object HttpClientFactory {
 					
 					sendWithoutRequest { request ->
 						val accessToken = tokenManager.getAccessToken()
-						Log.d(TAG, "sendWithoutToken: $accessToken")
 						accessToken != null && (
 							request.url.host == "ec2-13-233-46-16.ap-south-1.compute.amazonaws.com" &&
 								request.url.port == 8000

@@ -32,11 +32,5 @@ class MarkhetBuyerApp: Application() {
 				callsModule
 			)
 		}
-//		KotlinStreamLogger.installPlatformStreamLogger(minPriority = Priority.DEBUG, maxTagLength = 23)
-//		AndroidStreamLogger.installOnDebuggableApp(this)
-//		StreamLog.install(AndroidStreamLogger())
-//		StreamLog.setValidator { priority, tag ->
-//			priority.level >= Priority.DEBUG.level && tag == "TAG_NAME"
-//		}
 	}
 }

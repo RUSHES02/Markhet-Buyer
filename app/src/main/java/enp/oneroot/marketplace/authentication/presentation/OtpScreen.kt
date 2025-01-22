@@ -3,7 +3,6 @@ package enp.oneroot.marketplace.authentication.presentation
 import android.content.Context
 import android.content.IntentFilter
 import android.os.Build
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
@@ -67,8 +66,6 @@ fun OtpScreen(
 ) {
 	var otpCode by remember { mutableStateOf("") }
 	val context = LocalContext.current
-	val TAG = "OtpScreen"
-	Log.d(TAG, "sendOtpState: $sendOtpState")
 	
 	var loadingIndicator by remember {
 		mutableStateOf(false)
@@ -103,14 +100,12 @@ fun OtpScreen(
 	}
 	LaunchedEffect(authenticationState) {
 		if (authenticationState.success){
-			Log.d(TAG, "login process${authenticationState.state}")
 			if (authenticationState.auth.buyer.identity != "BUYER"){
 				onWrongUser()
 			}else {
 				onLoginSuccess()
 			}
 		}else if (authenticationState.state == 404){
-			Log.d(TAG, "signup process")
 			onVerifyOtpSuccess()
 		}
 	}
@@ -125,7 +120,6 @@ fun OtpScreen(
 						message.forEachIndexed { i, code ->
 							onAction(OtpAction.OnEnterNumber(code.digitToInt(), i))
 						}
-						Log.d(TAG, "otp retrieved: $message")
 						otpCode = message
 						onVerifyClick(context, otpCode)
 					}

@@ -2,7 +2,6 @@ package enp.oneroot.marketplace.bookings.presentation
 
 import android.content.Intent
 import android.net.Uri
-import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -34,6 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.bookings.presentation.components.BookingHolder
 import enp.oneroot.marketplace.bookings.presentation.components.BookingHolderLoader
@@ -45,7 +45,6 @@ import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.surfaceColor
-import com.mixpanel.android.mpmetrics.MixpanelAPI
 import org.json.JSONObject
 import org.koin.compose.koinInject
 
@@ -61,7 +60,6 @@ fun BookingsScreen(
 ) {
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
-	val TAG = "BookingsScreen"
 	var bookingList by remember {
 		mutableStateOf(emptyList<BookingUi>())
 	}
@@ -73,7 +71,6 @@ fun BookingsScreen(
 	LaunchedEffect(bookingsListState) {
 		if (bookingsListState.success) {
 			bookingList = bookingsListState.data.map { it.toBookingUi(context) }
-			Log.d(TAG, "BookingsScreen: $bookingList")
 		}
 	}
 	
@@ -131,7 +128,6 @@ fun BookingsScreen(
 					verticalArrangement = Arrangement.spacedBy(4.dp),
 				) {
 					items(bookingList){
-						Log.d(TAG, "Bookings: $it")
 						BookingHolder(
 							bookingUi = it,
 							onClick = { reservationId ->

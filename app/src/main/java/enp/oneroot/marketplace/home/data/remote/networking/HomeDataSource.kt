@@ -10,14 +10,12 @@ import enp.oneroot.marketplace.home.data.remote.dto.GetCropDto
 import enp.oneroot.marketplace.home.data.remote.dto.GetCropsListDto
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
-import io.ktor.client.request.headers
 import io.ktor.client.request.parameter
 
 class HomeDataSource(
 	private val httpClient: HttpClient
 ) {
 	
-	private val TAG = "HomeDataSource"
 	suspend fun getCropsList(
 		crop: String,
 		page: Int,
@@ -40,7 +38,6 @@ class HomeDataSource(
 	suspend fun getCropById(
 		crop: String,
 		id: String,
-		language: String
 	): Result<GetCropDto, NetworkError> {
 		return safeCall<String> {
 			httpClient.get(

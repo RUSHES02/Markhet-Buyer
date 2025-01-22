@@ -49,7 +49,6 @@ class MainActivity : AppCompatActivity() {
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 		
-		val TAG = "MainActivity"
 		appUpdateManager = AppUpdateManagerFactory.create(applicationContext)
 		checkForUpdates()
 		createNotificationChannel()
@@ -63,8 +62,7 @@ class MainActivity : AppCompatActivity() {
 			var fetchedFcmToken by remember {
 				mutableStateOf("")
 			}
-			val list = AppSignatureHashHelper(this).appSignatures
-			Log.d(TAG, "App signature: $list")
+//			val list = AppSignatureHashHelper(this).appSignatures
 
 			LaunchedEffect(fetchedFcmToken) {
 				if (tokenManager.getFcmToken() != fetchedFcmToken){
@@ -78,7 +76,6 @@ class MainActivity : AppCompatActivity() {
 					}
 				}
 			}
-			Log.d(TAG, "onCreate: ${tokenManager.getAccessToken()}")
 			tokenReceiver = object : BroadcastReceiver() {
 				override fun onReceive(context: Context, intent: Intent) {
 					if (intent.action == "NEW_TOKEN_ACTION") {

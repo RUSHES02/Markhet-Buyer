@@ -1,11 +1,9 @@
 package enp.oneroot.marketplace.core.presentation.utils
 
-import android.util.Log
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.domain.CropTypes
 
 fun getCropsPic(cropType: CropTypes): Int {
-	Log.d("TAG", "getCropType: $cropType")
 	return when(cropType){
 		CropTypes.TENDER_COCONUT -> R.drawable.ic_ten_coconut
 		CropTypes.DRY_COCONUT -> R.drawable.ic_dry_coconut

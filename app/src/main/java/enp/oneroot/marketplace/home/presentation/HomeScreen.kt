@@ -5,7 +5,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
-import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -41,7 +40,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -49,6 +47,15 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import com.google.accompanist.permissions.rememberMultiplePermissionsState
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Priority
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.model.CameraPosition
+import com.google.android.gms.maps.model.LatLng
+import com.google.maps.android.compose.rememberCameraPositionState
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
@@ -65,19 +72,9 @@ import enp.oneroot.marketplace.ui.theme.greySecondary3
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2
 import enp.oneroot.marketplace.ui.theme.surfaceColor
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
-import com.google.accompanist.permissions.rememberMultiplePermissionsState
-import com.google.android.gms.location.LocationServices
-import com.google.android.gms.location.Priority
-import com.google.android.gms.maps.CameraUpdateFactory
-import com.google.android.gms.maps.model.CameraPosition
-import com.google.android.gms.maps.model.LatLng
-import com.google.maps.android.compose.rememberCameraPositionState
-import com.mixpanel.android.mpmetrics.MixpanelAPI
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import org.koin.compose.koinInject
-import org.slf4j.MDC.put
 import kotlin.math.abs
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
@@ -108,7 +105,6 @@ fun HomeScreen(
 	createCall: (String, String) -> Unit,
 	clearServiceNumState: () -> Unit
 ) {
-	val TAG = "HomeScreen"
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
 
@@ -134,7 +130,6 @@ fun HomeScreen(
 //		Log.d(TAG, "sheetOffset: ${scaffoldState.bottomSheetState.currentValue}")
 		snapshotFlow { scaffoldState.bottomSheetState }
 			.collect{ value ->
-				Log.d(TAG, "sheetOffset: $value")
 			}
 	}
 	
@@ -143,7 +138,6 @@ fun HomeScreen(
 	var priceEditDialog by remember {
 		mutableStateOf(false)
 	}
-	val focusRequester = remember { FocusRequester() }
 	
 	if(priceEditDialog){
 		PriceChangeDialog(
@@ -156,17 +150,13 @@ fun HomeScreen(
 			},
 			priceState = updatedPriceState,
 			priceObjectList = dailyPriceState.priceList,
-//			focusRequester = focusRequester,
 			cropType = cropType
 		)
-//		LaunchedEffect(Unit) {
-//			focusRequester.requestFocus()
-//		}
+
 	}
 	LaunchedEffect(dailyPriceState) {
 		if (dailyPriceState.success){
 //			getDailyPrice()
-			Log.d(TAG, "updatedDailyPrice: ${dailyPriceState.priceList}")
 		}
 	}
 	LaunchedEffect(updatedPriceState.success) {
@@ -307,7 +297,6 @@ fun HomeScreen(
 	LaunchedEffect(Unit) {
 		snapshotFlow { scaffoldState.bottomSheetState.currentValue }
 			.collect{ value ->
-				Log.d(TAG, "sheetOffset: $value")
 				if (value == SheetValue.PartiallyExpanded){
 					selectedCropId = ""
 					mixPanel.track("Page", JSONObject().apply {
@@ -445,19 +434,10 @@ fun HomeScreen(
 					isPermissionGranted = locationPermission.allPermissionsGranted,
 					filteredCropsState = filteredCropsState,
 					onMarkerSelected = { selectedCrop ->
-						Log.d(
-							TAG,
-							"onMarkerSelected: ${scaffoldState.bottomSheetState.currentValue}"
-						)
 						selectedCropId = selectedCrop
 						coroutineScope.launch {
 							sheetState.expand()
-							Log.d(
-								TAG,
-								"onMarkerSelected: ${scaffoldState.bottomSheetState.currentValue}"
-							)
 						}
-						Log.d(TAG, "onMarkerSelected: $selectedCrop")
 					},
 					cropType = cropType
 				)

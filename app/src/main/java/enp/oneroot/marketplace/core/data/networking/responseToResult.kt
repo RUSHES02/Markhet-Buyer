@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.core.data.networking
 
-import android.util.Log
 import enp.oneroot.marketplace.core.data.ApiErrorResponse
 import enp.oneroot.marketplace.core.domain.util.ErrorType
 import enp.oneroot.marketplace.core.domain.util.NetworkError
@@ -11,8 +10,6 @@ import io.ktor.http.HttpStatusCode
 import kotlinx.serialization.SerializationException
 
 suspend inline fun <reified T> responseToResult(response: HttpResponse): Result<T, NetworkError> {
-	val TAG = "ResponseToResult"
-	Log.d(TAG, "Response: $response")
 	return when (response.status.value) {
 		in 200..299 -> {
 			if (response.status == HttpStatusCode.NoContent) {
@@ -22,7 +19,6 @@ suspend inline fun <reified T> responseToResult(response: HttpResponse): Result<
 					response.body()
 					
 				} catch (e: SerializationException) {
-					Log.d(TAG, "Response: $response")
 					return Result.Error(NetworkError.Serialization)
 				}
 				Result.Success(data)
@@ -32,7 +28,6 @@ suspend inline fun <reified T> responseToResult(response: HttpResponse): Result<
 			val errorBody: ApiErrorResponse? = try {
 				response.body()
 			} catch (e: SerializationException) {
-				Log.d(TAG, "Response: $response")
 				null // Fallback to a generic error if the error response can't be parsed
 			}
 			

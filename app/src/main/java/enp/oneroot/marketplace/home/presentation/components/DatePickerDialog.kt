@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.home.presentation.components
 
-import android.util.Log
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -69,7 +68,6 @@ fun DatePickerDialog(
 		val selectedDate = datePickerState.selectedDateMillis
 		if (selectedDate != null) {
 			date = Date(selectedDate)
-			Log.d("date selected", date.toString())
 			formatedDate = SimpleDateFormat("yyyy/MM/dd", Locale.getDefault()).format(date).toString()
 		}
 	}
@@ -167,7 +165,6 @@ fun DatePickerDialog(
 							Toast.makeText(context,
 								context.getString(R.string.date_warning), Toast.LENGTH_SHORT).show()
 						}else {
-							Log.d("date selected", date.toString())
 							onContinue(date)
 							onDismiss()
 						}

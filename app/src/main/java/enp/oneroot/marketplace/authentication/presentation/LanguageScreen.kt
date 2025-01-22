@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.authentication.presentation
 
-import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeContent
 import androidx.compose.foundation.layout.safeGestures
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -39,7 +37,6 @@ import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
-import kotlin.code
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -52,7 +49,6 @@ fun LanguageScreen(
 		Language("Tamil", "ta"),
 		Language("Kanada", "kn")
 	)
-	val TAG = "LanguageScreen"
 	var selected by remember {
 		mutableIntStateOf(0)
 	}
@@ -98,7 +94,6 @@ fun LanguageScreen(
 				verticalArrangement = Arrangement.spacedBy(16.dp)
 			) {
 				languageList.forEachIndexed { i, language ->
-					Log.d(TAG, "Language: ${(AppCompatDelegate.getApplicationLocales())}")
 					LanguageHolder(
 						onClick = {
 							selected = i
@@ -107,7 +102,6 @@ fun LanguageScreen(
 							)
 							selectedLanguage =
 								AppCompatDelegate.getApplicationLocales().toLanguageTags()
-							Log.d(TAG, "Language: ${language.code} || $selectedLanguage")
 						},
 						isSelected = selectedLanguage == language.code,
 						language = language,

@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.calls.data.remote.networking
 
-import android.util.Log
 import enp.oneroot.marketplace.calls.data.remote.dto.CallRecordResponse
 import enp.oneroot.marketplace.calls.data.remote.dto.CreateCallResponse
 import enp.oneroot.marketplace.calls.data.remote.dto.GetServiceNumResponse
@@ -13,7 +12,6 @@ import enp.oneroot.marketplace.core.domain.util.Result
 import enp.oneroot.marketplace.core.domain.util.map
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
-import io.ktor.client.request.headers
 import io.ktor.client.request.parameter
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
@@ -37,14 +35,11 @@ class CallDataSource(
 		}
 	}
 	
-	suspend fun getCallLogs(page: Int, limit: Int, language: String): Result<CallRecordResponse, NetworkError> {
-		Log.d(TAG, "getCall")
-		
+	suspend fun getCallLogs(page: Int, limit: Int): Result<CallRecordResponse, NetworkError> {
 		return safeCall<String> {
 			httpClient.get(
 				urlString = constructUrl("/calls")
 			){
-//				parameter("callType", "dialed")
 				parameter("page", page)
 				parameter("limit", limit)
 			}

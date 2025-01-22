@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.spalsh.presentation
 
-import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,12 +26,10 @@ fun SplashScreen(
 	LaunchedEffect(verifyTokenState) {
 		if (!verifyTokenState.loading) {
 			if (verifyTokenState.success) {
-				Log.d("SplashScreen", "Navigating to AppNavGraph")
 				navController.navigate(AppNavGraph) {
 					popUpTo(SplashScreen) { inclusive = true }
 				}
 			} else {
-				Log.d("SplashScreen", "Navigating to AuthenticationGraph")
 				navController.navigate(AuthenticationGraph) {
 					popUpTo(SplashScreen) { inclusive = true }
 				}

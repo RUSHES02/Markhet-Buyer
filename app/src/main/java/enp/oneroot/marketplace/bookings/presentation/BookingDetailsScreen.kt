@@ -2,7 +2,6 @@ package enp.oneroot.marketplace.bookings.presentation
 
 import android.content.Intent
 import android.net.Uri
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,28 +20,28 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.bookings.presentation.components.BookingHolder
 import enp.oneroot.marketplace.bookings.presentation.components.BookingStatusBar
 import enp.oneroot.marketplace.bookings.presentation.modals.toBookingUi
 import enp.oneroot.marketplace.bookings.presentation.state.BookingState
+import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.presentation.components.ButtonType
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.ui.theme.dangerColor
 import enp.oneroot.marketplace.ui.theme.surfaceColor
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
-import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
-import com.mixpanel.android.mpmetrics.MixpanelAPI
 import org.json.JSONObject
 import org.koin.compose.koinInject
 
@@ -59,16 +58,14 @@ fun BookingDetailsScreen(
 	cancelBookings: (String) -> Unit,
 	updateReservationState: BookingState
 ) {
-	val TAG = "BookingDetailsScreen"
 	
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
 	LaunchedEffect(Unit) {
 		getReservationById(reservationId)
-//		mixPanel.track("Page", JSONObject().apply {
-//			put("name", "BookingDetails")
-//		})
-		Log.d(TAG, "Triggered")
+		mixPanel.track("Page", JSONObject().apply {
+			put("name", "BookingDetails")
+		})
 	}
 	val booking by remember(reservationState.data) {
 		mutableStateOf(reservationState.data?.toBookingUi(context))
@@ -125,7 +122,6 @@ fun BookingDetailsScreen(
 					.verticalScroll(rememberScrollState()),
 				verticalArrangement = Arrangement.spacedBy(16.dp)
 			) {
-				Log.d(TAG, "Column")
 				if (booking != null) {
 					BookingHolder(
 						bookingUi = booking!!,

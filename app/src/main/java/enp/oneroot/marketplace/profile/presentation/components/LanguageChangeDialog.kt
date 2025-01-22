@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.profile.presentation.components
 
-import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,15 +33,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.core.os.LocaleListCompat
+import com.mixpanel.android.mpmetrics.MixpanelAPI
+import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.authentication.presentation.components.LanguageHolder
 import enp.oneroot.marketplace.authentication.presentation.modal.Language
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.profile.presentation.state.UpdateDetailState
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
-import enp.oneroot.marketplace.R
-import com.mixpanel.android.mpmetrics.MixpanelAPI
-import org.json.JSONObject
 import org.koin.compose.koinInject
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -60,7 +58,6 @@ fun LanguageChangeDialog(
 	)
 	val mixPanel: MixpanelAPI = koinInject()
 	
-	val TAG = "LanguageDialog"
 	var selectedLanguage by remember { mutableStateOf(AppCompatDelegate.getApplicationLocales().toLanguageTags()) }
 	var selected by remember {
 		mutableIntStateOf(0)
@@ -68,7 +65,6 @@ fun LanguageChangeDialog(
 	
 	LaunchedEffect(languageState) {
 		if (languageState.success) {
-			Log.d(TAG, "dismiss on success")
 			onDismiss()
 		}
 	}
@@ -120,12 +116,10 @@ fun LanguageChangeDialog(
 				verticalArrangement = Arrangement.spacedBy(8.dp)
 			){
 				languageList.forEachIndexed { i, language ->
-					Log.d(TAG, "Language: ${(AppCompatDelegate.getApplicationLocales())}")
 					LanguageHolder(
 						onClick = {
 							selected = i
 							selectedLanguage = language.code
-							Log.d(TAG, "Language: ${language.code} || $selectedLanguage")
 						},
 						width = 100f,
 						isSelected = selectedLanguage == language.code,

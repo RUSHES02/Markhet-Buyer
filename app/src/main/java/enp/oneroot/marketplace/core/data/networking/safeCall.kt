@@ -13,7 +13,6 @@ suspend inline fun <reified T > safeCall(
 	execute: () -> HttpResponse
 ): Result<T, NetworkError> {
 	
-	val TAG = "SafeCall"
 	val response = try {
 		execute()
 	}catch (e: UnresolvedAddressException){
@@ -22,10 +21,8 @@ suspend inline fun <reified T > safeCall(
 		return Result.Error(NetworkError.Serialization)
 	}catch (e: Exception){
 		coroutineContext.ensureActive()
-		Log.e(TAG, "safeCall: ", e)
 		return Result.Error(NetworkError.UnknownError)
 	}
-	Log.e(TAG, "safeCall: $response")
 	
 	return responseToResult(response)
 }

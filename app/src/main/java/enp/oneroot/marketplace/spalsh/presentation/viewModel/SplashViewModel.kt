@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.spalsh.presentation.viewModel
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import enp.oneroot.marketplace.core.domain.util.onError
@@ -31,7 +30,6 @@ class SplashViewModel(
 							success = true
 						)
 					}
-					Log.d("splash vm", "verifyToken: success ${response}")
 				}
 				.onError {error ->
 					_verifyTokenState.update {
@@ -40,7 +38,6 @@ class SplashViewModel(
 							success = false
 						)
 					}
-					Log.d("splash vm", "verifyToken: error ${error}")
 				}
 		}
 	}
