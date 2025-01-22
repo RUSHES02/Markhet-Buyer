@@ -20,7 +20,6 @@ class HomeDataSource(
 		crop: String,
 		page: Int,
 		limit: Int,
-		language: String
 	): Result<GetCropsListDto, NetworkError> {
 		return safeCall<String> {
 			httpClient.get(
