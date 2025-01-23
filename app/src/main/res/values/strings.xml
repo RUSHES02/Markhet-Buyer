@@ -91,7 +91,7 @@
     <string name="tomorrow">Tomorrow</string>
     <string name="other">Other</string>
     <string name="after_days">After %1$d day(s)</string>
-    <string name="booking_initiated">We sent your request to the farmer. Waiting for him to respond.</string>
+    <string name="booking_initiated_msg">We sent your request to the farmer. Waiting for him to respond.</string>
     <string name="track_order_details">Track Orders</string>
     <string name="find_more_farms">Find More Farms</string>
     <string name="booking_for">"Booking for "</string>
@@ -119,4 +119,14 @@
     <string name="wrong_user_sub">It looks like you\'re trying to log in as a farmer. Switch to the Farmer App to access your account.</string>
     <string name="go_to_farmer_app">Go to Farmer App</string>
     <string name="error_pincode">Please enter the pincode</string>
+    <string name="booking_initiated">Booking Initiated</string>
+    <string name="bookinh_init_sub">Your order has been placed successfully.</string>
+    <string name="pending_head">Order Pending</string>
+    <string name="pending_sub">Your order has been placed successfully.</string>
+    <string name="booked_head">Booking Status</string>
+    <string name="booked_sub">Your order has been placed successfully.</string>
+    <string name="rejected_sub">Your order is pending. The farmer will respond shortly.</string>
+    <string name="completd_head">Order Completeness</string>
+    <string name="completed_sub">Your order has been successfully completed.</string>
+    <string name="canceled_sub">The order could not be completed. Please check the details and try again or contact support for assistance.</string>
 </resources>

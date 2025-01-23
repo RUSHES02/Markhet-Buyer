@@ -18,7 +18,7 @@ android {
 		applicationId = "enp.oneroot.marketplace"
 		minSdk = 27
 		targetSdk = 35
-		versionCode = 20
+		versionCode = 21
 		versionName = "2.1.1"
 		
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -32,7 +32,6 @@ android {
 		properties.load(project.rootProject.file("local.properties").inputStream())
 		buildConfigField("String", "MAPS_API_KEY", "\"${properties.getProperty("MAPS_API_KEY")}\"")
 		buildConfigField("String", "PINCODE_URL", "\"${properties.getProperty("PINCODE_URL")}\"")
-		buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("MIXPANEL")}\"")
 		buildConfigField("String", "CUS_SER", "\"${properties.getProperty("CUS_SER")}\"")
 	}
 	
@@ -41,13 +40,17 @@ android {
 			val properties = Properties()
 			properties.load(project.rootProject.file("local.properties").inputStream())
 			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("DEV_URL")}\"")
+			buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("PROD_MIXPANEL")}\"")
+			
 		}
 		release {
 			val properties = Properties()
 			properties.load(project.rootProject.file("local.properties").inputStream())
-			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("PROD_URL")}\"")
+			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("DEV_URL")}\"")
+			buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("MIXPANEL")}\"")
+			
 			isMinifyEnabled = true
-			isShrinkResources = true
+//			isShrinkResources = true
 			proguardFiles(
 				getDefaultProguardFile("proguard-android-optimize.txt"),
 				"proguard-rules.pro"
@@ -99,17 +102,12 @@ dependencies {
 	implementation(libs.androidx.navigation.compose)
 	//kotlinx serialization
 	implementation(libs.kotlinx.serialization.json)
-	//stream video calling
-	implementation(libs.stream.video.android)
-//	implementation(libs.stream.logger)
-//	debugImplementation(libs.stream.log.debug)
 	//lifecycle viewModel
 	implementation(libs.androidx.lifecycle.viewmodel)
 	//google play
 	implementation(libs.play.services.auth)
 	implementation(libs.play.services.location)
-	//exo player
-	implementation(libs.bundles.exoplayer)
+
 	//maps
 	implementation(libs.play.services.maps)
 	implementation(libs.maps.compose)

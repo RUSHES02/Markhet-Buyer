@@ -3,7 +3,6 @@ package enp.oneroot.marketplace.authentication.data.remote.mapper
 import enp.oneroot.marketplace.authentication.data.remote.dto.AuthenticateDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.BuyerDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.GetCoordinatesDto
-import enp.oneroot.marketplace.authentication.data.remote.dto.GetStreamTokenDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.PinCodeResponseDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.PincodeDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.RefreshTokenDto
@@ -83,11 +82,5 @@ fun RefreshTokenDto.toRefreshToken(): RefreshToken {
 	return RefreshToken(
 		accessToken = accessToken,
 		refreshToken = refreshToken
-	)
-}
-
-fun GetStreamTokenDto.toStreamToken(): StreamToken {
-	return StreamToken(
-		token = data.token
 	)
 }

@@ -12,7 +12,7 @@ enum class BookingStatus {
 fun getStatus(status: String): BookingStatus {
 	return when(status.uppercase()){
 		"PENDING" -> BookingStatus.PENDING
-		"BOOKED" -> BookingStatus.BOOKED
+		"CONFIRMED" -> BookingStatus.BOOKED
 		"REJECTED" -> BookingStatus.REJECTED
 		"COMPLETED" -> BookingStatus.COMPLETED
 		"CANCELLED" -> BookingStatus.CANCELLED

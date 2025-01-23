@@ -18,13 +18,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.bookings.domain.modal.BookingStatus
 import enp.oneroot.marketplace.bookings.presentation.modals.BookingStatusUi
-import enp.oneroot.marketplace.bookings.presentation.modals.StatusList
 import enp.oneroot.marketplace.ui.theme.dangerColor
 import enp.oneroot.marketplace.ui.theme.greyPrimary2
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
@@ -33,12 +33,59 @@ import enp.oneroot.marketplace.ui.theme.secondaryColor1
 
 @Composable
 fun BookingStatusBar(bookingStatus: BookingStatus) {
+	var statusList = mutableListOf(
+		listOf(
+			BookingStatusUi(
+				status = BookingStatus.INITIATED,
+				heading = stringResource(R.string.booking_initiated),
+				subheading = stringResource(R.string.bookinh_init_sub),
+				barType = StatusBarType.COMPLETED
+			),
+		),
+		listOf(
+			BookingStatusUi(
+				status = BookingStatus.PENDING,
+				heading = stringResource(R.string.pending_head),
+				subheading = stringResource(R.string.pending_sub),
+				barType = StatusBarType.COMPLETED
+			),
+		),
+		mutableListOf(
+			BookingStatusUi(
+				status = BookingStatus.BOOKED,
+				heading = stringResource(R.string.booked_head),
+				subheading = stringResource(R.string.booked_sub),
+				barType = StatusBarType.COMPLETED
+			),
+			BookingStatusUi(
+				status = BookingStatus.REJECTED,
+				heading = stringResource(R.string.booked_head),
+				subheading = stringResource(R.string.rejected_sub),
+				barType = StatusBarType.FAILED
+			),
+		),
+		mutableListOf(
+			BookingStatusUi(
+				status = BookingStatus.COMPLETED,
+				heading = stringResource(R.string.completd_head),
+				subheading = stringResource(R.string.completed_sub),
+				barType = StatusBarType.COMPLETED
+			),
+			BookingStatusUi(
+				status = BookingStatus.CANCELLED,
+				heading =  stringResource(R.string.completd_head),
+				subheading = stringResource(R.string.canceled_sub),
+				barType = StatusBarType.FAILED
+			),
+		)
+	)
+	
 	var found = false
 	Column(
 		modifier = Modifier
 			.fillMaxWidth()
 	) {
-		StatusList.forEachIndexed { index, list ->
+		statusList.forEachIndexed { index, list ->
 			if (found){
 				StatusTab(status = list[0].copy(barType = StatusBarType.INCOMPLETE), current = false)
 			}else {

@@ -9,7 +9,6 @@ import enp.oneroot.marketplace.authentication.domain.AuthenticationRepository
 import enp.oneroot.marketplace.authentication.domain.modal.Auth
 import enp.oneroot.marketplace.authentication.domain.modal.PincodeInfoList
 import enp.oneroot.marketplace.authentication.domain.modal.SendOtp
-import enp.oneroot.marketplace.authentication.domain.modal.StreamToken
 import enp.oneroot.marketplace.core.data.local.dao.BuyerDao
 import enp.oneroot.marketplace.core.data.local.mapper.toBuyerEntity
 import enp.oneroot.marketplace.core.domain.modal.Buyer
@@ -102,11 +101,6 @@ class AuthenticationRepositoryImpl(
 	override suspend fun getCoordinates(address: String): Result<Coordinates, NetworkError> {
 		val response = authDataSource.getCoordinates(address = address)
 		return  response
-	}
-	
-	override suspend fun getStreamToken(): Result<StreamToken, NetworkError> {
-		val response = authDataSource.getSteamToken()
-		return response
 	}
 	
 	override suspend fun saveUser(buyer: Buyer) {
