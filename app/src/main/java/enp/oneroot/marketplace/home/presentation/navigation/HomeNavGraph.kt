@@ -46,7 +46,7 @@ fun NavGraphBuilder.homeNavGraph(
 				modifier = Modifier
 					.padding(),
 				cropType = homeViewModel.cropType,
-				buyer = buyerDetails!!,
+				buyer = buyerDetails,
 				checkFirstSession = homeViewModel::isFirstSession,
 				isFirstSession = isFirstSession,
 				getDailyPrice = homeViewModel::getDailyPrice,

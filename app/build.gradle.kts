@@ -14,11 +14,25 @@ android {
 	namespace = "enp.oneroot.marketplace"
 	compileSdk = 35
 	
+	signingConfigs {
+		create("release") {
+			storeFile = file("C:\\Users\\Abhijaan\\Downloads\\katao-x27vnt-keystore (1)\\katao-x27vnt-keystore\\katao-x27vnt-keystore.jks") // Path to your keystore file
+			storePassword = "ba7fe9b8d56b16fd76905cb66998c613" // Keystore password
+			keyAlias = "katao-x27vnt" // Key alias
+			keyPassword = "ba7fe9b8d56b16fd76905cb66998c613" // Key password
+		}
+	}
+	bundle{
+		language {
+			enableSplit = true
+		}
+	}
+	
 	defaultConfig {
 		applicationId = "enp.oneroot.marketplace"
 		minSdk = 27
 		targetSdk = 35
-		versionCode = 21
+		versionCode = 22
 		versionName = "2.1.1"
 		
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -26,6 +40,7 @@ android {
 		vectorDrawables {
 			useSupportLibrary = true
 		}
+		resourceConfigurations += arrayOf("en", "hi", "kn", "ta")
 		
 		android.buildFeatures.buildConfig = true
 		val properties = Properties()
@@ -39,22 +54,24 @@ android {
 		debug {
 			val properties = Properties()
 			properties.load(project.rootProject.file("local.properties").inputStream())
-			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("DEV_URL")}\"")
+			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("PROD_URL")}\"")
 			buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("PROD_MIXPANEL")}\"")
 			
 		}
 		release {
 			val properties = Properties()
 			properties.load(project.rootProject.file("local.properties").inputStream())
-			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("DEV_URL")}\"")
-			buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("MIXPANEL")}\"")
+			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("PROD_URL")}\"")
+			buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("PROD_MIXPANEL")}\"")
 			
 			isMinifyEnabled = true
+			isDebuggable = false
 //			isShrinkResources = true
 			proguardFiles(
 				getDefaultProguardFile("proguard-android-optimize.txt"),
 				"proguard-rules.pro"
 			)
+			signingConfig = signingConfigs.getByName("release")
 		}
 	}
 	compileOptions {
@@ -107,7 +124,6 @@ dependencies {
 	//google play
 	implementation(libs.play.services.auth)
 	implementation(libs.play.services.location)
-
 	//maps
 	implementation(libs.play.services.maps)
 	implementation(libs.maps.compose)

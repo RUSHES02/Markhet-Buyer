@@ -60,13 +60,25 @@ class HomeViewModel (
 	val events = _events.receiveAsFlow()
 	
 	val cropType = cropTypeManager.getCropType()
-	var buyerFlow = mutableStateOf<Buyer?>(null)
-		private set
+	private val _buyerFlow = MutableStateFlow(Buyer())
+	val buyerFlow = _buyerFlow
+		.onStart {
+			getBuyerDetails()
+			getCrops()
+			getDailyPrice()
+			isFirstSession()
+			setFilterCropType()
+		}
+		.stateIn(
+			scope = viewModelScope,
+			started = SharingStarted.WhileSubscribed(5000L),
+			initialValue = Buyer()
+		)
 	
 	fun getBuyerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {
 			homeRepository.getBuyerDetails().collect { buyer ->
-				buyerFlow.value = buyer
+				_buyerFlow.value = buyer
 			}
 		}
 	}
@@ -188,20 +200,7 @@ class HomeViewModel (
 		}
 	}
 	private val _cropsState = MutableStateFlow(GetCropListState<Crop>())
-	
-	val cropState = _cropsState
-		.onStart {
-			getBuyerDetails()
-			getCrops()
-			getDailyPrice()
-			isFirstSession()
-			setFilterCropType()
-		}
-		.stateIn(
-			scope = viewModelScope,
-			started = SharingStarted.WhileSubscribed(5000L),
-			initialValue = GetCropListState()
-		)
+	val cropState = _cropsState.asStateFlow()
 	
 	private val _filterCrops = MutableStateFlow(GetCropListState<Crop>())
 	val filterCrops: StateFlow<GetCropListState<Crop>> = _filterCrops

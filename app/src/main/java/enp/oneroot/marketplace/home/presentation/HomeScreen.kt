@@ -83,7 +83,7 @@ import kotlin.math.abs
 @Composable
 fun HomeScreen(
 	modifier: Modifier = Modifier,
-	buyer: Buyer,
+	buyer: Buyer?,
 	cropType: CropTypes,
 	checkFirstSession:() -> Unit,
 	isFirstSession: Boolean,
@@ -153,7 +153,7 @@ fun HomeScreen(
 			priceState = updatedPriceState,
 			priceObjectList = dailyPriceState.priceList,
 			cropType = cropType,
-			buyerId = buyer.id ?: ""
+			buyerId = buyer?.id ?: ""
 		)
 
 	}
