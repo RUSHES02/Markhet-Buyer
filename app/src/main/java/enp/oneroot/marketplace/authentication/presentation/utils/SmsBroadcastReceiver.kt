@@ -3,6 +3,7 @@ package enp.oneroot.marketplace.authentication.presentation.utils
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import com.google.android.gms.auth.api.phone.SmsRetriever
 import com.google.android.gms.common.api.CommonStatusCodes
 import com.google.android.gms.common.api.Status
@@ -28,6 +29,7 @@ class SmsBroadcastReceiver: BroadcastReceiver() {
 						val otpRegex = Regex("\\b\\d{4,6}\\b")
 						val otp = otpRegex.find(message)?.value
 						otp?.let { it1 -> listener?.onSmsReceived(it1) }
+						Log.d("SmsBroadcastReceiver", "OTP: $otp")
 					} ?: run {
 					}
 				}
