@@ -32,9 +32,14 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withLink
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -241,19 +246,34 @@ fun MobileNumScreen(
 								),
 							)
 							Spacer(modifier = Modifier.size(20.dp))
+							
+							val annotatedString = buildAnnotatedString {
+								withLink(
+									LinkAnnotation.Url(url = "https://play.google.com/store/apps/details?id=enp.oneroot.farmerMarketplace")
+								){
+									withStyle(
+										style = SpanStyle(
+											color = greySecondary1,
+										)
+									) {
+										append(context.getString(R.string.switch_to_farmer))
+									}
+									withStyle(
+										style = SpanStyle(
+											color = secondaryColor1,
+										)
+									) {
+										append(context.getString(R.string.click_here))
+									}
+								}
+							}
 							Row(
 								horizontalArrangement = Arrangement.spacedBy(4.dp)
 							) {
 								Text(
-									text = stringResource(R.string.switch_to_farmer),
+									text = annotatedString,
 									style = MaterialTheme.typography.bodyMedium,
 									color = greySecondary1
-								)
-								Text(
-									text = stringResource(R.string.click_here),
-									style = MaterialTheme.typography.bodyMedium,
-									fontWeight = FontWeight.SemiBold,
-									color = secondaryColor1
 								)
 							}
 							CustomButton(

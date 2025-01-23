@@ -38,7 +38,6 @@ val appModule = module {
 			AppDatabase::class.java,
 			"app_database"
 		)
-		.fallbackToDestructiveMigration()
 		.build()
 	}
 	single<BuyerDao> { get<AppDatabase>().buyerDao }

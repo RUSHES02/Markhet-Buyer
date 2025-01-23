@@ -43,7 +43,5 @@ interface AuthenticationRepository {
 	
 	suspend fun getCoordinates(address: String): Result<Coordinates, NetworkError>
 	
-	suspend fun getStreamToken(): Result<StreamToken, NetworkError>
-	
 	suspend fun saveUser(buyer: Buyer)
 }

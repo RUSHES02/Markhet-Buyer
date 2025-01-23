@@ -91,7 +91,7 @@
     <string name="tomorrow">कल</string>
     <string name="other">अन्य</string>
     <string name="after_days">%1$d दिन(s) के बाद</string>
-    <string name="booking_initiated">हमने आपके अनुरोध को किसान को भेज दिया है। प्रतिक्रिया का इंतजार कर रहे हैं।</string>
+    <string name="booking_initiated_msg">हमने आपके अनुरोध को किसान को भेज दिया है। प्रतिक्रिया का इंतजार कर रहे हैं।</string>
     <string name="track_order_details">आर्डर ट्रैक विवरण</string>
     <string name="find_more_farms">अधिक खेतों को ढूंढें</string>
     <string name="booking_for">के लिए बुकिंग</string>
@@ -118,4 +118,15 @@
     <string name="wrong_user_heading">आप खरीदार ऐप पर हैं</string>
     <string name="wrong_user_sub">ऐसा लगता है कि आप किसान के रूप में लॉग इन करने की कोशिश कर रहे हैं। अपने खाते का उपयोग करने के लिए किसान ऐप पर जाएं।</string>
     <string name="go_to_farmer_app">किसान ऐप पर जाएं</string>
+    <string name="error_pincode">कृपया पिन कोड दर्ज करें</string>
+    <string name="booking_initiated">बुकिंग शुरू हुई</string>
+    <string name="bookinh_init_sub">आपका ऑर्डर सफलतापूर्वक सबमिट हो गया है।</string>
+    <string name="pending_head">ऑर्डर लंबित है</string>
+    <string name="pending_sub">आपका ऑर्डर सफलतापूर्वक सबमिट हो गया है।</string>
+    <string name="booked_head">बुकिंग स्थिति</string>
+    <string name="booked_sub">आपका ऑर्डर सफलतापूर्वक सबमिट हो गया है।</string>
+    <string name="rejected_sub">आपका ऑर्डर लंबित है। किसान जल्द ही प्रतिक्रिया देगा।</string>
+    <string name="completd_head">ऑर्डर की पूर्णता</string>
+    <string name="completed_sub">आपका ऑर्डर सफलतापूर्वक पूरा हो गया है।</string>
+    <string name="canceled_sub">ऑर्डर पूरा नहीं हो सका। कृपया विवरण जांचें और पुनः प्रयास करें या सहायता के लिए समर्थन से संपर्क करें।</string>
 </resources>

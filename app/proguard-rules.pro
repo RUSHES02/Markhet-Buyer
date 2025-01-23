@@ -34,4 +34,30 @@
 -keep class enp.oneroot.marketplace.profile.data.remote.request.* { *; }
 
 -dontwarn org.slf4j.impl.StaticLoggerBinder
+-keep class org.slf4j.** { *; }
+-keep interface org.slf4j.** { *; }
+-dontwarn org.slf4j.**
+-dontwarn java.lang.management.**
+-dontwarn io.ktor.util.debug.**
 
+-keepclassmembers class * {
+    @com.google.gson.annotations.SerializedName <fields>;
+}
+-keepattributes Signature
+-keep class com.google.gson.reflect.TypeToken
+-keep class * {
+    @com.google.gson.annotations.SerializedName *;
+}
+
+-keep class androidx.room.** { *; }
+-keep @androidx.room.* class * { *; }
+
+-keep class coil3.** { *; }
+-keepclassmembers class coil3.** { *; }
+-dontwarn coil3.**
+
+-keep class com.google.android.gms.** { *; }
+-keep class com.google.android.gms.auth.** { *; }
+-keepclassmembers class * {
+    @com.google.android.gms.common.annotation.KeepName *;
+}

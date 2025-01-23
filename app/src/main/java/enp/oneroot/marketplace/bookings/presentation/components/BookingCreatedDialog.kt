@@ -66,7 +66,7 @@ fun BookingCreatedDialog(
 			)
 			
 			Text(
-				text = stringResource(R.string.booking_initiated),
+				text = stringResource(R.string.booking_initiated_msg),
 				style = MaterialTheme.typography.bodyMedium,
 				textAlign = TextAlign.Center,
 				color = greyPrimary3

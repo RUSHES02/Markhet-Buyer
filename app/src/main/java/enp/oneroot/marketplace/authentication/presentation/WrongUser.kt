@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.authentication.presentation
 
+import android.content.Intent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -14,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -27,6 +29,7 @@ import enp.oneroot.marketplace.ui.theme.surfaceColor
 @Composable
 fun WrongUser() {
 	Scaffold { innerPadding ->
+		val context = LocalContext.current
 		Column(
 			modifier = Modifier
 				.fillMaxSize()
@@ -66,7 +69,13 @@ fun WrongUser() {
 				modifier = Modifier
 					.fillMaxWidth(),
 				text = stringResource(R.string.go_to_farmer_app),
-				onClick = { }
+				onClick = {
+					val urlIntent = Intent(
+						Intent.ACTION_VIEW,
+						android.net.Uri.parse("https://play.google.com/store/apps/details?id=enp.oneroot.farmerMarketplace")
+					)
+					context.startActivity(urlIntent)
+				}
 			)
 		}
 	}

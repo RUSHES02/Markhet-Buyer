@@ -2,7 +2,6 @@ package enp.oneroot.marketplace.authentication.data.remote.networking
 
 import enp.oneroot.marketplace.authentication.data.remote.dto.AuthenticateDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.GetCoordinatesDto
-import enp.oneroot.marketplace.authentication.data.remote.dto.GetStreamTokenDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.PinCodeResponseDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.RefreshTokenDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.SendOtpDto
@@ -11,7 +10,6 @@ import enp.oneroot.marketplace.authentication.data.remote.mapper.toCoordinates
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toPinCodeResponse
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toRefreshToken
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toSendOtp
-import enp.oneroot.marketplace.authentication.data.remote.mapper.toStreamToken
 import enp.oneroot.marketplace.authentication.data.remote.request.LoginRequest
 import enp.oneroot.marketplace.authentication.data.remote.request.RefreshTokenRequest
 import enp.oneroot.marketplace.authentication.data.remote.request.SendOtpRequest
@@ -21,7 +19,6 @@ import enp.oneroot.marketplace.authentication.domain.modal.Auth
 import enp.oneroot.marketplace.authentication.domain.modal.PincodeInfoList
 import enp.oneroot.marketplace.authentication.domain.modal.RefreshToken
 import enp.oneroot.marketplace.authentication.domain.modal.SendOtp
-import enp.oneroot.marketplace.authentication.domain.modal.StreamToken
 import enp.oneroot.marketplace.core.data.networking.constructUrl
 import enp.oneroot.marketplace.core.data.networking.safeCall
 import enp.oneroot.marketplace.core.domain.util.NetworkError
@@ -100,13 +97,6 @@ class AuthDataSource(
 				parameter("address", address)
 			}
 		}.map { it.toCoordinates() }
-	}
-	suspend fun getSteamToken(): Result<StreamToken, NetworkError>{
-		return safeCall<GetStreamTokenDto> {
-			httpClient.get(
-				urlString = constructUrl("/users/get-stream/token")
-			)
-		}.map { it.toStreamToken() }
 	}
 	
 	suspend fun updateFcmToken(id: String, request: UpdateFcmRequest): Result<Unit, NetworkError> {
