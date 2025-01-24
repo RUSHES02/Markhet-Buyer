@@ -1,7 +1,6 @@
 package enp.oneroot.marketplace.authentication.presentation.viewModel
 
 import android.content.Context
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import enp.oneroot.marketplace.authentication.domain.AuthenticationRepository
@@ -274,7 +273,6 @@ class AuthenticationViewModel(
 						deviceId = deviceId
 					)
 					.onSuccess { auth ->
-						Log.d("vm", "sms: ${auth}")
 						_onBoardingUserState.update {
 							it.copy(
 								user = it.user.copy(
@@ -283,7 +281,6 @@ class AuthenticationViewModel(
 							)
 						}
 						if (auth.status != 404) {
-							Log.d("vm login", "sms: ${auth}")
 							tokenManager.saveAccessTokens(
 								accessToken = auth.accessToken!!,
 								refreshToken = auth.refreshToken!!
@@ -310,7 +307,6 @@ class AuthenticationViewModel(
 							mixpanel.people.set("village", auth.buyer.village)
 							mixpanel.people.set("language", auth.buyer.language)
 						}else{
-							Log.d("vm reg", "sms: ${auth.status}")
 							_authenticationState.update {
 								it.copy(
 									loading = false,
