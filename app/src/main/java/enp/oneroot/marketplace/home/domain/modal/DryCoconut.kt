@@ -76,7 +76,7 @@ data class DryCoconut(
 			distance = "$distance km",
 			qty = if (isHarvested) "$numberOfNutsAvailable "+ context.getString(R.string.nuts)
 			else if (numberOfTrees != null) "$numberOfTrees " + context.getString(R.string.trees)
-			else "--",
+			else "--" + context.getString(R.string.nuts),
 			cropId = cropId
 		)
 	}

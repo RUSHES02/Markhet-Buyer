@@ -61,19 +61,7 @@ class HomeViewModel (
 	
 	val cropType = cropTypeManager.getCropType()
 	private val _buyerFlow = MutableStateFlow(Buyer())
-	val buyerFlow = _buyerFlow
-		.onStart {
-			getBuyerDetails()
-			getCrops()
-			getDailyPrice()
-			isFirstSession()
-			setFilterCropType()
-		}
-		.stateIn(
-			scope = viewModelScope,
-			started = SharingStarted.WhileSubscribed(5000L),
-			initialValue = Buyer()
-		)
+	val buyerFlow = _buyerFlow.asStateFlow()
 	
 	fun getBuyerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {
@@ -200,7 +188,19 @@ class HomeViewModel (
 		}
 	}
 	private val _cropsState = MutableStateFlow(GetCropListState<Crop>())
-	val cropState = _cropsState.asStateFlow()
+	val cropState = _cropsState
+		.onStart {
+			getBuyerDetails()
+			getCrops()
+			getDailyPrice()
+			isFirstSession()
+			setFilterCropType()
+		}
+		.stateIn(
+			scope = viewModelScope,
+			started = SharingStarted.WhileSubscribed(5000L),
+			initialValue = GetCropListState()
+		)
 	
 	private val _filterCrops = MutableStateFlow(GetCropListState<Crop>())
 	val filterCrops: StateFlow<GetCropListState<Crop>> = _filterCrops
@@ -226,6 +226,7 @@ class HomeViewModel (
 							crops = (_cropsState.value.crops + items)
 								.distinctBy { it.cropId }
 								.map { crop ->
+									
 									crop
 										.setDistance(
 											DistanceCalculator.haversine(
@@ -243,7 +244,7 @@ class HomeViewModel (
 					}
 					_filterCrops.update {
 						it.copy(
-							crops = (_cropsState.value.crops + items)
+							crops = (_filterCrops.value.crops + items)
 								.distinctBy { it.cropId }
 								.map { crop ->
 									crop

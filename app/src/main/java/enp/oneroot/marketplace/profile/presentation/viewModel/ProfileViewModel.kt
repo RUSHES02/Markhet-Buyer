@@ -170,7 +170,6 @@ class ProfileViewModel(
 		}
 	}
 	
-	
 	private fun clearLanguageState(){
 		_updateLanguage.update {
 			it.copy(

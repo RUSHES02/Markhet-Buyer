@@ -74,7 +74,7 @@ data class TenderCoconut(
 			} else if (numberOfNuts != null) {
 				"$numberOfNuts " + context.getString(R.string.nuts)
 			} else {
-				"----"
+				"--" + context.getString(R.string.trees)
 			},
 			cropId = cropId
 		)

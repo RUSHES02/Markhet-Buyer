@@ -62,7 +62,7 @@ data class Banana(
 			longitude = farmer.coordinates.longitude,
 			distance = "$distance km",
 			qty = if (numberOfTreesRTH != null) "$numberOfTreesRTH " + context.getString(R.string.plants)
-			else "--",
+			else "-- " + context.getString(R.string.plants),
 			cropId = cropId
 		)
 	}
