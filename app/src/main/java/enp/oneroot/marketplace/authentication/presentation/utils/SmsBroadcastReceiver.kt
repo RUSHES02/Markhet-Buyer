@@ -10,7 +10,6 @@ import com.google.android.gms.common.api.Status
 
 class SmsBroadcastReceiver: BroadcastReceiver() {
 	
-	val TAG = "SmsBroadcastReceiver"
 	private var listener: SmsListener? = null
 	
 	fun setListener(listener: SmsListener) {

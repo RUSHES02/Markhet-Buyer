@@ -32,7 +32,7 @@ android {
 		applicationId = "enp.oneroot.marketplace"
 		minSdk = 27
 		targetSdk = 35
-		versionCode = 22
+		versionCode = 23
 		versionName = "2.1.1"
 		
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -40,7 +40,7 @@ android {
 		vectorDrawables {
 			useSupportLibrary = true
 		}
-		resourceConfigurations += arrayOf("en", "hi", "kn", "ta")
+//		resourceConfigurations += arrayOf("en", "hi", "kn", "ta")
 		
 		android.buildFeatures.buildConfig = true
 		val properties = Properties()
@@ -65,7 +65,7 @@ android {
 			buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("PROD_MIXPANEL")}\"")
 			
 			isMinifyEnabled = true
-			isDebuggable = false
+//			isDebuggable = false
 //			isShrinkResources = true
 			proguardFiles(
 				getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -142,4 +142,7 @@ dependencies {
 	//in app updates
 	implementation(libs.app.update)
 	implementation(libs.app.update.ktx)
+	//appcompat
+	implementation (libs.androidx.appcompat)
+	implementation (libs.androidx.appcompat.resources)
 }
