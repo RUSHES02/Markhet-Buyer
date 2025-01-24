@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -25,6 +26,7 @@ import androidx.compose.material3.BottomSheetScaffold
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetScaffoldState
 import androidx.compose.material3.rememberStandardBottomSheetState
@@ -348,7 +350,7 @@ fun HomeScreen(
 				Box(
 					modifier = Modifier
 						.fillMaxWidth()
-						.fillMaxHeight(0.70f)
+						.fillMaxHeight(0.50f)
 						.clip(RoundedCornerShape(20f)),
 					contentAlignment = Alignment.TopEnd
 				) {
@@ -400,7 +402,7 @@ fun HomeScreen(
 			},
 			sheetDragHandle = {
 				BottomSheetDefaults.DragHandle(
-					color = secondaryColor2
+					color = secondaryColor2,
 				)
 			},
 			topBar = {
@@ -429,6 +431,11 @@ fun HomeScreen(
 		) { innerPadding ->
 			Box(
 				modifier = Modifier
+					.clickable{
+						coroutineScope.launch {
+							sheetState.partialExpand()
+						}
+					}
 					.fillMaxSize()
 			) {
 				MapsScreen(
