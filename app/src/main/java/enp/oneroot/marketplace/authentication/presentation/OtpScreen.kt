@@ -3,6 +3,7 @@ package enp.oneroot.marketplace.authentication.presentation
 import android.content.Context
 import android.content.IntentFilter
 import android.os.Build
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
@@ -98,12 +99,16 @@ fun OtpScreen(
 		if (state.code.size == 4){
 			var code = ""
 			state.code.forEach {
-				code += it
+				if ( it != null) {
+					code += it
+				}
 			}
-			onVerifyClick(context, code)
-			mixPanel.track("OtpPopulate", JSONObject().apply {
-				put("success", false)
-			})
+			if (code.length == 4) {
+				onVerifyClick(context, code)
+				mixPanel.track("OtpPopulate", JSONObject().apply {
+					put("success", false)
+				})
+			}
 		}
 	}
 	LaunchedEffect(otpLoadingState) {
@@ -136,8 +141,8 @@ fun OtpScreen(
 						message.forEachIndexed { i, code ->
 							onAction(OtpAction.OnEnterNumber(code.digitToInt(), i))
 						}
-						otpCode = message
-						onVerifyClick(context, otpCode)
+//						otpCode = message
+						onVerifyClick(context, message)
 						mixPanel.track("OtpPopulate", JSONObject().apply {
 							put("success", true)
 						})

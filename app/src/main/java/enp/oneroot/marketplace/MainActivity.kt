@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.core.os.LocaleListCompat
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.rememberNavController
@@ -29,6 +30,7 @@ import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.UpdateAvailability
 import com.google.android.play.core.ktx.isFlexibleUpdateAllowed
 import com.google.android.play.core.ktx.isImmediateUpdateAllowed
+import enp.oneroot.marketplace.authentication.presentation.utils.AppSignatureHashHelper
 import enp.oneroot.marketplace.core.data.fcm.createNotificationChannel
 import enp.oneroot.marketplace.core.data.local.TokenManager
 import enp.oneroot.marketplace.core.domain.CoreRepository
@@ -45,7 +47,6 @@ class MainActivity : AppCompatActivity() {
 	@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
-		
 		appUpdateManager = AppUpdateManagerFactory.create(applicationContext)
 		checkForUpdates()
 		createNotificationChannel()
@@ -58,7 +59,7 @@ class MainActivity : AppCompatActivity() {
 			var fetchedFcmToken by remember {
 				mutableStateOf("")
 			}
-//			val list = AppSignatureHashHelper(this).appSignatures
+			val list = AppSignatureHashHelper(this).appSignatures
 
 			LaunchedEffect(fetchedFcmToken) {
 				if (tokenManager.getFcmToken() != fetchedFcmToken){
