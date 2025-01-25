@@ -233,24 +233,21 @@ class AuthenticationViewModel(
 		pincode: String,
 		village: String
 	){
-		val locationDetails = _pincodeInfoList.value.find {
+		val locationDetails: PincodeInfo = _pincodeInfoList.value.findLast {
 			it.village == village
-		}
+		} ?: _pincodeInfoList.value[1]
+		
 		_onBoardingUserState.update {
 			it.copy(
 				user = it.user.copy(
 					name = name,
-					pincode = locationDetails!!.pincode,
-					village = locationDetails.village,
+					pincode = pincode,
+					village = village,
 					district = locationDetails.district,
 					taluk = locationDetails.taluk,
-					crops = listOf(getEnglishCropName(selectedCrop,
-						_onBoardingUserState.value.user.language
-					)!!)
 				)
 			)
 		}
-		
 	}
 	
 	private val _authenticationState = MutableStateFlow(AuthenticationState())
@@ -289,7 +286,7 @@ class AuthenticationViewModel(
 								fcmToken = fcmToken
 							)
 							cropTypeManager.saveCropType(auth.buyer.crops)
-							getCoordinates(auth.buyer.village!!)
+							getCoordinates("${auth.buyer.village!!}, ${auth.buyer.pincode}")
 							priceRepository.getDailyPrice()
 							_authenticationState.update {
 								it.copy(
@@ -358,7 +355,7 @@ class AuthenticationViewModel(
 							fcmToken = fcmToken
 						)
 						cropTypeManager.saveCropType(auth.buyer.crops)
-						getCoordinates(village = auth.buyer.village ?: "")
+						getCoordinates("${auth.buyer.village!!}, ${auth.buyer.pincode}")
 						_authenticationState.update {
 							it.copy(
 								loading = false,
