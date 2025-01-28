@@ -20,8 +20,10 @@ import enp.oneroot.marketplace.home.domain.modal.Crop
 fun CallDto.toCall(): Call<out Crop> {
 	
 	fun getCallType(): CallType {
-		return if (to?.identity.equals("BUYER")) CallType.DIALED
+		return if (answered == true){
+			if (to?.identity.equals("BUYER")) CallType.DIALED
 			else CallType.RECEIVED
+		}else CallType.MISSED
 	}
 	
 	fun getCropType(): CropTypes {

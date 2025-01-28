@@ -258,19 +258,19 @@ fun HomeAppbar(
 				)
 			}
 			
-			VerticalDivider(color = greySecondary2)
-			Text(
-				modifier = Modifier
-					.clip(RoundedCornerShape(20f))
-					.background(greyTertiary2)
-					.clickable {
-						toFilterPage()
-					}
-					.padding(8.dp),
-				text = stringResource(R.string.more),
-				style = MaterialTheme.typography.labelMedium,
-				color = greySecondary3
-			)
+//			VerticalDivider(color = greySecondary2)
+//			Text(
+//				modifier = Modifier
+//					.clip(RoundedCornerShape(20f))
+//					.background(greyTertiary2)
+//					.clickable {
+//						toFilterPage()
+//					}
+//					.padding(8.dp),
+//				text = stringResource(R.string.more),
+//				style = MaterialTheme.typography.labelMedium,
+//				color = greySecondary3
+//			)
 		}
 	}
 }

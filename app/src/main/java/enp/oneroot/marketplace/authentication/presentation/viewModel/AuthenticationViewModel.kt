@@ -245,6 +245,7 @@ class AuthenticationViewModel(
 					village = village,
 					district = locationDetails.district,
 					taluk = locationDetails.taluk,
+					crops = listOf(selectedCrop)
 				)
 			)
 		}

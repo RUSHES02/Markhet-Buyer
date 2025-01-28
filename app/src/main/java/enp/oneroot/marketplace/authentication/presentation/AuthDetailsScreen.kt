@@ -179,7 +179,7 @@ fun AuthDetailsScreen(
 				.align(Alignment.BottomCenter),
 			text = stringResource(R.string.register),
 			onClick = {
-				errorName = if (name.isEmpty()) context.getString(R.string.error_name) else ""
+				errorName = if (name.isBlank()) context.getString(R.string.error_name) else ""
 				errorPincode = if (pincode.length < 6) context.getString(R.string.error_pincode) else  ""
 				errorVillage = if (village.isEmpty()) context.getString(R.string.error_village) else ""
 				if (errorName.isEmpty() && errorPincode.isEmpty() && errorVillage.isEmpty() && errorCrops.isEmpty()) {
