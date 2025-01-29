@@ -18,8 +18,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         super.onMessageReceived(remoteMessage)
         Log.d("FCM", "From: ${remoteMessage.from}")
-
-        // Check if the app is in the foreground
         if (isAppInForeground()) {
             Log.d("FCM", "Foreground Notification: title => ${remoteMessage.notification?.title}")
             Log.d("FCM", "Foreground Notification: body => ${remoteMessage.notification?.body}")
@@ -38,7 +36,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         // Send token to your server
         val intent = Intent("NEW_TOKEN_ACTION")
         intent.putExtra("token", token)
-        sendBroadcast(intent) // Broadcast the token
+        sendBroadcast(intent)
     }
 
     fun showNotification(title: String, message: String) {

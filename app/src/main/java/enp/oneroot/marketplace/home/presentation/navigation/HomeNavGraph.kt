@@ -42,6 +42,7 @@ fun NavGraphBuilder.homeNavGraph(
 			val cropState = homeViewModel.getCropState.collectAsState().value
 			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
 			val serviceNumberState = homeViewModel.serviceCallState.collectAsState().value
+			val coordinates = homeViewModel.coordinates
 			HomeScreen(
 				modifier = Modifier
 					.padding(),
@@ -95,6 +96,7 @@ fun NavGraphBuilder.homeNavGraph(
 					)
 				},
 				clearServiceNumState = homeViewModel::clearServiceState,
+				coordinates = coordinates
 			)
 		}
 		
@@ -127,7 +129,7 @@ fun NavGraphBuilder.homeNavGraph(
 		composable<FarmDetails>(
 			deepLinks = listOf(
 				navDeepLink<FarmDetails>(
-					basePath = "https://oneroot.farm/{crop_id}"
+					basePath = "https://oneroot.farm/cropid={crop_id}"
 				)
 			)
 		){ entry ->

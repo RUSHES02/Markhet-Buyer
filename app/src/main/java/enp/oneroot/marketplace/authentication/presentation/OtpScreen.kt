@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.getValue
@@ -26,8 +27,8 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
+import com.google.android.gms.auth.api.phone.SmsRetriever
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.authentication.presentation.components.OtpTextBox
 import enp.oneroot.marketplace.authentication.presentation.state.AuthenticationState
@@ -41,8 +42,6 @@ import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greySecondary1
 import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.surfaceColor
-import com.google.android.gms.auth.api.phone.SmsRetriever
-import com.mixpanel.android.mpmetrics.MixpanelAPI
 import kotlinx.coroutines.delay
 import org.json.JSONObject
 import org.koin.compose.koinInject
@@ -68,7 +67,6 @@ fun OtpScreen(
 	setLoading: (Boolean) -> Unit
 ) {
 	val mixPanel: MixpanelAPI = koinInject()
-	var otpCode by remember { mutableStateOf("") }
 	val context = LocalContext.current
 	
 	var loadingIndicator by remember {
@@ -79,8 +77,8 @@ fun OtpScreen(
 		mutableIntStateOf(5)
 	}
 	
-	val imeInsets = WindowInsets.ime // Detects the keyboard height
-	val dialogPadding = imeInsets.asPaddingValues() // Converts it to padding values
+	val imeInsets = WindowInsets.ime
+	val dialogPadding = imeInsets.asPaddingValues()
 	
 	LaunchedEffect (key1 = timer){
 		if(timer > 0){
@@ -164,28 +162,27 @@ fun OtpScreen(
 		}
 	}
 	
-	Box {
+	Scaffold { innerPadding ->
 		AuthBgScreen()
-		Dialog(
-			onDismissRequest = {
-			},
-			properties = DialogProperties(
-				usePlatformDefaultWidth = false,
-				dismissOnBackPress = false,
-				dismissOnClickOutside = false
-			)
+		
+		Box(
+			modifier = Modifier
+				.fillMaxSize()
+				.padding(16.dp)
+				.background(Color.Transparent)
 		) {
 			Box(
 				modifier = Modifier
 					.fillMaxSize()
-					.padding(dialogPadding)
-					.padding(horizontal = 16.dp)
 					.background(Color.Transparent)
+					.padding(horizontal = 16.dp)
 					.windowInsetsPadding(WindowInsets.safeContent)
 			) {
 				Box(
 					modifier = Modifier
 						.fillMaxWidth()
+						.padding(innerPadding)
+						.windowInsetsPadding(WindowInsets.ime)
 						.align(Alignment.BottomCenter)
 						.background(
 							color = surfaceColor,
@@ -304,25 +301,12 @@ fun OtpScreen(
 								)
 							}
 						}
-//
-//						CustomButton(
-//							modifier = Modifier
-//								.fillMaxWidth(),
-//							text = stringResource(R.string.verify),
-//							onClick = {
-//								var code = ""
-//								state.code.forEach {
-//									code += it
-//								}
-//								onVerifyClick(context, code)
-//							}
-//						)
 					}
 				}
 			}
+			
+			LoadingOverlay(isLoading = loadingIndicator)
 		}
-		
-		LoadingOverlay(isLoading = loadingIndicator)
 	}
 }
 

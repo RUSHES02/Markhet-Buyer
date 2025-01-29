@@ -74,7 +74,7 @@ fun PriceController(
 		Row(
 			modifier = modifier,
 			horizontalArrangement = Arrangement.SpaceEvenly,
-			verticalAlignment = Alignment.Top
+			verticalAlignment = Alignment.CenterVertically
 		) {
 			Icon(
 				imageVector = Icons.Default.Remove,
@@ -87,7 +87,7 @@ fun PriceController(
 			)
 			
 			Row (
-				verticalAlignment = Alignment.Top,
+				verticalAlignment = Alignment.CenterVertically,
 				horizontalArrangement = Arrangement.spacedBy(4.dp)
 			){
 				Icon(
@@ -121,20 +121,17 @@ fun PriceController(
 						modifier = Modifier
 							.clip(RoundedCornerShape(20f))
 							.background(secondaryColor2Trans2)
-							//						.focusRequester(focusRequester)
-							//						.focusable()
 							.padding(
 								vertical = 8.dp,
 								horizontal = 16.dp
 							),
 					)
-					
-					Text(
-						text = unitMap[priceObject.cropType].toString(),
-						style = MaterialTheme.typography.bodyLarge,
-						color = greySecondary4
-					)
 				}
+				Text(
+					text = "per ${unitMap[priceObject.cropType].toString()}",
+					style = MaterialTheme.typography.bodyLarge,
+					color = greySecondary4
+				)
 			}
 			
 			Icon(

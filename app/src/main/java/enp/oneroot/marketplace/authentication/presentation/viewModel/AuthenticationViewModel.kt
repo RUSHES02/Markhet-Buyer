@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.json.JSONObject
 
 class AuthenticationViewModel(
 	private val authenticationRepository: AuthenticationRepository,
@@ -35,7 +36,7 @@ class AuthenticationViewModel(
 	private val tokenManager: TokenManager,
 	private val cropTypeManager: CropTypeManager,
 	private val coordinateManager: BuyerCoordinateManager,
-	private val mixpanel: MixpanelAPI
+	private val mixpanel: MixpanelAPI,
 ): ViewModel() {
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
@@ -370,6 +371,10 @@ class AuthenticationViewModel(
 						mixpanel.people.set("mobileNumber", auth.buyer.mobileNumber)
 						mixpanel.people.set("village", auth.buyer.village)
 						mixpanel.people.set("language", auth.buyer.language)
+						mixpanel.track("Page", JSONObject().apply {
+							put("name", "Registration")
+							put("success", true)
+						})
 					}
 					.onError {
 						_authenticationState.update {
@@ -378,6 +383,11 @@ class AuthenticationViewModel(
 								success = false
 							)
 						}
+						mixpanel.track("Page", JSONObject().apply {
+							put("name", "Registration")
+							put("success", false)
+							put("message", it.message)
+						})
 						_events.send(ErrorEvent.Error(it))
 					}
 			}
@@ -396,6 +406,11 @@ class AuthenticationViewModel(
 				}
 				.onError {
 					_events.send(ErrorEvent.Error(it))
+					mixpanel.track("Page", JSONObject().apply {
+						put("name", "Registration")
+						put("success", false)
+						put("message", it.message)
+					})
 				}
 		}
 	}

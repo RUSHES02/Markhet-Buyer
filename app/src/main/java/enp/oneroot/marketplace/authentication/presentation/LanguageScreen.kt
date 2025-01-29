@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeGestures
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -72,6 +74,7 @@ fun LanguageScreen(
 				.fillMaxSize()
 				.background(surfaceColor)
 				.statusBarsPadding()
+				.verticalScroll(rememberScrollState())
 				.padding(horizontal = 16.dp)
 				.windowInsetsPadding(WindowInsets.safeGestures),
 			horizontalAlignment = Alignment.CenterHorizontally,
