@@ -21,6 +21,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -35,15 +36,12 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import com.google.android.gms.auth.api.identity.GetPhoneNumberHintIntentRequest
 import com.google.android.gms.auth.api.identity.Identity
 import com.mixpanel.android.mpmetrics.MixpanelAPI
@@ -67,64 +65,58 @@ fun MobileNumScreen(
 	onBackClick: () -> Unit,
 	sendOtpState: SendOtpState
 ) {
-//	var isVisible by remember { mutableStateOf(false) }
 	val context = LocalContext.current
 	val transitionState = remember { MutableTransitionState(false) }
-//	val animationSpec = tween<Float>(durationMillis = 3000, easing = LinearOutSlowInEasing)
 	val imeInsets = WindowInsets.ime
 	val dialogPadding = imeInsets.asPaddingValues()
+	val mixPanel: MixpanelAPI = koinInject()
 	
 	LaunchedEffect(Unit) {
 		delay(8000)
 		transitionState.targetState = true
 	}
-	
-	Box {
-		AuthBgScreen(
+	Scaffold { innerPadding ->
+		Box(
 			modifier = Modifier
 				.fillMaxSize()
-		)
-		AnimatedVisibility(
-			visible = transitionState.targetState,
-			enter = fadeIn(
-				animationSpec = tween(
-					durationMillis = 3000,
-					easing = LinearOutSlowInEasing
-				)
-			) +
-				slideInVertically(
-					initialOffsetY = { it },
-					animationSpec = tween(durationMillis = 3000, easing = LinearOutSlowInEasing)
-				),
-			exit = fadeOut(animationSpec = tween(1000)) +
-				slideOutVertically(
-					targetOffsetY = { it },
-					animationSpec = tween(durationMillis = 1000)
-				)
+				.background(Color.Transparent)
 		) {
-			Dialog(
-				onDismissRequest = {
-				},
-				properties = DialogProperties(
-					usePlatformDefaultWidth = false,
-					dismissOnBackPress = false,
-					dismissOnClickOutside = false
-				)
+			AuthBgScreen(
+				modifier = Modifier
+					.fillMaxSize()
+			)
+			Box (
+				modifier = Modifier
+					.padding(16.dp)
+					.align(Alignment.BottomCenter)
+					.padding(innerPadding)
 			) {
-				val mixPanel: MixpanelAPI = koinInject()
-				
-				Box(
-					modifier = Modifier
-						.fillMaxSize()
-						.padding(dialogPadding)
-						.background(Color.Transparent)
-						.padding(horizontal = 16.dp)
-						.windowInsetsPadding(WindowInsets.safeContent)
+				AnimatedVisibility(
+					visible = transitionState.targetState,
+					enter = fadeIn(
+						animationSpec = tween(
+							durationMillis = 3000,
+							easing = LinearOutSlowInEasing
+						)
+					) +
+						slideInVertically(
+							initialOffsetY = { it },
+							animationSpec = tween(
+								durationMillis = 3000,
+								easing = LinearOutSlowInEasing
+							)
+						),
+					exit = fadeOut(animationSpec = tween(1000)) +
+						slideOutVertically(
+							targetOffsetY = { it },
+							animationSpec = tween(durationMillis = 1000)
+						)
 				) {
 					Box(
 						modifier = Modifier
 							.fillMaxWidth()
 							.align(Alignment.BottomCenter)
+							.windowInsetsPadding(WindowInsets.ime)
 							.background(
 								color = surfaceColor,
 								shape = RoundedCornerShape(40f)
@@ -145,7 +137,6 @@ fun MobileNumScreen(
 									mixPanel.track("MobilePopulate", JSONObject().apply {
 										put("success", true)
 									})
-									
 								} catch (e: Exception) {
 								}
 							}
@@ -181,7 +172,7 @@ fun MobileNumScreen(
 							getPhoneNumberHint()
 						}
 						
-						var errorNum by remember { 
+						var errorNum by remember {
 							mutableStateOf("")
 						}
 						Column(
@@ -199,7 +190,7 @@ fun MobileNumScreen(
 									modifier = Modifier,
 									onClick = {
 										onBackClick()
-									}
+									},
 								) {
 									Icon(
 										imageVector = ImageVector.vectorResource(R.drawable.ic_back),
@@ -209,25 +200,31 @@ fun MobileNumScreen(
 								}
 							}
 							
-							Text(
-								modifier = Modifier
-									.fillMaxWidth(),
-								text = stringResource(R.string.log_in_heading),
-								style = MaterialTheme.typography.headlineMedium,
-								color = greyPrimary1,
-								textAlign = TextAlign.Center
-							)
+							Column(
+								verticalArrangement = Arrangement.spacedBy(
+									8.dp,
+									Alignment.CenterVertically
+								),
+							) {
+								Text(
+									modifier = Modifier
+										.fillMaxWidth(),
+									text = stringResource(R.string.log_in_heading),
+									style = MaterialTheme.typography.headlineMedium,
+									color = greyPrimary1,
+									textAlign = TextAlign.Center
+								)
+								
+								Text(
+									modifier = Modifier
+										.fillMaxWidth(),
+									text = stringResource(R.string.log_in_subheading),
+									color = greySecondary4,
+									style = MaterialTheme.typography.headlineSmall,
+									textAlign = TextAlign.Center
+								)
+							}
 							
-							Text(
-								modifier = Modifier
-									.fillMaxWidth(),
-								text = stringResource(R.string.log_in_subheading),
-								color = greySecondary4,
-								style = MaterialTheme.typography.headlineSmall,
-								textAlign = TextAlign.Center
-							)
-							
-							Spacer(modifier = Modifier.size(24.dp))
 							CustomTextField(
 								modifier = Modifier
 									.fillMaxWidth()
@@ -245,12 +242,11 @@ fun MobileNumScreen(
 									keyboardType = KeyboardType.Number
 								),
 							)
-							Spacer(modifier = Modifier.size(20.dp))
 							
 							val annotatedString = buildAnnotatedString {
 								withLink(
 									LinkAnnotation.Url(url = "https://play.google.com/store/apps/details?id=enp.oneroot.farmerMarketplace")
-								){
+								) {
 									withStyle(
 										style = SpanStyle(
 											color = greySecondary1,
@@ -295,8 +291,6 @@ fun MobileNumScreen(
 			}
 		}
 	}
-	
-	
 }
 
 @Preview

@@ -12,7 +12,7 @@ class DryCoconutFilters {
 		val talukMap = mapOf(
 			"en" to listOf("Talvandi"),
 			"hi" to listOf("तलवंडी"),
-			"kn" to listOf("ತಲವಾಂಡಿ"),
+			"kn" to listOf("ತಾಳವಾಡಿ "),
 			"ta" to listOf("தல்வாண்டி")
 		)
 		

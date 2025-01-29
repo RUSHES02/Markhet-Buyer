@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.home.presentation.viewModel
 
-import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import enp.oneroot.marketplace.calls.domain.CallsRepository
@@ -58,7 +57,7 @@ class HomeViewModel (
 	
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
-	
+	val coordinates = coordinateManager.getCoordinates()
 	val cropType = cropTypeManager.getCropType()
 	private val _buyerFlow = MutableStateFlow(Buyer())
 	val buyerFlow = _buyerFlow.asStateFlow()
