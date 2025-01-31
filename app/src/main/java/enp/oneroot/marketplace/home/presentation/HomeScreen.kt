@@ -52,7 +52,9 @@ import androidx.core.content.ContextCompat
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Priority
 import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.rememberCameraPositionState
 import com.mixpanel.android.mpmetrics.MixpanelAPI
@@ -170,31 +172,32 @@ fun HomeScreen(
 		}
 	}
 	
-//	val permissionFineLocation = Manifest.permission.ACCESS_FINE_LOCATION
-//	val permissionCoarseLocation = Manifest.permission.ACCESS_FINE_LOCATION
+	val permissionFineLocation = Manifest.permission.ACCESS_FINE_LOCATION
+	val permissionCoarseLocation = Manifest.permission.ACCESS_FINE_LOCATION
 	val permissionNotification = Manifest.permission.POST_NOTIFICATIONS
 	
-//	var isFineLocationGranted by remember {
-//		mutableStateOf(
-//			ContextCompat.checkSelfPermission(context, permissionFineLocation) == PackageManager.PERMISSION_GRANTED
-//		)
-//	}
-//	var isCoarseLocationGranted by remember {
-//		mutableStateOf(
-//			ContextCompat.checkSelfPermission(context, permissionCoarseLocation) == PackageManager.PERMISSION_GRANTED
-//		)
-//	}
+	var isFineLocationGranted by remember {
+		mutableStateOf(
+			ContextCompat.checkSelfPermission(context, permissionFineLocation) == PackageManager.PERMISSION_GRANTED
+		)
+	}
+	var isCoarseLocationGranted by remember {
+		mutableStateOf(
+			ContextCompat.checkSelfPermission(context, permissionCoarseLocation) == PackageManager.PERMISSION_GRANTED
+		)
+	}
 	var isPostNotificationGranted by remember {
 		mutableStateOf(
 			ContextCompat.checkSelfPermission(context, permissionNotification) == PackageManager.PERMISSION_GRANTED
 		)
 	}
-//	val locationPermission = rememberMultiplePermissionsState(
-//		listOf(
-//			Manifest.permission.ACCESS_FINE_LOCATION,
-//			Manifest.permission.ACCESS_COARSE_LOCATION
-//		)
-//	)
+	val locationPermission = rememberMultiplePermissionsState(
+		listOf(
+			Manifest.permission.ACCESS_FINE_LOCATION,
+			Manifest.permission.ACCESS_COARSE_LOCATION,
+			Manifest.permission.POST_NOTIFICATIONS
+		)
+	)
 	val notificationPermission = rememberMultiplePermissionsState(
 		listOf(
 			Manifest.permission.POST_NOTIFICATIONS
@@ -206,54 +209,62 @@ fun HomeScreen(
 	var isCameraAtCurrentLocation by remember { mutableStateOf(true) }
 	val coroutineScope = rememberCoroutineScope()
 
-//	LaunchedEffect(locationPermission.allPermissionsGranted) {
-//		if (locationPermission.allPermissionsGranted) {
-//			fusedLocationClient.getCurrentLocation(
-//				Priority.PRIORITY_HIGH_ACCURACY,
-//				null
-//			).addOnSuccessListener { location ->
-//				if (location != null) {
-//					currentLocation = LatLng(coordinates.latitude, coordinates.longitude)
-//					cameraPositionState.position = CameraPosition.fromLatLngZoom(
-//						currentLocation ?: LatLng(0.0, 0.0),
-//						12f
-//					)
-//					coroutineScope.launch {
-//						cameraPositionState.animate(
-//							CameraUpdateFactory.newLatLngZoom(currentLocation!!, 12f),
-//							durationMs = 1000
-//						)
-//					}
-//					isCameraAtCurrentLocation = true
-//				}
-//			}
-//		}
-//	}
+	LaunchedEffect(locationPermission.allPermissionsGranted) {
+		if (locationPermission.allPermissionsGranted) {
+			fusedLocationClient.getCurrentLocation(
+				Priority.PRIORITY_HIGH_ACCURACY,
+				null
+			).addOnSuccessListener { location ->
+				if (location != null) {
+					currentLocation = LatLng(location.latitude, location.longitude)
+					cameraPositionState.position = CameraPosition.fromLatLngZoom(
+						currentLocation ?: LatLng(0.0, 0.0), // Default to (0.0, 0.0) temporarily
+						12f
+					)
+					coroutineScope.launch {
+						cameraPositionState.animate(
+							CameraUpdateFactory.newLatLngZoom(currentLocation!!, 12f),
+							durationMs = 1000
+						)
+					}
+					isCameraAtCurrentLocation = true
+				}
+			}
+		}
+	}
 	
 	LaunchedEffect(cameraPositionState.isMoving) {
 		currentLocation?.let { userLocation ->
 			val cameraTarget = cameraPositionState.position.target
 			isCameraAtCurrentLocation = isLocationClose(userLocation, cameraTarget)
 		}
-		Log.d("MapCamera", "current: ${currentLocation?.latitude ?: "0000"} || camePosi: ${cameraPositionState.isMoving}")
 	}
 	
 	LaunchedEffect(Unit) {
-		if (!notificationPermission.allPermissionsGranted) {
-			if (!isPostNotificationGranted){
-				notificationPermission.launchMultiplePermissionRequest()
+//		if (!notificationPermission.allPermissionsGranted) {
+//			if (!isPostNotificationGranted){
+//				notificationPermission.launchMultiplePermissionRequest()
+//			}
+//		}
+//
+		if (locationPermission.allPermissionsGranted) {
+			if (isFineLocationGranted && isCoarseLocationGranted){
+				fusedLocationClient.getCurrentLocation(
+					Priority.PRIORITY_HIGH_ACCURACY,
+					null
+				).addOnSuccessListener{ location ->
+					val newLatLng = LatLng(location.latitude, location.longitude)
+					coroutineScope.launch {
+						cameraPositionState.animate(
+							CameraUpdateFactory.newLatLngZoom(newLatLng, 12f),
+							durationMs = 1000
+						)
+					}
+				}
 			}
+		}else{
+			locationPermission.launchMultiplePermissionRequest()
 		}
-		
-		val newLatLng = LatLng(coordinates.latitude, coordinates.longitude)
-		coroutineScope.launch {
-			currentLocation = newLatLng
-			cameraPositionState.animate(
-				CameraUpdateFactory.newLatLngZoom(newLatLng, 12f),
-				durationMs = 1000
-			)
-		}
-		isCameraAtCurrentLocation = true
 	}
 	
 	LaunchedEffect(isFirstSession, dailyPriceState) {
@@ -430,7 +441,7 @@ fun HomeScreen(
 				MapsScreen(
 					modifier = Modifier,
 					cameraPositionState = cameraPositionState,
-					isPermissionGranted = true,
+					isPermissionGranted = locationPermission.allPermissionsGranted,
 					filteredCropsState = filteredCropsState,
 					onMarkerSelected = { selectedCrop ->
 						selectedCropId = selectedCrop
@@ -454,15 +465,29 @@ fun HomeScreen(
 							coroutineScope.launch {
 								sheetState.partialExpand()
 							}
-							val newLatLng = LatLng(coordinates.latitude, coordinates.longitude)
-							coroutineScope.launch {
-								cameraPositionState.animate(
-									CameraUpdateFactory.newLatLngZoom(
-										newLatLng,
-										12f
-									),
-									durationMs = 1000
-								)
+							if (locationPermission.allPermissionsGranted) {
+								if (isFineLocationGranted && isCoarseLocationGranted) {
+									fusedLocationClient.getCurrentLocation(
+										Priority.PRIORITY_HIGH_ACCURACY,
+										null
+									).addOnSuccessListener { location ->
+										if (location != null) {
+											val newLatLng = LatLng(location.latitude, location.longitude)
+											coroutineScope.launch {
+												cameraPositionState.animate(
+													CameraUpdateFactory.newLatLngZoom(
+														newLatLng,
+														12f
+													),
+													durationMs = 1000
+												)
+											}
+											isCameraAtCurrentLocation = true
+										}
+									}
+								}
+							} else {
+								locationPermission.launchMultiplePermissionRequest()
 							}
 						},
 						shape = CircleShape,

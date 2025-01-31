@@ -236,7 +236,7 @@ class AuthenticationViewModel(
 	){
 		val locationDetails: PincodeInfo = _pincodeInfoList.value.findLast {
 			it.village == village
-		} ?: _pincodeInfoList.value[1]
+		} ?: _pincodeInfoList.value[0]
 		
 		_onBoardingUserState.update {
 			it.copy(
@@ -292,10 +292,7 @@ class AuthenticationViewModel(
 							priceRepository.getDailyPrice()
 							_authenticationState.update {
 								it.copy(
-									loading = false,
-									success = true,
 									auth = auth,
-									state = auth.status
 								)
 							}
 							updateFcmToken(buyerId = auth.buyer.id!!, fcmToken = fcmToken)
@@ -305,6 +302,13 @@ class AuthenticationViewModel(
 							mixpanel.people.set("mobileNumber", auth.buyer.mobileNumber)
 							mixpanel.people.set("village", auth.buyer.village)
 							mixpanel.people.set("language", auth.buyer.language)
+							_authenticationState.update {
+								it.copy(
+									loading = false,
+									success = true,
+									state = auth.status
+								)
+							}
 						}else{
 							_authenticationState.update {
 								it.copy(
@@ -360,8 +364,6 @@ class AuthenticationViewModel(
 						getCoordinates("${auth.buyer.village!!}, ${auth.buyer.pincode}")
 						_authenticationState.update {
 							it.copy(
-								loading = false,
-								success = true,
 								auth = auth,
 							)
 						}
@@ -375,6 +377,12 @@ class AuthenticationViewModel(
 							put("name", "Registration")
 							put("success", true)
 						})
+						_authenticationState.update {
+							it.copy(
+								loading = false,
+								success = true
+							)
+						}
 					}
 					.onError {
 						_authenticationState.update {
