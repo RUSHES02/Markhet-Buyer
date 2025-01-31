@@ -1,4 +1,4 @@
-package com.example.markhetbuyerclient.authentication.presentation.components
+package enp.oneroot.marketplace.authentication.presentation.components
 
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.Image
@@ -22,13 +22,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.markhetbuyerclient.core.presentation.utils.getCropName
-import com.example.markhetbuyerclient.core.presentation.utils.getCropType
-import com.example.markhetbuyerclient.core.presentation.utils.getCropsPic
-import com.example.markhetbuyerclient.ui.theme.greySecondary1
-import com.example.markhetbuyerclient.ui.theme.greyTertiary2
-import com.example.markhetbuyerclient.ui.theme.secondaryColor1
-import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans1
+import enp.oneroot.marketplace.core.presentation.utils.getCropType
+import enp.oneroot.marketplace.core.presentation.utils.getCropsPic
+import enp.oneroot.marketplace.ui.theme.greySecondary1
+import enp.oneroot.marketplace.ui.theme.greyTertiary2
+import enp.oneroot.marketplace.ui.theme.secondaryColor1
+import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
 
 @Composable
 fun CropTile(
@@ -71,12 +70,12 @@ fun CropTile(
 					.fillMaxSize(),
 				painter = painterResource(id = getCropsPic(getCropType(name))),
 				contentScale = ContentScale.Crop,
-				contentDescription = getCropName(getCropType(name), lngTag)
+				contentDescription = name
 			)
 		}
 		
 		Text(
-			text = getCropName(getCropType(name), lngTag),
+			text = name,
 			color = if (isSelected) {
 				secondaryColor1
 			} else {
