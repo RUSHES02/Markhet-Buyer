@@ -49,6 +49,7 @@
     <string name="farm_details">பண்ணை விவரங்கள்</string>
     <string name="home">முகப்பு</string>
     <string name="calls">கால்</string>
+    <string name="call">கால்</string>
     <string name="bookings">புக்கிங்குகள்</string>
     <string name="me">நான்</string>
     <string name="about_farm">பண்ணை பற்றிய விபரம்</string>
@@ -91,7 +92,7 @@
     <string name="tomorrow">நாளை</string>
     <string name="other">பிற</string>
     <string name="after_days">%1$d நாள்(களுக்குப் பிறகு)</string>
-    <string name="booking_initiated">நாங்கள் உங்கள் கோரிக்கையை விவசாயியிடம் அனுப்பினோம். பதிலை எதிர்நோக்குகிறோம்.</string>
+    <string name="booking_initiated_msg">நாங்கள் உங்கள் கோரிக்கையை விவசாயியிடம் அனுப்பினோம். பதிலை எதிர்நோக்குகிறோம்.</string>
     <string name="track_order_details">ஆர்டர் விவரங்களைத் தட்டச்சு செய்யவும்</string>
     <string name="find_more_farms">மேலும் தோட்டங்களை கண்டறியவும்</string>
     <string name="booking_for">முன்பதிவு</string>
@@ -111,4 +112,22 @@
     <string name="incoming">உள்வரும்</string>
     <string name="problem_call_us">பிரச்சனை? எங்களை அழையுங்கள்</string>
     <string name="yesterday">நேற்று</string>
+    <string name="error_num">தயவுசெய்து சரியான தொலைபேசி எண்ணை உள்ளிடவும்</string>
+    <string name="error_name">தயவுசெய்து உங்கள் பெயரை உள்ளிடவும்</string>
+    <string name="error_village">தயவுசெய்து பண்ணை கிராமத்தை உள்ளிடவும்</string>
+    <string name="no_call_log">நீங்கள் இதுவரை எந்த அழைப்பையும் செய்யாததுபோல் தெரிகிறது. நேரடியாக தொடர்பு கொள்ள அழைப்பைப் பயன்படுத்தவும்.</string>
+    <string name="wrong_user_heading">நீங்கள் வாங்குபவர் பயன்பாட்டில் இருக்கிறீர்கள்</string>
+    <string name="wrong_user_sub">நீங்கள் விவசாயியாக உள்நுழைவதை முயற்சிக்கிறீர்கள் போலத் தெரிகிறது. உங்கள் கணக்கைப் அணுக விவசாயி பயன்பாட்டுக்கு மாறுங்கள்.</string>
+    <string name="go_to_farmer_app">விவசாயி பயன்பாட்டுக்கு செல்லவும்</string>
+    <string name="error_pincode">பின்கோடை உள்ளிடவும்</string>
+    <string name="booking_initiated">முன்பதிவு தொடங்கப்பட்டது</string>
+    <string name="bookinh_init_sub">உங்கள் ஆர்டர் வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது.</string>
+    <string name="pending_head">ஆர்டர் நிலுவையில் உள்ளது</string>
+    <string name="pending_sub">உங்கள் ஆர்டர் வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது.</string>
+    <string name="booked_head">முன்பதிவு நிலை</string>
+    <string name="booked_sub">உங்கள் ஆர்டர் வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது.</string>
+    <string name="rejected_sub">உங்கள் ஆர்டர் நிலுவையில் உள்ளது. விவசாயி விரைவில் பதிலளிப்பார்.</string>
+    <string name="completd_head">ஆர்டர் நிறைவு</string>
+    <string name="completed_sub">உங்கள் ஆர்டர் வெற்றிகரமாக நிறைவேற்றப்பட்டது.</string>
+    <string name="canceled_sub">ஆர்டரை முடிக்க முடியவில்லை. விவரங்களை சரிபார்த்து மீண்டும் முயற்சிக்கவும் அல்லது உதவிக்காக ஆதரவை தொடர்புகொள்ளவும்.</string>
 </resources>

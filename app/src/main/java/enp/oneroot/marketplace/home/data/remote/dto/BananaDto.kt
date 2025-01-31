@@ -1,0 +1,24 @@
+package enp.oneroot.marketplace.home.data.remote.dto
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+@SerialName("Banana")
+data class BananaDto(
+    override val id: String,
+    override val farm: FarmDto,
+    override val isReadyToHarvest: Boolean? = false,
+    override val score: Int,
+    override val meta: List<MetaTagsDto> = emptyList(),
+    val bananaVariety: String? = null,
+    val cutCount: Int? = null,
+    val cutType: String? = null,
+    val generalHarvestCycleInDays: Int? = null,
+    val isVerified: Boolean? = null,
+    val numberOfTrees: Int? = null,
+    val numberOfTreesRTH: Int? = null,
+    val readyToHarvestDate: String? = null,
+    val tarShape: String? = null,
+    val tarWeight: Double? = null
+): CropDto()

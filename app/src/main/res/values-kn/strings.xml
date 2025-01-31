@@ -49,6 +49,7 @@
     <string name="farm_details"> ತೋಟದ ವಿವರಗಳು</string>
     <string name="home">ಮನೆ</string>
     <string name="calls">ಕರೆಗಳು</string>
+    <string name="call">ಕರೆ</string>
     <string name="bookings">ಬುಕಿಂಗ್</string>
     <string name="me">ನಾನು</string>
     <string name="about_farm">ತೋಟದ ಬಗ್ಗೆ</string>
@@ -91,7 +92,7 @@
     <string name="tomorrow">ನಾಳೆ</string>
     <string name="other">ಇತರೆ</string>
     <string name="after_days">%1$d ದಿನ(ಗಳು) ನಂತರ</string>
-    <string name="booking_initiated">ನಿಮ್ಮ ವಿನಂತಿಯನ್ನು ನಾವು ರೈತನಿಗೆ ಕಳುಹಿಸಿದ್ದೇವೆ, ಅವರು ಪ್ರತಿಕ್ರಿಯೆಗಾಗಿ ಕಾಯುತ್ತಿದ್ದಾರೆ</string>
+    <string name="booking_initiated_msg">ನಿಮ್ಮ ವಿನಂತಿಯನ್ನು ನಾವು ರೈತನಿಗೆ ಕಳುಹಿಸಿದ್ದೇವೆ, ಅವರು ಪ್ರತಿಕ್ರಿಯೆಗಾಗಿ ಕಾಯುತ್ತಿದ್ದಾರೆ</string>
     <string name="track_order_details">ಆದೇಶ ವಿವರಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ</string>
     <string name="find_more_farms">ಹೆಚ್ಚಿನ ಮಾಹಿತಿ ಕೊಡಿ ತೋಟದಬಗ್ಗೆ </string>
     <string name="booking_for">ಬುಕಿಂಗ್</string>
@@ -111,4 +112,22 @@
     <string name="incoming">ಇನ್ಕಮಿಂಗ್</string>
     <string name="problem_call_us">ಸಮಸ್ಯೆಈ ದಲ್ಲಿ? ನಮಗೆ ಕರೆ ಮಾಡಿ</string>
     <string name="yesterday">ನಿನ್ನೆ</string>
+    <string name="error_num">ದಯವಿಟ್ಟು ಸರಿಯಾದ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="error_name">ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="error_village">ದಯವಿಟ್ಟು ಹಳ್ಳಿ ಹೆಸರು ನಮೂದಿಸಿ</string>
+    <string name="no_call_log">ನೀವು ಇನ್ನೂ ಯಾವುದೇ ಕರೆಗಳನ್ನು ಮಾಡಿಲ್ಲವೆಂಬುದು ತೋರುತ್ತದೆ. ನೇರವಾಗಿ ಸಂವಹನ ಮಾಡಲು ಕರೆ ಬಳಸಿ.</string>
+    <string name="wrong_user_heading">ನೀವು ಖರೀದಿದಾರರ ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿ ಇದ್ದೀರಿ</string>
+    <string name="wrong_user_sub">ನೀವು ರೈತರಾಗಿ ಲಾಗ್ ಇನ್ ಮಾಡಲು ಪ್ರಯತ್ನಿಸುತ್ತಿರುವಂತೆ ತೋರುತ್ತಿದೆ. ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಪ್ರವೇಶಿಸಲು ಫಾರ್ಮರ್ ಆ್ಯಪ್‌ಗೆ ಬದಲಿಸಿ..</string>
+    <string name="go_to_farmer_app">ರೈತರ ಆ್ಯಪ್‌ಗೆ ಹೋಗಿ</string>
+    <string name="error_pincode">ದಯವಿಟ್ಟು ಪಿನ್ ಕೋಡ್ ಅನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="booking_initiated">ಬುಕಿಂಗ್ ಆರಂಭಿಸಲಾಗಿದೆ</string>
+    <string name="bookinh_init_sub">ನಿಮ್ಮ ಆರ್ಡರ್ ಯಶಸ್ವಿಯಾಗಿ ಸಲ್ಲಿಸಲಾಗಿದೆ.</string>
+    <string name="pending_head">ಆರ್ಡರ್ ಬಾಕಿ ಇದೆ</string>
+    <string name="pending_sub">ನಿಮ್ಮ ಆರ್ಡರ್ ಯಶಸ್ವಿಯಾಗಿ ಸಲ್ಲಿಸಲಾಗಿದೆ.</string>
+    <string name="booked_head">ಬುಕಿಂಗ್ ಸ್ಥಿತಿ</string>
+    <string name="booked_sub">ನಿಮ್ಮ ಆರ್ಡರ್ ಯಶಸ್ವಿಯಾಗಿ ಸಲ್ಲಿಸಲಾಗಿದೆ.</string>
+    <string name="rejected_sub">ನಿಮ್ಮ ಆರ್ಡರ್ ಬಾಕಿ ಇದೆ. ರೈತರು ಶೀಘ್ರದಲ್ಲೇ ಸ್ಪಂದಿಸುತ್ತಾರೆ.</string>
+    <string name="completd_head">ಆರ್ಡರ್ ಪೂರ್ಣತೆ</string>
+    <string name="completed_sub">ನಿಮ್ಮ ಆರ್ಡರ್ ಯಶಸ್ವಿಯಾಗಿ ಪೂರ್ಣಗೊಂಡಿದೆ.</string>
+    <string name="canceled_sub">ಆದೇಶವನ್ನು ಪೂರ್ಣಗೊಳಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಸಹಾಯಕ್ಕಾಗಿ ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸಿ.</string>
 </resources>

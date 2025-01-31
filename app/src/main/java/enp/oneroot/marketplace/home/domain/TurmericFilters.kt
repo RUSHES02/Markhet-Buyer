@@ -1,0 +1,40 @@
+package enp.oneroot.marketplace.home.domain
+
+class TurmericFilters {
+	companion object{
+		val districtMap = mapOf(
+			"en" to listOf("Chamarajanagar"),
+			"hi" to listOf("चामराजनगर"),
+			"kn" to listOf("ಚಾಮರಾಜನಗರ"),
+			"ta" to listOf("ಸಮರಾಜನಗರ")
+		)
+		
+		val talukMap = mapOf(
+			"en" to listOf("Talvadi", "Gundlupete"),
+			"hi" to listOf("तलवंडी", "गुंडलुपेट"),
+			"kn" to listOf("ತಾಳವಾಡಿ", "ಗುಂಡ್ಲುಪೇಟೆ"),
+			"ta" to listOf("தால்வண்டி", "குண்ட்லுபேட்டே")
+		)
+		
+		val varietyMap = mapOf(
+			"en" to listOf("Erode", "Salem", "Chamarajanagar", "Sangli"),
+			"hi" to listOf("इरोड", "सलेम", "चामराजनगर", "सांगली"),
+			"kn" to listOf("ಈರೋಡ್", "ಸೇಲಂ", "ಚಾಮರಾಜನಗರ", "ಸಾಂಗ್ಲಿ"),
+			"ta" to listOf("ஈரோடு", "சேலம்", "சாமராஜநகர்", "சங்கேலி")
+		)
+		
+		val polishTypeMap = mapOf(
+			"en" to listOf("Unpolished", "Single Polished", "Doubled Polished", "Raw"),
+			"hi" to listOf("अनपॉलिश्ड", "सिंगल पॉलिश्ड", "डबल पॉलिश्ड", "रॉ"),
+			"kn" to listOf("ಅನ್ಪಾಲಿಷ್ಡ್", "ಸಿಂಗಲ್ ಪಾಲಿಷ್ಡ್", "ಡಬಲ್ ಪಾಲಿಷ್ಡ್", "ಬೇಯಿಸದೆ ಇರುವ"),
+			"ta" to listOf("பாலிஷ்", "சிங்கிள் பாலிஷ்", "டபுள் பாலிஷ்", "ரா")
+		)
+		
+		val turmericTypeMap = mapOf(
+			"en" to listOf("IPM", "Organic", "Regular"),
+			"hi" to listOf("आईपीएम", "ऑर्गेनिक", "नियमित"),
+			"kn" to listOf("ಐಪಿಎಂ", "ಸಾವಯವ", "ನಿಯಮಿತ"),
+			"ta" to listOf("ஐபிஎம்", "ஆர்கானிக்", "ரெகுலர்")
+		)
+	}
+}

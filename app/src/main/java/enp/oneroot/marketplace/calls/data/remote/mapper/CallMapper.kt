@@ -1,0 +1,88 @@
+package enp.oneroot.marketplace.calls.data.remote.mapper
+
+import enp.oneroot.marketplace.calls.data.remote.dto.CallDto
+import enp.oneroot.marketplace.calls.data.remote.dto.CallUserDto
+import enp.oneroot.marketplace.calls.domain.modal.Call
+import enp.oneroot.marketplace.calls.domain.modal.CallType
+import enp.oneroot.marketplace.calls.domain.modal.Caller
+import enp.oneroot.marketplace.core.domain.CropTypes
+import enp.oneroot.marketplace.home.data.remote.dto.BananaDto
+import enp.oneroot.marketplace.home.data.remote.dto.DryCoconutDto
+import enp.oneroot.marketplace.home.data.remote.dto.TenderCoconutDto
+import enp.oneroot.marketplace.home.data.remote.dto.TurmericDto
+import enp.oneroot.marketplace.home.data.remote.mapper.toBanana
+import enp.oneroot.marketplace.home.data.remote.mapper.toCoordinates
+import enp.oneroot.marketplace.home.data.remote.mapper.toDryCoconut
+import enp.oneroot.marketplace.home.data.remote.mapper.toTenderCoconut
+import enp.oneroot.marketplace.home.data.remote.mapper.toTurmeric
+import enp.oneroot.marketplace.home.domain.modal.Crop
+
+fun CallDto.toCall(): Call<out Crop> {
+	
+	fun getCallType(): CallType {
+		return if (answered == true){
+			if (to?.identity.equals("BUYER")) CallType.DIALED
+			else CallType.RECEIVED
+		}else CallType.MISSED
+	}
+	
+	fun getCropType(): CropTypes {
+		return when(crop) {
+			is BananaDto -> CropTypes.BANANA
+			is DryCoconutDto -> CropTypes.DRY_COCONUT
+			is TenderCoconutDto -> CropTypes.TENDER_COCONUT
+			is TurmericDto -> CropTypes.TURMERIC
+			null -> CropTypes.TENDER_COCONUT
+		}
+	}
+	
+	fun getBuyer(): Caller {
+		return if (to?.identity.equals("BUYER")) to!!.toCaller()
+		else from!!.toCaller()
+	}
+	fun getFarmer(): Caller {
+		return if (to?.identity.equals("BUYER")) from!!.toCaller()
+		else to!!.toCaller()
+	}
+	
+	return Call(
+		farmer = getFarmer(),
+		buyer = getBuyer(),
+		cropId = crop!!.id,
+		cropType = getCropType(),
+		farmCoords = crop.farm!!.coordinates.toCoordinates(),
+		answered = answered == true,
+		callId = callId,
+		createdAt = createdAt,
+		endStamp = endStamp,
+		id = id,
+		callType = getCallType(),
+		crop = when(crop){
+			is TenderCoconutDto -> {
+				crop.toTenderCoconut()
+			}
+			is DryCoconutDto -> {
+				crop.toDryCoconut()
+			}
+			
+			is TurmericDto -> {
+				crop.toTurmeric()
+			}
+			is BananaDto -> {
+				crop.toBanana()
+			}
+		}
+	)
+}
+
+fun CallUserDto.toCaller(): Caller {
+	return Caller(
+		createdAt = createdAt ?: "",
+		dailyPrices = dailyPrices,
+		id = id ?: "",
+		identity = identity ?: "",
+		name = name,
+		village = village ?: ""
+	)
+}
+

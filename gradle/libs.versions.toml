@@ -1,5 +1,6 @@
 [versions]
 agp = "8.8.0"
+appcompat = "1.7.0"
 appUpdateKtx = "2.1.0"
 appUpdate = "2.1.0"
 coilCompose = "3.0.2"
@@ -28,7 +29,6 @@ googleGmsGoogleServices = "4.4.2"
 firebaseMessaging = "24.1.0"
 lifecycleViewmodel = "2.8.2"
 runner = "1.6.2"
-exo_player = "1.5.1"
 playServicesLocation = "21.3.0"
 accompanistPermissions = "0.36.0"
 ksp = "2.0.20-1.0.25"
@@ -37,6 +37,8 @@ firebaseCrashlytics = "19.4.0"
 googleFirebaseCrashlytics = "3.0.2"
 
 [libraries]
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
+androidx-appcompat-resources = { module = "androidx.appcompat:appcompat-resources", version.ref = "appcompat" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
 androidx-paging-runtime = { module = "androidx.paging:paging-runtime", version.ref = "pagingRuntime" }
@@ -85,9 +87,6 @@ play-services-maps = { module = "com.google.android.gms:play-services-maps", ver
 firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging", version.ref = "firebaseMessaging" }
 androidx-lifecycle-viewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel", version.ref = "lifecycleViewmodel" }
 androidx-runner = { group = "androidx.test", name = "runner", version.ref = "runner" }
-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "exo_player" }
-exoplayer-ui = { module = "androidx.media3:media3-ui", version.ref = "exo_player" }
-media = { module = "androidx.media3:media3-common", version.ref = "exo_player"}
 accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanistPermissions" }
 play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "playServicesLocation" }
 firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashlytics", version.ref = "firebaseCrashlytics" }
@@ -121,12 +120,6 @@ ktor = [
     "ktor-client-logging",
     "ktor-serialization-kotlinx-json",
     "ktor-auth"
-]
-
-exoplayer = [
-    "exoplayer",
-    "exoplayer-ui",
-    "media"
 ]
 
 room = [

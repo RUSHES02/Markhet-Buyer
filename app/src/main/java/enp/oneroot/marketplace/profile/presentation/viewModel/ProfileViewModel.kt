@@ -1,0 +1,207 @@
+package enp.oneroot.marketplace.profile.presentation.viewModel
+
+import android.content.Context
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import enp.oneroot.marketplace.core.data.local.CropTypeManager
+import enp.oneroot.marketplace.core.data.local.TokenManager
+import enp.oneroot.marketplace.core.domain.modal.Buyer
+import enp.oneroot.marketplace.core.domain.util.ErrorEvent
+import enp.oneroot.marketplace.core.domain.util.onError
+import enp.oneroot.marketplace.core.domain.util.onSuccess
+import enp.oneroot.marketplace.core.presentation.utils.ChatHelper
+import enp.oneroot.marketplace.core.presentation.utils.getCropName
+import enp.oneroot.marketplace.home.presentation.state.GetDailyPriceState
+import enp.oneroot.marketplace.priceControl.domain.PriceRepository
+import enp.oneroot.marketplace.profile.domain.ProfileRepository
+import enp.oneroot.marketplace.profile.presentation.state.LogoutState
+import enp.oneroot.marketplace.profile.presentation.state.UpdateDetailState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+class ProfileViewModel(
+	private val profileRepository: ProfileRepository,
+	private val tokenManager: TokenManager,
+	cropTypeManager: CropTypeManager,
+	private val priceRepository: PriceRepository
+): ViewModel() {
+	
+	val cropType = cropTypeManager.getCropType()
+	private val _events = Channel<ErrorEvent>()
+	val events = _events.receiveAsFlow()
+	
+	private val _buyerFlow = MutableStateFlow(Buyer())
+	val buyerFlow = _buyerFlow
+		.onStart {
+			getBuyerDetails()
+			getDailyPrice()
+		}
+		.stateIn(
+			scope = viewModelScope,
+			started = SharingStarted.WhileSubscribed(5000L),
+			initialValue = Buyer()
+		)
+	
+	fun getBuyerDetails() {
+		viewModelScope.launch(Dispatchers.IO) {
+			try {
+				val buyer = profileRepository.getBuyerDetails()
+				_buyerFlow.update { buyer }
+			} catch (e: Exception) {
+			}
+		}
+	}
+	
+	private val _getDailyPrice = MutableStateFlow(GetDailyPriceState())
+	val getDailyPrice = _getDailyPrice.asStateFlow()
+	fun getDailyPrice(){
+		viewModelScope.launch(Dispatchers.IO){
+			_getDailyPrice.update { it.copy(loading = true) }
+			_updatePrice.update { it.copy(loading = true, success = false) }
+			priceRepository
+				.getDailyPrice()
+				.onSuccess { priceList ->
+					_getDailyPrice.update {
+						it.copy(
+							priceList = priceList,
+							loading = false,
+							success = true
+						)
+					}
+				}
+				.onError {
+					_getDailyPrice.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+					_events.send(ErrorEvent.Error(it))
+				}
+		}
+	}
+	
+	private val _updatePrice = MutableStateFlow(UpdateDetailState())
+	val updatePrice = _updatePrice.asStateFlow()
+	fun updatePrice(price: Double, variety: String){
+		viewModelScope.launch(Dispatchers.IO)  {
+			_updatePrice.update { it.copy(loading = true, success = false) }
+			val storedPrice = priceRepository.getPriceByVariety(variety)
+			if (storedPrice == null){
+				priceRepository
+					.createDailyPrice(getCropName(cropType), variety, price)
+					.onSuccess {
+						_updatePrice.update {
+							it.copy(
+								success = true,
+								loading = false
+							)
+						}
+						getDailyPrice()
+					}
+					.onError {
+						_updatePrice.update {
+							it.copy(
+								loading = false,
+								success = false
+							)
+						}
+						_events.send(ErrorEvent.Error(it))
+					}
+			} else {
+				priceRepository
+					.updatePrice(storedPrice.id, price)
+					.onSuccess {
+						_updatePrice.update {
+							it.copy(
+								success = true,
+								loading = false
+							)
+						}
+					}
+					.onError {
+						_updatePrice.update {
+							it.copy(
+								loading = false,
+								success = false
+							)
+						}
+						_events.send(ErrorEvent.Error(it))
+					}
+			}
+		}
+	}
+	
+	private val _updateLanguage = MutableStateFlow(UpdateDetailState())
+	val updateLanguage = _updateLanguage.asStateFlow()
+	fun updateLanguage(language: String){
+		if (buyerFlow.value?.language != language) {
+			viewModelScope.launch(Dispatchers.IO)  {
+				_updateLanguage.update { it.copy(loading = true) }
+				profileRepository
+					.updateLanguage(language)
+					.onSuccess {
+						_updateLanguage.update {
+							it.copy(
+								success = true,
+								loading = false
+							)
+						}
+						clearLanguageState()
+					}
+					.onError {
+						_updateLanguage.update {
+							it.copy(
+								loading = false,
+								success = false
+							)
+						}
+						_events.send(ErrorEvent.Error(it))
+					}
+			}
+		}
+	}
+	
+	private fun clearLanguageState(){
+		_updateLanguage.update {
+			it.copy(
+				loading = true,
+				success = false,
+			)
+		}
+	}
+	private val _logoutState = MutableStateFlow(LogoutState())
+	val logoutState = _logoutState.asStateFlow()
+	fun logout(context: Context) {
+		viewModelScope.launch(Dispatchers.IO) {
+			tokenManager.clearToken()
+			_logoutState.update { it.copy(loading = true) }
+			var deviceId = ChatHelper.getAndroidId(context)
+			profileRepository
+				.logoutUser(
+					deviceId = deviceId,
+					userId = buyerFlow.value.id!!
+				)
+				.onSuccess {
+					_logoutState.update { it.copy(
+						loading = false,
+						success = true
+					) }
+				}
+				.onError {
+					_logoutState.update { it.copy(
+						loading = false,
+						success = false
+					) }
+				}
+		}
+	}
+}
