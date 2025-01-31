@@ -14,7 +14,6 @@ data class CallDto(
     val callToNumber: String? = null,
     val callerIdNumber: String? = null,
     val createdAt: String,
-    val duration: String? = null,
     val endStamp: String? = null,
     val id: String? = null,
     val recordingUrl: String? = null,
