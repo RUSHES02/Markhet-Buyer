@@ -18,6 +18,7 @@ import enp.oneroot.marketplace.core.presentation.utils.DistanceCalculator.roundT
 import enp.oneroot.marketplace.core.presentation.utils.getCropName
 import enp.oneroot.marketplace.home.data.repository.GetCropsPaginator
 import enp.oneroot.marketplace.home.domain.HomeRepository
+import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.domain.modal.Turmeric
 import enp.oneroot.marketplace.home.presentation.modals.FilterTagUi
@@ -57,7 +58,7 @@ class HomeViewModel (
 	
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
-	val coordinates = coordinateManager.getCoordinates()
+	var coordinates = Coordinates()
 	val cropType = cropTypeManager.getCropType()
 	private val _buyerFlow = MutableStateFlow(Buyer())
 	val buyerFlow = _buyerFlow.asStateFlow()
@@ -74,6 +75,7 @@ class HomeViewModel (
 	val isFirstSession: StateFlow<Boolean> = _isFirstSession
 	fun isFirstSession(){
 		viewModelScope.launch(Dispatchers.IO) {
+			coordinates = coordinateManager.getCoordinates()
 			val lastDate = lastSessionManager.getLastSession()
 			val formatedDate = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault()).format(Date())
 			

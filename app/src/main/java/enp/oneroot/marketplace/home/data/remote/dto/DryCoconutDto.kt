@@ -14,7 +14,7 @@ data class DryCoconutDto(
     val createdAt: String? = null,
     val generalHarvestCycleInDays: Int? = null,
     val images: List<String> = emptyList<String>(),
-    val isHarvested: Boolean = false,
+    val isHarvested: Boolean? = false,
     val isOnTree: Boolean? = null,
     val isVerified: Boolean? = null,
     val isWithHusk: Boolean? = null,
