@@ -256,7 +256,7 @@ fun HomeScreen(
 					val newLatLng = LatLng(location.latitude, location.longitude)
 					coroutineScope.launch {
 						cameraPositionState.animate(
-							CameraUpdateFactory.newLatLngZoom(newLatLng, 12f),
+							update = CameraUpdateFactory.newLatLngZoom(newLatLng, 12f),
 							durationMs = 1000
 						)
 					}

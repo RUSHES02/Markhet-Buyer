@@ -32,7 +32,7 @@ android {
 		applicationId = "enp.oneroot.marketplace"
 		minSdk = 27
 		targetSdk = 35
-		versionCode = 28
+		versionCode = 30
 		versionName = "2.1.1"
 		
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -56,6 +56,7 @@ android {
 			properties.load(project.rootProject.file("local.properties").inputStream())
 			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("DEV_URL")}\"")
 			buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("MIXPANEL")}\"")
+			buildConfigField("Boolean", "IS_DEBUG_BUILD", "true")
 			
 		}
 		release {
@@ -63,9 +64,10 @@ android {
 			properties.load(project.rootProject.file("local.properties").inputStream())
 			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("PROD_URL")}\"")
 			buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("PROD_MIXPANEL")}\"")
+			buildConfigField("Boolean", "IS_DEBUG_BUILD", "false")
 			
 			isMinifyEnabled = true
-			isDebuggable = true
+			isDebuggable = false
 //			isShrinkResources = true
 			proguardFiles(
 				getDefaultProguardFile("proguard-android-optimize.txt"),

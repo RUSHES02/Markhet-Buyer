@@ -32,9 +32,9 @@
             </intent-filter>
             <intent-filter android:autoVerify="true">
                 <data android:scheme="https"/>
-                <data android:host="oneroot.farm"/>
-                <data android:host="www.oneroot.farm"/>
-                <data android:pathPattern="/.*"/>
+                <data android:host="oneroot.farm/buyer"/>
+                <data android:host="www.oneroot.farm/buyer"/>
+                <data android:pathPattern=".*"/>
 
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>

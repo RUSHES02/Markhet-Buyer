@@ -41,7 +41,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
     fun showNotification(title: String, message: String) {
         val intent = Intent(this, MainActivity::class.java).apply {
-            data = "https://oneroot.farm/".toUri()
+            data = "https://oneroot.farm/buyer".toUri()
         }
         val pendingIntent = TaskStackBuilder.create(this).run {
             addNextIntentWithParentStack(intent)
