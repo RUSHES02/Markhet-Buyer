@@ -1,11 +1,19 @@
 package enp.oneroot.marketplace.home.presentation
 
 import android.Manifest
+import android.app.Activity
+import android.content.Context
 import android.content.Intent
+import android.content.IntentSender
 import android.content.pm.PackageManager
+import android.location.LocationManager
 import android.net.Uri
 import android.os.Build
 import android.util.Log
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -51,7 +59,10 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
+import com.google.android.gms.common.api.ResolvableApiException
+import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.LocationSettingsRequest
 import com.google.android.gms.location.Priority
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.model.CameraPosition
@@ -208,63 +219,111 @@ fun HomeScreen(
 	val cameraPositionState = rememberCameraPositionState()
 	var isCameraAtCurrentLocation by remember { mutableStateOf(true) }
 	val coroutineScope = rememberCoroutineScope()
-
-	LaunchedEffect(locationPermission.allPermissionsGranted) {
-		if (locationPermission.allPermissionsGranted) {
-			fusedLocationClient.getCurrentLocation(
-				Priority.PRIORITY_HIGH_ACCURACY,
-				null
-			).addOnSuccessListener { location ->
-				if (location != null) {
-					currentLocation = LatLng(location.latitude, location.longitude)
-					cameraPositionState.position = CameraPosition.fromLatLngZoom(
-						currentLocation ?: LatLng(0.0, 0.0), // Default to (0.0, 0.0) temporarily
-						12f
+	
+	val locationManager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+	val isGpsEnabled = locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)
+	fun getLastKnownLocation() {
+		fusedLocationClient.lastLocation.addOnSuccessListener { lastLocation ->
+			lastLocation?.let {location ->
+				val newLatLng = LatLng(location.latitude, location.longitude)
+				coroutineScope.launch {
+					cameraPositionState.animate(
+						update = CameraUpdateFactory.newLatLngZoom(newLatLng, 12f),
+						durationMs = 1000
 					)
-					coroutineScope.launch {
-						cameraPositionState.animate(
-							CameraUpdateFactory.newLatLngZoom(currentLocation!!, 12f),
-							durationMs = 1000
+				}
+			} ?: Log.e("LocationError", "Last known location is also null")
+		}.addOnFailureListener { exception ->
+			Log.e("LocationError", "Failed to get last known location: ${exception.message}")
+		}
+	}
+	
+	val resolutionLauncher = rememberLauncherForActivityResult(
+		contract = ActivityResultContracts.StartIntentSenderForResult()
+	) { result ->
+		if (result.resultCode == Activity.RESULT_OK) {
+			// GPS successfully enabled
+			Toast.makeText(context, "GPS enabled", Toast.LENGTH_SHORT).show()
+		} else {
+			// User denied GPS enable request
+			Toast.makeText(context, "GPS is required for this feature", Toast.LENGTH_SHORT).show()
+			getLastKnownLocation()
+		}
+	}
+	
+	fun requestGPS() {
+		val locationRequest = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 1000).build()
+		val builder = LocationSettingsRequest.Builder().addLocationRequest(locationRequest)
+		val settingsClient = LocationServices.getSettingsClient(context)
+		
+		settingsClient.checkLocationSettings(builder.build())
+			.addOnSuccessListener {
+				Toast.makeText(context, "GPS is already enabled", Toast.LENGTH_SHORT).show()
+			}
+			.addOnFailureListener { exception ->
+				if (exception is ResolvableApiException) {
+					try {
+						resolutionLauncher.launch(
+							IntentSenderRequest.Builder(exception.resolution).build()
 						)
+					} catch (sendEx: IntentSender.SendIntentException) {
+						Toast.makeText(context, "Error requesting GPS", Toast.LENGTH_SHORT).show()
 					}
-					isCameraAtCurrentLocation = true
 				}
 			}
+	}
+	
+	fun moveToCurrentLocation(){
+		if (locationPermission.allPermissionsGranted) {
+			if (!isGpsEnabled) {
+				requestGPS()
+			}
+			
+			try {
+				fusedLocationClient.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null)
+					.addOnSuccessListener { location ->
+						if (location != null) {
+							currentLocation = LatLng(location.latitude, location.longitude)
+							cameraPositionState.position = CameraPosition.fromLatLngZoom(
+								currentLocation ?: LatLng(0.0, 0.0), // Default to (0.0, 0.0) temporarily
+								12f
+							)
+							coroutineScope.launch {
+								cameraPositionState.animate(
+									update = CameraUpdateFactory.newLatLngZoom(currentLocation!!, 12f),
+									durationMs = 1000
+								)
+							}
+						} else {
+							getLastKnownLocation()
+						}
+						isCameraAtCurrentLocation = true
+					}
+					.addOnFailureListener { exception ->
+						getLastKnownLocation()
+						isCameraAtCurrentLocation = false
+					}
+			} catch (e: SecurityException) {
+			}
+		} else {
+			locationPermission.launchMultiplePermissionRequest()
 		}
+	}
+	
+	LaunchedEffect(Unit) {
+		moveToCurrentLocation()
+	}
+	LaunchedEffect(locationPermission.allPermissionsGranted) {
+		moveToCurrentLocation()
 	}
 	
 	LaunchedEffect(cameraPositionState.isMoving) {
 		currentLocation?.let { userLocation ->
 			val cameraTarget = cameraPositionState.position.target
+			Log.d("Location", "isMoving: ${cameraPositionState.isMoving} || ${isLocationClose(userLocation, cameraTarget)}")
 			isCameraAtCurrentLocation = isLocationClose(userLocation, cameraTarget)
 		}
-	}
-	
-	LaunchedEffect(Unit) {
-//		if (!notificationPermission.allPermissionsGranted) {
-//			if (!isPostNotificationGranted){
-//				notificationPermission.launchMultiplePermissionRequest()
-//			}
-//		}
-//
-		if (locationPermission.allPermissionsGranted) {
-			if (isFineLocationGranted && isCoarseLocationGranted){
-				fusedLocationClient.getCurrentLocation(
-					Priority.PRIORITY_HIGH_ACCURACY,
-					null
-				).addOnSuccessListener{ location ->
-					val newLatLng = LatLng(location.latitude, location.longitude)
-					coroutineScope.launch {
-						cameraPositionState.animate(
-							update = CameraUpdateFactory.newLatLngZoom(newLatLng, 12f),
-							durationMs = 1000
-						)
-					}
-				}
-			}
-		}else{
-			locationPermission.launchMultiplePermissionRequest()
-		}
+		Log.d("Location", "isCameraAtCurrentLocation: ${cameraPositionState.position}")
 	}
 	
 	LaunchedEffect(isFirstSession, dailyPriceState) {
@@ -465,30 +524,7 @@ fun HomeScreen(
 							coroutineScope.launch {
 								sheetState.partialExpand()
 							}
-							if (locationPermission.allPermissionsGranted) {
-								if (isFineLocationGranted && isCoarseLocationGranted) {
-									fusedLocationClient.getCurrentLocation(
-										Priority.PRIORITY_HIGH_ACCURACY,
-										null
-									).addOnSuccessListener { location ->
-										if (location != null) {
-											val newLatLng = LatLng(location.latitude, location.longitude)
-											coroutineScope.launch {
-												cameraPositionState.animate(
-													CameraUpdateFactory.newLatLngZoom(
-														newLatLng,
-														12f
-													),
-													durationMs = 1000
-												)
-											}
-											isCameraAtCurrentLocation = true
-										}
-									}
-								}
-							} else {
-								locationPermission.launchMultiplePermissionRequest()
-							}
+							moveToCurrentLocation()
 						},
 						shape = CircleShape,
 						containerColor = Color.White,
