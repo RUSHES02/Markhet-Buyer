@@ -130,4 +130,6 @@
     <string name="completd_head">Order Completeness</string>
     <string name="completed_sub">Your order has been successfully completed.</string>
     <string name="canceled_sub">The order could not be completed. Please check the details and try again or contact support for assistance.</string>
+    <string name="location_is_turned_off_please_turn_on_your_location">Location is turned off. Please turn on your location</string>
+    <string name="turn_on">Turn On</string>
 </resources>

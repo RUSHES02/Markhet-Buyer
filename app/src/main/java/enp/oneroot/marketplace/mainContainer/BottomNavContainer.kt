@@ -1,6 +1,7 @@
 package enp.oneroot.marketplace.mainContainer
 
 import android.os.Build
+import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,7 +42,10 @@ import enp.oneroot.marketplace.ui.theme.surfaceColor
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
-fun BottomNavContainer(parentNavHost: NavHostController){
+fun BottomNavContainer(
+	parentNavHost: NavHostController,
+	cropId: String? = null,
+){
 	val context = LocalContext.current
 	
 	fun getTabName(name: String): String{
@@ -122,7 +126,11 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 				navController = navController,
 				startDestination = HomeNavGraph
 			) {
-				homeNavGraph(navController)
+				Log.d("BottomNavGraph", "DeepLink: ${cropId}")
+				homeNavGraph(
+					navController = navController,
+					cropId = cropId
+				)
 				
 				callNavGraph(navController)
 			

@@ -130,4 +130,6 @@
     <string name="completd_head">ஆர்டர் நிறைவு</string>
     <string name="completed_sub">உங்கள் ஆர்டர் வெற்றிகரமாக நிறைவேற்றப்பட்டது.</string>
     <string name="canceled_sub">ஆர்டரை முடிக்க முடியவில்லை. விவரங்களை சரிபார்த்து மீண்டும் முயற்சிக்கவும் அல்லது உதவிக்காக ஆதரவை தொடர்புகொள்ளவும்.</string>
+    <string name="location_is_turned_off_please_turn_on_your_location">இருப்பிடம் முடக்கப்பட்டுள்ளது. உங்கள் இருப்பிடத்தை இயக்கவும்</string>
+    <string name="turn_on">இயக்கு</string>
 </resources>
