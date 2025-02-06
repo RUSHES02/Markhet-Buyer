@@ -45,6 +45,7 @@ import enp.oneroot.marketplace.core.data.fcm.createNotificationChannel
 import enp.oneroot.marketplace.core.data.local.TokenManager
 import enp.oneroot.marketplace.core.domain.CoreRepository
 import enp.oneroot.marketplace.core.presentation.navigation.RootNavigationGraph
+import enp.oneroot.marketplace.core.presentation.utils.ChatHelper
 import enp.oneroot.marketplace.ui.theme.MarkhetBuyerClientTheme
 import enp.oneroot.marketplace.ui.theme.dangerColor
 import enp.oneroot.marketplace.ui.theme.surfaceColor
@@ -74,7 +75,8 @@ class MainActivity : AppCompatActivity() {
 			val list = AppSignatureHashHelper(this).appSignatures
 			val sig = getAppSignature(this)
 			Log.d("MainActivity", "onCreate: $sig")
-			
+			Log.d("MainActivity", "DeviceId: ${ChatHelper.getAndroidId(this)}")
+			Log.d("MainActivity", "FCM Token: ${tokenManager.getFcmToken()}")
 			LaunchedEffect(fetchedFcmToken) {
 				if (fetchedFcmToken.isNotEmpty()) {
 					if (tokenManager.getFcmToken() != fetchedFcmToken) {
@@ -101,8 +103,6 @@ class MainActivity : AppCompatActivity() {
 				Scaffold(
 					modifier = Modifier.fillMaxSize()
 				) { innerPadding ->
-					val navController = rememberNavController()
-					
 					LaunchedEffect(Unit) {
 						val intentData = intent?.data?.toString()
 						Log.d("DeepLink", "Intent Data: $intentData")
@@ -118,7 +118,7 @@ class MainActivity : AppCompatActivity() {
 					}
 					Box {
 						RootNavigationGraph(
-							navController = navController,
+							navController = rememberNavController(),
 							modifier = Modifier
 						)
 						

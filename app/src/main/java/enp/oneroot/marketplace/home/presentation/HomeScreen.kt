@@ -203,18 +203,14 @@ fun HomeScreen(
 			ContextCompat.checkSelfPermission(context, permissionNotification) == PackageManager.PERMISSION_GRANTED
 		)
 	}
-	val locationPermission = rememberMultiplePermissionsState(
+	val allPermissions = rememberMultiplePermissionsState(
 		listOf(
 			Manifest.permission.ACCESS_FINE_LOCATION,
 			Manifest.permission.ACCESS_COARSE_LOCATION,
 			Manifest.permission.POST_NOTIFICATIONS
 		)
 	)
-	val notificationPermission = rememberMultiplePermissionsState(
-		listOf(
-			Manifest.permission.POST_NOTIFICATIONS
-		)
-	)
+
 	val fusedLocationClient = LocationServices.getFusedLocationProviderClient(context)
 	var currentLocation by remember { mutableStateOf<LatLng?>(null) }
 	val cameraPositionState = rememberCameraPositionState()
@@ -275,7 +271,7 @@ fun HomeScreen(
 	}
 	
 	fun moveToCurrentLocation(){
-		if (locationPermission.allPermissionsGranted) {
+		if (allPermissions.allPermissionsGranted) {
 			if (!isGpsEnabled) {
 				requestGPS()
 			}
@@ -307,14 +303,14 @@ fun HomeScreen(
 			} catch (e: SecurityException) {
 			}
 		} else {
-			locationPermission.launchMultiplePermissionRequest()
+			allPermissions.launchMultiplePermissionRequest()
 		}
 	}
 	
 	LaunchedEffect(Unit) {
 		moveToCurrentLocation()
 	}
-	LaunchedEffect(locationPermission.allPermissionsGranted) {
+	LaunchedEffect(allPermissions.allPermissionsGranted) {
 		moveToCurrentLocation()
 	}
 	
@@ -507,7 +503,7 @@ fun HomeScreen(
 				MapsScreen(
 					modifier = Modifier,
 					cameraPositionState = cameraPositionState,
-					isPermissionGranted = locationPermission.allPermissionsGranted,
+					isPermissionGranted = allPermissions.allPermissionsGranted,
 					filteredCropsState = filteredCropsState,
 					onMarkerSelected = { selectedCrop ->
 						selectedCropId = selectedCrop
