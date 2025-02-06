@@ -37,6 +37,7 @@ fun RootNavigationGraph(
 				navController = navController
 			)
 		}
+		
 		authenticationGraph(navController)
 		appNavGraph(navController)
 	}

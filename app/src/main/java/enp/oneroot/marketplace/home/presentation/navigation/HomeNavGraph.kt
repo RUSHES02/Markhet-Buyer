@@ -1,8 +1,10 @@
 package enp.oneroot.marketplace.home.presentation.navigation
 
 import android.os.Build
+import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -25,12 +27,13 @@ import kotlinx.serialization.Serializable
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 fun NavGraphBuilder.homeNavGraph(
-	navController: NavHostController
+	navController: NavHostController,
+	cropId: String? = null
 )  {
 	navigation<HomeNavGraph>(
-		startDestination = HomeScreen,
+		startDestination = Home(),
 	){
-		composable<HomeScreen> { entry ->
+		composable<Home>{ entry ->
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
 			val buyerDetails = homeViewModel.buyerFlow.value
 			val filteredCropsState = homeViewModel.filterCrops.collectAsState().value
@@ -42,7 +45,14 @@ fun NavGraphBuilder.homeNavGraph(
 			val cropState = homeViewModel.getCropState.collectAsState().value
 			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
 			val serviceNumberState = homeViewModel.serviceCallState.collectAsState().value
-			val coordinates = homeViewModel.coordinates
+			val coordinates = homeViewModel.coordinates.value
+			LaunchedEffect(cropId) {
+				Log.d("HomeNavGraph", "DeepLink: ${cropId}")
+				
+				cropId?.let {
+					navController.navigate(FarmDetails(cropId = cropId))
+				}
+			}
 			HomeScreen(
 				modifier = Modifier
 					.padding(),
@@ -126,20 +136,16 @@ fun NavGraphBuilder.homeNavGraph(
 			)
 		}
 
-		composable<FarmDetails>(
-			deepLinks = listOf(
-				navDeepLink<FarmDetails>(
-					basePath = "https://oneroot.farm/cropid={crop_id}"
-				)
-			)
-		){ entry ->
+		composable<FarmDetails>{ entry ->
+			Log.d("HomeNavGraph", "DeepLink: ${cropId}")
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
 			val cropState = homeViewModel.getCropState.collectAsState().value
 			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
 			val serviceNumberState = homeViewModel.serviceCallState.collectAsState().value
-			val args = entry.toRoute<FarmDetails>()
+			val args = if (cropId != null) cropId
+				else entry.toRoute<FarmDetails>().cropId
 			FarmDetailsScreen(
-				cropId = args.cropId,
+				cropId = args,
 				getCropById = { id ->
 					homeViewModel.getCropById(id)
 				},
@@ -181,7 +187,10 @@ fun NavGraphBuilder.homeNavGraph(
 }
 
 @Serializable
-object HomeScreen
+data class Home(
+//	@SerialName("crop_id")
+	val cropId: String? = null,
+)
 
 @Serializable
 object FilterScreen
@@ -189,7 +198,9 @@ object FilterScreen
 @Serializable
 data class FarmDetails(
 	@SerialName("crop_id")
-	val cropId: String
+	val cropId: String,
+	@SerialName("crop_name")
+	val cropName: String? = null
 )
 
 @Serializable

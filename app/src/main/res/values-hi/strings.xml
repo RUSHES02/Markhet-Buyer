@@ -130,4 +130,6 @@
     <string name="completd_head">ऑर्डर की पूर्णता</string>
     <string name="completed_sub">आपका ऑर्डर सफलतापूर्वक पूरा हो गया है।</string>
     <string name="canceled_sub">ऑर्डर पूरा नहीं हो सका। कृपया विवरण जांचें और पुनः प्रयास करें या सहायता के लिए समर्थन से संपर्क करें।</string>
+    <string name="location_is_turned_off_please_turn_on_your_location">स्थान बंद है। कृपया अपना स्थान चालू करें</string>
+    <string name="turn_on">चालू करें</string>
 </resources>

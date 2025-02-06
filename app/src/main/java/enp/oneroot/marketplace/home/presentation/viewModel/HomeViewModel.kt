@@ -58,7 +58,7 @@ class HomeViewModel (
 	
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
-	var coordinates = Coordinates()
+	var coordinates = MutableStateFlow(Coordinates())
 	val cropType = cropTypeManager.getCropType()
 	private val _buyerFlow = MutableStateFlow(Buyer())
 	val buyerFlow = _buyerFlow.asStateFlow()
@@ -75,7 +75,7 @@ class HomeViewModel (
 	val isFirstSession: StateFlow<Boolean> = _isFirstSession
 	fun isFirstSession(){
 		viewModelScope.launch(Dispatchers.IO) {
-			coordinates = coordinateManager.getCoordinates()
+			coordinates.update { coordinateManager.getCoordinates()}
 			val lastDate = lastSessionManager.getLastSession()
 			val formatedDate = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault()).format(Date())
 			

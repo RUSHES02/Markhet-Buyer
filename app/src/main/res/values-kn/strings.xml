@@ -130,4 +130,6 @@
     <string name="completd_head">ಆರ್ಡರ್ ಪೂರ್ಣತೆ</string>
     <string name="completed_sub">ನಿಮ್ಮ ಆರ್ಡರ್ ಯಶಸ್ವಿಯಾಗಿ ಪೂರ್ಣಗೊಂಡಿದೆ.</string>
     <string name="canceled_sub">ಆದೇಶವನ್ನು ಪೂರ್ಣಗೊಳಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಸಹಾಯಕ್ಕಾಗಿ ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸಿ.</string>
+    <string name="location_is_turned_off_please_turn_on_your_location">ಲೊಕೆಷನ್ ಆಫ್ ಆಗಿದೆ. ದಯವಿಟ್ಟು ಲೊಕೆಷನ್ ಆನ್ ಮಾಡಿ.</string>
+    <string name="turn_on">ಆನ್ ಮಾಡಿ</string>
 </resources>

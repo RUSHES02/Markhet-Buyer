@@ -11,16 +11,25 @@ import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.rememberNavController
@@ -36,7 +45,10 @@ import enp.oneroot.marketplace.core.data.fcm.createNotificationChannel
 import enp.oneroot.marketplace.core.data.local.TokenManager
 import enp.oneroot.marketplace.core.domain.CoreRepository
 import enp.oneroot.marketplace.core.presentation.navigation.RootNavigationGraph
+import enp.oneroot.marketplace.core.presentation.utils.ChatHelper
 import enp.oneroot.marketplace.ui.theme.MarkhetBuyerClientTheme
+import enp.oneroot.marketplace.ui.theme.dangerColor
+import enp.oneroot.marketplace.ui.theme.surfaceColor
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
@@ -63,6 +75,8 @@ class MainActivity : AppCompatActivity() {
 			val list = AppSignatureHashHelper(this).appSignatures
 			val sig = getAppSignature(this)
 			Log.d("MainActivity", "onCreate: $sig")
+			Log.d("MainActivity", "DeviceId: ${ChatHelper.getAndroidId(this)}")
+			Log.d("MainActivity", "FCM Token: ${tokenManager.getFcmToken()}")
 			LaunchedEffect(fetchedFcmToken) {
 				if (fetchedFcmToken.isNotEmpty()) {
 					if (tokenManager.getFcmToken() != fetchedFcmToken) {
@@ -89,10 +103,44 @@ class MainActivity : AppCompatActivity() {
 				Scaffold(
 					modifier = Modifier.fillMaxSize()
 				) { innerPadding ->
-					RootNavigationGraph(
-						navController = rememberNavController(),
-						modifier = Modifier
-					)
+					LaunchedEffect(Unit) {
+						val intentData = intent?.data?.toString()
+						Log.d("DeepLink", "Intent Data: $intentData")
+
+						intentData?.let { deepLink ->
+							val extractedId = deepLink.substringAfterLast("/")  // Extracts crop_id
+							Log.d("DeepLink", "Extracted ID: $extractedId")
+
+							if (extractedId.isNotEmpty()) {
+								Log.d("Home", "DeepLinking: $extractedId")
+							}
+						}
+					}
+					Box {
+						RootNavigationGraph(
+							navController = rememberNavController(),
+							modifier = Modifier
+						)
+						
+						if (BuildConfig.IS_DEBUG_BUILD) {
+							Box(
+								modifier = Modifier
+									.size(40.dp)
+									.clip(CircleShape)
+									.background(dangerColor)
+									.align(Alignment.Center),
+							) {
+								Text(
+									modifier = Modifier
+										.align(Alignment.Center),
+									text = "TEST",
+									style = MaterialTheme.typography.labelMedium,
+									color = surfaceColor
+								)
+							}
+							Log.d("Debug", "onCreate: true")
+						}
+					}
 				}
 			}
 		}

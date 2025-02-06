@@ -4,6 +4,7 @@ import android.app.ActivityManager
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Intent
+import android.net.Uri
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.TaskStackBuilder
@@ -17,19 +18,41 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         super.onMessageReceived(remoteMessage)
-        Log.d("FCM", "From: ${remoteMessage.from}")
+        Log.d("FCM", "From: ${remoteMessage}")
         if (isAppInForeground()) {
             Log.d("FCM", "Foreground Notification: title => ${remoteMessage.notification?.title}")
             Log.d("FCM", "Foreground Notification: body => ${remoteMessage.notification?.body}")
+            if (remoteMessage.getData().isNotEmpty()) {
+                val deepLink: String? = remoteMessage.getData().get("link").toString()
+                if (deepLink != null) {
+                    handleDeepLink(deepLink)
+                }
+            }
         } else {
             // If the app is in the background, show a system notification
             remoteMessage.notification?.let {
                 Log.d("FCM", "Message Notification Body: ${it.body}")
-                showNotification(it.title ?: "Notification", it.body ?: "")
+                if (remoteMessage.getData().isNotEmpty()) {
+                    val deepLink: String? = remoteMessage.getData().get("link").toString()
+                    showNotification(
+                        title = it.title ?: "Notification",
+                        message = it.body ?: "",
+                        deepLink = deepLink
+                    )
+
+                }else {
+                    showNotification(it.title ?: "Notification", it.body ?: "")
+                }
             }
         }
     }
-
+    
+    private fun handleDeepLink(deepLink: String) {
+        val intent: Intent = Intent(Intent.ACTION_VIEW, Uri.parse(deepLink));
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
+    }
+    
     override fun onNewToken(token: String) {
         super.onNewToken(token)
         Log.d("FCM", "Refreshed token: $token")
@@ -39,9 +62,13 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         sendBroadcast(intent)
     }
 
-    fun showNotification(title: String, message: String) {
+    fun showNotification(
+        title: String,
+        message: String,
+        deepLink: String? = null
+    ) {
         val intent = Intent(this, MainActivity::class.java).apply {
-            data = "https://oneroot.farm/".toUri()
+            data = deepLink?.toUri()
         }
         val pendingIntent = TaskStackBuilder.create(this).run {
             addNextIntentWithParentStack(intent)

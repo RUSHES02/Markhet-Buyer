@@ -12,13 +12,13 @@ junitVersion = "1.2.1"
 espressoCore = "3.6.1"
 lifecycleRuntimeKtx = "2.8.7"
 activityCompose = "1.10.0"
-composeBom = "2025.01.00"
+composeBom = "2025.01.01"
 ktor = "2.3.12"
 koin = "4.0.0"
-compose-material-icons-extended = "1.7.6"
+compose-material-icons-extended = "1.7.7"
 mapsCompose = "6.2.1"
 mixpanelAndroid = "8.0.1"
-navigationCompose = "2.8.5"
+navigationCompose = "2.8.6"
 kotlinxSerializationJson = "2.0.20"
 pagingRuntime = "3.3.5"
 playServicesAuth = "21.3.0"
@@ -32,9 +32,10 @@ runner = "1.6.2"
 playServicesLocation = "21.3.0"
 accompanistPermissions = "0.36.0"
 ksp = "2.0.20-1.0.25"
-androidx-sqlite = "2.5.0-alpha12"
+androidx-sqlite = "2.5.0-alpha13"
 firebaseCrashlytics = "19.4.0"
 googleFirebaseCrashlytics = "3.0.2"
+firebaseInappmessagingDisplay = "21.0.1"
 
 [libraries]
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
@@ -90,6 +91,7 @@ androidx-runner = { group = "androidx.test", name = "runner", version.ref = "run
 accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanistPermissions" }
 play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "playServicesLocation" }
 firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashlytics", version.ref = "firebaseCrashlytics" }
+firebase-inappmessaging-display = { group = "com.google.firebase", name = "firebase-inappmessaging-display", version.ref = "firebaseInappmessagingDisplay" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
