@@ -24,7 +24,7 @@ fun NavGraphBuilder.appNavGraph(
 		composable<MainContainer>(
 			deepLinks = listOf(
 				navDeepLink<MainContainer>(
-					basePath = "https://oneroot.farm/buyer/cropId={crop_id}",
+					basePath = "https://oneroot.farm/buyer/crop/{crop_id}",
 				)
 			),
 		){
