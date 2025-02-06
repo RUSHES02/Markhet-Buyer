@@ -45,6 +45,7 @@ import enp.oneroot.marketplace.core.data.fcm.createNotificationChannel
 import enp.oneroot.marketplace.core.data.local.TokenManager
 import enp.oneroot.marketplace.core.domain.CoreRepository
 import enp.oneroot.marketplace.core.presentation.navigation.RootNavigationGraph
+import enp.oneroot.marketplace.core.presentation.utils.ChatHelper
 import enp.oneroot.marketplace.ui.theme.MarkhetBuyerClientTheme
 import enp.oneroot.marketplace.ui.theme.dangerColor
 import enp.oneroot.marketplace.ui.theme.surfaceColor
@@ -65,7 +66,6 @@ class MainActivity : AppCompatActivity() {
 		enableEdgeToEdge()
 		WindowCompat.setDecorFitsSystemWindows(window, false)
 		AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO) // Forces light mode
-		
 		setContent {
 			var tokenManager: TokenManager = koinInject()
 			var coreRepository: CoreRepository = koinInject()
@@ -75,7 +75,8 @@ class MainActivity : AppCompatActivity() {
 			val list = AppSignatureHashHelper(this).appSignatures
 			val sig = getAppSignature(this)
 			Log.d("MainActivity", "onCreate: $sig")
-			
+			Log.d("MainActivity", "DeviceId: ${ChatHelper.getAndroidId(this)}")
+			Log.d("MainActivity", "FCM Token: ${tokenManager.getFcmToken()}")
 			LaunchedEffect(fetchedFcmToken) {
 				if (fetchedFcmToken.isNotEmpty()) {
 					if (tokenManager.getFcmToken() != fetchedFcmToken) {
@@ -102,6 +103,19 @@ class MainActivity : AppCompatActivity() {
 				Scaffold(
 					modifier = Modifier.fillMaxSize()
 				) { innerPadding ->
+					LaunchedEffect(Unit) {
+						val intentData = intent?.data?.toString()
+						Log.d("DeepLink", "Intent Data: $intentData")
+
+						intentData?.let { deepLink ->
+							val extractedId = deepLink.substringAfterLast("/")  // Extracts crop_id
+							Log.d("DeepLink", "Extracted ID: $extractedId")
+
+							if (extractedId.isNotEmpty()) {
+								Log.d("Home", "DeepLinking: $extractedId")
+							}
+						}
+					}
 					Box {
 						RootNavigationGraph(
 							navController = rememberNavController(),

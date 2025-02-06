@@ -101,6 +101,7 @@ dependencies {
 	implementation(libs.firebase.messaging)
 	implementation(libs.androidx.runner)
 	implementation(libs.firebase.crashlytics)
+	implementation(libs.firebase.inappmessaging.display)
 	testImplementation(libs.junit)
 	androidTestImplementation(libs.androidx.junit)
 	androidTestImplementation(libs.androidx.espresso.core)

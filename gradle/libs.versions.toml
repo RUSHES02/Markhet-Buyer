@@ -35,6 +35,7 @@ ksp = "2.0.20-1.0.25"
 androidx-sqlite = "2.5.0-alpha13"
 firebaseCrashlytics = "19.4.0"
 googleFirebaseCrashlytics = "3.0.2"
+firebaseInappmessagingDisplay = "21.0.1"
 
 [libraries]
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
@@ -90,6 +91,7 @@ androidx-runner = { group = "androidx.test", name = "runner", version.ref = "run
 accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanistPermissions" }
 play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "playServicesLocation" }
 firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashlytics", version.ref = "firebaseCrashlytics" }
+firebase-inappmessaging-display = { group = "com.google.firebase", name = "firebase-inappmessaging-display", version.ref = "firebaseInappmessagingDisplay" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

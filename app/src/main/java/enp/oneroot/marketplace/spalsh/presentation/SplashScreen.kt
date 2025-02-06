@@ -14,9 +14,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.navigation.NavController
 import enp.oneroot.marketplace.core.presentation.navigation.AppNavGraph
 import enp.oneroot.marketplace.core.presentation.navigation.AuthenticationGraph
-import enp.oneroot.marketplace.core.presentation.navigation.SplashScreen
 import enp.oneroot.marketplace.spalsh.presentation.state.VerifyTokenState
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.core.presentation.navigation.SplashScreen
 
 @Composable
 fun SplashScreen(
