@@ -271,7 +271,7 @@ fun HomeScreen(
 	}
 	
 	fun moveToCurrentLocation(){
-		if (allPermissions.allPermissionsGranted) {n
+		if (allPermissions.allPermissionsGranted) {
 			if (!isGpsEnabled) {
 				requestGPS()
 			}
