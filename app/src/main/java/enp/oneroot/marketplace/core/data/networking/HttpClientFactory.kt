@@ -90,9 +90,6 @@ object HttpClientFactory {
 								) {
 									setBody(RefreshTokenRequest(refreshToken = refreshToken!!))
 									contentType(ContentType.Application.Json)
-									headers {
-										append("Authorization", "Bearer $accessToken")
-									}
 								}
 							}.onSuccess {
 								tokenManager.saveAccessTokens(
