@@ -45,6 +45,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -76,6 +77,7 @@ import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.presentation.components.HomeAppbar
+import enp.oneroot.marketplace.home.presentation.navigation.FarmDetails
 import enp.oneroot.marketplace.home.presentation.state.BottomSheetType
 import enp.oneroot.marketplace.home.presentation.state.FiltersState
 import enp.oneroot.marketplace.home.presentation.state.GetCropListState
@@ -400,6 +402,7 @@ fun HomeScreen(
 			onCropClick(deeplinkCropId)
 		}
 	}
+
 	Box {
 		BottomSheetScaffold(
 			modifier = Modifier

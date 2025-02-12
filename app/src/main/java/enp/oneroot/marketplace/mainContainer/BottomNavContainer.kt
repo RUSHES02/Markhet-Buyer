@@ -14,6 +14,7 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
@@ -65,6 +66,11 @@ fun BottomNavContainer(
 		BottomNavScreens.Profile
 	)
 	val navController = rememberNavController()
+	LaunchedEffect(navController) {
+		navController.addOnDestinationChangedListener { controller, destination, arguments ->
+			Log.d("BottomNav", "BackStack: ${destination.route}")
+		}
+	}
 	Scaffold(
 		bottomBar = {
 			NavigationBar(
