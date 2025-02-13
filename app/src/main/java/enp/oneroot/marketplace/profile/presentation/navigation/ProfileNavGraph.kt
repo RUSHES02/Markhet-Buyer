@@ -27,6 +27,7 @@ fun NavGraphBuilder.profileNavGraph(
 			val context = LocalContext.current
 			val profileViewModel: ProfileViewModel = entry.sharedViewModel<ProfileViewModel>(navController)
 			val languageState = profileViewModel.updateLanguage.collectAsState()
+			val cropState = profileViewModel.updateCropState.collectAsState()
 			val buyerDetails = profileViewModel.buyerFlow.collectAsState().value
 			val logoutState = profileViewModel.logoutState.collectAsState().value
 			val dailyPriceState = profileViewModel.getDailyPrice.collectAsState().value
@@ -51,8 +52,16 @@ fun NavGraphBuilder.profileNavGraph(
 					profileViewModel.updatePrice(price = price, variety = variety)
 				},
 				updatedPriceState = updateDetailState,
-				updateLanguage = profileViewModel::updateLanguage,
+				updateLanguage = {language ->
+					profileViewModel.updateLanguage(language)
+				},
 				languageState = languageState.value,
+				clearLanguageState = profileViewModel::clearLanguageState,
+				updateCrop = { cropType ->
+					profileViewModel.updateCrop(cropType)
+				},
+				updateCropState = cropState.value,
+				clearCropState = profileViewModel::clearCropState,
 				buyerDetails = buyerDetails,
 				logout = {
 					profileViewModel.logout(context)
