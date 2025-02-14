@@ -68,6 +68,9 @@ fun NavGraphBuilder.homeNavGraph(
 					homeViewModel.updatePrice(price = price, variety = variety)
 				},
 				updatedPriceState = updateDetailState,
+				setCurrentCoordinates = { coordinates ->
+					homeViewModel.setCurrentLocation(coordinates)
+				},
 				getFarms = homeViewModel::getCrops,
 				cropsState = cropsState,
 				setHarvestedFilter = { selected ->

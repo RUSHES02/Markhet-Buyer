@@ -168,7 +168,7 @@ class HomeViewModel (
 			}
 		}
 	}
-
+	
 	private val _filtersState = MutableStateFlow<FiltersState>(TenderCoconutFilterState())
 	val filtersState = _filtersState.asStateFlow()
 	
@@ -280,6 +280,29 @@ class HomeViewModel (
 	fun getCrops(){
 		viewModelScope.launch{
 			paginator.loadNextItems()
+		}
+	}
+	
+	private var _currentLocation = Coordinates()
+	fun setCurrentLocation(coordinates: Coordinates){
+		viewModelScope.launch(Dispatchers.IO) {
+			_currentLocation = coordinates
+			coordinateManager.saveCoordinates(
+				latitude = coordinates.latitude,
+				longitude = coordinates.longitude
+			)
+			_filterCrops.update {
+				it.copy(
+					crops = it.crops.map {crop ->
+						crop.setDistance(
+							DistanceCalculator.haversine(
+								coordinates,
+								crop.farmer.coordinates
+							).roundToTwoDecimalPlaces()
+						)
+					}
+				)
+			}
 		}
 	}
 	

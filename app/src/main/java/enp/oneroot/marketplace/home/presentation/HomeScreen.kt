@@ -45,7 +45,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -77,7 +76,6 @@ import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.presentation.components.HomeAppbar
-import enp.oneroot.marketplace.home.presentation.navigation.FarmDetails
 import enp.oneroot.marketplace.home.presentation.state.BottomSheetType
 import enp.oneroot.marketplace.home.presentation.state.FiltersState
 import enp.oneroot.marketplace.home.presentation.state.GetCropListState
@@ -107,6 +105,7 @@ fun HomeScreen(
 	dailyPriceState: GetDailyPriceState,
 	updatePrice: (String, Double) -> Unit,
 	updatedPriceState: UpdateDetailState,
+	setCurrentCoordinates: (Coordinates) -> Unit,
 	getFarms: () -> Unit,
 	cropsState: GetCropListState<Crop>,
 	filteredCropsState: GetCropListState<Crop>,
@@ -292,6 +291,12 @@ fun HomeScreen(
 									update = CameraUpdateFactory.newLatLngZoom(currentLocation!!, 12f),
 									durationMs = 1000
 								)
+								setCurrentCoordinates(
+									Coordinates(
+										latitude = currentLocation!!.latitude,
+										longitude = currentLocation!!.longitude
+									)
+								)
 							}
 						} else {
 							getLastKnownLocation()
@@ -425,6 +430,10 @@ fun HomeScreen(
 								sheetState = sheetState,
 								loadNextCrops = getFarms,
 								filteredCropsState = filteredCropsState,
+								currentLocation = Coordinates(
+									latitude = cameraPositionState.position.target.latitude,
+									longitude = cameraPositionState.position.target.longitude
+								),
 								onFarmClick = { cropId ->
 									onCropClick(cropId)
 									mixPanel.track("Page", JSONObject().apply {
@@ -557,6 +566,7 @@ private fun isLocationClose(loc1: LatLng, loc2: LatLng, tolerance: Double = 0.00
 		abs(loc1.longitude - loc2.longitude) < tolerance
 }
 
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Preview
 @Composable
 private fun HomeScreenPreview() {
@@ -585,6 +595,8 @@ private fun HomeScreenPreview() {
 		createCall = TODO(),
 		clearServiceNumState = TODO(),
 		buyer = TODO(),
-		coordinates = Coordinates()
+		coordinates = Coordinates(),
+		setCurrentCoordinates = TODO(),
+		deeplinkCropId = TODO(),
 	)
 }
