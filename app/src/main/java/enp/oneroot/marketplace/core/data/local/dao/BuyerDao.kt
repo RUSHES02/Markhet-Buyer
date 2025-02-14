@@ -14,4 +14,7 @@ interface BuyerDao {
 	
 	@Query("SELECT * FROM buyerentity")
 	fun getBuyerDetails(): Flow<BuyerEntity>
+	
+	@Query("DELETE FROM buyerentity")
+	fun deleteBuyer()
 }

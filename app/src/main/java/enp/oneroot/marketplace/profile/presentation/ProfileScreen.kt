@@ -167,7 +167,7 @@ fun ProfileScreen(
 			},
 			logout = {
 				logout()
-				clearAppData(context)
+//				clearAppData(context)
 				restartActivity(context)
 			}
 		)

@@ -79,6 +79,15 @@ class MainActivity : AppCompatActivity() {
 			Log.d("MainActivity", "onCreate: $sig")
 			Log.d("MainActivity", "DeviceId: ${ChatHelper.getAndroidId(this)}")
 			Log.d("MainActivity", "FCM Token: ${tokenManager.getFcmToken()}")
+			
+			Log.d("MainActivity", "onCreate called")
+			Log.d("MainActivity", "onCreate intent: $intent")
+			Log.d("MainActivity", "onCreate intent action: ${intent.action}")
+			Log.d("MainActivity", "onCreate intent data: ${intent.data}")
+			Log.d("MainActivity", "onCreate intent flags: ${intent.flags}")
+			
+			handleIntent(intent)
+			
 			LaunchedEffect(fetchedFcmToken) {
 				if (fetchedFcmToken.isNotEmpty()) {
 					if (tokenManager.getFcmToken() != fetchedFcmToken) {
@@ -199,19 +208,21 @@ class MainActivity : AppCompatActivity() {
 	
 	override fun onNewIntent(intent: Intent) {
 		super.onNewIntent(intent)
+		Log.d("MainActivity", "DeepLink || onNewIntent: ${intent.data}")
+		setIntent(intent)
 		handleIntent(intent)
 	}
 	
 	private fun handleIntent(intent: Intent?) {
 		val intentData = intent?.data?.toString()
-		Log.d("DeepLink", "Intent Data: ${intent?.data}")
+		Log.d("MainActivity", "DeepLink || Intent Data: ${intent?.data}")
 		
 		intentData?.let { deepLink ->
 			val extractedId = deepLink.substringAfterLast("/")  // Extracts crop_id
-			Log.d("DeepLink", "Extracted ID: $extractedId")
+			Log.d("MainActivity", "DeepLink || Extracted ID: $extractedId")
 			
 			if (extractedId.isNotEmpty()) {
-				Log.d("Home", "DeepLinking: $extractedId")
+				Log.d("MainActivity", "DeepLink || : $extractedId")
 			}
 		}
 		if (intentData != null) {

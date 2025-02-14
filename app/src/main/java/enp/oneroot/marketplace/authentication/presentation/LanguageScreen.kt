@@ -69,10 +69,10 @@ fun LanguageScreen(
 	val context = LocalContext.current
 	val displayMetrics = context.resources.displayMetrics.widthPixels
 	val resultingWidth = displayMetrics * 0.15f
-	
-	LaunchedEffect(Unit) {
-		clearAppData(context)
-	}
+//
+//	LaunchedEffect(Unit) {
+//		clearAppData(context)
+//	}
 	Box {
 		Column(
 			modifier = Modifier

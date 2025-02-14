@@ -1,6 +1,7 @@
 package enp.oneroot.marketplace.core.presentation.utils
 
 import android.content.Context
+import android.util.Log
 import java.io.File
 
 fun clearAppData(context: Context) {
@@ -8,6 +9,7 @@ fun clearAppData(context: Context) {
 	// Delete databases
 	val databaseList = context.databaseList()
 	for (database in databaseList) {
+		Log.d("ClearAppData", "Deleting database: $database")
 		context.deleteDatabase(database)
 	}
 	// Delete shared preferences

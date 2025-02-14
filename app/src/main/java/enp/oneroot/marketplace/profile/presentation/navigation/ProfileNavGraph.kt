@@ -33,11 +33,11 @@ fun NavGraphBuilder.profileNavGraph(
 			val updateDetailState = profileViewModel.updatePrice.collectAsState().value
 			LaunchedEffect(logoutState) {
 				if (logoutState.success){
-					parentNavHost.navigate(AuthenticationGraph){
-						popUpTo(MainContainer){
-							inclusive = true
-						}
-					}
+//					parentNavHost.navigate(AuthenticationGraph){
+//						popUpTo(MainContainer){
+//							inclusive = true
+//  					}
+//					}
 				}
 			}
 			

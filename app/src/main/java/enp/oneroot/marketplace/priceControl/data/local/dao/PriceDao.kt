@@ -22,5 +22,7 @@ interface PriceDao {
 	
 	@Query("DELETE FROM price WHERE id = :id")
 	suspend fun deletePriceById(id: String)
-
+	
+	@Query("DELETE FROM price")
+	suspend fun deleteAllPrice()
 }
