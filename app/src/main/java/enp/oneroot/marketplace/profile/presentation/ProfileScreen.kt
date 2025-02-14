@@ -78,9 +78,6 @@ fun ProfileScreen(
 	updateLanguage: (String) -> Unit = {},
 	languageState: UpdateDetailState,
 	clearLanguageState: () -> Unit,
-	updateCrop: (CropTypes) -> Unit = {},
-	updateCropState: UpdateDetailState,
-	clearCropState: () -> Unit,
 	dailyPriceState: GetDailyPriceState,
 	updatePrice: (String, Double) -> Unit,
 	updatedPriceState: UpdateDetailState,
@@ -150,23 +147,14 @@ fun ProfileScreen(
 		CropChangeDialog(
 			onDismiss = {
 				cropEditDialog = false
-				clearCropState()
 			},
-			selectedCrop = cropType,
-			changeCrop = { cropType ->
-				updateCrop(cropType)
+			changeCrop = {
+				val dialIntent = Intent(Intent.ACTION_DIAL).apply {
+					data = Uri.parse("tel:${BuildConfig.CUS_SER}")
+				}
+				context.startActivity(dialIntent)
 			},
-			cropState = updateCropState
-		) 
-	}
-	LaunchedEffect(updateCropState) {
-		loadingIndicator = updateCropState.loading
-		Log.d("ProfileScreen", "Crop: ${updateCropState.loading}")
-	}
-	LaunchedEffect(updateCropState) {
-		if (updateCropState.success) {
-			restartActivity(context)
-		}
+		)
 	}
 	
 	var logOutDialog by remember {
@@ -349,9 +337,6 @@ private fun ProfileScreenPreview() {
 		updatePrice = { a, b -> },
 		updatedPriceState = UpdateDetailState(),
 		cropType = CropTypes.TENDER_COCONUT,
-		updateCropState = UpdateDetailState(),
 		clearLanguageState = {  },
-		updateCrop = {  },
-		clearCropState = {  },
 	)
 }

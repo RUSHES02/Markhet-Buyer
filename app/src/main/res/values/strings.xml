@@ -133,5 +133,6 @@
     <string name="location_is_turned_off_please_turn_on_your_location">Location is turned off. Please turn on your location</string>
     <string name="turn_on">Turn On</string>
     <string name="crop_chnage_head">Need to change your crop selection?</string>
-    <string name="crop_change_subhead">Select the crop that you want to buy</string>
+    <string name="crop_change_subhead">Our helpline team is here to help—give us a call!</string>
+    <string name="call_helpline">Call Helpline</string>
 </resources>

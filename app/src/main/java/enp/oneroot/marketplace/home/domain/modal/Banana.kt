@@ -28,9 +28,9 @@ data class Banana(
 	override fun setDistance(distance: Double): Banana = copy(distance = distance)
 	
 	override fun setScore(): Banana {
-		val distanceScore = 10 - (distance / 100 * 10).toInt()
+		val distanceScore = 100 - (distance / 100 * 100).toInt()
 		return copy(
-			score = (distanceScore + score)
+			score = (if (distanceScore > 0) distanceScore else 0 + score)
 		)
 	}
 	
