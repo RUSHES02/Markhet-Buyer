@@ -135,4 +135,5 @@
     <string name="crop_chnage_head">Need to change your crop selection?</string>
     <string name="crop_change_subhead">Our helpline team is here to help—give us a call!</string>
     <string name="call_helpline">Call Helpline</string>
+    <string name="error_crop">Please select a crop.</string>
 </resources>
