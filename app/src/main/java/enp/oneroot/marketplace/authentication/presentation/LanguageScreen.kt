@@ -19,7 +19,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -38,7 +37,6 @@ import enp.oneroot.marketplace.authentication.presentation.components.LanguageHo
 import enp.oneroot.marketplace.authentication.presentation.modal.Language
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
-import enp.oneroot.marketplace.core.presentation.utils.clearAppData
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 
@@ -69,10 +67,7 @@ fun LanguageScreen(
 	val context = LocalContext.current
 	val displayMetrics = context.resources.displayMetrics.widthPixels
 	val resultingWidth = displayMetrics * 0.15f
-//
-//	LaunchedEffect(Unit) {
-//		clearAppData(context)
-//	}
+
 	Box {
 		Column(
 			modifier = Modifier

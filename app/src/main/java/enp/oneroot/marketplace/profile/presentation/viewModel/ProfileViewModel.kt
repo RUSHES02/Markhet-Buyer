@@ -223,7 +223,6 @@ class ProfileViewModel(
 	fun logout(context: Context) {
 		viewModelScope.launch(Dispatchers.IO) {
 			tokenManager.clearToken()
-			cropTypeManager.clearCropType()
 			_logoutState.update { it.copy(loading = true) }
 			var deviceId = ChatHelper.getAndroidId(context)
 			profileRepository

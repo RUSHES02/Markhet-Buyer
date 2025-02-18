@@ -81,7 +81,7 @@ data class Turmeric(
 		return when {
 			totalQuantity == null -> { "----" }
 			(totalQuantity < 0.0) -> { "${totalQuantity * 100} Kg" }
-			totalQuantity in 0.0..10.0 -> { "${totalQuantity * 100} Quintal" }
+			totalQuantity in 0.0..10.0 -> { "${totalQuantity} Quintal" }
 			totalQuantity > 10 -> { "${totalQuantity / 10} Tonne" }
 			else -> { "-- Tonne" }
 		}

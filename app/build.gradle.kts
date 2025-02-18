@@ -32,7 +32,7 @@ android {
 		applicationId = "enp.oneroot.marketplace"
 		minSdk = 27
 		targetSdk = 35
-		versionCode = 33
+		versionCode = 34
 		versionName = "2.1.2"
 		
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -130,6 +130,7 @@ dependencies {
 	//maps
 	implementation(libs.play.services.maps)
 	implementation(libs.maps.compose)
+//	implementation(libs.play.services)
 	//pagination
 	implementation(libs.androidx.paging.runtime)
 	implementation(libs.paging.compose)

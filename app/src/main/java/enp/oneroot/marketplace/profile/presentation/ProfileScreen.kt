@@ -59,6 +59,7 @@ import enp.oneroot.marketplace.profile.presentation.components.CropChangeDialog
 import enp.oneroot.marketplace.profile.presentation.components.LanguageChangeDialog
 import enp.oneroot.marketplace.profile.presentation.components.LogOutDialog
 import enp.oneroot.marketplace.profile.presentation.components.ProfileOptions
+import enp.oneroot.marketplace.profile.presentation.state.LogoutState
 import enp.oneroot.marketplace.profile.presentation.state.UpdateDetailState
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary1
@@ -83,6 +84,7 @@ fun ProfileScreen(
 	updatedPriceState: UpdateDetailState,
 	buyerDetails: Buyer?,
 	logout: () -> Unit,
+	logoutState: LogoutState,
 	getBuyerDetails: () -> Unit
 ) {
 	val context = LocalContext.current
@@ -167,12 +169,14 @@ fun ProfileScreen(
 			},
 			logout = {
 				logout()
-//				clearAppData(context)
-				restartActivity(context)
 			}
 		)
 	}
-	
+	LaunchedEffect(logoutState) {
+		if (logoutState.success){
+			restartActivity(context)
+		}
+	}
 	Scaffold(
 		topBar = {
 			CustomAppBar(
@@ -256,12 +260,12 @@ fun ProfileScreen(
 							languageEditDialog = true
 						}
 					)
-					ProfileOptions(
-						name = "Change Crop",
-						onClick = {
-							cropEditDialog = true
-						}
-					)
+//					ProfileOptions(
+//						name = "Change Crop",
+//						onClick = {
+//							cropEditDialog = true
+//						}
+//					)
 					ProfileOptions(
 						name = stringResource(R.string.change_price),
 						onClick = {
@@ -332,6 +336,7 @@ private fun ProfileScreenPreview() {
 			isVerified = true
 		),
 		logout = {},
+		logoutState = LogoutState(),
 		getBuyerDetails = {},
 		dailyPriceState = GetDailyPriceState(),
 		updatePrice = { a, b -> },

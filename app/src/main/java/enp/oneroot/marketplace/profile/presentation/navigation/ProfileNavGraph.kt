@@ -60,6 +60,7 @@ fun NavGraphBuilder.profileNavGraph(
 				logout = {
 					profileViewModel.logout(context)
 				},
+				logoutState = logoutState,
 				getBuyerDetails = profileViewModel::getBuyerDetails
 			)
 		}

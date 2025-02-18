@@ -12,15 +12,16 @@ junitVersion = "1.2.1"
 espressoCore = "3.6.1"
 lifecycleRuntimeKtx = "2.8.7"
 activityCompose = "1.10.0"
-composeBom = "2025.01.01"
+composeBom = "2025.02.00"
 ktor = "2.3.12"
 koin = "4.0.0"
-compose-material-icons-extended = "1.7.7"
+compose-material-icons-extended = "1.7.8"
 mapsCompose = "6.2.1"
-mixpanelAndroid = "8.0.1"
-navigationCompose = "2.8.6"
+mixpanelAndroid = "8.0.2"
+navigationCompose = "2.8.7"
 kotlinxSerializationJson = "2.0.20"
-pagingRuntime = "3.3.5"
+pagingRuntime = "3.3.6"
+playServices = "17.0.0"
 playServicesAuth = "21.3.0"
 playServicesMaps = "19.0.0"
 roomRuntime = "2.6.1"
@@ -32,9 +33,9 @@ runner = "1.6.2"
 playServicesLocation = "21.3.0"
 accompanistPermissions = "0.36.0"
 ksp = "2.0.20-1.0.25"
-androidx-sqlite = "2.5.0-alpha13"
+androidx-sqlite = "2.5.0-beta01"
 firebaseCrashlytics = "19.4.0"
-googleFirebaseCrashlytics = "3.0.2"
+googleFirebaseCrashlytics = "3.0.3"
 firebaseInappmessagingDisplay = "21.0.1"
 
 [libraries]
@@ -83,6 +84,7 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 maps-compose = { module = "com.google.maps.android:maps-compose", version.ref = "mapsCompose" }
 mixpanel-android = { module = "com.mixpanel.android:mixpanel-android", version.ref = "mixpanelAndroid" }
 paging-compose = { module = "androidx.paging:paging-compose", version.ref = "pagingRuntime" }
+play-services = { module = "com.google.android.gms:play-services", version.ref = "playServices" }
 play-services-auth = { module = "com.google.android.gms:play-services-auth", version.ref = "playServicesAuth" }
 play-services-maps = { module = "com.google.android.gms:play-services-maps", version.ref = "playServicesMaps" }
 firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging", version.ref = "firebaseMessaging" }
