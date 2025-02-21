@@ -34,6 +34,8 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.google.android.gms.common.ConnectionResult
+import com.google.android.gms.common.GoogleApiAvailability
 import com.google.android.play.core.appupdate.AppUpdateManager
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import com.google.android.play.core.install.model.AppUpdateType
@@ -85,6 +87,20 @@ class MainActivity : AppCompatActivity() {
 			Log.d("MainActivity", "onCreate intent action: ${intent.action}")
 			Log.d("MainActivity", "onCreate intent data: ${intent.data}")
 			Log.d("MainActivity", "onCreate intent flags: ${intent.flags}")
+			
+			val apiAvailability = GoogleApiAvailability.getInstance()
+			val status = apiAvailability.isGooglePlayServicesAvailable(applicationContext)
+			if (status != ConnectionResult.SUCCESS) {
+				if (apiAvailability.isUserResolvableError(status)) {
+					Log.e("MyApp", "Google Play Services has an issue, showing dialog...") // ✅ Add log before dialog
+					
+					apiAvailability.getErrorDialog(this, status, 2404)?.show()
+				} else {
+					Log.e("MyApp", "Google Play Services is unavailable and cannot be fixed!")
+				}
+			} else {
+				Log.d("MyApp", "Google Play Services is working fine!")
+			}
 			
 			handleIntent(intent)
 			

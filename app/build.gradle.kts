@@ -1,3 +1,5 @@
+import org.gradle.kotlin.dsl.android
+import org.gradle.kotlin.dsl.test
 import java.util.Properties
 
 plugins {
@@ -52,6 +54,7 @@ android {
 	
 	buildTypes {
 		debug {
+//			isMinifyEnabled = true
 			val properties = Properties()
 			properties.load(project.rootProject.file("local.properties").inputStream())
 			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("DEV_URL")}\"")
@@ -67,7 +70,7 @@ android {
 			buildConfigField("Boolean", "IS_DEBUG_BUILD", "false")
 			
 			isMinifyEnabled = true
-			isDebuggable = false
+			isDebuggable = true
 //			isShrinkResources = true
 			proguardFiles(
 				getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -100,8 +103,8 @@ dependencies {
 	implementation(libs.androidx.material3)
 	implementation(libs.firebase.messaging)
 	implementation(libs.androidx.runner)
-	implementation(libs.firebase.crashlytics)
-	implementation(libs.firebase.inappmessaging.display)
+//	implementation(libs.firebase.crashlytics)
+//	implementation(libs.firebase.inappmessaging.display)
 	testImplementation(libs.junit)
 	androidTestImplementation(libs.androidx.junit)
 	androidTestImplementation(libs.androidx.espresso.core)
@@ -128,7 +131,7 @@ dependencies {
 	implementation(libs.play.services.auth)
 	implementation(libs.play.services.location)
 	//maps
-	implementation(libs.play.services.maps)
+//	implementation(libs.play.services.maps)
 	implementation(libs.maps.compose)
 //	implementation(libs.play.services)
 	//pagination

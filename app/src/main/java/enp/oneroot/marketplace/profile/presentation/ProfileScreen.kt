@@ -260,12 +260,12 @@ fun ProfileScreen(
 							languageEditDialog = true
 						}
 					)
-//					ProfileOptions(
-//						name = "Change Crop",
-//						onClick = {
-//							cropEditDialog = true
-//						}
-//					)
+					ProfileOptions(
+						name = "Change Crop",
+						onClick = {
+							cropEditDialog = true
+						}
+					)
 					ProfileOptions(
 						name = stringResource(R.string.change_price),
 						onClick = {
@@ -321,7 +321,7 @@ fun restartActivity(context: Context) {
 	val activity = context as? Activity
 	val intent = activity?.intent
 	activity?.finish()
-	activity?.startActivity(intent)
+//	activity?.startActivity(intent)
 }
 
 @Preview

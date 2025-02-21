@@ -222,7 +222,7 @@ class ProfileViewModel(
 	val logoutState = _logoutState.asStateFlow()
 	fun logout(context: Context) {
 		viewModelScope.launch(Dispatchers.IO) {
-			tokenManager.clearToken()
+			
 			_logoutState.update { it.copy(loading = true) }
 			var deviceId = ChatHelper.getAndroidId(context)
 			profileRepository
@@ -231,6 +231,7 @@ class ProfileViewModel(
 					userId = buyerFlow.value.id!!
 				)
 				.onSuccess {
+					tokenManager.clearToken()
 					_logoutState.update { it.copy(
 						loading = false,
 						success = true

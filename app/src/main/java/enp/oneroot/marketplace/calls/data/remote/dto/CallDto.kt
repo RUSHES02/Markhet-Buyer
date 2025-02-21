@@ -8,7 +8,7 @@ import kotlinx.serialization.Serializable
 data class CallDto(
     val from: CallUserDto? = null,
     val to: CallUserDto? = null,
-    val crop: @Serializable(with = CropDtoSerializer::class) CropDto,
+    val crop: @Serializable(with = CropDtoSerializer::class) CropDto? = null,
     val answered: Boolean? = null,
     val callId: String? = null,
     val callToNumber: String? = null,

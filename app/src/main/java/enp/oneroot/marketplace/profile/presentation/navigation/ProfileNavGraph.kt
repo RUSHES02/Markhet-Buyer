@@ -36,7 +36,7 @@ fun NavGraphBuilder.profileNavGraph(
 //					parentNavHost.navigate(AuthenticationGraph){
 //						popUpTo(MainContainer){
 //							inclusive = true
-//  					}
+//  					    }
 //					}
 				}
 			}

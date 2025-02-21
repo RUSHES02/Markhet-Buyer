@@ -17,6 +17,7 @@ import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.bookings.presentation.modals.BookingUi
 import enp.oneroot.marketplace.core.presentation.components.CropOverview
 import enp.oneroot.marketplace.core.presentation.components.Tag
+import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -59,7 +60,11 @@ fun BookingsOverview(
 			CropOverview(
 				modifier = Modifier
 					.weight(1f),
-				cropOverviewUi = crop
+				cropOverviewUi = crop ?: CropOverviewUi(
+					name = "",
+					qty = "",
+					cropId = ""
+				)
 			)
 		}
 		
