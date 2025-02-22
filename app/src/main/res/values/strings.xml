@@ -136,4 +136,10 @@
     <string name="crop_change_subhead">Our helpline team is here to help—give us a call!</string>
     <string name="call_helpline">Call Helpline</string>
     <string name="error_crop">Please select a crop.</string>
+    <string name="no_of_banana_plants">No. of Banana Plants</string>
+    <string name="variety_of_banana">Variety of Banana</string>
+    <string name="cut_type">Cut Type</string>
+    <string name="cut_count">Cut Count</string>
+    <string name="tar_shape">Tar Shape</string>
+    <string name="tar_weight">Tar Weight</string>
 </resources>
