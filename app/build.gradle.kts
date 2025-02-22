@@ -1,5 +1,4 @@
 import org.gradle.kotlin.dsl.android
-import org.gradle.kotlin.dsl.test
 import java.util.Properties
 
 plugins {
@@ -34,7 +33,7 @@ android {
 		applicationId = "enp.oneroot.marketplace"
 		minSdk = 27
 		targetSdk = 35
-		versionCode = 34
+		versionCode = 37
 		versionName = "2.1.2"
 		
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -70,7 +69,7 @@ android {
 			buildConfigField("Boolean", "IS_DEBUG_BUILD", "false")
 			
 			isMinifyEnabled = true
-			isDebuggable = true
+			isDebuggable = false
 //			isShrinkResources = true
 			proguardFiles(
 				getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -103,8 +102,7 @@ dependencies {
 	implementation(libs.androidx.material3)
 	implementation(libs.firebase.messaging)
 	implementation(libs.androidx.runner)
-//	implementation(libs.firebase.crashlytics)
-//	implementation(libs.firebase.inappmessaging.display)
+	implementation(libs.firebase.crashlytics)
 	testImplementation(libs.junit)
 	androidTestImplementation(libs.androidx.junit)
 	androidTestImplementation(libs.androidx.espresso.core)

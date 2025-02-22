@@ -102,8 +102,6 @@ class MainActivity : AppCompatActivity() {
 				Log.d("MyApp", "Google Play Services is working fine!")
 			}
 			
-			handleIntent(intent)
-			
 			LaunchedEffect(fetchedFcmToken) {
 				if (fetchedFcmToken.isNotEmpty()) {
 					if (tokenManager.getFcmToken() != fetchedFcmToken) {
@@ -131,6 +129,7 @@ class MainActivity : AppCompatActivity() {
 					modifier = Modifier.fillMaxSize()
 				) { innerPadding ->
 					navController = rememberNavController()
+//					handleIntent(intent)
 					LaunchedEffect(navController) {
 						navController.currentBackStackEntryFlow.collect { backStackEntry ->
 							Log.d("BackStack", "Current: ${backStackEntry.destination.route}")
@@ -222,29 +221,29 @@ class MainActivity : AppCompatActivity() {
 		}
 	}
 	
-	override fun onNewIntent(intent: Intent) {
-		super.onNewIntent(intent)
-		Log.d("MainActivity", "DeepLink || onNewIntent: ${intent.data}")
-		setIntent(intent)
-		handleIntent(intent)
-	}
-	
-	private fun handleIntent(intent: Intent?) {
-		val intentData = intent?.data?.toString()
-		Log.d("MainActivity", "DeepLink || Intent Data: ${intent?.data}")
-		
-		intentData?.let { deepLink ->
-			val extractedId = deepLink.substringAfterLast("/")  // Extracts crop_id
-			Log.d("MainActivity", "DeepLink || Extracted ID: $extractedId")
-			
-			if (extractedId.isNotEmpty()) {
-				Log.d("MainActivity", "DeepLink || : $extractedId")
-			}
-		}
-		if (intentData != null) {
-			navController.handleDeepLink(intent)
-		}
-	}
+//	override fun onNewIntent(intent: Intent) {
+//		super.onNewIntent(intent)
+//		Log.d("MainActivity", "DeepLink || onNewIntent: ${intent.data}")
+//		setIntent(intent)
+//		handleIntent(intent)
+//	}
+//
+//	private fun handleIntent(intent: Intent?) {
+//		val intentData = intent?.data?.toString()
+//		Log.d("MainActivity", "DeepLink || Intent Data: ${intent?.data}")
+//
+//		intentData?.let { deepLink ->
+//			val extractedId = deepLink.substringAfterLast("/")  // Extracts crop_id
+//			Log.d("MainActivity", "DeepLink || Extracted ID: $extractedId")
+//
+//			if (extractedId.isNotEmpty()) {
+//				Log.d("MainActivity", "DeepLink || : $extractedId")
+//			}
+//		}
+//		if (intentData != null) {
+//			navController.handleDeepLink(intent)
+//		}
+//	}
 }
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
