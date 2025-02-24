@@ -4,11 +4,10 @@ import android.util.Log
 import enp.oneroot.marketplace.authentication.data.remote.dto.RefreshTokenResponse
 import enp.oneroot.marketplace.authentication.data.remote.request.RefreshTokenRequest
 import enp.oneroot.marketplace.core.data.local.TokenManager
-import enp.oneroot.marketplace.core.domain.util.NetworkError
-import enp.oneroot.marketplace.core.domain.util.onError
-import enp.oneroot.marketplace.core.domain.util.onSuccess
+import enp.oneroot.marketplace.core.domain.util.Result
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.auth.Auth
 import io.ktor.client.plugins.auth.providers.BearerTokens
 import io.ktor.client.plugins.auth.providers.bearer
@@ -23,14 +22,35 @@ import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import io.ktor.serialization.kotlinx.json.json
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
+import kotlin.time.Duration.Companion.seconds
 
 object HttpClientFactory {
-	
+	private val mutex = Mutex()
 	fun create (
 		engine: HttpClientEngine,
 		tokenManager: TokenManager,
 	): HttpClient {
+		
+		val refreshClient = HttpClient(engine) {
+			install(ContentNegotiation) {
+				json(
+					json = Json {
+						ignoreUnknownKeys = true
+						prettyPrint = true
+						isLenient = true
+						encodeDefaults = true
+					}
+				)
+			}
+			install(HttpTimeout) {
+				connectTimeoutMillis = 60.seconds.inWholeMilliseconds
+				requestTimeoutMillis = 60.seconds.inWholeMilliseconds
+				socketTimeoutMillis = 60.seconds.inWholeMilliseconds
+			}
+		}
 		
 		val client = HttpClient(engine){
 			install(Logging){
@@ -71,54 +91,52 @@ object HttpClientFactory {
 						}
 					}
 					refreshTokens {
-						val refreshToken = tokenManager.getRefreshToken()
-						Log.d("HttpClient", "refreshTokens1: $refreshToken")
-						if (refreshToken == null) {
-							tokenManager.clearToken()
-							Log.d("HttpClient", "refreshTokens2: $refreshToken")
-							throw NetworkError.Unauthorized("Refresh token is null") as Throwable
-						}
-						val refreshClient = HttpClient {
-							install(ContentNegotiation) {
-								json(
-									json = Json {
-										ignoreUnknownKeys = true
-										prettyPrint = true
-										isLenient = true
-										encodeDefaults = true
-									}
-								)
-							}
-						}
-						try {
-							val response = safeCall<RefreshTokenResponse> {
-								refreshClient.post(
-									urlString = constructUrl("/auth/refresh")
-								) {
-									setBody(RefreshTokenRequest(refreshToken = refreshToken))
-									contentType(ContentType.Application.Json)
+						mutex.withLock {
+							val refreshToken = tokenManager.getRefreshToken()
+							try {
+								Log.d("HttpClient", "refreshTokens1: $refreshToken")
+								if (refreshToken.isNullOrBlank()) {
+									tokenManager.clearToken()
+									Log.d("HttpClient", "refreshTokens2: $refreshToken")
+									throw Throwable("Refresh token is null")
 								}
-							}
-							response.onSuccess {
-								Log.d("HttpClient", "Refresh Success: ${it.data.refreshToken}")
-								tokenManager.saveAccessTokens(
-									accessToken = it.data.accessToken,
-									refreshToken = it.data.refreshToken
-								)
-								return@refreshTokens BearerTokens(
-									accessToken = it.data.accessToken,
-									refreshToken = it.data.refreshToken
-								)
-							}.onError {
-								Log.d("HttpClient", "Refresh Error: ${it}")
+								
+								val result = safeCall<RefreshTokenResponse> {
+									refreshClient.post(
+										urlString = constructUrl("/auth/refresh")
+									) {
+										setBody(RefreshTokenRequest(refreshToken = refreshToken))
+										contentType(ContentType.Application.Json)
+									}
+								}
+								when (result){
+									is Result.Error -> {
+										Log.e("HttpClient", "Refresh Error: ${result.error.message}")
+										tokenManager.clearToken()
+										null
+									}
+									is Result.Success -> {
+										Log.d("HttpClient", "Refresh Success: ${result.data.data.refreshToken}")
+										tokenManager.saveAccessTokens(
+											accessToken = result.data.data.accessToken,
+											refreshToken = result.data.data.refreshToken
+										)
+										return@refreshTokens BearerTokens(
+											accessToken = result.data.data.accessToken,
+											refreshToken = result.data.data.refreshToken
+										)
+									}
+								}
+								
+							} catch (e: Exception){
+								Log.d("HttpClient", "${e.message}")
 								tokenManager.clearToken()
 								throw Throwable("Failed to refresh tokens")
 							}
-							Log.d("HttpClient", "Refresh Error: Failed to refresh tokens")
-							throw Throwable("Failed to refresh tokens")
-						} finally {
-							Log.d("HttpClient", "Refresh Finally")
-							refreshClient.close()
+							finally {
+								Log.d("HttpClient", "Refresh Finally")
+								refreshClient.close()
+							}
 						}
 					}
 					

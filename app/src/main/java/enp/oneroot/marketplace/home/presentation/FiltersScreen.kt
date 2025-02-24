@@ -114,6 +114,7 @@ fun FiltersScreen(
 			CategoryFilter(
 				category = stringResource(R.string.location),
 				list = locationList,
+				selectedList = (districtList + talukList).toMutableList(),
 				onAddFilter = { tag, selected ->
 					if (tag.category == FilterCategory.DISTRICT) {
 						if (selected) districtList.add(tag.copy(isSelected = true))
@@ -129,6 +130,7 @@ fun FiltersScreen(
 				CategoryFilter(
 					category = stringResource(R.string.crop_variety),
 					list = varietyList,
+					selectedList = varietyFilterList,
 					onAddFilter = { tag, selected ->
 						if (selected) varietyList.add(tag.copy(isSelected = true))
 						else varietyList.remove(tag.copy(isSelected = false))
@@ -145,7 +147,8 @@ fun FiltersScreen(
 				}.toMutableList()
 				CategoryFilter(
 					category = stringResource(R.string.polish_type),
-					list =  polishedList ,
+					list =  polishedFilterList ,
+					selectedList = varietyFilterList,
 					onAddFilter = { tag, selected ->
 						if (selected) polishedFilterList.add(tag.copy(isSelected = true))
 						else polishedFilterList.remove(tag.copy(isSelected = false))
@@ -155,6 +158,7 @@ fun FiltersScreen(
 				CategoryFilter(
 					category = stringResource(R.string.turmeric_type),
 					list = typeList,
+					selectedList = typeFilterList,
 					onAddFilter = { tag, selected ->
 						if (selected) typeFilterList.add(tag.copy(isSelected = true))
 						else typeFilterList.remove(tag.copy(isSelected = false))
@@ -165,16 +169,17 @@ fun FiltersScreen(
 			CategoryFilter(
 				category = stringResource(R.string.is_farm_verified),
 				list = mutableListOf(verifiedFilter),
+				selectedList = mutableListOf(verifiedFilter),
 				onAddFilter = { tag, selected ->
 					verifiedFilter = verifiedFilter.copy(isSelected = selected)
 				}
 			)
 			
 			CategoryFilter(
-				category = if (cropType != CropTypes.DRY_COCONUT) stringResource(R.string.is_crop_ready_to_harvest) else stringResource(
-					R.string.is_harvested
-				),
+				category = if (cropType != CropTypes.DRY_COCONUT) stringResource(R.string.is_crop_ready_to_harvest)
+					else stringResource(R.string.is_harvested),
 				list = mutableListOf(harvestFilter),
+				selectedList = mutableListOf(harvestFilter),
 				onAddFilter = { tag, selected ->
 					harvestFilter = harvestFilter.copy(isSelected = selected)
 				}
@@ -205,6 +210,7 @@ fun FiltersScreen(
 private fun CategoryFilter(
 	category: String,
 	list: MutableList<FilterTagUi>,
+	selectedList: MutableList<FilterTagUi>,
 	onAddFilter: (FilterTagUi, Boolean) -> Unit,
 ) {
 	Column(
