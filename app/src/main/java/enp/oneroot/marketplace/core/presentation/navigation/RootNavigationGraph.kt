@@ -34,7 +34,10 @@ fun RootNavigationGraph(
 			}
 			SplashScreen(
 				verifyTokenState = verifyTokenState,
-				navController = navController
+				navController = navController,
+				clearStorage = {
+					splashViewModel.clearStorage()
+				}
 			)
 		}
 		

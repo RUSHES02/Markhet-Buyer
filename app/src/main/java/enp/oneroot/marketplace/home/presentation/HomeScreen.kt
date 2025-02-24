@@ -105,6 +105,7 @@ fun HomeScreen(
 	dailyPriceState: GetDailyPriceState,
 	updatePrice: (String, Double) -> Unit,
 	updatedPriceState: UpdateDetailState,
+	setCurrentCoordinates: (Coordinates) -> Unit,
 	getFarms: () -> Unit,
 	cropsState: GetCropListState<Crop>,
 	filteredCropsState: GetCropListState<Crop>,
@@ -271,7 +272,7 @@ fun HomeScreen(
 	}
 	
 	fun moveToCurrentLocation(){
-		if (allPermissions.allPermissionsGranted) {n
+		if (allPermissions.allPermissionsGranted) {
 			if (!isGpsEnabled) {
 				requestGPS()
 			}
@@ -289,6 +290,12 @@ fun HomeScreen(
 								cameraPositionState.animate(
 									update = CameraUpdateFactory.newLatLngZoom(currentLocation!!, 12f),
 									durationMs = 1000
+								)
+								setCurrentCoordinates(
+									Coordinates(
+										latitude = currentLocation!!.latitude,
+										longitude = currentLocation!!.longitude
+									)
 								)
 							}
 						} else {
@@ -400,6 +407,7 @@ fun HomeScreen(
 			onCropClick(deeplinkCropId)
 		}
 	}
+
 	Box {
 		BottomSheetScaffold(
 			modifier = Modifier
@@ -422,6 +430,10 @@ fun HomeScreen(
 								sheetState = sheetState,
 								loadNextCrops = getFarms,
 								filteredCropsState = filteredCropsState,
+								currentLocation = Coordinates(
+									latitude = cameraPositionState.position.target.latitude,
+									longitude = cameraPositionState.position.target.longitude
+								),
 								onFarmClick = { cropId ->
 									onCropClick(cropId)
 									mixPanel.track("Page", JSONObject().apply {
@@ -554,6 +566,7 @@ private fun isLocationClose(loc1: LatLng, loc2: LatLng, tolerance: Double = 0.00
 		abs(loc1.longitude - loc2.longitude) < tolerance
 }
 
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Preview
 @Composable
 private fun HomeScreenPreview() {
@@ -582,6 +595,8 @@ private fun HomeScreenPreview() {
 		createCall = TODO(),
 		clearServiceNumState = TODO(),
 		buyer = TODO(),
-		coordinates = Coordinates()
+		coordinates = Coordinates(),
+		setCurrentCoordinates = TODO(),
+		deeplinkCropId = TODO(),
 	)
 }

@@ -36,6 +36,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.domain.modal.toCropHolderUi
 import enp.oneroot.marketplace.home.presentation.components.FarmOptHolder
@@ -52,6 +53,7 @@ fun FarmsList(
 	sheetState: SheetState,
 	filteredCropsState: GetCropListState<Crop>,
 	loading: Boolean,
+	currentLocation: Coordinates,
 	onFarmClick: (String) -> Unit,
 	createCall: (String, String) -> Unit,
 ) {
@@ -93,6 +95,7 @@ fun FarmsList(
 			horizontalAlignment = Alignment.CenterHorizontally
 		) {
 			items(crops.value.size) { i ->
+				
 				val crop = crops.value[i].toCropHolderUi(context)
 				if (i >= filteredCropsState.crops.size - 1 && !filteredCropsState.endReached && !filteredCropsState.isLoading) {
 					loadNextCrops()

@@ -3,6 +3,7 @@ package enp.oneroot.marketplace
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentSender
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -32,9 +33,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.google.android.gms.common.ConnectionResult
+import com.google.android.gms.common.GoogleApiAvailability
+import com.google.android.play.core.appupdate.AppUpdateInfo
 import com.google.android.play.core.appupdate.AppUpdateManager
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
+import com.google.android.play.core.appupdate.AppUpdateOptions
 import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.UpdateAvailability
 import com.google.android.play.core.ktx.isFlexibleUpdateAllowed
@@ -56,6 +62,7 @@ class MainActivity : AppCompatActivity() {
 	private lateinit var tokenReceiver: BroadcastReceiver
 	private lateinit var appUpdateManager: AppUpdateManager
 	private val updateType = AppUpdateType.IMMEDIATE
+	private lateinit var navController: NavHostController
 	
 	@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 	override fun onCreate(savedInstanceState: Bundle?) {
@@ -77,6 +84,27 @@ class MainActivity : AppCompatActivity() {
 			Log.d("MainActivity", "onCreate: $sig")
 			Log.d("MainActivity", "DeviceId: ${ChatHelper.getAndroidId(this)}")
 			Log.d("MainActivity", "FCM Token: ${tokenManager.getFcmToken()}")
+			
+			Log.d("MainActivity", "onCreate called")
+			Log.d("MainActivity", "onCreate intent: $intent")
+			Log.d("MainActivity", "onCreate intent action: ${intent.action}")
+			Log.d("MainActivity", "onCreate intent data: ${intent.data}")
+			Log.d("MainActivity", "onCreate intent flags: ${intent.flags}")
+			
+			val apiAvailability = GoogleApiAvailability.getInstance()
+			val status = apiAvailability.isGooglePlayServicesAvailable(applicationContext)
+			if (status != ConnectionResult.SUCCESS) {
+				if (apiAvailability.isUserResolvableError(status)) {
+					Log.e("MyApp", "Google Play Services has an issue, showing dialog...") // ✅ Add log before dialog
+					
+					apiAvailability.getErrorDialog(this, status, 2404)?.show()
+				} else {
+					Log.e("MyApp", "Google Play Services is unavailable and cannot be fixed!")
+				}
+			} else {
+				Log.d("MyApp", "Google Play Services is working fine!")
+			}
+			
 			LaunchedEffect(fetchedFcmToken) {
 				if (fetchedFcmToken.isNotEmpty()) {
 					if (tokenManager.getFcmToken() != fetchedFcmToken) {
@@ -103,6 +131,13 @@ class MainActivity : AppCompatActivity() {
 				Scaffold(
 					modifier = Modifier.fillMaxSize()
 				) { innerPadding ->
+					navController = rememberNavController()
+//					handleIntent(intent)
+					LaunchedEffect(navController) {
+						navController.currentBackStackEntryFlow.collect { backStackEntry ->
+							Log.d("BackStack", "Current: ${backStackEntry.destination.route}")
+						}
+					}
 					LaunchedEffect(Unit) {
 						val intentData = intent?.data?.toString()
 						Log.d("DeepLink", "Intent Data: $intentData")
@@ -118,7 +153,7 @@ class MainActivity : AppCompatActivity() {
 					}
 					Box {
 						RootNavigationGraph(
-							navController = rememberNavController(),
+							navController = navController,
 							modifier = Modifier
 						)
 						
@@ -151,12 +186,7 @@ class MainActivity : AppCompatActivity() {
 		// Check if there's an update in progress and resume it
 		appUpdateManager.appUpdateInfo.addOnSuccessListener { info ->
 			if (info.updateAvailability() == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS) {
-				appUpdateManager.startUpdateFlowForResult(
-					info,
-					AppUpdateType.IMMEDIATE,
-					this,
-					123
-				)
+				startUpdateFlow(info)
 			}
 		}
 	}
@@ -170,12 +200,7 @@ class MainActivity : AppCompatActivity() {
 				else -> false
 			}
 			if (isUpdateAllowed && isUpdateAvailable) {
-				appUpdateManager.startUpdateFlowForResult(
-					info,
-					updateType,
-					this,
-					123
-				)
+				startUpdateFlow(info)
 			}
 		}
 	}
@@ -188,6 +213,49 @@ class MainActivity : AppCompatActivity() {
 			}
 		}
 	}
+	
+	private fun startUpdateFlow(info: AppUpdateInfo) {
+		val appUpdateOptions = when (updateType) {
+			AppUpdateType.IMMEDIATE -> AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).build()
+			AppUpdateType.FLEXIBLE -> AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build()
+			else -> throw IllegalArgumentException("Invalid update type")
+		}
+		
+		try {
+			appUpdateManager.startUpdateFlowForResult(
+				info,
+				this,
+				appUpdateOptions,
+				123
+			)
+		} catch (e: IntentSender.SendIntentException) {
+			Log.e("MainActivity", "Failed to start update flow", e)
+		}
+	}
+	
+//	override fun onNewIntent(intent: Intent) {
+//		super.onNewIntent(intent)
+//		Log.d("MainActivity", "DeepLink || onNewIntent: ${intent.data}")
+//		setIntent(intent)
+//		handleIntent(intent)
+//	}
+//
+//	private fun handleIntent(intent: Intent?) {
+//		val intentData = intent?.data?.toString()
+//		Log.d("MainActivity", "DeepLink || Intent Data: ${intent?.data}")
+//
+//		intentData?.let { deepLink ->
+//			val extractedId = deepLink.substringAfterLast("/")  // Extracts crop_id
+//			Log.d("MainActivity", "DeepLink || Extracted ID: $extractedId")
+//
+//			if (extractedId.isNotEmpty()) {
+//				Log.d("MainActivity", "DeepLink || : $extractedId")
+//			}
+//		}
+//		if (intentData != null) {
+//			navController.handleDeepLink(intent)
+//		}
+//	}
 }
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)

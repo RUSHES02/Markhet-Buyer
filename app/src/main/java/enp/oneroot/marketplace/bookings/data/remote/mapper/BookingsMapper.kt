@@ -47,6 +47,7 @@ fun BookingDto.toReservation(): Booking<out Crop> {
 			is BananaDto -> {
 				crop.toBanana()
 			}
+			else -> null
 		}
 	)
 }

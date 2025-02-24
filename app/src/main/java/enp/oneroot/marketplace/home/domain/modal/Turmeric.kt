@@ -29,9 +29,9 @@ data class Turmeric(
 	override fun setDistance(distance: Double): Turmeric = copy(distance = distance)
 	
 	override fun setScore(): Turmeric {
-		val distanceScore = 10 - (distance / 100 * 10).toInt()
+		val distanceScore = 100 - (distance / 100 * 100).toInt()
 		return copy(
-			score = (distanceScore + score)
+			score = (if (distanceScore > 0) distanceScore else 0 + score)
 		)
 	}
 	
@@ -81,7 +81,7 @@ data class Turmeric(
 		return when {
 			totalQuantity == null -> { "----" }
 			(totalQuantity < 0.0) -> { "${totalQuantity * 100} Kg" }
-			totalQuantity in 0.0..10.0 -> { "${totalQuantity * 100} Quintal" }
+			totalQuantity in 0.0..10.0 -> { "${totalQuantity} Quintal" }
 			totalQuantity > 10 -> { "${totalQuantity / 10} Tonne" }
 			else -> { "-- Tonne" }
 		}
