@@ -146,7 +146,7 @@ fun BookingDetailsScreen(
 								text = stringResource(R.string.call_farmer),
 								icon = R.drawable.ic_outline_call,
 								onClick = {
-									createCall(booking!!.farmerId, booking!!.crop.cropId)
+									createCall(booking!!.farmerId, booking!!.crop?.cropId ?: "")
 									mixPanel.track("Call", JSONObject().apply {
 										put("source", "BookingDetails")
 									})

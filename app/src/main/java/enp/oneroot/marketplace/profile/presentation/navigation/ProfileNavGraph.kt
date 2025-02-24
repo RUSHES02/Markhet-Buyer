@@ -33,11 +33,11 @@ fun NavGraphBuilder.profileNavGraph(
 			val updateDetailState = profileViewModel.updatePrice.collectAsState().value
 			LaunchedEffect(logoutState) {
 				if (logoutState.success){
-					parentNavHost.navigate(AuthenticationGraph){
-						popUpTo(MainContainer){
-							inclusive = true
-						}
-					}
+//					parentNavHost.navigate(AuthenticationGraph){
+//						popUpTo(MainContainer){
+//							inclusive = true
+//  					    }
+//					}
 				}
 			}
 			
@@ -51,12 +51,16 @@ fun NavGraphBuilder.profileNavGraph(
 					profileViewModel.updatePrice(price = price, variety = variety)
 				},
 				updatedPriceState = updateDetailState,
-				updateLanguage = profileViewModel::updateLanguage,
+				updateLanguage = {language ->
+					profileViewModel.updateLanguage(language)
+				},
 				languageState = languageState.value,
+				clearLanguageState = profileViewModel::clearLanguageState,
 				buyerDetails = buyerDetails,
 				logout = {
 					profileViewModel.logout(context)
 				},
+				logoutState = logoutState,
 				getBuyerDetails = profileViewModel::getBuyerDetails
 			)
 		}

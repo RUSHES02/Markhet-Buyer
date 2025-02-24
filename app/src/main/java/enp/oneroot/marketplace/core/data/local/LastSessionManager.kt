@@ -25,7 +25,7 @@ class LastSessionManager(
 		}
 	}
 	
-	fun clearCropType() {
+	fun clearLastSession() {
 		sharedPreferences.edit {
 			remove(LAST_SESSION)
 		}

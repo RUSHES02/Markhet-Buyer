@@ -15,6 +15,7 @@ import enp.oneroot.marketplace.home.data.remote.mapper.toCoordinates
 import enp.oneroot.marketplace.home.data.remote.mapper.toDryCoconut
 import enp.oneroot.marketplace.home.data.remote.mapper.toTenderCoconut
 import enp.oneroot.marketplace.home.data.remote.mapper.toTurmeric
+import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.home.domain.modal.Crop
 
 fun CallDto.toCall(): Call<out Crop> {
@@ -48,9 +49,9 @@ fun CallDto.toCall(): Call<out Crop> {
 	return Call(
 		farmer = getFarmer(),
 		buyer = getBuyer(),
-		cropId = crop!!.id,
+		cropId = crop?.id ?: "",
 		cropType = getCropType(),
-		farmCoords = crop.farm!!.coordinates.toCoordinates(),
+		farmCoords = crop?.farm?.coordinates?.toCoordinates() ?: Coordinates(),
 		answered = answered == true,
 		callId = callId,
 		createdAt = createdAt,
@@ -71,6 +72,7 @@ fun CallDto.toCall(): Call<out Crop> {
 			is BananaDto -> {
 				crop.toBanana()
 			}
+			else -> null
 		}
 	)
 }

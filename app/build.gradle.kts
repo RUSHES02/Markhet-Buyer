@@ -1,3 +1,4 @@
+import org.gradle.kotlin.dsl.android
 import java.util.Properties
 
 plugins {
@@ -32,8 +33,8 @@ android {
 		applicationId = "enp.oneroot.marketplace"
 		minSdk = 27
 		targetSdk = 35
-		versionCode = 31
-		versionName = "2.1.1"
+		versionCode = 38
+		versionName = "2.1.2"
 		
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 		
@@ -52,6 +53,7 @@ android {
 	
 	buildTypes {
 		debug {
+//			isMinifyEnabled = true
 			val properties = Properties()
 			properties.load(project.rootProject.file("local.properties").inputStream())
 			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("DEV_URL")}\"")
@@ -101,7 +103,6 @@ dependencies {
 	implementation(libs.firebase.messaging)
 	implementation(libs.androidx.runner)
 	implementation(libs.firebase.crashlytics)
-	implementation(libs.firebase.inappmessaging.display)
 	testImplementation(libs.junit)
 	androidTestImplementation(libs.androidx.junit)
 	androidTestImplementation(libs.androidx.espresso.core)
@@ -128,8 +129,9 @@ dependencies {
 	implementation(libs.play.services.auth)
 	implementation(libs.play.services.location)
 	//maps
-	implementation(libs.play.services.maps)
+//	implementation(libs.play.services.maps)
 	implementation(libs.maps.compose)
+//	implementation(libs.play.services)
 	//pagination
 	implementation(libs.androidx.paging.runtime)
 	implementation(libs.paging.compose)

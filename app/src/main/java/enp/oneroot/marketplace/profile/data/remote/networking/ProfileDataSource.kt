@@ -53,6 +53,18 @@ class ProfileDataSource(
 		}.map { it.toUpdateUser() }
 	}
 	
+	suspend fun updateCrop(crop: List<String>, id: String): Result<UpdateUser, NetworkError> {
+		return safeCall<UpdateUserDto> {
+			httpClient.patch(
+				urlString = constructUrl("/users/${id}")
+			){
+				setBody(
+					mapOf("cropNames" to crop)
+				)
+			}
+		}.map { it.toUpdateUser() }
+	}
+	
 	suspend fun logoutUser(request: LogoutUserRequest): Result<Unit, NetworkError> {
 		return safeCall {
 			httpClient.post(

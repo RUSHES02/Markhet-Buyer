@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import enp.oneroot.marketplace.core.data.local.CropTypeManager
 import enp.oneroot.marketplace.core.data.local.TokenManager
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.domain.util.ErrorEvent
 import enp.oneroot.marketplace.core.domain.util.onError
@@ -30,11 +31,11 @@ import kotlinx.coroutines.launch
 class ProfileViewModel(
 	private val profileRepository: ProfileRepository,
 	private val tokenManager: TokenManager,
-	cropTypeManager: CropTypeManager,
+	private val cropTypeManager: CropTypeManager,
 	private val priceRepository: PriceRepository
 ): ViewModel() {
 	
-	val cropType = cropTypeManager.getCropType()
+	var cropType = cropTypeManager.getCropType()
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
 	
@@ -65,7 +66,6 @@ class ProfileViewModel(
 	fun getDailyPrice(){
 		viewModelScope.launch(Dispatchers.IO){
 			_getDailyPrice.update { it.copy(loading = true) }
-			_updatePrice.update { it.copy(loading = true, success = false) }
 			priceRepository
 				.getDailyPrice()
 				.onSuccess { priceList ->
@@ -99,13 +99,13 @@ class ProfileViewModel(
 				priceRepository
 					.createDailyPrice(getCropName(cropType), variety, price)
 					.onSuccess {
+						getDailyPrice()
 						_updatePrice.update {
 							it.copy(
 								success = true,
 								loading = false
 							)
 						}
-						getDailyPrice()
 					}
 					.onError {
 						_updatePrice.update {
@@ -169,20 +169,60 @@ class ProfileViewModel(
 			}
 		}
 	}
-	
-	private fun clearLanguageState(){
+	fun clearLanguageState(){
 		_updateLanguage.update {
 			it.copy(
-				loading = true,
+				loading = false,
 				success = false,
 			)
 		}
 	}
+	
+	private val _updateCropState = MutableStateFlow(UpdateDetailState())
+	val updateCropState = _updateCropState.asStateFlow()
+	fun updateCrop(crop: CropTypes){
+		if (cropType != crop) {
+			viewModelScope.launch(Dispatchers.IO)  {
+				_updateCropState.update { it.copy(loading = true) }
+				profileRepository
+					.updateCrop(getCropName(crop))
+					.onSuccess {
+						_updateCropState.update {
+							it.copy(
+								success = true,
+								loading = false
+							)
+						}
+						cropTypeManager.saveCropType(crop)
+						cropType = crop
+					}
+					.onError {
+						_updateCropState.update {
+							it.copy(
+								loading = false,
+								success = false
+							)
+						}
+						_events.send(ErrorEvent.Error(it))
+					}
+			}
+		}
+	}
+	
+	fun clearCropState(){
+		_updateCropState.update {
+			it.copy(
+				loading = false,
+				success = false,
+			)
+		}
+	}
+	
 	private val _logoutState = MutableStateFlow(LogoutState())
 	val logoutState = _logoutState.asStateFlow()
 	fun logout(context: Context) {
 		viewModelScope.launch(Dispatchers.IO) {
-			tokenManager.clearToken()
+			
 			_logoutState.update { it.copy(loading = true) }
 			var deviceId = ChatHelper.getAndroidId(context)
 			profileRepository
@@ -191,6 +231,7 @@ class ProfileViewModel(
 					userId = buyerFlow.value.id!!
 				)
 				.onSuccess {
+					tokenManager.clearToken()
 					_logoutState.update { it.copy(
 						loading = false,
 						success = true

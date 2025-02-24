@@ -96,7 +96,7 @@ fun BookingHolder(
 						onClick = {
 							createCall(
 								bookingUi.farmerId,
-								bookingUi.crop.cropId
+								bookingUi.crop?.cropId ?: ""
 							)
 						}
 					) {

@@ -46,6 +46,4 @@ object BottomNavGraph
 data class MainContainer(
 	@SerialName("crop_id")
 	val cropId: String? = null,
-//	@SerialName("crop_name")
-//	val cropName: String? = null
 )

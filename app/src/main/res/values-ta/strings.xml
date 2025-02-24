@@ -132,4 +132,14 @@
     <string name="canceled_sub">ஆர்டரை முடிக்க முடியவில்லை. விவரங்களை சரிபார்த்து மீண்டும் முயற்சிக்கவும் அல்லது உதவிக்காக ஆதரவை தொடர்புகொள்ளவும்.</string>
     <string name="location_is_turned_off_please_turn_on_your_location">இருப்பிடம் முடக்கப்பட்டுள்ளது. உங்கள் இருப்பிடத்தை இயக்கவும்</string>
     <string name="turn_on">இயக்கு</string>
+    <string name="crop_chnage_head">உங்கள் பயிர் தேர்வை மாற்ற வேண்டுமா?</string>
+    <string name="crop_change_subhead">எங்கள் உதவி குழு இங்கு உங்களுக்கு உதவ உள்ளது — எங்களை அழைக்கவும்!</string>
+    <string name="call_helpline">உதவி கோலுக்கு அழைக்கவும்</string>
+    <string name="error_crop">தயவுசெய்து ஒரு பயிரைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="no_of_banana_plants">வாழை மரங்களின் எண்ணிக்கை</string>
+    <string name="variety_of_banana">வாழையின் வகை</string>
+    <string name="cut_type">வெட்டு வகை</string>
+    <string name="cut_count">வெட்டு எண்ணிக்கை</string>
+    <string name="tar_shape">டார் வடிவம்</string>
+    <string name="tar_weight">டார் எடை</string>
 </resources>

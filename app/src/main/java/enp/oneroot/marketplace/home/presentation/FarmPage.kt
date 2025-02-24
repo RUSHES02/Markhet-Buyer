@@ -50,6 +50,7 @@ import enp.oneroot.marketplace.ui.theme.accentColor2
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.greySecondary4
 import com.mixpanel.android.mpmetrics.MixpanelAPI
+import enp.oneroot.marketplace.home.domain.modal.Banana
 import org.json.JSONObject
 import org.koin.compose.koinInject
 
@@ -228,6 +229,10 @@ fun FarmPage(
 								TurmericDetails(turmeric = crop as Turmeric)
 							}
 							
+							is Banana -> {
+							
+							}
+							
 							else -> {}
 						}
 					}
@@ -283,19 +288,19 @@ private fun TenderCoconutDetails(tenderCoconut: TenderCoconut){
 			)
 		}
 		
-		if (tenderCoconut.variety.isNullOrBlank()) {
+		if (!tenderCoconut.variety.isNullOrBlank()) {
 			FarmDetailHolder(
 				farmDetail = FarmDetail(
-					label = "${tenderCoconut.variety}",
+					label = tenderCoconut.variety,
 					subHeading = stringResource(R.string.variety_of_tc)
 				)
 			)
 		}
 		
-		if (tenderCoconut.lastHarvestDate.isNullOrBlank()) {
+		if (!tenderCoconut.lastHarvestDate.isNullOrBlank()) {
 			FarmDetailHolder(
 				farmDetail = FarmDetail(
-					label = "${tenderCoconut.lastHarvestDate}",
+					label = tenderCoconut.lastHarvestDate,
 					subHeading = stringResource(R.string.last_harvest_date)
 				)
 			)
@@ -384,20 +389,79 @@ private fun TurmericDetails(turmeric: Turmeric){
 			)
 		}
 		
-		if (turmeric.turmericType.isNullOrBlank()) {
+		if (!turmeric.turmericType.isNullOrBlank()) {
 			FarmDetailHolder(
 				farmDetail = FarmDetail(
-					label = "${turmeric.turmericType}",
+					label = turmeric.turmericType,
 					subHeading = stringResource(R.string.turmeric_type)
 				)
 			)
 		}
 		
-		if (turmeric.polishType.isNullOrBlank()) {
+		if (!turmeric.polishType.isNullOrBlank()) {
 			FarmDetailHolder(
 				farmDetail = FarmDetail(
-					label = "${turmeric.polishType}",
+					label = turmeric.polishType,
 					subHeading = stringResource(R.string.polish_type_of_turmeric)
+				)
+			)
+		}
+	}
+}
+
+@Composable
+private fun BananaDetails(banana: Banana){
+	Column {
+		if (banana.numberOfTrees != null) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = "${banana.numberOfTrees} " + stringResource(R.string.plants),
+					subHeading = stringResource(R.string.no_of_banana_plants)
+				)
+			)
+		}
+		
+		if (!banana.variety.isNullOrBlank()) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = banana.variety,
+					subHeading = stringResource(R.string.variety_of_banana)
+				)
+			)
+		}
+		
+		if (!banana.cutType.isNullOrBlank()) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = banana.cutType,
+					subHeading = stringResource(R.string.cut_type)
+				)
+			)
+		}
+		
+		if (banana.cutCount != null){
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = "${banana.cutCount} " + stringResource(R.string.plants),
+					subHeading = stringResource(R.string.cut_count)
+				)
+			)
+		}
+		
+		if (!banana.tarShape.isNullOrBlank()){
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = banana.tarShape,
+					subHeading = stringResource(R.string.tar_shape)
+				)
+			)
+		}
+		
+		if (banana.tarWeight != null) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = "${banana.tarWeight} Kg",
+					subHeading = stringResource(R.string.tar_weight)
 				)
 			)
 		}

@@ -132,4 +132,14 @@
     <string name="canceled_sub">ऑर्डर पूरा नहीं हो सका। कृपया विवरण जांचें और पुनः प्रयास करें या सहायता के लिए समर्थन से संपर्क करें।</string>
     <string name="location_is_turned_off_please_turn_on_your_location">स्थान बंद है। कृपया अपना स्थान चालू करें</string>
     <string name="turn_on">चालू करें</string>
+    <string name="crop_chnage_head">क्या आपको अपनी फसल चयन बदलने की जरूरत है?</string>
+    <string name="crop_change_subhead">हमारी हेल्पलाइन टीम आपकी मदद के लिए यहाँ है — हमें कॉल करें!</string>
+    <string name="call_helpline">हेल्पलाइन को कॉल करें</string>
+    <string name="error_crop">कृपया एक फसल चुनें।</string>
+    <string name="no_of_banana_plants">केले के पौधों की संख्या</string>
+    <string name="variety_of_banana">केले की किस्म</string>
+    <string name="cut_type">कट प्रकार</string>
+    <string name="cut_count">कट गिनती</string>
+    <string name="tar_shape">टार का आकार</string>
+    <string name="tar_weight">टार का वजन</string>
 </resources>

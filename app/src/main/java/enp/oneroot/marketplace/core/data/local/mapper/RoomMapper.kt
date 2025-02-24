@@ -25,7 +25,7 @@ fun BuyerEntity.toBuyer(): Buyer{
 		id = id,
 		crops = getCropType(crops),
 		district = district,
-		isVerified = isVerified,
+		isVerified = isVerified == true,
 		language = language,
 		mobileNumber = mobileNumber,
 		name = name,

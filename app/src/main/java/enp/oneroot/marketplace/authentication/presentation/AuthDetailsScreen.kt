@@ -63,7 +63,7 @@ fun AuthDetailsScreen(
 		mutableStateOf("")
 	}
 	var selectCropIndex by remember {
-		mutableIntStateOf(0)
+		mutableIntStateOf(-1)
 	}
 	
 	LaunchedEffect(authState) {
@@ -182,6 +182,7 @@ fun AuthDetailsScreen(
 				errorName = if (name.isBlank()) context.getString(R.string.error_name) else ""
 				errorPincode = if (pincode.length < 6) context.getString(R.string.error_pincode) else  ""
 				errorVillage = if (village.isEmpty()) context.getString(R.string.error_village) else ""
+				errorVillage = if (selectCropIndex < 0) context.getString(R.string.error_crop) else ""
 				if (errorName.isEmpty() && errorPincode.isEmpty() && errorVillage.isEmpty() && errorCrops.isEmpty()) {
 					onNextClick(name, pincode, selectedCrop, village)
 				}

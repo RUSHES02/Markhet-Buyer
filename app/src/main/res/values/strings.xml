@@ -132,4 +132,14 @@
     <string name="canceled_sub">The order could not be completed. Please check the details and try again or contact support for assistance.</string>
     <string name="location_is_turned_off_please_turn_on_your_location">Location is turned off. Please turn on your location</string>
     <string name="turn_on">Turn On</string>
+    <string name="crop_chnage_head">Need to change your crop selection?</string>
+    <string name="crop_change_subhead">Our helpline team is here to help—give us a call!</string>
+    <string name="call_helpline">Call Helpline</string>
+    <string name="error_crop">Please select a crop.</string>
+    <string name="no_of_banana_plants">No. of Banana Plants</string>
+    <string name="variety_of_banana">Variety of Banana</string>
+    <string name="cut_type">Cut Type</string>
+    <string name="cut_count">Cut Count</string>
+    <string name="tar_shape">Tar Shape</string>
+    <string name="tar_weight">Tar Weight</string>
 </resources>
