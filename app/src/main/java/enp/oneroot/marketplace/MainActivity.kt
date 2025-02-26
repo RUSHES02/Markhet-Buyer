@@ -29,7 +29,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
@@ -73,6 +72,8 @@ class MainActivity : AppCompatActivity() {
 		enableEdgeToEdge()
 		WindowCompat.setDecorFitsSystemWindows(window, false)
 		AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO) // Forces light mode
+		val deepLinkUri = intent?.data
+		Log.d("DeepLink", "onCreate: Intent data = $deepLinkUri")
 		setContent {
 			var tokenManager: TokenManager = koinInject()
 			var coreRepository: CoreRepository = koinInject()
@@ -132,12 +133,7 @@ class MainActivity : AppCompatActivity() {
 					modifier = Modifier.fillMaxSize()
 				) { innerPadding ->
 					navController = rememberNavController()
-//					handleIntent(intent)
-					LaunchedEffect(navController) {
-						navController.currentBackStackEntryFlow.collect { backStackEntry ->
-							Log.d("BackStack", "Current: ${backStackEntry.destination.route}")
-						}
-					}
+					
 					LaunchedEffect(Unit) {
 						val intentData = intent?.data?.toString()
 						Log.d("DeepLink", "Intent Data: $intentData")
@@ -147,7 +143,7 @@ class MainActivity : AppCompatActivity() {
 							Log.d("DeepLink", "Extracted ID: $extractedId")
 
 							if (extractedId.isNotEmpty()) {
-								Log.d("Home", "DeepLinking: $extractedId")
+								Log.d("DeepLink", "DeepLinking: $extractedId")
 							}
 						}
 					}
@@ -233,12 +229,11 @@ class MainActivity : AppCompatActivity() {
 		}
 	}
 	
-//	override fun onNewIntent(intent: Intent) {
-//		super.onNewIntent(intent)
-//		Log.d("MainActivity", "DeepLink || onNewIntent: ${intent.data}")
-//		setIntent(intent)
-//		handleIntent(intent)
-//	}
+	override fun onNewIntent(intent: Intent) {
+		super.onNewIntent(intent)
+		Log.d("DeepLink", "onNewIntent: ${intent} || ${intent.data}")
+		setIntent(intent)
+	}
 //
 //	private fun handleIntent(intent: Intent?) {
 //		val intentData = intent?.data?.toString()
@@ -259,7 +254,7 @@ class MainActivity : AppCompatActivity() {
 }
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-@Preview(showBackground = true)
+@androidx.compose.ui.tooling.preview.Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
 	MarkhetBuyerClientTheme {
