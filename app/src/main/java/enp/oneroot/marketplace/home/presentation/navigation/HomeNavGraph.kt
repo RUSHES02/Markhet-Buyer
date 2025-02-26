@@ -74,10 +74,14 @@ fun NavGraphBuilder.homeNavGraph(
 				getFarms = homeViewModel::getCrops,
 				cropsState = cropsState,
 				setHarvestedFilter = { selected ->
-					homeViewModel.setHarvestedFilter(selected)
+					homeViewModel.setFilters(
+						harvest = selected,
+					)
 				},
 				setVerifiedFilter = { selected ->
-					homeViewModel.setVerifiedFarmFilter(selected)
+					homeViewModel.setFilters(
+						verified = selected
+					)
 				},
 				applyFilters = homeViewModel::applyFilters,
 				filtersState = filtersState,
@@ -118,26 +122,22 @@ fun NavGraphBuilder.homeNavGraph(
 		composable<FilterScreen>{entry ->
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
 			val filtersState = homeViewModel.filtersState.collectAsState().value
+			Log.d("HomeNavGraph", "Filters: ${filtersState}")
 			FiltersScreen(
 				navController = navController,
 				cropType = homeViewModel.cropType,
-				setHarvestedFilter = { selected ->
-					homeViewModel.setHarvestedFilter(selected)
-				},
-				setVerifiedFilter = { selected ->
-					homeViewModel.setVerifiedFarmFilter(selected)
-				},
-				setLocationFilter = { districtList, talukList ->
-					homeViewModel.setLocationsFilter(districtList, talukList)
-				},
-				setVarietyFilter = {varietyList ->
-					homeViewModel.setVarietyFilter(varietyList)
-				},
-				setTurmericFilter = { polishedType, turmericType ->
-					homeViewModel.setTurmericFilters(polishedType, turmericType)
-				},
-				applyFilters = homeViewModel::applyFilters,
 				filtersState = filtersState,
+				setFilters = { harvest, verified, districts, taluks, varieties, polished, turmeric ->
+					homeViewModel.setFilters(
+						harvest = harvest,
+						verified = verified,
+						districts = districts,
+						taluks = taluks,
+						varieties = varieties,
+						polishType = polished,
+						turmericType = turmeric
+					)
+				},
 			)
 		}
 

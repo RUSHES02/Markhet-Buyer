@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.home.presentation
 
+import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -45,14 +46,18 @@ import enp.oneroot.marketplace.ui.theme.surfaceColor
 fun FiltersScreen(
 	navController: NavController,
 	cropType: CropTypes,
-	setHarvestedFilter: (Boolean) -> Unit,
-	setVerifiedFilter: (Boolean) -> Unit,
-	setLocationFilter: (List<FilterTagUi>, List<FilterTagUi>) -> Unit,
-	setVarietyFilter: (List<FilterTagUi>) -> Unit,
-	setTurmericFilter: (List<FilterTagUi>, List<FilterTagUi>) -> Unit,
-	applyFilters: () -> Unit,
+	setFilters: (
+		harvest: Boolean?,
+		verified: Boolean?,
+		districts: List<FilterTagUi>?,
+		taluks: List<FilterTagUi>?,
+		varieties: List<FilterTagUi>?,
+		polishType: List<FilterTagUi>?,
+		turmericType: List<FilterTagUi>?
+	) -> Unit,
 	filtersState: FiltersState
 ) {
+	Log.d("FiltersScreen", "Filters: ${filtersState}")
 	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	val districtList = filtersState.districts.toMutableList()
 	val talukList = filtersState.taluks.toMutableList()
@@ -132,8 +137,8 @@ fun FiltersScreen(
 					list = varietyList,
 					selectedList = varietyFilterList,
 					onAddFilter = { tag, selected ->
-						if (selected) varietyList.add(tag.copy(isSelected = true))
-						else varietyList.remove(tag.copy(isSelected = false))
+						if (selected) varietyFilterList.add(tag.copy(isSelected = true))
+						else varietyFilterList.removeAll { it.name == tag.name }
 					}
 				)
 			}
@@ -147,11 +152,11 @@ fun FiltersScreen(
 				}.toMutableList()
 				CategoryFilter(
 					category = stringResource(R.string.polish_type),
-					list =  polishedFilterList ,
-					selectedList = varietyFilterList,
+					list =  polishedList ,
+					selectedList = polishedFilterList,
 					onAddFilter = { tag, selected ->
 						if (selected) polishedFilterList.add(tag.copy(isSelected = true))
-						else polishedFilterList.remove(tag.copy(isSelected = false))
+						else polishedFilterList.removeAll { it.name == tag.name }
 					}
 				)
 				
@@ -161,7 +166,7 @@ fun FiltersScreen(
 					selectedList = typeFilterList,
 					onAddFilter = { tag, selected ->
 						if (selected) typeFilterList.add(tag.copy(isSelected = true))
-						else typeFilterList.remove(tag.copy(isSelected = false))
+						else typeFilterList.removeAll { it.name == tag.name }
 					}
 				)
 			}
@@ -191,12 +196,16 @@ fun FiltersScreen(
 				modifier = Modifier.fillMaxWidth(),
 				text = stringResource(R.string.apply_filters),
 				onClick = {
-					setHarvestedFilter(harvestFilter.isSelected)
-					setVerifiedFilter(verifiedFilter.isSelected)
-					setLocationFilter(districtList, talukList)
-					setVarietyFilter(varietyFilterList)
-					setTurmericFilter(polishedFilterList, typeFilterList)
-					applyFilters()
+					Log.d("FiltersScreen", "Filters: $districtList || $talukList || $varietyFilterList")
+					setFilters(
+						harvestFilter.isSelected,
+						verifiedFilter.isSelected,
+						districtList,
+						talukList,
+						varietyFilterList,
+						polishedFilterList,
+						typeFilterList
+					)
 					navController.popBackStack()
 				}
 			)
@@ -213,6 +222,7 @@ private fun CategoryFilter(
 	selectedList: MutableList<FilterTagUi>,
 	onAddFilter: (FilterTagUi, Boolean) -> Unit,
 ) {
+	Log.d("FilterScreen", "Filters SelectedCategory: $selectedList")
 	Column(
 		modifier = Modifier
 			.fillMaxWidth(),
@@ -230,9 +240,14 @@ private fun CategoryFilter(
 			verticalArrangement = Arrangement.spacedBy(8.dp)
 		){
 			list.forEach { tag ->
+				val isTagSelected = selectedList.any { it.name == tag.name && it.isSelected }
 				FilterTag(
-					filterTag = tag,
+					filterTag = tag
+						.copy(
+							isSelected = isTagSelected
+						),
 					onClick = { selected ->
+						Log.d("FilterScreen", "Filters Selected: $tag || $selected")
 						onAddFilter(tag, selected)
 					}
 				)
@@ -246,13 +261,8 @@ private fun CategoryFilter(
 private fun FiltersScreenPreview() {
 	FiltersScreen(
 		cropType = CropTypes.TURMERIC,
-		setHarvestedFilter = { },
-		setVerifiedFilter = { },
-		setLocationFilter = { a, b -> },
-		setVarietyFilter = { },
-		applyFilters = { },
 		filtersState = TenderCoconutFilterState(),
 		navController = rememberNavController(),
-		setTurmericFilter = {a, b -> },
+		setFilters = { a, b, c, d, e, f, g -> },
 	)
 }

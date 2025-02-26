@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.home.presentation.viewModel
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import enp.oneroot.marketplace.calls.domain.CallsRepository
@@ -308,6 +309,7 @@ class HomeViewModel (
 	
 	fun applyFilters() {
 		viewModelScope.launch {
+			Log.d("HomeViewModel", "Filters Before: ${_filtersState.value}")
 			_filterCrops.update { it.copy(loading = true) }
 			val selectedDistricts = _filtersState.value.districts.filter { it.isSelected }.map { it.name }
 			val selectedTaluks = _filtersState.value.taluks.filter { it.isSelected }.map { it.name }
@@ -338,103 +340,59 @@ class HomeViewModel (
 				crops = filteredCrops.distinctBy { it.cropId },
 				loading = false
 			) }
+			Log.d("HomeViewModel", "Filters After: ${_filtersState.value}")
 		}
 	}
 	
-	fun setHarvestedFilter(isSelected: Boolean) {
+	fun setFilters(
+		harvest: Boolean? = null,
+		verified: Boolean? = null,
+		districts: List<FilterTagUi>? = null,
+		taluks: List<FilterTagUi>? = null,
+		varieties: List<FilterTagUi>? = null,
+		polishType: List<FilterTagUi>? = null,
+		turmericType: List<FilterTagUi>? = null
+	){
 		_filtersState.update { currentFiltersState ->
 			when (currentFiltersState) {
 				is TenderCoconutFilterState -> currentFiltersState.copy(
-					harvested = currentFiltersState.harvested.copy(isSelected = isSelected)
+					harvested = currentFiltersState.harvested.copy(isSelected = harvest ?: currentFiltersState.harvested.isSelected),
+					verified = verified?.let { currentFiltersState.verified.copy(isSelected = it) } ?: currentFiltersState.verified,
+					districts = districts ?: currentFiltersState.districts,
+					taluks = taluks ?: currentFiltersState.taluks,
+					varieties = varieties ?: currentFiltersState.varieties
 				)
+				
 				is DryCoconutFilterState -> currentFiltersState.copy(
-					harvested = currentFiltersState.harvested.copy(isSelected = isSelected)
+					harvested = currentFiltersState.harvested.copy(isSelected = harvest ?: currentFiltersState.harvested.isSelected),
+					verified = verified?.let { currentFiltersState.verified.copy(isSelected = it) } ?: currentFiltersState.verified,
+					districts = districts ?: currentFiltersState.districts,
+					taluks = taluks ?: currentFiltersState.taluks,
+					varieties = varieties ?: currentFiltersState.varieties
 				)
+				
 				is TurmericFilterState -> currentFiltersState.copy(
-					harvested = currentFiltersState.harvested.copy(isSelected = isSelected)
+					harvested = currentFiltersState.harvested.copy(isSelected = harvest ?: currentFiltersState.harvested.isSelected),
+					verified = verified?.let { currentFiltersState.verified.copy(isSelected = it) } ?: currentFiltersState.verified,
+					districts = districts ?: currentFiltersState.districts,
+					taluks = taluks ?: currentFiltersState.taluks,
+					varieties = varieties ?: currentFiltersState.varieties,
+					polished = polishType ?: currentFiltersState.polished,
+					type = turmericType ?: currentFiltersState.type
 				)
-				is  BananaFilterState -> currentFiltersState.copy(
-					harvested = currentFiltersState.harvested.copy(isSelected = isSelected)
-				)
-				else -> currentFiltersState
-			}
-		}
-	}
-	
-	fun setVerifiedFarmFilter(isSelected: Boolean) {
-		_filtersState.update { currentFiltersState ->
-			when (currentFiltersState) {
-				is TenderCoconutFilterState -> currentFiltersState.copy(
-					verified = currentFiltersState.verified.copy(isSelected = isSelected)
-				)
-				is DryCoconutFilterState -> currentFiltersState.copy(
-					verified = currentFiltersState.verified.copy(isSelected = isSelected)
-				)
-				is TurmericFilterState -> currentFiltersState.copy(
-					verified = currentFiltersState.verified.copy(isSelected = isSelected)
-				)
+				
 				is BananaFilterState -> currentFiltersState.copy(
-					verified = currentFiltersState.verified.copy(isSelected = isSelected)
+					harvested = currentFiltersState.harvested.copy(isSelected = harvest ?: currentFiltersState.harvested.isSelected),
+					verified = verified?.let { currentFiltersState.verified.copy(isSelected = it) } ?: currentFiltersState.verified,
+					districts = districts ?: currentFiltersState.districts,
+					taluks = taluks ?: currentFiltersState.taluks,
+					varieties = varieties ?: currentFiltersState.varieties
 				)
+				
 				else -> currentFiltersState
 			}
 		}
-	}
-	
-	fun setLocationsFilter(districts: List<FilterTagUi>, taluks: List<FilterTagUi>) {
-		_filtersState.update { currentFiltersState ->
-			when (currentFiltersState) {
-				is TenderCoconutFilterState -> currentFiltersState.copy(
-					districts = districts,
-					taluks = taluks
-				)
-				is DryCoconutFilterState -> currentFiltersState.copy(
-					districts = districts,
-					taluks = taluks
-				)
-				is TurmericFilterState -> currentFiltersState.copy(
-					districts = districts,
-					taluks = taluks
-				)
-				is BananaFilterState -> currentFiltersState.copy(
-					districts = districts,
-					taluks = taluks
-				)
-				else -> currentFiltersState
-			}
-		}
-	}
-	
-	fun setVarietyFilter(varieties: List<FilterTagUi>) {
-		_filtersState.update { currentFiltersState ->
-			when (currentFiltersState) {
-				is TenderCoconutFilterState -> currentFiltersState.copy(
-					varieties = varieties
-				)
-				is DryCoconutFilterState -> currentFiltersState.copy(
-					varieties = varieties
-				)
-				is TurmericFilterState -> currentFiltersState.copy(
-					varieties = varieties
-				)
-				is BananaFilterState -> currentFiltersState.copy(
-					varieties = varieties
-				)
-				else -> currentFiltersState
-			}
-		}
-	}
-	
-	fun setTurmericFilters(polishType: List<FilterTagUi>, turmericType: List<FilterTagUi>) {
-		_filtersState.update { currentFiltersState ->
-			when (currentFiltersState) {
-				is TurmericFilterState -> currentFiltersState.copy(
-					polished = polishType,
-					type = turmericType
-				)
-				else -> currentFiltersState
-			}
-		}
+		applyFilters()
 	}
 	
 	private val _getCropState = MutableStateFlow(GetCropState<Crop>())

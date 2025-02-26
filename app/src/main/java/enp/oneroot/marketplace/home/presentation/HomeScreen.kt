@@ -480,6 +480,7 @@ fun HomeScreen(
 				)
 			},
 			topBar = {
+				Log.d("HomeScreen", "Filters: $filtersState")
 				HomeAppbar(
 					modifier = Modifier
 						.fillMaxWidth(),
