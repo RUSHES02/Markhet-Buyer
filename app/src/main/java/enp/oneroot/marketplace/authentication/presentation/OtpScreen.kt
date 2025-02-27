@@ -47,59 +47,75 @@ import org.json.JSONObject
 import org.koin.compose.koinInject
 import java.util.Locale
 
+/**
+ * @author Abhijaan Ganguly
+ * This screen is for the otp to enter and verify
+ * @param onVerifyClick Function invoked when the user clicks submit.
+ * @param authenticationState Current authentication state.
+ * @param state Current otp code.
+ * @param onResendOtp Function invoked when the user clicks resend otp.
+ * @param mobileNumber Mobile number of the user.
+ * @param onBack Function invoked when the user clicks on the back button.
+ * @param onLoginSuccess Function invoked upon successful login.
+ * @param onVerifyOtpSuccess Function when the opt is verified successfully and user is going through sign up process.
+ * @param onWrongUser Function invoked when the login user is not a buyer.
+ * @param sendOtpState Current send otp state.
+ * @param focusRequesters List of focus requesters for otp code digits.
+ * @param onAction Function invoked when the user interacts with the otp code digits.
+ * @param clearOtpState Function invoked to clear the otp state when the user goes to the next screen.
+ * @param otpLoadingState Current otp loading state.
+ */
 @Composable
 fun OtpScreen(
+	modifier: Modifier = Modifier,
 	onVerifyClick: (Context, String) -> Unit,
-	onLoginSuccess: () -> Unit,
+	authenticationState: AuthenticationState,
+	state: OtpState,
 	onResendOtp: () -> Unit,
 	mobileNumber: String,
 	onBack: () -> Unit,
+	onLoginSuccess: () -> Unit,
 	onVerifyOtpSuccess: () -> Unit,
 	onWrongUser: () -> Unit,
 	sendOtpState: SendOtpState,
-	authenticationState: AuthenticationState,
-	state: OtpState,
 	focusRequesters: List<FocusRequester>,
 	onAction: (OtpAction) -> Unit,
-	modifier: Modifier = Modifier,
 	clearOtpState: () -> Unit,
 	otpLoadingState: Boolean,
-	setLoading: (Boolean) -> Unit
 ) {
 	val mixPanel: MixpanelAPI = koinInject()
 	val context = LocalContext.current
 	
-	var loadingIndicator by remember {
-		mutableStateOf(false)
-	}
+	// State variable to track loading state and display loading indicator
+	var loadingIndicator by remember { mutableStateOf(false) }
 	
-	var timer by rememberSaveable {
-		mutableIntStateOf(5)
-	}
-	
-	val imeInsets = WindowInsets.ime
-	val dialogPadding = imeInsets.asPaddingValues()
-	
-	LaunchedEffect (key1 = timer){
+	//countdown timer for resend otp
+	var timer by rememberSaveable { mutableIntStateOf(60) }
+	//decrease the timer each second
+	LaunchedEffect (timer){
 		if(timer > 0){
 			delay(1000)
 			timer -= 1
 		}
 	}
-	
+	// reset the timer for 1 min if the otp is send successfully
 	LaunchedEffect(sendOtpState) {
 		if (sendOtpState.success){
 			timer = 60
 		}
 	}
+	
+	// when the otp is entered then process the code and verify the code
 	LaunchedEffect(state.code) {
 		if (state.code.size == 4){
 			var code = ""
+			//converting the array of digits to string
 			state.code.forEach {
 				if ( it != null) {
 					code += it
 				}
 			}
+			//if the otp is of length 4 verify the code
 			if (code.length == 4) {
 				onVerifyClick(context, code)
 				mixPanel.track("OtpPopulate", JSONObject().apply {
@@ -108,29 +124,35 @@ fun OtpScreen(
 			}
 		}
 	}
+	
+	// if the otp is still verifying display the loading indicator
 	LaunchedEffect(otpLoadingState) {
 		loadingIndicator = otpLoadingState
 	}
+	// if the user is logging in display the loading indicator
 	LaunchedEffect(authenticationState.loading) {
 		if (authenticationState.loading){
 			loadingIndicator = true
 		}
 	}
+	// navigate to the correct screen after otp is verified successfully
 	LaunchedEffect(authenticationState) {
-		if (authenticationState.success){
+		if (authenticationState.success){ // if the user is logging in but the user is not buyer
 			if (authenticationState.auth.buyer.identity != "BUYER"){
 				onWrongUser()
-			}else {
+			}else { // if a buyer is trying to login
 				onLoginSuccess()
 			}
-		}else if (authenticationState.state == 404){
+		}else if (authenticationState.state == 404){ // if the user is not found so follow sign up process
 			onVerifyOtpSuccess()
 		}
 	}
 	
+	// start the sms retriever
 	SmsRetriever.getClient(context).startSmsRetriever()
 
 	DisposableEffect(context) {
+		//broadcast receiver to receive the otp
 		val broadcastReceiver = SmsBroadcastReceiver().apply {
 			setListener (
 				object : SmsBroadcastReceiver.SmsListener {
@@ -138,7 +160,6 @@ fun OtpScreen(
 						message.forEachIndexed { i, code ->
 							onAction(OtpAction.OnEnterNumber(code.digitToInt(), i))
 						}
-//						otpCode = message
 						onVerifyClick(context, message)
 						mixPanel.track("OtpPopulate", JSONObject().apply {
 							put("success", true)
@@ -155,6 +176,7 @@ fun OtpScreen(
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
 			context.registerReceiver(broadcastReceiver, intentFilter, Context.RECEIVER_EXPORTED)
 		}
+		//dispose the broadcast receiver when the composable is disposed
 		onDispose {
 			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
 				context.unregisterReceiver(broadcastReceiver)
@@ -162,7 +184,9 @@ fun OtpScreen(
 		}
 	}
 	
+	//UI layout
 	Scaffold { innerPadding ->
+		// Background screen with an image carousel
 		AuthBgScreen()
 		
 		Box(
@@ -216,6 +240,7 @@ fun OtpScreen(
 							}
 						}
 						
+						//heading text
 						Text(
 							modifier = Modifier
 								.fillMaxWidth(),
@@ -225,6 +250,7 @@ fun OtpScreen(
 							textAlign = TextAlign.Center
 						)
 						
+						//subheading text
 						Text(
 							modifier = Modifier
 								.fillMaxWidth(),
@@ -234,6 +260,7 @@ fun OtpScreen(
 							textAlign = TextAlign.Center
 						)
 						
+						//otp text fields
 						Row(
 							modifier = Modifier
 								.padding(16.dp),
@@ -261,7 +288,9 @@ fun OtpScreen(
 								)
 							}
 						}
-						if (timer != 0) {
+						
+						//Resend otp
+						if (timer != 0) { //if the timer running show the countdown
 							Row {
 								Text(
 									text = stringResource(R.string.resend_otp),
@@ -281,7 +310,7 @@ fun OtpScreen(
 									color = greyPrimary1
 								)
 							}
-						} else {
+						} else { //if the timer is 0 then show the resend otp button
 							Column(
 								horizontalAlignment = Alignment.CenterHorizontally,
 							) {
@@ -291,6 +320,7 @@ fun OtpScreen(
 									color = greySecondary1,
 								)
 								
+								// resend otp
 								CustomButton(
 									modifier = Modifier
 										.fillMaxWidth(),
@@ -304,9 +334,9 @@ fun OtpScreen(
 					}
 				}
 			}
-			
-			LoadingOverlay(isLoading = loadingIndicator)
 		}
+		//loading indicator overlay
+		LoadingOverlay(isLoading = loadingIndicator)
 	}
 }
 
@@ -329,7 +359,6 @@ private fun OtpScreenPreview() {
 		onBack = {},
 		clearOtpState = { 5 },
 		otpLoadingState = false,
-		setLoading = {}
 	)
 }
 

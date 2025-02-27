@@ -13,9 +13,12 @@ import enp.oneroot.marketplace.authentication.domain.modal.PincodeInfo
 import enp.oneroot.marketplace.authentication.domain.modal.PincodeInfoList
 import enp.oneroot.marketplace.authentication.domain.modal.RefreshToken
 import enp.oneroot.marketplace.authentication.domain.modal.SendOtp
-import enp.oneroot.marketplace.authentication.domain.modal.StreamToken
 import enp.oneroot.marketplace.core.presentation.utils.getCropType
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
+
+/**
+ * Auth remote to domain layer mapper
+ */
 
 fun SendOtpDto.toSendOtp(): SendOtp {
 	return SendOtp(

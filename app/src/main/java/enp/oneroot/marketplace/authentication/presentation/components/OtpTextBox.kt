@@ -40,6 +40,30 @@ import enp.oneroot.marketplace.ui.theme.greyTertiary2
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
 
+/**
+ * A composable function that creates a single text box for an OTP (One-Time Password) input.
+ *
+ * ### Behavior:
+ * - The box displays the entered digit or remains empty if no input is provided.
+ * - The background and border colors change based on focus and input state.
+ * - A "-" placeholder is shown when the field is empty and unfocused.
+ * - Deletes the current digit when the backspace key is pressed.
+ *
+ * ### UI Properties:
+ * - **Border Color:**
+ *   - `greySecondary1` when focused.
+ *   - `Color.Transparent` otherwise.
+ * - **Background Color:**
+ *   - `greyTertiary2` when unfocused.
+ *   - `secondaryColor2Trans1` when a digit is entered.
+ * - **Text Style:** Uses `MaterialTheme.typography.headlineLarge` with `secondaryColor1` color.
+ *
+ * @param modifier The modifier to be applied to the layout.
+ * @param number The current digit displayed in the text box. Null if the box is empty.
+ * @param focusRequester The FocusRequester for this text box to manage its focus state.
+ * @param onFocusChanged A callback function that is invoked when the focus state of the text box changes.
+ *                       It receives a Boolean indicating whether
+ */
 @Composable
 fun OtpTextBox(
 	modifier: Modifier = Modifier,
@@ -49,24 +73,25 @@ fun OtpTextBox(
 	onNumberChanged: (Int?) -> Unit,
 	onKeyboardBack: () -> Unit,
 ) {
+	// Holds the text field value, ensuring the entered digit is correctly displayed.
 	val text by remember(number) {
 		mutableStateOf(
 			TextFieldValue(
-				text = number?.toString().orEmpty(),
+				text = number?.toString().orEmpty(),  // Convert the number to string, or empty if null.
 				selection = TextRange(
-					index = if(number != null) 1 else 0
-				)
+					index = if (number != null) 1 else 0
+				)  // Keep cursor position at the end.
 			)
 		)
 	}
-	var isFocused by remember {
-		mutableStateOf(false)
-	}
+	// Tracks whether this field is currently focused.
+	var isFocused by remember { mutableStateOf(false) }
 	
 	Box(
 		modifier = modifier
 			.size(80.dp)
 			.wrapContentHeight()
+			// Apply border color based on selection state
 			.border(
 				1.dp,
 				color = when {
@@ -76,6 +101,7 @@ fun OtpTextBox(
 				}, shape = RoundedCornerShape(40f)
 			)
 			.padding(8.dp)
+			// Apply background color based on selection state
 			.background(
 				color = when {
 					isFocused -> greyTertiary2
@@ -113,6 +139,7 @@ fun OtpTextBox(
 					onFocusChanged(it.isFocused)
 				}
 				.onKeyEvent { event ->
+					// If backspace is pressed while the field is empty, trigger the backspace action.
 					val didPressDelete = event.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_DEL
 					if(didPressDelete && number == null) {
 						onKeyboardBack()
@@ -121,6 +148,7 @@ fun OtpTextBox(
 				},
 			decorationBox = { innerBox ->
 				innerBox()
+				// Show a "-" placeholder when the field is empty and unfocused.
 				if(!isFocused && number == null) {
 					Text(
 						text = "-",

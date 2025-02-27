@@ -28,6 +28,32 @@ import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 
+/**
+ * @author Abhijaan Ganguly
+ * This screen collects buyer details during registration.
+ * @param onNextClick Function invoked when the user proceeds to the next step.
+ * @param onSuccess Function invoked upon successful authentication.
+ * @param authState Current authentication state.
+ * @param getPincodeInfo Function to fetch village list based on pincode.
+ * @param villageList List of villages retrieved from the provided pincode.
+ * `AuthDetailsScreen` is a composable function that presents a screen for collecting
+ * user details during the registration process. It allows users to input their
+ * name, pincode, select a village from a list, and choose a crop of interest.
+ * The screen handles validation of user input and provides feedback to the user.
+ * It also manages the loading state and navigation upon successful authentication.
+ *
+ * @param onNextClick A callback function invoked when the user clicks the "Register"
+ *   button and all input fields are validated. It provides the entered name, pincode,
+ *   selected crop, and village as parameters.
+ * @param onSuccess A callback function invoked when the authentication state changes to
+ *   success, indicating that the user has been successfully authenticated.
+ * @param authState The current state of the authentication process, including loading
+ *   and success states.
+ * @param getPincodeInfo A function to fetch a list of villages based on the entered
+ *   pincode. It takes the pincode as a parameter.
+ * @param villageList A list of `PincodeInfo` objects representing the villages
+ *   retrieved for the entered pincode. Defaults to an empty list.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AuthDetailsScreen(
@@ -38,22 +64,23 @@ fun AuthDetailsScreen(
 	villageList: List<PincodeInfo> = emptyList(),
 ) {
 	val context = LocalContext.current
-//	var authActionType: AuthActionType = if (authState.auth.status == 404) AuthActionType.SIGN_UP else AuthActionType.LOGIN
-	var loadingIndicator by remember {
-		mutableStateOf(false)
-	}
+	// State variable to track loading state and display loading indicator
+	var loadingIndicator by remember { mutableStateOf(false) }
+	// State variables to track user input and errors
 	var name by remember { mutableStateOf("") }
 	var errorName by remember { mutableStateOf("") }
 	var pincode by remember { mutableStateOf("") }
 	var errorPincode by remember { mutableStateOf("") }
 	var village by remember { mutableStateOf("") }
 	var errorVillage by remember { mutableStateOf("") }
+	//List of supported crops
 	var cropList = listOf(
 		"Tender Coconut",
 		"Turmeric",
 		"Banana",
 		"Dry Coconut"
 	)
+	//State variable to track selected crop
 	var selectedCrop by remember {
 		mutableStateOf(
 			cropList.first()
@@ -62,11 +89,13 @@ fun AuthDetailsScreen(
 	var errorCrops by remember {
 		mutableStateOf("")
 	}
+	//State variable to track selected crop index
 	var selectCropIndex by remember {
 		mutableIntStateOf(-1)
 	}
-	
+	//Effect to handle navigation based on authentication state
 	LaunchedEffect(authState) {
+		//if the user is successfully authenticated, navigate to the next screen
 		if (authState.success) {
 			loadingIndicator = false
 			onSuccess()
@@ -74,16 +103,17 @@ fun AuthDetailsScreen(
 			loadingIndicator = false
 		}
 	}
+	//Set the loader if the network call has not returned anything
 	LaunchedEffect(authState.loading) {
 		loadingIndicator = authState.loading
 	}
-	
+	//Fetch village list based on the provided pincode
 	LaunchedEffect(pincode) {
 		if (pincode.length == 6) {
 			getPincodeInfo(pincode)
 		}
 	}
-	
+	//UI Layout
 	Box(
 		modifier = Modifier
 			.fillMaxSize()
@@ -98,6 +128,7 @@ fun AuthDetailsScreen(
 			horizontalAlignment = Alignment.CenterHorizontally,
 			verticalArrangement = Arrangement.spacedBy(16.dp)
 		) {
+			//Header text
 			Text(
 				modifier = Modifier
 					.fillMaxWidth(),
@@ -107,6 +138,7 @@ fun AuthDetailsScreen(
 				textAlign = TextAlign.Left
 			)
 			
+			//Subheading text
 			Text(
 				modifier = Modifier
 					.fillMaxWidth(),
@@ -116,6 +148,7 @@ fun AuthDetailsScreen(
 				textAlign = TextAlign.Left
 			)
 			
+			//Name input field
 			CustomTextField(
 				modifier = Modifier
 					.fillMaxWidth(),
@@ -126,6 +159,7 @@ fun AuthDetailsScreen(
 				error = errorName
 			)
 			
+			//Pincode input field
 			CustomTextField(
 				modifier = Modifier
 					.fillMaxWidth(),
@@ -142,6 +176,8 @@ fun AuthDetailsScreen(
 				),
 			)
 			
+			//Village input field
+			//Enable this field if the pincode is entered correctly
 			if (pincode.length == 6) {
 				CustomDropDown(
 					menuList = villageList.map { it.village.toString() },
@@ -153,6 +189,7 @@ fun AuthDetailsScreen(
 				)
 			}
 			
+			// Crop selection tiles
 			FlowRow(
 				modifier = Modifier
 					.fillMaxWidth(),
@@ -173,12 +210,15 @@ fun AuthDetailsScreen(
 			
 			Spacer(modifier = Modifier.weight(1f))
 		}
+		
+		//Register button
 		CustomButton(
 			modifier = Modifier
 				.fillMaxWidth()
 				.align(Alignment.BottomCenter),
 			text = stringResource(R.string.register),
 			onClick = {
+				//check if all the field are entered correctly and invoke the onNextClick callback
 				errorName = if (name.isBlank()) context.getString(R.string.error_name) else ""
 				errorPincode = if (pincode.length < 6) context.getString(R.string.error_pincode) else  ""
 				errorVillage = if (village.isEmpty()) context.getString(R.string.error_village) else ""
@@ -188,6 +228,7 @@ fun AuthDetailsScreen(
 				}
 			}
 		)
+		//Loading indicator overlay
 		LoadingOverlay(isLoading = loadingIndicator)
 	}
 }

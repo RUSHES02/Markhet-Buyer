@@ -121,7 +121,6 @@ fun LanguageChangeDialog(
 							selected = i
 							selectedLanguage = language.code
 						},
-						width = 100f,
 						isSelected = selectedLanguage == language.code,
 						language = language
 					)

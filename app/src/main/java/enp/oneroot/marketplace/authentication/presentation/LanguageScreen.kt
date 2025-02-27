@@ -40,23 +40,27 @@ import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 
+
+/**
+ * A composable function that displays a screen for selecting the app's language.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LanguageScreen(
 	onNextClick: (String) -> Unit,
 ) {
+	//List of selected languages
 	val languageList = listOf(
-		Language("English", "en"),
-		Language("Hindi", "hi"),
-		Language("Tamil", "ta"),
-		Language("Kanada", "kn")
+		Language(name = "English", code = "en"),
+		Language(name = "Hindi", code = "hi"),
+		Language(name = "Tamil", code = "ta"),
+		Language(name = "Kannada", code = "kn")
 	)
-	var selected by remember {
-		mutableIntStateOf(0)
-	}
-	val loadingIndicator by remember {
-		mutableStateOf(false)
-	}
+	//State variable to track selected language index
+	var selectedLanguageIndex by remember { mutableIntStateOf(0) }
+	//State variable to track loading state and display loading indicator
+	val loadingIndicator by remember { mutableStateOf(false) }
+	//State variable to track selected language that is used in the app if not assign default as english
 	var selectedLanguage by remember {
 		mutableStateOf(
 			AppCompatDelegate.getApplicationLocales()
@@ -65,9 +69,8 @@ fun LanguageScreen(
 		)
 	}
 	val context = LocalContext.current
-	val displayMetrics = context.resources.displayMetrics.widthPixels
-	val resultingWidth = displayMetrics * 0.15f
-
+	
+	//UI Layout
 	Box {
 		Column(
 			modifier = Modifier
@@ -80,6 +83,7 @@ fun LanguageScreen(
 			horizontalAlignment = Alignment.CenterHorizontally,
 			verticalArrangement = Arrangement.SpaceBetween
 		) {
+			//Heading text
 			Text(
 				modifier = Modifier
 					.fillMaxWidth(),
@@ -89,6 +93,7 @@ fun LanguageScreen(
 				textAlign = TextAlign.Left
 			)
 			
+			//List of tiles for the language selection
 			FlowRow(
 				modifier = Modifier
 					.fillMaxWidth(),
@@ -99,32 +104,36 @@ fun LanguageScreen(
 				languageList.forEachIndexed { i, language ->
 					LanguageHolder(
 						onClick = {
-							selected = i
+							//set the selected index
+							selectedLanguageIndex = i
+							//update the app language
 							AppCompatDelegate.setApplicationLocales(
 								LocaleListCompat.forLanguageTags(language.code)
 							)
-							selectedLanguage =
-								AppCompatDelegate.getApplicationLocales().toLanguageTags()
+							//update the selected language
+							selectedLanguage = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 						},
 						isSelected = selectedLanguage == language.code,
 						language = language,
-						width = resultingWidth
 					)
 				}
 			}
 			
+			//Submit and continue button
 			CustomButton(
 				modifier = Modifier
 					.fillMaxWidth(),
 				text = stringResource(R.string.submit),
 				onClick = {
+					//Set the app language
 					AppCompatDelegate.setApplicationLocales(
 						LocaleListCompat.forLanguageTags(selectedLanguage)
 					)
-					onNextClick(languageList[selected].code)
+					onNextClick(languageList[selectedLanguageIndex].code)
 				}
 			)
 		}
+		//Loading indicator overlay
 		LoadingOverlay(isLoading = loadingIndicator)
 	}
 }

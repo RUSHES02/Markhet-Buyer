@@ -34,6 +34,17 @@ import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 
+/**
+ * AuthDataSource
+ *
+ * This class is responsible for handling all network requests related to authentication,
+ * user management, and location services. It uses an HttpClient to communicate with
+ * the remote server and provides methods for sending OTPs, logging in users,
+ * signing up users, refreshing tokens, retrieving pincode information,
+ * getting coordinates for an address, and updating the FCM token.
+ *
+ * @property httpClient The Ktor HttpClient instance used for making network requests.
+ */
 class AuthDataSource(
 	private val httpClient: HttpClient
 ) {

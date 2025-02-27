@@ -58,6 +58,14 @@ import kotlinx.coroutines.delay
 import org.json.JSONObject
 import org.koin.compose.koinInject
 
+/**
+ * @author Abhijaan Ganguly
+ * This screen is to collect the mobile number of the user
+ * @param onSendOtp Function invoked when the user proceeds to the next step.
+ * @param onSuccess Function invoked upon successful sending of the otp.
+ * @param onBackClick Function invoked when the user clicks on the back button.
+ * @param sendOtpState Current send otp state.
+ */
 @Composable
 fun MobileNumScreen(
 	onSendOtp: (String) -> Unit,
@@ -67,24 +75,27 @@ fun MobileNumScreen(
 ) {
 	val context = LocalContext.current
 	val transitionState = remember { MutableTransitionState(false) }
-	val imeInsets = WindowInsets.ime
-	val dialogPadding = imeInsets.asPaddingValues()
 	val mixPanel: MixpanelAPI = koinInject()
 	
+	// Delays the transition state change for animation after 4 seconds
 	LaunchedEffect(Unit) {
-		delay(8000)
+		delay(4000)
 		transitionState.targetState = true
 	}
+	
+	//UI layout
 	Scaffold { innerPadding ->
 		Box(
 			modifier = Modifier
 				.fillMaxSize()
 				.background(Color.Transparent)
 		) {
+			// Background screen with an image carousel
 			AuthBgScreen(
 				modifier = Modifier
 					.fillMaxSize()
 			)
+			// Animated visibility for smooth transition effect
 			Box (
 				modifier = Modifier
 					.padding(16.dp)
@@ -125,6 +136,7 @@ fun MobileNumScreen(
 						var mobileNumber by remember { mutableStateOf("") }
 						val focusRequester = remember { FocusRequester() }
 						
+						// Function to get phone number hint from Google Identity API
 						val phoneNumberHintIntentResultLauncher =
 							rememberLauncherForActivityResult(
 								contract = ActivityResultContracts.StartIntentSenderForResult()
@@ -138,6 +150,7 @@ fun MobileNumScreen(
 										put("success", true)
 									})
 								} catch (e: Exception) {
+									println( e.message.toString())
 								}
 							}
 						
@@ -153,28 +166,30 @@ fun MobileNumScreen(
 												IntentSenderRequest.Builder(result).build()
 											)
 										} catch (e: Exception) {
+											println( e.message.toString())
 										}
 									}
 									.addOnFailureListener {
 									}
 							} catch (e: Exception) {
+								println( e.message.toString())
 							}
 						}
 						
+						// Observe OTP sending state and navigate on success
 						LaunchedEffect(sendOtpState) {
 							if (sendOtpState.success) {
 								onSuccess()
 							}
 						}
 						
+						// Request focus and fetch phone number hint on screen launch
 						LaunchedEffect(Unit) {
 							focusRequester.requestFocus()
 							getPhoneNumberHint()
 						}
-						
-						var errorNum by remember {
-							mutableStateOf("")
-						}
+						// state variable for error message for invalid mobile number
+						var errorNum by remember { mutableStateOf("") }
 						Column(
 							modifier = Modifier
 								.fillMaxWidth()
@@ -186,6 +201,7 @@ fun MobileNumScreen(
 								modifier = Modifier
 									.fillMaxWidth()
 							) {
+								// Back button to navigate back
 								IconButton(
 									modifier = Modifier,
 									onClick = {
@@ -200,12 +216,14 @@ fun MobileNumScreen(
 								}
 							}
 							
+							// Heading and subheading texts
 							Column(
 								verticalArrangement = Arrangement.spacedBy(
 									8.dp,
 									Alignment.CenterVertically
 								),
 							) {
+								//Heading text
 								Text(
 									modifier = Modifier
 										.fillMaxWidth(),
@@ -215,6 +233,7 @@ fun MobileNumScreen(
 									textAlign = TextAlign.Center
 								)
 								
+								//Subheading text
 								Text(
 									modifier = Modifier
 										.fillMaxWidth(),
@@ -225,6 +244,7 @@ fun MobileNumScreen(
 								)
 							}
 							
+							// Mobile number input field
 							CustomTextField(
 								modifier = Modifier
 									.fillMaxWidth()
@@ -235,6 +255,7 @@ fun MobileNumScreen(
 								value = mobileNumber,
 								error = errorNum,
 								onValueChange = {
+									//check if the length of the phone number does not exceed 10
 									if (it.length <= 10)
 										mobileNumber = it
 								},
@@ -245,6 +266,7 @@ fun MobileNumScreen(
 							
 							val annotatedString = buildAnnotatedString {
 								withLink(
+									//Hyperlink to the farmer app
 									LinkAnnotation.Url(url = "https://play.google.com/store/apps/details?id=enp.oneroot.farmerMarketplace")
 								) {
 									withStyle(
@@ -263,6 +285,8 @@ fun MobileNumScreen(
 									}
 								}
 							}
+							
+							//Text to navigate to the farmer app if downloaded by mistake
 							Row(
 								horizontalArrangement = Arrangement.spacedBy(4.dp)
 							) {
@@ -272,11 +296,14 @@ fun MobileNumScreen(
 									color = greySecondary1
 								)
 							}
+							
+							// Submit button
 							CustomButton(
 								modifier = Modifier
 									.fillMaxWidth(),
 								text = stringResource(R.string.submit),
 								onClick = {
+									//check if the mobile number is valid and invoke the onSendOtp callback
 									if (mobileNumber.length < 10) errorNum =
 										context.getString(R.string.error_num)
 									else {

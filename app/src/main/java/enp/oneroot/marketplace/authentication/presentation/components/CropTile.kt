@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.authentication.presentation.components
 
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -29,22 +28,45 @@ import enp.oneroot.marketplace.ui.theme.greyTertiary2
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
 
+/**
+ * Composable function for displaying a selectable crop.
+ *
+ * This component visually represents a crop item, allowing users to select or deselect it.
+ * It displays the crop's image and name, with dynamic styling based on selection status.
+ *
+ * ### UI Behavior:
+ * - **Background Color:**
+ *   - `secondaryColor2Trans1` (when unselected)
+ *   - `primaryColor2` (when selected)
+ * - **Border Color:**
+ *   - `greyTertiary2` (when unselected)
+ *   - `secondaryColor1` (when selected)
+ * - **Text Color:**
+ *   - `greySecondary1` (when unselected)
+ *   - `secondaryColor1` (when selected)
+ *
+ * @param onClick Callback function invoked when the crop is clicked.
+ * @param isSelected Boolean indicating whether the crop is currently selected.
+ * @param name String representing the crop's name.
+ */
 @Composable
 fun CropTile(
 	onClick: () -> Unit,
 	isSelected: Boolean = false,
 	name: String
 ) {
-	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+	// Column layout for displaying the crop image and name
 	Column(
 		horizontalAlignment = Alignment.CenterHorizontally,
 		verticalArrangement = Arrangement.spacedBy(6.dp)
 	) {
+		// Box for displaying the crop image with rounded corners
 		Box(
 			modifier = Modifier
 				.width(77.dp)
 				.aspectRatio(1f)
 				.clip(RoundedCornerShape(40f))
+				// Apply background color based on selection state
 				.background(
 					if (isSelected) {
 						secondaryColor2Trans1
@@ -52,6 +74,7 @@ fun CropTile(
 						Color.Transparent
 					}
 				)
+				// Apply border color based on selection state
 				.border(
 					1.dp,
 					if (isSelected) {
@@ -65,17 +88,20 @@ fun CropTile(
 					onClick()
 				},
 		) {
+			// Display the crop image
 			Image(
 				modifier = Modifier
 					.fillMaxSize(),
+				// get the crop image resource based on the crop name
 				painter = painterResource(id = getCropsPic(getCropType(name))),
 				contentScale = ContentScale.Crop,
 				contentDescription = name
 			)
 		}
-		
+		// Text displaying the crop name
 		Text(
 			text = name,
+			// Apply text color based on selection state
 			color = if (isSelected) {
 				secondaryColor1
 			} else {

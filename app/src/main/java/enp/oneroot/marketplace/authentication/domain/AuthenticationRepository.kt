@@ -3,19 +3,21 @@ package enp.oneroot.marketplace.authentication.domain
 import enp.oneroot.marketplace.authentication.domain.modal.Auth
 import enp.oneroot.marketplace.authentication.domain.modal.PincodeInfoList
 import enp.oneroot.marketplace.authentication.domain.modal.SendOtp
-import enp.oneroot.marketplace.authentication.domain.modal.StreamToken
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.domain.util.NetworkError
 import enp.oneroot.marketplace.core.domain.util.Result
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
 
+/**
+ * Interface for auth layer repository
+ */
 interface AuthenticationRepository {
 	
 	suspend fun sendOtp(
 		mobileNumber: String
 	): Result<SendOtp, NetworkError>
 	
-	suspend fun loginUser(
+	suspend fun checkUser(
 		mobileNumber: String, 
 		otp: String,
 		deviceId: String

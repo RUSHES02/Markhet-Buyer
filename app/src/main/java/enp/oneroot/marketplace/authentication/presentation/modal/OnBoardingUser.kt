@@ -1,5 +1,9 @@
 package enp.oneroot.marketplace.authentication.presentation.modal
 
+/**
+ * Data class to represent the user data on boarding.
+ * Stores the data of the user who is still in the authentication process.
+ */
 data class OnBoardingUser(
 	val deviceId: String = "",
 	val district: String = "",
