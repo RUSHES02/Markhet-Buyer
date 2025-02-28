@@ -16,6 +16,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -40,6 +42,7 @@ import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
+import androidx.compose.runtime.setValue
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
@@ -71,54 +74,59 @@ fun BottomNavContainer(
 			Log.d("BottomNav", "BackStack: ${destination.route}")
 		}
 	}
+	var navBarVisible by remember { mutableStateOf(true) }
+	
 	Scaffold(
 		bottomBar = {
-			NavigationBar(
-				modifier = Modifier
-					.fillMaxWidth()
-					.shadow(
-						elevation = 10.dp,
-						clip = true,
-						ambientColor = greyPrimary1
-					),
-				containerColor = surfaceColor,
-			) {
-				val entry by navController.currentBackStackEntryAsState()
-				val currentDestination = entry?.destination
-				bottomNavScreenList.forEachIndexed { index, screen ->
-					val isSelected = currentDestination?.hierarchy?.any { it.route == screen.route::class.qualifiedName } == true
-					NavigationBarItem(
-						selected = isSelected,
-						onClick = {
-							navController.navigate(screen.route) {
-								popUpTo(navController.graph.findStartDestination().id) {
-									saveState = true
+			if (navBarVisible) {
+				NavigationBar(
+					modifier = Modifier
+						.fillMaxWidth()
+						.shadow(
+							elevation = 10.dp,
+							clip = true,
+							ambientColor = greyPrimary1
+						),
+					containerColor = surfaceColor,
+				) {
+					val entry by navController.currentBackStackEntryAsState()
+					val currentDestination = entry?.destination
+					bottomNavScreenList.forEachIndexed { index, screen ->
+						val isSelected =
+							currentDestination?.hierarchy?.any { it.route == screen.route::class.qualifiedName } == true
+						NavigationBarItem(
+							selected = isSelected,
+							onClick = {
+								navController.navigate(screen.route) {
+									popUpTo(navController.graph.findStartDestination().id) {
+										saveState = true
+									}
+									launchSingleTop = true
+									restoreState = true
 								}
-								launchSingleTop = true
-								restoreState = true
-							}
-						},
-						icon = {
-							Icon(
-								imageVector = ImageVector.vectorResource(if (isSelected) screen.selectedIcon else screen.unselectedIcon),
-								contentDescription = screen.name
+							},
+							icon = {
+								Icon(
+									imageVector = ImageVector.vectorResource(if (isSelected) screen.selectedIcon else screen.unselectedIcon),
+									contentDescription = screen.name
+								)
+							},
+							label = {
+								Text(
+									text = getTabName(screen.name),
+									style = MaterialTheme.typography.titleSmall,
+									fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+								)
+							},
+							colors = NavigationBarItemDefaults.colors(
+								selectedIconColor = secondaryColor1,
+								unselectedIconColor = greySecondary2,
+								selectedTextColor = secondaryColor1,
+								unselectedTextColor = greySecondary2,
+								indicatorColor = surfaceColor
 							)
-						},
-						label = {
-							Text(
-								text = getTabName(screen.name),
-								style = MaterialTheme.typography.titleSmall,
-								fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-							)
-						},
-						colors = NavigationBarItemDefaults.colors(
-							selectedIconColor = secondaryColor1,
-							unselectedIconColor = greySecondary2,
-							selectedTextColor = secondaryColor1,
-							unselectedTextColor = greySecondary2,
-							indicatorColor = surfaceColor
 						)
-					)
+					}
 				}
 			}
 		}
@@ -135,7 +143,10 @@ fun BottomNavContainer(
 				Log.d("BottomNavGraph", "DeepLink: ${cropId}")
 				homeNavGraph(
 					navController = navController,
-					cropId = cropId
+					cropId = cropId,
+					showBottomBar = {
+						navBarVisible = it
+					}
 				)
 				
 				callNavGraph(navController)

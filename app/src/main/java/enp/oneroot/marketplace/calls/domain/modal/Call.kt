@@ -17,5 +17,6 @@ data class Call<crop: Crop>(
 	val endStamp: String? = null,
 	val id: String? = null,
 	val callType: CallType = CallType.MISSED,
-	val crop: crop? = null
+	val crop: crop? = null,
+	val duration: Int? = null
 )

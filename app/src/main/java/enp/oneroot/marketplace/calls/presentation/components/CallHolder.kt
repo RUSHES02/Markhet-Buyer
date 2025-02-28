@@ -28,6 +28,7 @@ import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.calls.domain.modal.CallType
 import enp.oneroot.marketplace.calls.presentation.modals.CallHolderUi
 import enp.oneroot.marketplace.core.domain.CropTypes
+import enp.oneroot.marketplace.ui.theme.dangerColor
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.greySecondary4
@@ -41,6 +42,8 @@ fun CallHolder(
 	callHolderUi: CallHolderUi,
 	createCall: (String, CropTypes, String) -> Unit,
 ) {
+	val nameTextColor = if (callHolderUi.callType == CallType.MISSED) dangerColor else greyPrimary3
+	
 	Row(
 		modifier = modifier
 			.height(IntrinsicSize.Min),
@@ -76,17 +79,17 @@ fun CallHolder(
 				Text(
 					text = callHolderUi.name,
 					style = MaterialTheme.typography.labelMedium,
-					color = greyPrimary3
+					color = nameTextColor
 				)
 				if (callHolderUi.qty.isNotEmpty()) {
 					VerticalDivider(
 						thickness = 2.dp,
-						color = greyPrimary3,
+						color = nameTextColor,
 					)
 					Text(
 						text = callHolderUi.qty,
 						style = MaterialTheme.typography.titleMedium,
-						color = greyPrimary3
+						color = nameTextColor
 					)
 				}
 			}
@@ -139,7 +142,7 @@ fun CallHolder(
 			modifier = Modifier
 				.fillMaxHeight(),
 			verticalArrangement = Arrangement.Center,
-			horizontalAlignment = Alignment.End
+			horizontalAlignment = Alignment.CenterHorizontally
 		){
 			IconButton(
 				modifier = Modifier
@@ -157,6 +160,14 @@ fun CallHolder(
 					imageVector = ImageVector.vectorResource(id = R.drawable.ic_call),
 					contentDescription = "Call",
 					tint = secondaryColor1
+				)
+			}
+			
+			callHolderUi.duration?.let {
+				Text(
+					text = it,
+					style = MaterialTheme.typography.bodyLarge,
+					color = greySecondary4
 				)
 			}
 		}

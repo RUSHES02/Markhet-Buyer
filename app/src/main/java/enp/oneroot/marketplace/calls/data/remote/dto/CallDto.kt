@@ -16,7 +16,7 @@ data class CallDto(
     val createdAt: String,
     val endStamp: String? = null,
     val id: String? = null,
-    val recordingUrl: String? = null,
+    val duration: Int? = null,
     val startStamp: String? = null,
     val updatedAt: String,
     val uuid: String? = null

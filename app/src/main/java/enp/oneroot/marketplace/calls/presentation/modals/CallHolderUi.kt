@@ -9,6 +9,7 @@ data class CallHolderUi(
 	val qty: String,
 	val village: String = "",
 	val distance: String = "",
+	val duration: String? = null,
 	val callType: CallType,
 	val timeStamp: String,
 	val date: LocalDate?,

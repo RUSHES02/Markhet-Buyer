@@ -77,6 +77,11 @@ fun Call<Crop>.toCallHolderUi(context: Context): CallHolderUi {
 			null
 		}
 	}
+	fun duration(): String? {
+		return duration?.let {
+			"${it / 60}:${it % 60}"
+		}
+	}
 	return CallHolderUi(
 		name = extractName(),
 		qty = getQty(),
@@ -85,6 +90,7 @@ fun Call<Crop>.toCallHolderUi(context: Context): CallHolderUi {
 		callType = callType,
 		date = parseToLocalDate(),
 		timeStamp = getTimestamp(),
+		duration = duration(),
 		cropId = cropId,
 		cropType = cropType,
 		farmerId = getFarmerId()

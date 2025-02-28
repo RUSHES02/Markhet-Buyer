@@ -27,7 +27,8 @@ import kotlinx.serialization.Serializable
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 fun NavGraphBuilder.homeNavGraph(
 	navController: NavHostController,
-	cropId: String? = null
+	cropId: String? = null,
+	showBottomBar: (Boolean) -> Unit
 )  {
 	navigation<HomeNavGraph>(
 		startDestination = Home(),
@@ -47,6 +48,7 @@ fun NavGraphBuilder.homeNavGraph(
 			val coordinates = homeViewModel.coordinates.value
 			
 			LaunchedEffect(Unit) {
+				showBottomBar(true)
 				if (homeViewModel.initialize.value) {
 					cropId?.let {
 						navController.navigate(FarmDetails(cropId = it))
@@ -122,7 +124,9 @@ fun NavGraphBuilder.homeNavGraph(
 		composable<FilterScreen>{entry ->
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
 			val filtersState = homeViewModel.filtersState.collectAsState().value
-			Log.d("HomeNavGraph", "Filters: ${filtersState}")
+			LaunchedEffect(Unit) {
+				showBottomBar(false)
+			}
 			FiltersScreen(
 				navController = navController,
 				cropType = homeViewModel.cropType,
@@ -148,6 +152,9 @@ fun NavGraphBuilder.homeNavGraph(
 			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
 			val serviceNumberState = homeViewModel.serviceCallState.collectAsState().value
 			val args = entry.toRoute<FarmDetails>().cropId
+			LaunchedEffect(Unit) {
+				showBottomBar(false)
+			}
 			FarmDetailsScreen(
 				cropId = args,
 				getCropById = { id ->
@@ -173,6 +180,9 @@ fun NavGraphBuilder.homeNavGraph(
 			val args = it.toRoute<CreateReservationScreen>()
 			val createReservationViewModel: CreateBookingViewModel = it.sharedViewModel<CreateBookingViewModel>(navController)
 			val createReservationState by createReservationViewModel.createReservationState.collectAsState()
+			LaunchedEffect(Unit) {
+				showBottomBar(false)
+			}
 			CreateBookingScreen(
 				navController = navController,
 				cropId = args.cropId,
