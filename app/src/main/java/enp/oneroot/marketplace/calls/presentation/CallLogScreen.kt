@@ -2,6 +2,7 @@ package enp.oneroot.marketplace.calls.presentation
 
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -17,9 +18,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults.Indicator
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -48,16 +53,19 @@ import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
+import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 import org.json.JSONObject
 import org.koin.compose.koinInject
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CallLogScreen(
 	callRecordsState: CallRecordState,
 	getCallRecord: () -> Unit,
+	refreshCallRecord: () -> Unit,
 	serviceNumberState: ServiceNumState,
 	createCall: (String, CropTypes, String) -> Unit,
 	clearServiceNumber: () -> Unit
@@ -81,7 +89,17 @@ fun CallLogScreen(
 	var serviceNumber by remember(serviceNumberState) {
 		mutableStateOf(serviceNumberState.data)
 	}
-
+	var isRefreshing by remember{mutableStateOf(false)}
+	val pullToRefreshState = rememberPullToRefreshState()
+	LaunchedEffect(pullToRefreshState) {
+		if (pullToRefreshState.isAnimating) {
+			isRefreshing = true
+		}
+	}
+	LaunchedEffect(callRecordsState.isLoading) {
+		Log.d("CallLogScreen", "isLoading: ${callRecordsState.isLoading}")
+		isRefreshing = callRecordsState.isLoading
+	}
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
@@ -112,73 +130,98 @@ fun CallLogScreen(
 				.padding(innerPadding)
 				.background(surfaceColor)
 		) {
-			LazyColumn(
-				state = lazyListState,
-				modifier = Modifier
-					.fillMaxWidth()
-					.fillMaxHeight()
-					.padding(horizontal = 16.dp),
-				verticalArrangement = Arrangement.spacedBy(24.dp),
-				horizontalAlignment = Alignment.CenterHorizontally
-			) {
-				item{
-					CustomButton(
-						modifier = Modifier
-							.fillMaxWidth(),
-						text = stringResource(R.string.problem_call_us),
-						onClick = {
-							val dialIntent = Intent(Intent.ACTION_DIAL).apply {
-								data = Uri.parse("tel:${BuildConfig.CUS_SER}")
-							}
-							context.startActivity(dialIntent)
-						},
-						icon = R.drawable.ic_customer_sup
+			PullToRefreshBox(
+				isRefreshing = isRefreshing,
+				onRefresh = {
+					refreshCallRecord()
+				},
+				state = pullToRefreshState,
+				indicator = {
+					Indicator(
+						modifier = Modifier.align(Alignment.TopCenter),
+						isRefreshing = isRefreshing,
+						containerColor = surfaceColor,
+						color = secondaryColor1,
+						state = pullToRefreshState
 					)
-				}
-				
-				items(callRecordList.value.size) { i ->
-					val call = callRecordList.value[i].toCallHolderUi(context)
-					val callDate = call.date
-					
-					if (i == 0 || callRecordList.value[i - 1].toCallHolderUi(context).date != callDate) {
-						Text(
-							text = when (callDate) {
-								today -> stringResource(R.string.today)
-								yesterday -> stringResource(R.string.yesterday)
-								else -> callDate!!.format(DateTimeFormatter.ofPattern("MMMM dd, yyyy"))
-							},
-							style = MaterialTheme.typography.titleSmall,
+				},
+			) {
+				LazyColumn(
+					state = lazyListState,
+					modifier = Modifier
+						.fillMaxWidth()
+						.fillMaxHeight()
+						.padding(horizontal = 16.dp),
+					verticalArrangement = Arrangement.spacedBy(24.dp),
+					horizontalAlignment = Alignment.CenterHorizontally
+				) {
+					item {
+						CustomButton(
 							modifier = Modifier
 								.fillMaxWidth(),
-							color = greyPrimary1
+							text = stringResource(R.string.problem_call_us),
+							onClick = {
+								val dialIntent = Intent(Intent.ACTION_DIAL).apply {
+									data = Uri.parse("tel:${BuildConfig.CUS_SER}")
+								}
+								context.startActivity(dialIntent)
+							},
+							icon = R.drawable.ic_customer_sup
 						)
+					}
+					
+					items(callRecordList.value.size) { i ->
+						val call = callRecordList.value[i].toCallHolderUi(context)
+						val callDate = call.date
 						
-						Spacer(modifier = Modifier.size(16.dp))
-					}
-					
-					if (i >= callRecordsState.calls.size - 1 && !callRecordsState.endReached && !callRecordsState.isLoading) {
-						getCallRecord()
-					}
-					
-					CallHolder(
-						modifier = Modifier
-							.fillMaxWidth(),
-						callHolderUi = call,
-						createCall = { toId, cropType, cropId ->
-							createCall(toId, cropType, cropId)
-							mixPanel.track("Call", JSONObject().apply {
-								put("source", "CallHolder")
-							})
-						},
-					)
-				}
-				
-				if (callRecordsState.isLoading) {
-					item {
-						CallHolderLoader(
+						if (i == 0 || callRecordList.value[i - 1].toCallHolderUi(context).date != callDate) {
+							Text(
+								text = when (callDate) {
+									today -> stringResource(R.string.today)
+									yesterday -> stringResource(R.string.yesterday)
+									else -> callDate!!.format(DateTimeFormatter.ofPattern("MMMM dd, yyyy"))
+								},
+								style = MaterialTheme.typography.titleSmall,
+								modifier = Modifier
+									.fillMaxWidth(),
+								color = greyPrimary1
+							)
+							
+							Spacer(modifier = Modifier.size(16.dp))
+						}
+						
+						if (i >= callRecordsState.calls.size - 1
+							&& !callRecordsState.endReached
+							&& !callRecordsState.isLoading
+							&& callRecordsState.calls.size >= 10
+						) {
+							getCallRecord()
+						}
+						
+						CallHolder(
 							modifier = Modifier
-								.fillMaxSize()
+								.fillMaxWidth(),
+							callHolderUi = call,
+							createCall = { toId, cropType, cropId ->
+								createCall(toId, cropType, cropId)
+								mixPanel.track("Call", JSONObject().apply {
+									put("source", "CallHolder")
+								})
+							},
 						)
+					}
+					
+					if (callRecordsState.isLoading) {
+						item {
+							CallHolderLoader(
+								modifier = Modifier
+									.fillMaxSize()
+							)
+						}
+					}
+					
+					item{
+						Spacer(modifier = Modifier.size(16.dp))
 					}
 				}
 			}

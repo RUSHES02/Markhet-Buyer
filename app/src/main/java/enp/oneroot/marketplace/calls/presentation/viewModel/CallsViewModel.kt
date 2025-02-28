@@ -104,6 +104,14 @@ class CallsViewModel(
 		}
 	}
 	
+	fun refreshCallRecords() {
+		viewModelScope.launch(Dispatchers.IO) {
+			_callRecordState.update { it.copy(calls = emptyList()) }
+			paginator.reset()
+			paginator.loadNextItems()
+		}
+	}
+	
 	private val _callState = MutableStateFlow(CreateCallState())
 	fun createCall(
 		toId: String,

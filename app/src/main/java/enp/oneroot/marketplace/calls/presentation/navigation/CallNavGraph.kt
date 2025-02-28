@@ -24,6 +24,7 @@ fun NavGraphBuilder.callNavGraph(
 			CallLogScreen(
 				callRecordsState = callRecordsState,
 				getCallRecord = callsViewModel::getCallRecords,
+				refreshCallRecord = callsViewModel::refreshCallRecords,
 				serviceNumberState = serviceNumberState,
 				createCall = { toId, cropType, cropId ->
 					callsViewModel.createCall(
