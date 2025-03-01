@@ -29,7 +29,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
@@ -73,6 +72,8 @@ class MainActivity : AppCompatActivity() {
 		enableEdgeToEdge()
 		WindowCompat.setDecorFitsSystemWindows(window, false)
 		AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO) // Forces light mode
+		val deepLinkUri = intent?.data
+		Log.d("DeepLink", "onCreate: Intent data = $deepLinkUri")
 		setContent {
 			var tokenManager: TokenManager = koinInject()
 			var coreRepository: CoreRepository = koinInject()
@@ -85,18 +86,11 @@ class MainActivity : AppCompatActivity() {
 			Log.d("MainActivity", "DeviceId: ${ChatHelper.getAndroidId(this)}")
 			Log.d("MainActivity", "FCM Token: ${tokenManager.getFcmToken()}")
 			
-			Log.d("MainActivity", "onCreate called")
-			Log.d("MainActivity", "onCreate intent: $intent")
-			Log.d("MainActivity", "onCreate intent action: ${intent.action}")
-			Log.d("MainActivity", "onCreate intent data: ${intent.data}")
-			Log.d("MainActivity", "onCreate intent flags: ${intent.flags}")
-			
 			val apiAvailability = GoogleApiAvailability.getInstance()
 			val status = apiAvailability.isGooglePlayServicesAvailable(applicationContext)
 			if (status != ConnectionResult.SUCCESS) {
 				if (apiAvailability.isUserResolvableError(status)) {
 					Log.e("MyApp", "Google Play Services has an issue, showing dialog...") // ✅ Add log before dialog
-					
 					apiAvailability.getErrorDialog(this, status, 2404)?.show()
 				} else {
 					Log.e("MyApp", "Google Play Services is unavailable and cannot be fixed!")
@@ -132,12 +126,7 @@ class MainActivity : AppCompatActivity() {
 					modifier = Modifier.fillMaxSize()
 				) { innerPadding ->
 					navController = rememberNavController()
-//					handleIntent(intent)
-					LaunchedEffect(navController) {
-						navController.currentBackStackEntryFlow.collect { backStackEntry ->
-							Log.d("BackStack", "Current: ${backStackEntry.destination.route}")
-						}
-					}
+					
 					LaunchedEffect(Unit) {
 						val intentData = intent?.data?.toString()
 						Log.d("DeepLink", "Intent Data: $intentData")
@@ -147,7 +136,7 @@ class MainActivity : AppCompatActivity() {
 							Log.d("DeepLink", "Extracted ID: $extractedId")
 
 							if (extractedId.isNotEmpty()) {
-								Log.d("Home", "DeepLinking: $extractedId")
+								Log.d("DeepLink", "DeepLinking: $extractedId")
 							}
 						}
 					}
@@ -233,33 +222,22 @@ class MainActivity : AppCompatActivity() {
 		}
 	}
 	
-//	override fun onNewIntent(intent: Intent) {
-//		super.onNewIntent(intent)
-//		Log.d("MainActivity", "DeepLink || onNewIntent: ${intent.data}")
-//		setIntent(intent)
-//		handleIntent(intent)
-//	}
-//
-//	private fun handleIntent(intent: Intent?) {
-//		val intentData = intent?.data?.toString()
-//		Log.d("MainActivity", "DeepLink || Intent Data: ${intent?.data}")
-//
-//		intentData?.let { deepLink ->
-//			val extractedId = deepLink.substringAfterLast("/")  // Extracts crop_id
-//			Log.d("MainActivity", "DeepLink || Extracted ID: $extractedId")
-//
-//			if (extractedId.isNotEmpty()) {
-//				Log.d("MainActivity", "DeepLink || : $extractedId")
-//			}
-//		}
-//		if (intentData != null) {
-//			navController.handleDeepLink(intent)
-//		}
-//	}
+	override fun onNewIntent(intent: Intent) {
+		super.onNewIntent(intent)
+		setIntent(intent)
+		handleIntent(intent)
+	}
+
+	private fun handleIntent(intent: Intent?) {
+		val intentData = intent?.data?.toString()
+		intentData?.let { deepLink ->
+			navController.handleDeepLink(intent)
+		}
+	}
 }
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-@Preview(showBackground = true)
+@androidx.compose.ui.tooling.preview.Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
 	MarkhetBuyerClientTheme {
