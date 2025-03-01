@@ -1,9 +1,7 @@
 package enp.oneroot.marketplace.core.data.fcm
 
 import android.Manifest
-import android.app.ActivityManager
 import android.app.PendingIntent
-import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.util.Log
@@ -23,11 +21,10 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         Log.d("FCM", "Received DeepLink: $deepLink")
         
         showNotification(
-            context = this,
 //            title = remoteMessage.data["title"]?: "Notification",
 //            message = remoteMessage.data["body"] ?: "Abhijaan",
-            title = remoteMessage.notification?.title ?: "Notification",
-            message = remoteMessage.notification?.body ?: "Abhijaan",
+            title = remoteMessage.data["title"] ?: "Markhet Buyer",
+            message = remoteMessage.data["body"] ?: "Missed to check the app",
             deepLink = deepLink
         )
     }
@@ -40,7 +37,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     }
 
     fun showNotification(
-        context: Context,
         title: String,
         message: String,
         deepLink: String? = null
@@ -48,19 +44,10 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         Log.d("FCM", "Received DeepLink: $deepLink")
         val channelId = "default_channel_id"
         val intent = Intent(Intent.ACTION_VIEW).apply {
-            data = "https://oneroot.farm/buyer/crop/964b1c344-1d40-4988-8b35-76dd3266ecee".toUri()
+            data = deepLink?.toUri()
             setPackage(packageName)
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
-        
-        
-//        val pendingIntent = TaskStackBuilder.create(context).run {
-//            addNextIntentWithParentStack(intent)
-//            getPendingIntent(
-//                0,
-//                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-//            )
-//        }
         
         val pendingIntent = PendingIntent.getActivity(
             this,
@@ -78,50 +65,13 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             .setPriority(NotificationCompat.PRIORITY_MAX)
         
         val notificationManager = NotificationManagerCompat.from(this)
-        if (ActivityCompat.checkSelfPermission(
-			    this,
-			    Manifest.permission.POST_NOTIFICATIONS
-		    ) != PackageManager.PERMISSION_GRANTED
-	    ) {
-		    return
-	    }
-	    notificationManager.notify(0, notificationBuilder.build())
-     
-//        val notificationManager = NotificationManagerCompat.from(context)
-//        val channel = NotificationChannel(
-//            channelId,
-//            "Default Channel",
-//            NotificationManager.IMPORTANCE_DEFAULT
-//        )
-//        notificationManager.createNotificationChannel(channel)
-//	    if (ActivityCompat.checkSelfPermission(
-//            context,
-//            Manifest.permission.POST_NOTIFICATIONS
-//        ) != PackageManager.PERMISSION_GRANTED
-//	    ) {
-//		    return
-//	    }
-//	    notificationManager.notify(0, notificationBuilder.build())
-    }
-
-    // Utility function to check if the app is in the foreground
-    private fun isAppInForeground(): Boolean {
-        val activityManager = getSystemService(ACTIVITY_SERVICE) as ActivityManager
-        val appProcesses = activityManager.runningAppProcesses ?: return false
-        for (appProcess in appProcesses) {
-            if (appProcess.processName == packageName &&
-                appProcess.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
-                return true
+            if (ActivityCompat.checkSelfPermission(
+                    this,
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                return
             }
-        }
-        return false
+            notificationManager.notify(0, notificationBuilder.build())
     }
 }
-
-//
-//private fun handleDeepLink(deepLink: String) {
-//    val intent: Intent = Intent(Intent.ACTION_VIEW, Uri.parse(deepLink))
-//    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-//    startActivity(intent)
-//}
-//

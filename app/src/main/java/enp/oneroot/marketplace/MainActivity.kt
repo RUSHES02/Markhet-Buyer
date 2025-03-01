@@ -86,18 +86,11 @@ class MainActivity : AppCompatActivity() {
 			Log.d("MainActivity", "DeviceId: ${ChatHelper.getAndroidId(this)}")
 			Log.d("MainActivity", "FCM Token: ${tokenManager.getFcmToken()}")
 			
-			Log.d("MainActivity", "onCreate called")
-			Log.d("MainActivity", "onCreate intent: $intent")
-			Log.d("MainActivity", "onCreate intent action: ${intent.action}")
-			Log.d("MainActivity", "onCreate intent data: ${intent.data}")
-			Log.d("MainActivity", "onCreate intent flags: ${intent.flags}")
-			
 			val apiAvailability = GoogleApiAvailability.getInstance()
 			val status = apiAvailability.isGooglePlayServicesAvailable(applicationContext)
 			if (status != ConnectionResult.SUCCESS) {
 				if (apiAvailability.isUserResolvableError(status)) {
 					Log.e("MyApp", "Google Play Services has an issue, showing dialog...") // ✅ Add log before dialog
-					
 					apiAvailability.getErrorDialog(this, status, 2404)?.show()
 				} else {
 					Log.e("MyApp", "Google Play Services is unavailable and cannot be fixed!")
@@ -231,26 +224,16 @@ class MainActivity : AppCompatActivity() {
 	
 	override fun onNewIntent(intent: Intent) {
 		super.onNewIntent(intent)
-		Log.d("DeepLink", "onNewIntent: ${intent} || ${intent.data}")
 		setIntent(intent)
+		handleIntent(intent)
 	}
-//
-//	private fun handleIntent(intent: Intent?) {
-//		val intentData = intent?.data?.toString()
-//		Log.d("MainActivity", "DeepLink || Intent Data: ${intent?.data}")
-//
-//		intentData?.let { deepLink ->
-//			val extractedId = deepLink.substringAfterLast("/")  // Extracts crop_id
-//			Log.d("MainActivity", "DeepLink || Extracted ID: $extractedId")
-//
-//			if (extractedId.isNotEmpty()) {
-//				Log.d("MainActivity", "DeepLink || : $extractedId")
-//			}
-//		}
-//		if (intentData != null) {
-//			navController.handleDeepLink(intent)
-//		}
-//	}
+
+	private fun handleIntent(intent: Intent?) {
+		val intentData = intent?.data?.toString()
+		intentData?.let { deepLink ->
+			navController.handleDeepLink(intent)
+		}
+	}
 }
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
