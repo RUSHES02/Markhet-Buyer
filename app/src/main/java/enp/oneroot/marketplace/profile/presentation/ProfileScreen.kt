@@ -52,7 +52,6 @@ import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
-import enp.oneroot.marketplace.core.presentation.utils.clearAppData
 import enp.oneroot.marketplace.home.presentation.state.GetDailyPriceState
 import enp.oneroot.marketplace.priceControl.presentation.components.PriceChangeDialog
 import enp.oneroot.marketplace.profile.presentation.components.CropChangeDialog

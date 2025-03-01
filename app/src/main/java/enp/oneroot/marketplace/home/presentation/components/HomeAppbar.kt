@@ -27,7 +27,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -49,7 +48,7 @@ import androidx.compose.ui.unit.dp
 import enp.oneroot.marketplace.BuildConfig
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.domain.CropTypes
-import enp.oneroot.marketplace.core.presentation.components.ShimmerEffect
+import enp.oneroot.marketplace.core.presentation.components.shimmerEffect
 import enp.oneroot.marketplace.core.presentation.utils.getCropsPic
 import enp.oneroot.marketplace.home.presentation.state.FiltersState
 import enp.oneroot.marketplace.home.presentation.state.GetDailyPriceState
@@ -58,7 +57,6 @@ import enp.oneroot.marketplace.ui.theme.greyPrimary2
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.greySecondary3
-import enp.oneroot.marketplace.ui.theme.greyTertiary2
 import enp.oneroot.marketplace.ui.theme.infoColor
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
@@ -119,7 +117,7 @@ fun HomeAppbar(
 					modifier = Modifier
 						.width(80.dp)
 						.height(35.dp)
-						.then(ShimmerEffect())
+						.then(shimmerEffect())
 				)
 			}else {
 				Row(

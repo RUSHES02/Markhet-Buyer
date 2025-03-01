@@ -1,4 +1,4 @@
-package enp.oneroot.marketplace.core.presentation.components
+package enp.oneroot.marketplace.home.presentation.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,6 +16,21 @@ import enp.oneroot.marketplace.home.presentation.modals.FarmDetail
 import enp.oneroot.marketplace.ui.theme.greyPrimary2
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 
+/**
+ * Displays a row containing a label and its corresponding subheading, representing a detail about a farm.
+ *
+ * This composable is used to present key-value information in a structured and visually appealing manner.
+ * It is typically used within a list or detail view of farm information.
+ *
+ * @param farmDetail The [FarmDetail] object containing the label and subheading to be displayed.
+ *                   The `label` represents the key (e.g., "Location", "Size"), and the `subHeading`
+ *                   represents its value (e.g., "California", "100 acres").
+ *
+ * @sample
+ * ```kotlin
+ *  FarmDetailHolder(farmDetail = FarmDetail("Location", "California"))
+ * ```
+ */
 @Composable
 fun FarmDetailHolder(
 	farmDetail: FarmDetail

@@ -20,7 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import enp.oneroot.marketplace.core.presentation.components.ShimmerEffect
+import enp.oneroot.marketplace.core.presentation.components.shimmerEffect
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -49,7 +49,7 @@ fun FarmDetailsLoading(
 						.height(12.dp)
 						.width(120.dp)
 						.clip(RoundedCornerShape(4.dp))
-						.then(ShimmerEffect())
+						.then(shimmerEffect())
 				)
 				Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
 					Box(
@@ -57,14 +57,14 @@ fun FarmDetailsLoading(
 							.height(16.dp)
 							.width(60.dp)
 							.clip(RoundedCornerShape(4.dp))
-							.then(ShimmerEffect())
+							.then(shimmerEffect())
 					)
 					Box(
 						modifier = Modifier
 							.height(16.dp)
 							.width(80.dp)
 							.clip(RoundedCornerShape(4.dp))
-							.then(ShimmerEffect())
+							.then(shimmerEffect())
 					)
 				}
 			}
@@ -80,7 +80,7 @@ fun FarmDetailsLoading(
 						.fillMaxHeight()
 						.weight(1f)
 						.clip(RoundedCornerShape(8.dp))
-						.then(ShimmerEffect())
+						.then(shimmerEffect())
 				)
 			}
 		}
@@ -92,14 +92,14 @@ fun FarmDetailsLoading(
 					.weight(1f)
 					.height(48.dp)
 					.clip(RoundedCornerShape(8.dp))
-					.then(ShimmerEffect())
+					.then(shimmerEffect())
 			)
 			Box(
 				modifier = Modifier
 					.weight(1f)
 					.height(48.dp)
 					.clip(RoundedCornerShape(8.dp))
-					.then(ShimmerEffect())
+					.then(shimmerEffect())
 			)
 		}
 		
@@ -116,7 +116,7 @@ fun FarmDetailsLoading(
 					.height(24.dp)
 					.width(120.dp)
 					.clip(RoundedCornerShape(4.dp))
-					.then(ShimmerEffect())
+					.then(shimmerEffect())
 			)
 			Spacer(modifier = Modifier.height(8.dp))
 			Box(
@@ -124,7 +124,7 @@ fun FarmDetailsLoading(
 					.fillMaxWidth()
 					.height(120.dp)
 					.clip(RoundedCornerShape(8.dp))
-					.then(ShimmerEffect())
+					.then(shimmerEffect())
 			)
 		}
 	}

@@ -30,6 +30,13 @@ import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.greySecondary4
 
+/**
+ * Composable to show crop overview details.
+ *
+ * This contains the name of the farmer, the verification tag of the farmer,
+ * quantity of the crop, the list of sub-headings, village, the distance from the user,
+ * and some info tags for additional information.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CropOverview(
@@ -44,12 +51,13 @@ fun CropOverview(
 			horizontalArrangement = Arrangement.spacedBy(4.dp),
 			verticalAlignment = Alignment.CenterVertically
 		) {
+			// Name of the farmer
 			Text(
 				text = cropOverviewUi.name,
 				style = MaterialTheme.typography.titleMedium,
 				color = greySecondary2
 			)
-			if (cropOverviewUi.isFarmVerified) {
+			if (cropOverviewUi.isFarmVerified) { // if the farmer is verified
 				Icon(
 					imageVector = ImageVector.vectorResource(id = R.drawable.ic_verify),
 					contentDescription = "Verified Farmer",
@@ -65,6 +73,7 @@ fun CropOverview(
 			verticalArrangement = Arrangement.spacedBy(4.dp),
 			overflow = FlowRowOverflow.Clip
 		) {
+			// quantity of the crop that the farmer has. The unit varies with crop type
 			Row(
 				modifier = Modifier
 					.height(IntrinsicSize.Min),
@@ -76,6 +85,7 @@ fun CropOverview(
 					style = MaterialTheme.typography.labelLarge,
 					color = greyPrimary3
 				)
+				// display the divider if there are any sub-heading
 				if (cropOverviewUi.subHeading.isNotEmpty()) {
 					VerticalDivider(
 						thickness = 2.dp,
@@ -83,7 +93,7 @@ fun CropOverview(
 					)
 				}
 			}
-			
+			// if the sub-heading is not empty display the list. The content varies with crop type
 			cropOverviewUi.subHeading.forEachIndexed { i, subHeading ->
 				Row(
 					modifier = Modifier
@@ -96,6 +106,7 @@ fun CropOverview(
 						style = MaterialTheme.typography.titleMedium,
 						color = greyPrimary3
 					)
+					// display the divider after each sub-heading except the last one
 					if (i != cropOverviewUi.subHeading.lastIndex) {
 						VerticalDivider(
 							thickness = 2.dp,
@@ -112,19 +123,20 @@ fun CropOverview(
 			horizontalArrangement = Arrangement.spacedBy(4.dp),
 			verticalAlignment = Alignment.CenterVertically
 		) {
+			// village text
 			Text(
 				text = cropOverviewUi.village,
 				style = MaterialTheme.typography.titleMedium,
 				color = greySecondary2
 			)
-			
+			// dot divider
 			Box(
 				modifier = Modifier
 					.padding(horizontal = 2.dp)
 					.size(3.dp)
 					.background(color = greySecondary2, shape = CircleShape)
 			)
-			
+			// distance text
 			Text(
 				text = cropOverviewUi.distance,
 				style = MaterialTheme.typography.titleMedium,
@@ -132,6 +144,7 @@ fun CropOverview(
 			)
 		}
 		
+		// list of extra info tags
 		FlowRow(
 			modifier = Modifier
 				.padding(vertical = 2.dp)

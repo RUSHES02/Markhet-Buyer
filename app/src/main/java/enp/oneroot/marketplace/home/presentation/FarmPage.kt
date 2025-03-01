@@ -35,7 +35,7 @@ import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.presentation.components.ButtonType
 import enp.oneroot.marketplace.core.presentation.components.CropOverview
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
-import enp.oneroot.marketplace.core.presentation.components.FarmDetailHolder
+import enp.oneroot.marketplace.home.presentation.components.FarmDetailHolder
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.core.presentation.components.Tag
 import enp.oneroot.marketplace.home.domain.modal.Crop

@@ -27,18 +27,30 @@ import enp.oneroot.marketplace.ui.theme.primaryColor3
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 
+/**
+ * A custom composable button with customizable properties.
+ *
+ * @param modifier The modifier to apply to the button.
+ * @param text The text to display on the button.
+ * @param icon An optional icon to display with the button at the start.
+ * @param onClick The action to perform when the button is clicked.
+ * @param buttonType The type of button to display. Defaults to [ButtonType.PRIMARY].
+ * @param disabled A boolean indicating whether the button is disabled. Defaults to `false`.
+ */
 @Composable
 fun CustomButton(
+	modifier: Modifier = Modifier,
 	text: String,
 	icon: Int? = null,
 	onClick: () -> Unit,
 	buttonType: ButtonType = ButtonType.PRIMARY,
-	modifier: Modifier = Modifier,
 	disabled: Boolean = false
 ) {
+	// Create a mutable state for the button's disabled state
 	val buttonDisabled by remember {
 		mutableStateOf(disabled)
 	}
+	// Calculate the container and content colors based on the button type and disabled state
 	val containerColor =
 		if (buttonType == ButtonType.PRIMARY) {
 			if (buttonDisabled) greyTertiary2
@@ -46,6 +58,7 @@ fun CustomButton(
 		}else {
 			surfaceColor
 		}
+	// Calculate the border color based on the button type and disabled state
 	val borderColor =
 		if (buttonType == ButtonType.PRIMARY) {
 			if (buttonDisabled) greyTertiary2
@@ -54,6 +67,7 @@ fun CustomButton(
 			if (buttonDisabled) greyTertiary1
 			else secondaryColor1
 		}
+	// Calculate the content color based on the button type and disabled state
 	val contentColor =
 		if (buttonType == ButtonType.PRIMARY) {
 			if (buttonDisabled) greyTertiary1
@@ -77,6 +91,7 @@ fun CustomButton(
 			horizontalArrangement = Arrangement.spacedBy(8.dp),
 			verticalAlignment = Alignment.CenterVertically
 		) {
+			// Display the icon if provided
 			if (icon != null) {
 				Icon(
 					modifier = Modifier
@@ -86,6 +101,7 @@ fun CustomButton(
 					tint = contentColor
 				)
 			}
+			// Display the text
 			Text(
 				text = text,
 				color = contentColor,

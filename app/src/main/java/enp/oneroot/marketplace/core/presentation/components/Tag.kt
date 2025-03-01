@@ -16,6 +16,18 @@ import androidx.compose.ui.unit.dp
 import enp.oneroot.marketplace.ui.theme.accentColor1
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 
+/**
+ * A composable function that displays a tag with a specified background color and text.
+ *
+ * @param bgColor The background color of the tag. Defaults to `accentColor1`.
+ * @param text The text content of the tag.
+ *
+ * Example Usage:
+ * ```kotlin
+ * Tag(text = "New")
+ * Tag(bgColor = Color.Green, text = "Active")
+ * ```
+ */
 @Composable
 fun Tag(
 	bgColor: Color = accentColor1,

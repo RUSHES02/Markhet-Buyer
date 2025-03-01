@@ -1,5 +1,17 @@
 package enp.oneroot.marketplace.core.domain.util
 
+/**
+ * Represents various types of network errors that can occur during network operations.
+ *
+ * This sealed class provides a structured way to handle different network error scenarios,
+ * such as no internet connection, serialization issues, HTTP errors, and custom errors.
+ *
+ * Each error case carries a descriptive [message] and an associated [ErrorType]
+ * to further categorize the specific error.
+ *
+ * @property message A human-readable description of the network error.
+ * @property type The [ErrorType] that categorizes the specific nature of the error.
+ */
 sealed class NetworkError(
 	open val message: String,
 	val type: ErrorType

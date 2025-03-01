@@ -20,7 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import enp.oneroot.marketplace.core.presentation.components.ShimmerEffect
+import enp.oneroot.marketplace.core.presentation.components.shimmerEffect
 import enp.oneroot.marketplace.ui.theme.primaryColor1
 
 @Composable
@@ -63,7 +63,7 @@ fun CallHolderLoader(
 						.height(12.dp)
 						.width(100.dp)
 						.clip(RoundedCornerShape(4.dp))
-						.then(ShimmerEffect())
+						.then(shimmerEffect())
 				)
 				// Divider placeholder
 				Box(
@@ -71,7 +71,7 @@ fun CallHolderLoader(
 						.height(12.dp)
 						.width(2.dp)
 						.clip(RoundedCornerShape(1.dp))
-						.then(ShimmerEffect())
+						.then(shimmerEffect())
 				)
 				// Quantity placeholder
 				Box(
@@ -79,7 +79,7 @@ fun CallHolderLoader(
 						.height(12.dp)
 						.width(40.dp)
 						.clip(RoundedCornerShape(4.dp))
-						.then(ShimmerEffect())
+						.then(shimmerEffect())
 				)
 			}
 			
@@ -97,14 +97,14 @@ fun CallHolderLoader(
 						.height(12.dp)
 						.width(60.dp)
 						.clip(RoundedCornerShape(4.dp))
-						.then(ShimmerEffect())
+						.then(shimmerEffect())
 				)
 				// Dot placeholder
 				Box(
 					modifier = Modifier
 						.size(3.dp)
 						.clip(CircleShape)
-						.then(ShimmerEffect())
+						.then(shimmerEffect())
 				)
 				// Distance placeholder
 				Box(
@@ -112,7 +112,7 @@ fun CallHolderLoader(
 						.height(12.dp)
 						.width(40.dp)
 						.clip(RoundedCornerShape(4.dp))
-						.then(ShimmerEffect())
+						.then(shimmerEffect())
 				)
 			}
 			
@@ -130,7 +130,7 @@ fun CallHolderLoader(
 						.height(12.dp)
 						.width(40.dp)
 						.clip(RoundedCornerShape(4.dp))
-						.then(ShimmerEffect())
+						.then(shimmerEffect())
 				)
 				// Timestamp placeholder
 				Box(
@@ -138,7 +138,7 @@ fun CallHolderLoader(
 						.height(12.dp)
 						.width(60.dp)
 						.clip(RoundedCornerShape(4.dp))
-						.then(ShimmerEffect())
+						.then(shimmerEffect())
 				)
 			}
 		}
@@ -154,7 +154,7 @@ fun CallHolderLoader(
 				modifier = Modifier
 					.size(40.dp)
 					.clip(CircleShape)
-					.then(ShimmerEffect())
+					.then(shimmerEffect())
 			)
 		}
 	}

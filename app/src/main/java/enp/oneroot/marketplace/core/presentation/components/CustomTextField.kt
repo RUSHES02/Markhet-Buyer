@@ -32,6 +32,18 @@ import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 
+/**
+ * A custom text field composable that provides a labeled input field with optional
+ * description, error message, and placeholder.
+ *
+ * @param modifier The modifier to be applied to the text field.
+ * @param label The label to be displayed above the text field.
+ * @param placeholder The placeholder text to be displayed when the text field is empty.
+ * @param description An optional description to be displayed below the label.
+ * @param error An optional error message to be displayed below the text field.
+ * @param maxLines The maximum number of lines for the text field.
+ * @param value The current
+ */
 @Composable
 fun CustomTextField(
 	modifier: Modifier = Modifier,
@@ -47,10 +59,8 @@ fun CustomTextField(
 	actions: ImeActions = ImeActions.NEXT,
 	onClick: () -> Unit = {}
 ) {
-	
-	val source = remember {
-		MutableInteractionSource()
-	}
+	// Create a MutableInteractionSource to track clicks on the text filed
+	val source = remember { MutableInteractionSource() }
 	if (source.collectIsPressedAsState().value) {
 		onClick()
 	}
@@ -62,6 +72,7 @@ fun CustomTextField(
 		verticalArrangement = Arrangement.spacedBy(4.dp),
 		horizontalAlignment = Alignment.Start
 	) {
+		// label text
 		Text(
 			modifier = Modifier
 				.wrapContentHeight()
@@ -70,7 +81,7 @@ fun CustomTextField(
 			style = MaterialTheme.typography.bodyMedium,
 			color = greySecondary1
 		)
-		
+		// description text
 		if (description.isNotEmpty()) {
 			Text(
 				modifier = Modifier
@@ -81,7 +92,7 @@ fun CustomTextField(
 				color = greySecondary4
 			)
 		}
-		
+		// text field
 		OutlinedTextField(
 			modifier = modifier
 				.wrapContentHeight()
@@ -118,7 +129,7 @@ fun CustomTextField(
 				imeAction = if(actions == ImeActions.NEXT)ImeAction.Next else ImeAction.Done
 			)
 		)
-		
+		// error text
 		if (error.isNotEmpty()) {
 			Text(
 				modifier = Modifier
@@ -129,7 +140,6 @@ fun CustomTextField(
 				color = dangerColor
 			)
 		}
-		
 	}
 }
 

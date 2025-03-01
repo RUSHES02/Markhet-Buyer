@@ -3,6 +3,15 @@ package enp.oneroot.marketplace.core.presentation.utils
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.domain.CropTypes
 
+/**
+ * Retrieves the drawable resource ID for a given crop type.
+ *
+ * This function maps a [CropTypes] enum value to its corresponding drawable resource ID.
+ * It's used to fetch the appropriate image for each type of crop.
+ *
+ * @param cropType The type of crop for which to retrieve the image.
+ * @return The drawable resource ID associated with the given crop type.
+ */
 fun getCropsPic(cropType: CropTypes): Int {
 	return when(cropType){
 		CropTypes.TENDER_COCONUT -> R.drawable.ic_ten_coconut

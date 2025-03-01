@@ -21,7 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import enp.oneroot.marketplace.core.presentation.components.ShimmerEffect
+import enp.oneroot.marketplace.core.presentation.components.shimmerEffect
 import enp.oneroot.marketplace.ui.theme.primaryColor1
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -53,7 +53,7 @@ fun FarmOptHolderLoading(
 					.height(12.dp)
 					.width(120.dp)
 					.clip(RoundedCornerShape(4.dp))
-					.then(ShimmerEffect())
+					.then(shimmerEffect())
 			)
 			
 			// Row for Tags
@@ -66,7 +66,7 @@ fun FarmOptHolderLoading(
 						.height(16.dp)
 						.width(60.dp)
 						.clip(RoundedCornerShape(4.dp))
-						.then(ShimmerEffect())
+						.then(shimmerEffect())
 				)
 				// Second Tag placeholder
 				Box(
@@ -74,7 +74,7 @@ fun FarmOptHolderLoading(
 						.height(16.dp)
 						.width(80.dp)
 						.clip(RoundedCornerShape(4.dp))
-						.then(ShimmerEffect())
+						.then(shimmerEffect())
 				)
 			}
 		}
@@ -92,7 +92,7 @@ fun FarmOptHolderLoading(
 					.weight(1f)
 					.height(60.dp)
 					.clip(RoundedCornerShape(8.dp))
-					.then(ShimmerEffect())
+					.then(shimmerEffect())
 			)
 			
 			// Placeholder for Call Icon
@@ -106,7 +106,7 @@ fun FarmOptHolderLoading(
 					modifier = Modifier
 						.size(40.dp)
 						.clip(CircleShape)
-						.then(ShimmerEffect())
+						.then(shimmerEffect())
 				)
 			}
 		}

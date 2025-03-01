@@ -8,6 +8,12 @@ import android.net.NetworkRequest
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
+/**
+ * NetworkMonitor is a class responsible for monitoring the network connectivity status of the device.
+ * It provides a [StateFlow] that emits `true` when a network connection is available and `false` otherwise.
+ *
+ * @param context The application context used to access system services.
+ */
 class NetworkMonitor(context: Context) {
 	private val connectivityManager =
 		context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager

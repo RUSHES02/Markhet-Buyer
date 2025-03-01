@@ -1,9 +1,7 @@
 package enp.oneroot.marketplace.core.presentation.components
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,7 +32,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import enp.oneroot.marketplace.ui.theme.dangerColor
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greySecondary1
@@ -45,6 +42,15 @@ import enp.oneroot.marketplace.ui.theme.secondaryColor2
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
 import kotlin.collections.forEach
 
+/**
+ * A custom dropdown component that allows the user to select an item from a list.
+ *
+ * @param modifier The modifier to be applied to the layout.
+ * @param label The label text to be displayed above the dropdown.
+ * @param placeholder The placeholder text to be displayed in the text field when no value is selected.
+ * @param menuList The list of items to be displayed in the dropdown menu.
+ * @param readOnly Whether the text field is read-only. If true, the user cannot type in the field, but can still select items from the dropdown.
+ * @param value The currently selected value in the dropdown */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomDropDown(
@@ -57,18 +63,16 @@ fun CustomDropDown(
 	onValueChange: (String) -> Unit,
 	error: String
 ) {
-	var menuExpanded by remember { mutableStateOf(false) }
+	var menuExpanded by remember { mutableStateOf(false) } // Track whether the dropdown menu is expanded
 	var textFieldValue by remember { mutableStateOf(value) } // Manage user input locally
 	
 	val filteredMenuList = menuList.filter {
 		it.contains(textFieldValue, ignoreCase = true) // Filter based on user input
 	}
-	val errorLabel by remember(error) {
-		mutableStateOf(error)
-	}
+	val errorLabel by remember(error) { mutableStateOf(error) } // state variable to hold the error message
 	
-	Log.d("CustomDropDown", "completeList: $menuList")
 	Column(modifier = modifier) {
+		// text label
 		Text(
 			modifier = Modifier
 				.wrapContentHeight()
@@ -79,7 +83,7 @@ fun CustomDropDown(
 		)
 		
 		Spacer(modifier = Modifier.size(10.dp))
-		
+		// dropdown box
 		ExposedDropdownMenuBox(
 			expanded = menuExpanded,
 			onExpandedChange = {
@@ -92,6 +96,7 @@ fun CustomDropDown(
 				.wrapContentHeight()
 		) {
 			Column {
+				// text field
 				OutlinedTextField(
 					readOnly = readOnly,
 					modifier = Modifier
@@ -141,7 +146,7 @@ fun CustomDropDown(
 						)
 					}
 				)
-				
+				// error text
 				if (errorLabel.isNotEmpty()) {
 					Text(
 						modifier = Modifier
@@ -153,7 +158,7 @@ fun CustomDropDown(
 					)
 				}
 			}
-			
+			// dropdown menu
 			ExposedDropdownMenu(
 				modifier = Modifier
 					.background(Color.White)
@@ -162,6 +167,7 @@ fun CustomDropDown(
 				onDismissRequest = { menuExpanded = false }
 			) {
 				filteredMenuList.forEach { option ->
+					// dropdown item
 					DropdownMenuItem(
 						text = {
 							Text(
