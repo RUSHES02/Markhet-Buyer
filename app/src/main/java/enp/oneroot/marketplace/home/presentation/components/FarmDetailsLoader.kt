@@ -22,9 +22,21 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import enp.oneroot.marketplace.core.presentation.components.shimmerEffect
 
+/**
+ * A composable function that displays a loading state for the Farm Details screen.
+ *
+ * This function uses a shimmer effect to provide a visual cue that content is being loaded.
+ * It displays placeholder elements for various components of the Farm Details screen, including:
+ * - Farm tags
+ * - Crop overview
+ * - Action buttons
+ * - About farm section
+ *
+ * @param modifier Modifier to be applied to the outermost layout.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun FarmDetailsLoading(
+fun CropDetailsLoading(
 	modifier: Modifier = Modifier
 ) {
 	Column(

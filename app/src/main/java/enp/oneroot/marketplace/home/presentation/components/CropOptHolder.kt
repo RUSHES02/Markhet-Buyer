@@ -28,7 +28,6 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import enp.oneroot.marketplace.R
-import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CropOverview
 import enp.oneroot.marketplace.core.presentation.components.Tag
 import enp.oneroot.marketplace.home.presentation.modals.FarmOptHolderUi
@@ -38,9 +37,21 @@ import enp.oneroot.marketplace.ui.theme.primaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
 
+/**
+ * A composable function that displays a card-like holder of the crop information.
+ *
+ * This function renders a visually appealing card containing information about a specific crop
+ * and its optimization status, such as whether it's ready for harvest, in distress, etc.
+ * It also provides an action button to initiate a call related to the farm. This is used in the home
+ * tab to display the list of crops with basic info so the buyer can make a choice to proceed further.
+ *
+ * @param modifier Modifier to be applied to the container.
+ * @param farmOptHolderUi Data class holding the information to be displayed about the farm optimization.
+ * It includes details about the crop, its status,
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun FarmOptHolder(
+fun CropOptHolder(
 	modifier: Modifier = Modifier,
 	farmOptHolderUi: FarmOptHolderUi,
 	onClick: (String) -> Unit,
@@ -65,6 +76,7 @@ fun FarmOptHolder(
 			verticalArrangement = Arrangement.spacedBy(4.dp),
 			horizontalArrangement = Arrangement.spacedBy(4.dp)
 		) {
+			// label to show if the crop is ready to harvest or not
 			if (farmOptHolderUi.readyToHarvest) {
 				Text(
 					text = stringResource(R.string.ready_to_harvest_on),
@@ -75,11 +87,14 @@ fun FarmOptHolder(
 			Row (
 				horizontalArrangement = Arrangement.spacedBy(8.dp)
 			) {
+				// Tag to show ready to harvest
 				if (farmOptHolderUi.readyToHarvest) {
 					Tag(
 						text = stringResource(R.string.this_week)
 					)
 				}
+				
+				//tag to denote if there is emergency in selling the crop
 				if (farmOptHolderUi.distress) {
 					Tag(
 						bgColor = accentColor2,
@@ -94,6 +109,7 @@ fun FarmOptHolder(
 				.fillMaxWidth()
 				.height(IntrinsicSize.Min),
 		) {
+			// basic info of the crop
 			CropOverview(
 				modifier = Modifier
 					.weight(1f),
@@ -106,6 +122,7 @@ fun FarmOptHolder(
 				verticalArrangement = Arrangement.Center,
 				horizontalAlignment = Alignment.End
 			){
+				// call button
 				IconButton(
 					modifier = Modifier
 						.clip(CircleShape)
@@ -131,7 +148,7 @@ fun FarmOptHolder(
 @Preview
 @Composable
 private fun FarmOptHolderPreview() {
-	FarmOptHolder(
+	CropOptHolder(
 		modifier = Modifier
 			.fillMaxWidth(),
 		farmOptHolderUi = FarmOptHolderUi(

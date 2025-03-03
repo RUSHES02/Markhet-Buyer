@@ -39,7 +39,7 @@ import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.domain.modal.toCropHolderUi
-import enp.oneroot.marketplace.home.presentation.components.FarmOptHolder
+import enp.oneroot.marketplace.home.presentation.components.CropOptHolder
 import enp.oneroot.marketplace.home.presentation.components.FarmOptHolderLoading
 import enp.oneroot.marketplace.home.presentation.state.GetCropListState
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
@@ -101,7 +101,7 @@ fun FarmsList(
 					loadNextCrops()
 				}
 				Log.d(TAG, "FarmsList: $crop")
-				FarmOptHolder(
+				CropOptHolder(
 					farmOptHolderUi = crop,
 					modifier = Modifier
 						.fillMaxWidth(),

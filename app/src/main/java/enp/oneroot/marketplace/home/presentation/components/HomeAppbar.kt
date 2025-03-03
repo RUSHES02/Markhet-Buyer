@@ -62,6 +62,18 @@ import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 
+/**
+ * Custom app bar for the home tab screen.
+ *
+ * @param modifier Modifier to be applied to the layout.
+ * @param dailyPriceState State object containing the daily price information.
+ * @param cropType Type of crop being displayed.
+ * @param priceChange Callback to be invoked when the price changes.
+ * @param onHarvestFilter Callback to be invoked when the harvest filter changes.
+ * @param onVerifiedFilter Callback to be invoked when the verified filter changes.
+ * @param toFilterPage Callback to be invoked when the filter page is to be displayed.
+ * @param filterState State object containing the filter information.
+ */
 @Composable
 fun HomeAppbar(
 	modifier: Modifier = Modifier,
@@ -74,23 +86,26 @@ fun HomeAppbar(
 	filterState: FiltersState
 ) {
 	val context = LocalContext.current
-	var harvestFilter by remember {
-		mutableStateOf(filterState.harvested)
-	}
+	// Remember the harvest filter state
+	var harvestFilter by remember { mutableStateOf(filterState.harvested) }
+	// Update the harvest filter state when the filter state changes
 	LaunchedEffect(filterState.harvested) {
 		harvestFilter = filterState.harvested
+		// Set the name of the filter based on the crop type. If dry coconut, set the name to "Harvested", else "Ready to Harvest"
 		harvestFilter = if (cropType == CropTypes.DRY_COCONUT) harvestFilter.copy(name = context.getString(R.string.harvested))
 		else harvestFilter.copy(name = context.getString(R.string.ready_to_harvest))
 	}
 	
-	var verifiedFilter by remember {
-		mutableStateOf(filterState.verified.copy(name = context.getString(R.string.verified_farmer)))
-	}
+	// Remember the verified filter state
+	var verifiedFilter by remember { mutableStateOf(filterState.verified.copy(name = context.getString(R.string.verified_farmer))) }
+	// Update the verified filter state when the filter state changes
 	LaunchedEffect(filterState.verified) {
 		verifiedFilter = filterState.verified
 		verifiedFilter = verifiedFilter.copy(name = context.getString(R.string.verified_farmer))
 	}
+	// Remember the price state
 	val price by remember(dailyPriceState.priceList) {
+		// If there are no prices, set the price to 0.00 else set the price to the first price in the list
 		mutableDoubleStateOf(if (dailyPriceState.priceList.isNotEmpty())
 			dailyPriceState.priceList[0].price
 		else 0.00)
@@ -112,7 +127,8 @@ fun HomeAppbar(
 			horizontalArrangement = Arrangement.spacedBy(16.dp),
 			verticalAlignment = Alignment.CenterVertically
 		) {
-			if (dailyPriceState.loading){
+			// Show the first price of the crop, for the overview of the his today's daily price
+			if (dailyPriceState.loading){ // if loading, show shimmer effect
 				Box(
 					modifier = Modifier
 						.width(80.dp)
@@ -129,6 +145,7 @@ fun HomeAppbar(
 					verticalAlignment = Alignment.CenterVertically,
 					horizontalArrangement = Arrangement.spacedBy(2.dp)
 				) {
+					// Show the crop image he is dealing with
 					Image(
 						modifier = Modifier
 							.size(35.dp),
@@ -149,11 +166,12 @@ fun HomeAppbar(
 						Row(
 							verticalAlignment = Alignment.CenterVertically,
 						) {
+							// Show the price of the crop
 							Text(
 								text = "₹ $price", color = greyPrimary3,
 								style = MaterialTheme.typography.titleLarge
 							)
-							
+							// icon to indicate there are other prices available
 							Icon(
 								imageVector = Icons.Outlined.KeyboardArrowDown,
 								contentDescription = "Price Change",
@@ -166,6 +184,7 @@ fun HomeAppbar(
 			
 			Spacer(modifier = Modifier.weight(1f))
 			
+			// Indicator to show the user is on the free plan
 			Column(
 				modifier = Modifier
 					.clip(RoundedCornerShape(20f))
@@ -187,6 +206,8 @@ fun HomeAppbar(
 					style = MaterialTheme.typography.titleLarge
 				)
 			}
+			
+			// Call button to call customer support
 			IconButton(
 				onClick = {
 					val dialIntent = Intent(Intent.ACTION_DIAL).apply {
@@ -207,10 +228,14 @@ fun HomeAppbar(
 				)
 			}
 		}
-		
+		// Row related to filters
 		Row(
 			modifier = Modifier
-				.height(IntrinsicSize.Max),
+				.height(IntrinsicSize.Max)
+				// navigate to filter page
+				.clickable{
+					toFilterPage()
+				},
 			verticalAlignment = Alignment.CenterVertically,
 			horizontalArrangement = Arrangement.spacedBy(8.dp)
 		) {
@@ -235,12 +260,14 @@ fun HomeAppbar(
 				)
 			}
 			
+			// few frequently used filters
 			Row(
 				modifier = Modifier
 					.weight(1f)
 					.horizontalScroll(rememberScrollState()),
 				horizontalArrangement = Arrangement.spacedBy(8.dp),
 			) {
+				// harvest filter tag
 				FilterTag(
 					filterTag = harvestFilter,
 					onClick = { applied ->
@@ -248,6 +275,7 @@ fun HomeAppbar(
 					},
 				)
 				
+				// verified farmer filter tag
 				FilterTag(
 					filterTag = verifiedFilter,
 					onClick = { applied ->
@@ -255,20 +283,6 @@ fun HomeAppbar(
 					},
 				)
 			}
-			
-//			VerticalDivider(color = greySecondary2)
-//			Text(
-//				modifier = Modifier
-//					.clip(RoundedCornerShape(20f))
-//					.background(greyTertiary2)
-//					.clickable {
-//						toFilterPage()
-//					}
-//					.padding(8.dp),
-//				text = stringResource(R.string.more),
-//				style = MaterialTheme.typography.labelMedium,
-//				color = greySecondary3
-//			)
 		}
 	}
 }

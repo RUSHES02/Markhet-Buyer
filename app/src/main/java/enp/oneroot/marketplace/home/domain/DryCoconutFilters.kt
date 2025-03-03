@@ -1,5 +1,19 @@
 package enp.oneroot.marketplace.home.domain
 
+/**
+ * The `DryCoconutFilters` class provides static maps for filtering dry coconut data based on different criteria
+ * such as district, taluk, and variety, supporting multiple languages.
+ *
+ * It acts as a central repository for language-specific filter options, making it easy to access and use
+ * these values across different parts of the application.
+ *
+ * Usage:
+ * ```
+ *  val englishDistricts = DryCoconutFilters.districtMap["en"]
+ *  val kannadaTaluks = DryCoconutFilters.talukMap["kn"]
+ *  val hindiVarieties = DryCoconutFilters.varietyMap["hi"]
+ * ```
+ */
 class DryCoconutFilters {
 	companion object{
 		val districtMap = mapOf(

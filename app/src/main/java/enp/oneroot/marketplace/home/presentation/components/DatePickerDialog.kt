@@ -47,6 +47,10 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+/**
+ * A custom composable to select date. This shows an error message if the date selected
+ * is not valid eg less than today
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DatePickerDialog(
@@ -57,17 +61,20 @@ fun DatePickerDialog(
 	
 	val context = LocalContext.current
 	val today = System.currentTimeMillis()
+	// remember the state of the date picker
 	val datePickerState = rememberDatePickerState(
 		initialDisplayMode = DisplayMode.Picker,
 		initialSelectedDateMillis = today,
 	)
-	
+	// remember the selected date
 	var formatedDate by remember { mutableStateOf("") }
 	var date : Date = Date()
+	// launch effect to update the selected date
 	LaunchedEffect(key1 = datePickerState.selectedDateMillis, key2 = Unit) {
 		val selectedDate = datePickerState.selectedDateMillis
 		if (selectedDate != null) {
 			date = Date(selectedDate)
+			// format the date
 			formatedDate = SimpleDateFormat("yyyy/MM/dd", Locale.getDefault()).format(date).toString()
 		}
 	}
@@ -95,6 +102,7 @@ fun DatePickerDialog(
 						horizontalAlignment = Alignment.CenterHorizontally,
 						verticalArrangement = Arrangement.spacedBy(6.dp)
 					) {
+						// set the title of the date picker
 						Text(
 							modifier = Modifier
 								.fillMaxWidth(),
@@ -115,6 +123,7 @@ fun DatePickerDialog(
 					)
 				},
 				showModeToggle = false,
+				// set the colors of the date picker
 				colors = DatePickerDefaults.colors(
 					yearContentColor = greyPrimary3,
 					currentYearContentColor = greyPrimary3,
@@ -137,6 +146,7 @@ fun DatePickerDialog(
 					},
 				)
 			)
+			// check if the selected date is less than today then show the error message
 			if ( datePickerState.selectedDateMillis!! < today) {
 				Text(
 					text = "Error! This date is unavailable",
@@ -161,6 +171,7 @@ fun DatePickerDialog(
 				CustomButton(
 					text = stringResource(R.string.reserve_farm),
 					onClick = {
+						// check if the selected date is less than today then show the error message
 						if(datePickerState.selectedDateMillis!! < today){
 							Toast.makeText(context,
 								context.getString(R.string.date_warning), Toast.LENGTH_SHORT).show()

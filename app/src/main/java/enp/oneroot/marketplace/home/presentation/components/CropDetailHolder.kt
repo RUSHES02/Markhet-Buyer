@@ -20,7 +20,7 @@ import enp.oneroot.marketplace.ui.theme.greyPrimary3
  * Displays a row containing a label and its corresponding subheading, representing a detail about a farm.
  *
  * This composable is used to present key-value information in a structured and visually appealing manner.
- * It is typically used within a list or detail view of farm information.
+ * It is typically used within a list or detail view of crop information.
  *
  * @param farmDetail The [FarmDetail] object containing the label and subheading to be displayed.
  *                   The `label` represents the key (e.g., "Location", "Size"), and the `subHeading`
@@ -32,7 +32,7 @@ import enp.oneroot.marketplace.ui.theme.greyPrimary3
  * ```
  */
 @Composable
-fun FarmDetailHolder(
+fun CropDetailHolder(
 	farmDetail: FarmDetail
 ){
 	Row(
@@ -47,12 +47,14 @@ fun FarmDetailHolder(
 	) {
 		
 		Column {
+			// Display the label that displays the value
 			Text(
 				text = farmDetail.label,
 				style = MaterialTheme.typography.labelMedium,
 				color = greyPrimary2
 			)
 			
+			// Display the subheading that displays the value type
 			Text(
 				text = farmDetail.subHeading,
 				style = MaterialTheme.typography.titleSmall,
@@ -65,7 +67,7 @@ fun FarmDetailHolder(
 @Preview
 @Composable
 private fun FarmDetailHolderPreview(){
-	FarmDetailHolder(
+	CropDetailHolder(
 		farmDetail = FarmDetail(
 			label = "label",
 			subHeading = "subHeading"

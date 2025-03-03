@@ -32,6 +32,28 @@ import com.google.maps.android.compose.MarkerComposable
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.MarkerState.Companion.invoke
 
+/**
+ * A custom composable function to display a marker on the Google Map.
+ *
+ * This function creates a customized marker with a text bubble showing distance and quantity,
+ * and an image representing the crop type.
+ *
+ * @param mapMarker Data class containing information about the marker, including its location (latitude, longitude),
+ *                  crop ID, distance, and quantity.
+ * @param onMarkerClick Lambda function to be invoked when the marker is clicked. It receives the `cropId` of the
+ *                      clicked marker as a parameter.
+ * @param cropType The type of crop associated with this marker. Used to determine the image to display.
+ *
+ * Example usage:
+ * ```
+ * CustomMarker(
+ *     mapMarker = MapMarkerUi(
+ *         cropId = "crop123",
+ *         latitude = 12.82880670120039,
+ *         longitude = 77.70202420234358,
+ *         distance = "10 km",
+ *         qty = "50 kg"
+ *     ), */
 @Composable
 @GoogleMapComposable
 fun CustomMarker(
@@ -40,9 +62,13 @@ fun CustomMarker(
 	cropType: CropTypes
 ){
 //	val markerState = remember { MarkerState(position = LatLng(12.82880670120039, 77.70202420234358)) }
-	val markerState = remember { MarkerState(position = LatLng(mapMarker.latitude, mapMarker.longitude)) }
 	
+	// Create a MarkerState with the provided latitude and longitude
+	val markerState = remember { MarkerState(position = LatLng(mapMarker.latitude, mapMarker.longitude)) }
+	//
 	val cropImage = getCropsPic(cropType)
+	
+	// Create a custom marker with a text bubble and an image
 	MarkerComposable(
 		state = markerState,
 		onClick = {
@@ -58,6 +84,7 @@ fun CustomMarker(
 					.clip(RoundedCornerShape(20f))
 					.wrapContentSize()
 			) {
+				// Display distance and quantity in a text bubble
 				Text(
 					modifier = Modifier
 						.background(accentColor1)
@@ -84,6 +111,7 @@ fun CustomMarker(
 			
 			Spacer(modifier = Modifier.size(5.dp))
 			
+			// Display the crop image
 			Image(
 				modifier = Modifier
 					.size(50.dp),

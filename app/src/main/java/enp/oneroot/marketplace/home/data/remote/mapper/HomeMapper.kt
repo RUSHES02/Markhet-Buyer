@@ -13,6 +13,8 @@ import enp.oneroot.marketplace.home.domain.modal.Farmer
 import enp.oneroot.marketplace.home.domain.modal.TenderCoconut
 import enp.oneroot.marketplace.home.domain.modal.Turmeric
 
+// Mapper functions for converting home module DTOs to domain models
+
 fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 	return TenderCoconut(
 		cropId = id,
