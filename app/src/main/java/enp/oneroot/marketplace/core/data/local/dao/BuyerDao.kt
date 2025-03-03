@@ -6,6 +6,12 @@ import androidx.room.Upsert
 import enp.oneroot.marketplace.core.data.local.entity.BuyerEntity
 import kotlinx.coroutines.flow.Flow
 
+/**
+ * Data Access Object (DAO) interface for managing [BuyerEntity] data in the Room database.
+ *
+ * This interface provides methods for interacting with the "buyerentity" table,
+ * allowing for inserting, updating, querying, and deleting buyer information.
+ */
 @Dao
 interface BuyerDao {
 	

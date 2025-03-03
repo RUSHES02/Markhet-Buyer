@@ -5,6 +5,12 @@ import android.util.Log
 import androidx.core.content.edit
 import kotlin.apply
 
+/**
+ * TokenManager is a class responsible for managing access, refresh, and FCM tokens.
+ * It uses SharedPreferences to store and retrieve these tokens persistently.
+ *
+ * @property context The application context, required for accessing SharedPreferences.
+ */
 class TokenManager(
     private val context: Context
 ) {

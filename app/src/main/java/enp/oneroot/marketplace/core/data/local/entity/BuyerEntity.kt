@@ -3,6 +3,13 @@ package enp.oneroot.marketplace.core.data.local.entity
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
+/**
+ * Represents a buyer entity in the local rooms database.
+ *
+ * This class defines the structure of a buyer record, including their unique ID,
+ * the crops they are interested in, their location details, verification status,
+ * preferred language, contact number, name, and address information.
+ */
 @Entity
 data class BuyerEntity (
 	@PrimaryKey

@@ -27,13 +27,47 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
 import kotlin.time.Duration.Companion.seconds
 
+/**
+ * A factory object responsible for creating and configuring HTTP clients.
+ *
+ * This object provides a centralized way to create `HttpClient` instances
+ * with predefined configurations, such as content negotiation, logging,
+ * timeouts, and authentication. It also handles token refreshing using a
+ * `TokenManager`.
+ */
 object HttpClientFactory {
 	private val mutex = Mutex()
+	/**
+	 * Creates and configures an [HttpClient] for making API requests, including token refresh handling.
+	 *
+	 * This function sets up two HTTP clients:
+	 * 1. **refreshClient:** Used specifically for refreshing access tokens.
+	 * 2. **client:** The main HTTP client used for general API requests.
+	 *
+	 * The `client` is configured with:
+	 *   - Logging: Logs all requests and responses.
+	 *   - Content Negotiation: Handles JSON serialization and deserialization.
+	 *   - Authentication: Uses Bearer token authentication with automatic token refresh.
+	 *   - Default Request Settings: Sets the default content type to `application/json`.
+	 *
+	 * The `refreshClient` is configured with:
+	 *    - Content Negotiation: Handles JSON serialization and deserialization.
+	 *    - Timeout: Sets connect, request and socket timeouts to 60 seconds.
+	 *
+	 * **Token Refresh Logic:**
+	 *   - The `refreshTokens` block within the `Auth` plugin handles the token refresh process.
+	 *   - It first checks if a refresh token is available. If not, it clears the stored tokens and throws an exception.
+	 *   - It makes a `POST` request to the `/auth/refresh` endpoint with the refresh token.
+	 *   - If the request is successful, it updates the stored access and refresh tokens.
+	 *   - If the request fails or an exception occurs, it clears the stored tokens and throws an exception.
+	 *   - It uses a `Mutex` to ensure that only one token refresh request is active
+	 */
 	fun create (
 		engine: HttpClientEngine,
 		tokenManager: TokenManager,
 	): HttpClient {
 		
+		// Http client for refresh tokens
 		val refreshClient = HttpClient(engine) {
 			install(ContentNegotiation) {
 				json(
@@ -52,6 +86,7 @@ object HttpClientFactory {
 			}
 		}
 		
+		// Http client for main requests
 		val client = HttpClient(engine){
 			install(Logging){
 				level = LogLevel.ALL
@@ -74,6 +109,7 @@ object HttpClientFactory {
 			}
 			
 			install(Auth){
+				
 				bearer {
 					loadTokens {
 						val accessToken: String? = tokenManager.getAccessToken()
@@ -86,7 +122,6 @@ object HttpClientFactory {
 							)
 						} else {
 							// Handle case when tokens are not available
-							Log.d("HttpClient", "ApiCall Error: Tokens are null, cannot load BearerTokens")
 							throw Throwable("Tokens are null, cannot load BearerTokens")
 						}
 					}
@@ -94,10 +129,8 @@ object HttpClientFactory {
 						mutex.withLock {
 							val refreshToken = tokenManager.getRefreshToken()
 							try {
-								Log.d("HttpClient", "refreshTokens1: $refreshToken")
 								if (refreshToken.isNullOrBlank()) {
 									tokenManager.clearToken()
-									Log.d("HttpClient", "refreshTokens2: $refreshToken")
 									throw Throwable("Refresh token is null")
 								}
 								
@@ -111,12 +144,10 @@ object HttpClientFactory {
 								}
 								when (result){
 									is Result.Error -> {
-										Log.e("HttpClient", "Refresh Error: ${result.error.message}")
 										tokenManager.clearToken()
 										null
 									}
 									is Result.Success -> {
-										Log.d("HttpClient", "Refresh Success: ${result.data.data.refreshToken}")
 										tokenManager.saveAccessTokens(
 											accessToken = result.data.data.accessToken,
 											refreshToken = result.data.data.refreshToken
@@ -129,7 +160,6 @@ object HttpClientFactory {
 								}
 								
 							} catch (e: Exception){
-								Log.d("HttpClient", "${e.message}")
 								tokenManager.clearToken()
 								throw Throwable("Failed to refresh tokens")
 							}

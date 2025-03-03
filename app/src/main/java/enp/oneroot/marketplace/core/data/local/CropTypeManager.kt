@@ -5,6 +5,14 @@ import android.util.Log
 import androidx.core.content.edit
 import enp.oneroot.marketplace.core.domain.CropTypes
 
+/**
+ * [CropTypeManager] is responsible for managing the selected crop type.
+ *
+ * It uses SharedPreferences to store and retrieve the selected crop type.
+ * The default crop type is [CropTypes.TENDER_COCONUT].
+ *
+ * @property context The application context.
+ */
 class CropTypeManager(
 	private val context: Context
 ) {
@@ -14,6 +22,7 @@ class CropTypeManager(
 		CROP_TYPE_MANAGER, Context.MODE_PRIVATE
 	)
 	
+	// Getters and setters for crop type
 	fun getCropType(): CropTypes {
 		val cropType = sharedPreferences.getString(CROP_TYPE, null).apply {
 			Log.d(TAG, "getCropType: $this")
@@ -35,6 +44,7 @@ class CropTypeManager(
 		}
 	}
 
+	// Delete the save crop type. Usually done at the time of logout
 	fun clearCropType() {
 		sharedPreferences.edit {
 			remove(CROP_TYPE)

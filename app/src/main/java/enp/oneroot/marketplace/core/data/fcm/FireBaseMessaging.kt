@@ -13,22 +13,54 @@ import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import enp.oneroot.marketplace.R
 
+/**
+ * MyFirebaseMessagingService
+ *
+ * This class handles Firebase Cloud Messaging (FCM) messages received by the application.
+ * It extends FirebaseMessagingService to override methods for handling incoming messages and new registration tokens.
+ */
 class MyFirebaseMessagingService : FirebaseMessagingService() {
 
+    /**
+     * This function is called when a new FCM (Firebase Cloud Messaging) message is received.
+     *
+     * It extracts the data payload from the message, logs the deep link (if present),
+     * and then triggers the display of a notification with the provided title, message, and deep link.
+     * Data play load is used instead of notification play load so that the data passed from the server can be
+     * processed in all states(foreground, background, killed) of the app.
+     *
+     * @param remoteMessage The RemoteMessage object containing the data payload and other message details.
+     *
+     * The function performs the following actions:
+     * 1. **Calls the superclass implementation:** `super.onMessageReceived(remoteMessage)` ensures any default
+     *    processing by the parent class is also executed.
+     * 2. **Extracts the deep link:** It attempts to retrieve a deep link URL from the message's data
+     *    payload using the key "link".
+     * 3. **Logs the deep link:** If a deep link is found, it logs it to the console for debugging purposes
+     *    using the tag "FCM".
+     * 4. **Constructs the notification data:** It extracts the notification's title and message from the
+     *    data payload using the keys "title" and "body", respectively. If these keys are not present, default
+     *    values ("Markhet Buyer" for title and "Missed to check the app" for message) are used.
+     * 5. **Displays the notification:** It calls the `showNotification` function, passing the extracted
+     *    title, message, and deep link.
+     *
+     * @see showNotification
+     */
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         super.onMessageReceived(remoteMessage)
+        // data play load is used for showing the notification
         val deepLink: String? = remoteMessage.data["link"]
         Log.d("FCM", "Received DeepLink: $deepLink")
-        
         showNotification(
-//            title = remoteMessage.data["title"]?: "Notification",
-//            message = remoteMessage.data["body"] ?: "Abhijaan",
             title = remoteMessage.data["title"] ?: "Markhet Buyer",
             message = remoteMessage.data["body"] ?: "Missed to check the app",
             deepLink = deepLink
         )
     }
     
+    /**
+     * This class extends FirebaseMessagingService and handles the reception of new registration tokens.
+     */
     override fun onNewToken(token: String) {
         super.onNewToken(token)
         val intent = Intent("NEW_TOKEN_ACTION")
@@ -36,6 +68,39 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         sendBroadcast(intent)
     }
 
+    /**
+     * Displays a notification to the user.
+     *
+     * This function creates and shows a notification with the specified title and message.
+     * It also handles deep linking if a deepLink URL is provided.
+     *
+     * @param title The title of the notification.
+     * @param message The main message content of the notification.
+     * @param deepLink (Optional) A deep link URL that will be opened when the notification is tapped.
+     *                 If null, tapping the notification will not open a deep link.
+     *
+     * @throws SecurityException if the app does not have the POST_NOTIFICATIONS permission. It is checked before posting the notification.
+     *
+     * The function performs the following actions:
+     *  1. Creates an intent for opening the deep link (if provided) or launching the app.
+     *  2. Creates a PendingIntent to be executed when the notification is tapped.
+     *  3. Builds the notification using NotificationCompat.Builder, setting properties like:
+     *      - Small icon
+     *      - Title
+     *      - Message
+     *      - Content intent (the PendingIntent)
+     *      - Auto-cancel (the notification is dismissed when tapped)
+     *      - Priority (set to maximum)
+     *  4. Retrieves the NotificationManagerCompat to manage notifications.
+     *  5. Checks for the POST_NOTIFICATIONS permission. If not granted, the function returns early and no notification is posted.
+     *  6. Posts the notification using the NotificationManagerCompat.
+     *
+     * **Note:** This function assumes that a notification channel with the ID "default_channel_id"
+     * already exists. You need to create this channel in your application's code during initialization.
+     *
+     * **Note:** This function assumes that `this` refers to a Context instance
+     *
+     */
     fun showNotification(
         title: String,
         message: String,
@@ -65,13 +130,13 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             .setPriority(NotificationCompat.PRIORITY_MAX)
         
         val notificationManager = NotificationManagerCompat.from(this)
-            if (ActivityCompat.checkSelfPermission(
-                    this,
-                    Manifest.permission.POST_NOTIFICATIONS
-                ) != PackageManager.PERMISSION_GRANTED
-            ) {
-                return
-            }
-            notificationManager.notify(0, notificationBuilder.build())
+        if (ActivityCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
+        notificationManager.notify(0, notificationBuilder.build())
     }
 }

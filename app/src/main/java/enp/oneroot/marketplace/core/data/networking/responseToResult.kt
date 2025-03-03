@@ -9,6 +9,34 @@ import io.ktor.client.statement.HttpResponse
 import io.ktor.http.HttpStatusCode
 import kotlinx.serialization.SerializationException
 
+/**
+ * Converts an [HttpResponse] to a [Result] object, handling success and error scenarios.
+ *
+ * This function is designed to process responses from network requests and map them to a `Result`
+ * type, which can either be a successful `Result.Success` containing the parsed data, or a
+ * `Result.Error` containing a `NetworkError` describing the failure.
+ *
+ * **Success Scenarios (200-299):**
+ *   - If the response status code is within the 200-299 range (indicating success):
+ *     - **No Content (204):** If the status is `HttpStatusCode.NoContent`, it's treated as a successful
+ *       operation with no content. In this case, `Result.Success(Unit as T)` is returned, assuming `T` is `Unit`.
+ *     - **Content Present:** Otherwise, the function attempts to deserialize the response body to type `T`.
+ *       - If successful, `Result.Success(data)` is returned.
+ *       - If a `SerializationException` occurs during deserialization, it's considered a serialization error,
+ *         and `Result.Error(NetworkError.Serialization)` is returned.
+ *
+ * **Error Scenarios (400-599):**
+ *   - If the response status code is within the 400-599 range (indicating a client or server error):
+ *     - The function attempts to parse the error response body as an `ApiErrorResponse`.
+ *       - If parsing fails (due to `SerializationException`), a `null` `errorBody` is used, and a generic error message is used.
+ *     - A `NetworkError` is constructed based on the HTTP status code:
+ *       - `HttpStatusCode.BadRequest`: `NetworkError.BadRequest`
+ *       - `HttpStatusCode.Unauthorized`: `NetworkError.Unauthorized`
+ *       - `HttpStatusCode.Forbidden`: `NetworkError.Forbidden`
+ *       - `HttpStatusCode.NotFound`: `NetworkError.NotFound`
+ *       - `HttpStatusCode.UnprocessableEntity`: `NetworkError.UnprocessableEntity`
+ *       - Other 4xx-
+ */
 suspend inline fun <reified T> responseToResult(response: HttpResponse): Result<T, NetworkError> {
 	return when (response.status.value) {
 		in 200..299 -> {

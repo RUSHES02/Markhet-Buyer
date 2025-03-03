@@ -5,6 +5,8 @@ import enp.oneroot.marketplace.core.data.local.entity.BuyerEntity
 import enp.oneroot.marketplace.core.presentation.utils.getCropName
 import enp.oneroot.marketplace.core.presentation.utils.getCropType
 
+// Mapper for the local room database
+
 fun Buyer.toBuyerEntity(): BuyerEntity{
 	return BuyerEntity(
 		id = id ?: "",
