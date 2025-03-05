@@ -214,6 +214,7 @@ fun NavGraphBuilder.authenticationGraph(
 	}
 }
 
+// Serializable routes for navigation
 @Serializable
 object MobileNumScreen
 

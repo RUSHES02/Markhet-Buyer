@@ -12,7 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import enp.oneroot.marketplace.home.presentation.modals.FarmDetail
+import enp.oneroot.marketplace.home.presentation.modals.CropDetail
 import enp.oneroot.marketplace.ui.theme.greyPrimary2
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 
@@ -22,7 +22,7 @@ import enp.oneroot.marketplace.ui.theme.greyPrimary3
  * This composable is used to present key-value information in a structured and visually appealing manner.
  * It is typically used within a list or detail view of crop information.
  *
- * @param farmDetail The [FarmDetail] object containing the label and subheading to be displayed.
+ * @param cropDetail The [CropDetail] object containing the label and subheading to be displayed.
  *                   The `label` represents the key (e.g., "Location", "Size"), and the `subHeading`
  *                   represents its value (e.g., "California", "100 acres").
  *
@@ -33,7 +33,7 @@ import enp.oneroot.marketplace.ui.theme.greyPrimary3
  */
 @Composable
 fun CropDetailHolder(
-	farmDetail: FarmDetail
+	cropDetail: CropDetail
 ){
 	Row(
 		modifier = Modifier
@@ -49,14 +49,14 @@ fun CropDetailHolder(
 		Column {
 			// Display the label that displays the value
 			Text(
-				text = farmDetail.label,
+				text = cropDetail.label,
 				style = MaterialTheme.typography.labelMedium,
 				color = greyPrimary2
 			)
 			
 			// Display the subheading that displays the value type
 			Text(
-				text = farmDetail.subHeading,
+				text = cropDetail.subHeading,
 				style = MaterialTheme.typography.titleSmall,
 				color = greyPrimary3
 			)
@@ -68,7 +68,7 @@ fun CropDetailHolder(
 @Composable
 private fun FarmDetailHolderPreview(){
 	CropDetailHolder(
-		farmDetail = FarmDetail(
+		cropDetail = CropDetail(
 			label = "label",
 			subHeading = "subHeading"
 		)

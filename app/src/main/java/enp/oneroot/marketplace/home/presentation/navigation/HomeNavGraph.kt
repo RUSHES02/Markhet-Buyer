@@ -16,7 +16,7 @@ import androidx.navigation.toRoute
 import enp.oneroot.marketplace.bookings.presentation.CreateBookingScreen
 import enp.oneroot.marketplace.bookings.presentation.viewModel.CreateBookingViewModel
 import enp.oneroot.marketplace.core.presentation.navigation.sharedViewModel
-import enp.oneroot.marketplace.home.presentation.FarmDetailsScreen
+import enp.oneroot.marketplace.home.presentation.CropDetailsScreen
 import enp.oneroot.marketplace.home.presentation.FiltersScreen
 import enp.oneroot.marketplace.home.presentation.HomeScreen
 import enp.oneroot.marketplace.home.presentation.viewModel.HomeViewModel
@@ -24,6 +24,9 @@ import enp.oneroot.marketplace.mainContainer.presentation.navigation.HomeNavGrap
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+/**
+ * Nav graph for the home tab of the app.
+ */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 fun NavGraphBuilder.homeNavGraph(
 	navController: NavHostController,
@@ -33,8 +36,10 @@ fun NavGraphBuilder.homeNavGraph(
 	navigation<HomeNavGraph>(
 		startDestination = Home(),
 	){
+		// Navigation routes for the home tab of the app.
 		composable<Home>{ entry ->
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
+			// State variables for the home tab of the app.
 			val buyerDetails = homeViewModel.buyerFlow.value
 			val filteredCropsState = homeViewModel.filterCrops.collectAsState().value
 			val dailyPriceState = homeViewModel.getDailyPrice.collectAsState().value
@@ -48,11 +53,12 @@ fun NavGraphBuilder.homeNavGraph(
 			val coordinates = homeViewModel.coordinates.value
 			
 			LaunchedEffect(Unit) {
+				// enable the bottom bar for this screen
 				showBottomBar(true)
+				// if the view model is initialized and a deep link is present, navigate to the farm details screen
 				if (homeViewModel.initialize.value) {
 					cropId?.let {
-						navController.navigate(FarmDetails(cropId = it))
-						Log.d("HomeNavGraph", "DeepLink(home): $it || ${homeViewModel.initialize.value}")
+						navController.navigate(CropDetails(cropId = it))
 						homeViewModel.initialize.value = false
 					}
 				}
@@ -96,7 +102,7 @@ fun NavGraphBuilder.homeNavGraph(
 				},
 				selectedCropState = cropState,
 				onCropClick = { cropId ->
-					navController.navigate(FarmDetails(cropId = cropId))
+					navController.navigate(CropDetails(cropId = cropId))
 				},
 				goToReservation = { cropId ->
 					navController
@@ -121,6 +127,7 @@ fun NavGraphBuilder.homeNavGraph(
 			)
 		}
 		
+		// Navigation route for the filters screen.
 		composable<FilterScreen>{entry ->
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
 			val filtersState = homeViewModel.filtersState.collectAsState().value
@@ -145,18 +152,21 @@ fun NavGraphBuilder.homeNavGraph(
 			)
 		}
 
-		composable<FarmDetails>{ entry ->
-			Log.d("HomeNavGraph", "DeepLink(Detail): ${cropId}")
+		// Navigation route for the farm details screen.
+		composable<CropDetails>{ entry ->
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
+			// State variables for the farm details screen.
 			val cropState = homeViewModel.getCropState.collectAsState().value
 			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
 			val serviceNumberState = homeViewModel.serviceCallState.collectAsState().value
-			val args = entry.toRoute<FarmDetails>().cropId
+			// fetch the arguments of the navigation route.
+			val args = entry.toRoute<CropDetails>()
 			LaunchedEffect(Unit) {
+				// Disable the bottom bar for this screen
 				showBottomBar(false)
 			}
-			FarmDetailsScreen(
-				cropId = args,
+			CropDetailsScreen(
+				cropId = args.cropId,
 				getCropById = { id ->
 					homeViewModel.getCropById(id)
 				},
@@ -177,12 +187,15 @@ fun NavGraphBuilder.homeNavGraph(
 		}
 		
 		composable<CreateReservationScreen> {
-			val args = it.toRoute<CreateReservationScreen>()
 			val createReservationViewModel: CreateBookingViewModel = it.sharedViewModel<CreateBookingViewModel>(navController)
+			// State variables for the create reservation screen.
 			val createReservationState by createReservationViewModel.createReservationState.collectAsState()
 			LaunchedEffect(Unit) {
+				// Disable the bottom bar for this screen
 				showBottomBar(false)
 			}
+			// fetch the arguments of the navigation route.
+			val args = it.toRoute<CreateReservationScreen>()
 			CreateBookingScreen(
 				navController = navController,
 				cropId = args.cropId,
@@ -200,6 +213,7 @@ fun NavGraphBuilder.homeNavGraph(
 	}
 }
 
+// Serialization classes for the navigation routes.
 @Serializable
 data class Home(
 	@SerialName("crop_id")
@@ -210,7 +224,7 @@ data class Home(
 object FilterScreen
 
 @Serializable
-data class FarmDetails(
+data class CropDetails(
 //	@SerialName("crop_id")
 	val cropId: String,
 //	@SerialName("crop_name")

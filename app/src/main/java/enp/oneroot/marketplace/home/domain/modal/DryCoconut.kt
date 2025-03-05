@@ -4,7 +4,7 @@ import android.content.Context
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.presentation.mapper.CropTransformer
 import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
-import enp.oneroot.marketplace.home.presentation.modals.FarmOptHolderUi
+import enp.oneroot.marketplace.home.presentation.modals.CropOptHolderUi
 import enp.oneroot.marketplace.home.presentation.modals.MapMarkerUi
 
 data class DryCoconut(
@@ -60,8 +60,8 @@ data class DryCoconut(
 		return subHeadingList
 	}
 	
-	override fun toCropHolderUi(context: Context): FarmOptHolderUi {
-		return FarmOptHolderUi(
+	override fun toCropHolderUi(context: Context): CropOptHolderUi {
+		return CropOptHolderUi(
 			readyToHarvest = isHarvested,
 			distress = false,
 			crop = toCropOverviewUi(context),

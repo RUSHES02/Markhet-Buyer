@@ -44,7 +44,6 @@ import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.UpdateAvailability
 import com.google.android.play.core.ktx.isFlexibleUpdateAllowed
 import com.google.android.play.core.ktx.isImmediateUpdateAllowed
-import enp.oneroot.marketplace.authentication.presentation.utils.AppSignatureHashHelper
 import enp.oneroot.marketplace.authentication.presentation.utils.getAppSignature
 import enp.oneroot.marketplace.core.data.fcm.createNotificationChannel
 import enp.oneroot.marketplace.core.data.local.TokenManager
@@ -80,7 +79,7 @@ class MainActivity : AppCompatActivity() {
 			var fetchedFcmToken by remember {
 				mutableStateOf("")
 			}
-			val list = AppSignatureHashHelper(this).appSignatures
+//			val list = AppSignatureHashHelper(this).appSignatures
 			val sig = getAppSignature(this)
 			Log.d("MainActivity", "onCreate: $sig")
 			Log.d("MainActivity", "DeviceId: ${ChatHelper.getAndroidId(this)}")

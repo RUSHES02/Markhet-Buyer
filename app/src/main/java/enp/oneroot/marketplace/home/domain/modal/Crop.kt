@@ -3,7 +3,7 @@ package enp.oneroot.marketplace.home.domain.modal
 import android.content.Context
 import enp.oneroot.marketplace.core.presentation.mapper.CropTransformer
 import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
-import enp.oneroot.marketplace.home.presentation.modals.FarmOptHolderUi
+import enp.oneroot.marketplace.home.presentation.modals.CropOptHolderUi
 import enp.oneroot.marketplace.home.presentation.modals.MapMarkerUi
 
 sealed class Crop{
@@ -26,7 +26,7 @@ fun Crop.toCropOverviewUi(context: Context): CropOverviewUi {
 	}
 }
 
-fun Crop.toCropHolderUi(context: Context): FarmOptHolderUi {
+fun Crop.toCropHolderUi(context: Context): CropOptHolderUi {
 	if (this is CropTransformer) {
 		return this.toCropHolderUi(context)
 	} else {

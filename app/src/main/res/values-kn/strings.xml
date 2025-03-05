@@ -33,7 +33,7 @@
     <string name="today">ಇಂದು</string>
     <string name="you_re_on">ನೀವು ಚಾಲು ಮಾಡಿದ್ದೀರಿ</string>
     <string name="free_plan">ಉಚಿತ ಪ್ಲಾನ್ </string>
-    <string name="filter_by">ಇದರ ಮೂಲಕ ಫಿಲ್ಟರ್ ಮಾಡಿ </string>
+    <string name="filter_by">ಫಿಲ್ಟರ್ ಮಾಡಿ </string>
     <string name="more">ಹೆಚ್ಚು</string>
     <string name="choose_date_heading">ತೋಟವನ್ನು ಬುಕ್ ಮಾಡಲು ವಿವರವನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="cont">ಮುಂದುವರಿಸಿ</string>
@@ -105,7 +105,7 @@
     <string name="is_harvested">ಕೊಯ್ಲು ಮುಗಿದಿದೆಯೆ?</string>
     <string name="apply_filters">ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಹೂಪಯೋಗಿಸಿ </string>
     <string name="harvested">ಕೊಯ್ಲು ಮುಗಿದಿದೆಯೆ</string>
-    <string name="ready_to_harvest">ತೋಟ ಕೊಯ್ಲೆಗೆ ಸಿದ್ಧವಾಗಿದೆಯೆ</string>
+    <string name="ready_to_harvest"> ಕೊಯ್ಲಿಗೆ ಸಿದ್ಧವಾಗಿದೆ</string>
     <string name="verified_farmer">ಪರಿಶೀಲಿಸಲಾದ ತೋಟ</string>
     <string name="missed">ಮಿಸ್ಡ್ ಕಾಲ್</string>
     <string name="outgoing">ಔಟ್ಗೊಯಿಂಗ್</string>

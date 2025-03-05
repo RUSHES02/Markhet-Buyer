@@ -102,7 +102,7 @@ fun FarmsList(
 				}
 				Log.d(TAG, "FarmsList: $crop")
 				CropOptHolder(
-					farmOptHolderUi = crop,
+					cropOptHolderUi = crop,
 					modifier = Modifier
 						.fillMaxWidth(),
 					onClick = { cropId ->

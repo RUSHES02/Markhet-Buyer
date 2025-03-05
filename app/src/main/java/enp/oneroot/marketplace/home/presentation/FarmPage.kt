@@ -44,7 +44,7 @@ import enp.oneroot.marketplace.home.domain.modal.TenderCoconut
 import enp.oneroot.marketplace.home.domain.modal.Turmeric
 import enp.oneroot.marketplace.home.domain.modal.toCropHolderUi
 import enp.oneroot.marketplace.home.presentation.components.CropDetailsLoading
-import enp.oneroot.marketplace.home.presentation.modals.FarmDetail
+import enp.oneroot.marketplace.home.presentation.modals.CropDetail
 import enp.oneroot.marketplace.home.presentation.state.GetCropState
 import enp.oneroot.marketplace.ui.theme.accentColor2
 import enp.oneroot.marketplace.ui.theme.greySecondary2
@@ -248,7 +248,7 @@ fun FarmPage(
 							crop?.farmer?.knownLanguages?.let {
 								if (it.isEmpty()) {
 									CropDetailHolder(
-										farmDetail = FarmDetail(
+										cropDetail = CropDetail(
 											label = crop?.farmer?.knownLanguages.toString(),
 											subHeading = stringResource(R.string.no_of_coconut_trees)
 										)
@@ -260,7 +260,7 @@ fun FarmPage(
 							crop?.farmer?.preferredPaymentModes?.let {
 								if (it.isEmpty()) {
 									CropDetailHolder(
-										farmDetail = FarmDetail(
+										cropDetail = CropDetail(
 											label = crop?.farmer?.preferredPaymentModes.toString(),
 											subHeading = stringResource(R.string.preferred_payment_mode)
 										)
@@ -281,7 +281,7 @@ private fun TenderCoconutDetails(tenderCoconut: TenderCoconut){
 	Column {
 		if (tenderCoconut.numberOfTrees != null) {
 			CropDetailHolder(
-				farmDetail = FarmDetail(
+				cropDetail = CropDetail(
 					label = "${tenderCoconut.numberOfTrees} " + stringResource(R.string.trees),
 					subHeading = stringResource(R.string.no_of_coconut_trees)
 				)
@@ -290,7 +290,7 @@ private fun TenderCoconutDetails(tenderCoconut: TenderCoconut){
 		
 		if (!tenderCoconut.variety.isNullOrBlank()) {
 			CropDetailHolder(
-				farmDetail = FarmDetail(
+				cropDetail = CropDetail(
 					label = tenderCoconut.variety,
 					subHeading = stringResource(R.string.variety_of_tc)
 				)
@@ -299,7 +299,7 @@ private fun TenderCoconutDetails(tenderCoconut: TenderCoconut){
 		
 		if (!tenderCoconut.lastHarvestDate.isNullOrBlank()) {
 			CropDetailHolder(
-				farmDetail = FarmDetail(
+				cropDetail = CropDetail(
 					label = tenderCoconut.lastHarvestDate,
 					subHeading = stringResource(R.string.last_harvest_date)
 				)
@@ -308,7 +308,7 @@ private fun TenderCoconutDetails(tenderCoconut: TenderCoconut){
 		
 		if (tenderCoconut.nutsFromLastHarvest != null){
 			CropDetailHolder(
-				farmDetail = FarmDetail(
+				cropDetail = CropDetail(
 					label = "${tenderCoconut.nutsFromLastHarvest} " + stringResource(R.string.nuts),
 					subHeading = stringResource(R.string.nuts_from_last_harvest)
 				)
@@ -317,7 +317,7 @@ private fun TenderCoconutDetails(tenderCoconut: TenderCoconut){
 		
 		if (tenderCoconut.heightOfTree != null){
 			CropDetailHolder(
-				farmDetail = FarmDetail(
+				cropDetail = CropDetail(
 					label = "${tenderCoconut.heightOfTree} ft",
 					subHeading = stringResource(R.string.average_height_of_trees)
 				)
@@ -332,7 +332,7 @@ private fun DryCoconutDetails(dryCoconut: DryCoconut){
 	Column {
 		if (dryCoconut.numberOfTrees != null) {
 			CropDetailHolder(
-				farmDetail = FarmDetail(
+				cropDetail = CropDetail(
 					label = "${dryCoconut.numberOfTrees} " + stringResource(R.string.trees),
 					subHeading = stringResource(R.string.no_of_coconut_trees)
 				)
@@ -341,7 +341,7 @@ private fun DryCoconutDetails(dryCoconut: DryCoconut){
 		
 		if (dryCoconut.variety.isNullOrBlank()) {
 			CropDetailHolder(
-				farmDetail = FarmDetail(
+				cropDetail = CropDetail(
 					label = "${dryCoconut.variety}",
 					subHeading = stringResource(R.string.variety_of_dc)
 				)
@@ -350,7 +350,7 @@ private fun DryCoconutDetails(dryCoconut: DryCoconut){
 		
 		if (dryCoconut.numberOfNutsAvailable != null){
 			CropDetailHolder(
-				farmDetail = FarmDetail(
+				cropDetail = CropDetail(
 					label = "${dryCoconut.numberOfNutsAvailable} " + stringResource(R.string.nuts),
 					subHeading = stringResource(R.string.nuts_from_last_harvest)
 				)
@@ -373,7 +373,7 @@ private fun TurmericDetails(turmeric: Turmeric){
 		
 		if (turmeric.fingerQuantity != null) {
 			CropDetailHolder(
-				farmDetail = FarmDetail(
+				cropDetail = CropDetail(
 					label = getQty(turmeric.fingerQuantity),
 					subHeading = stringResource(R.string.fingers_quantity)
 				)
@@ -382,7 +382,7 @@ private fun TurmericDetails(turmeric: Turmeric){
 		
 		if (turmeric.bulbQuantity != null) {
 			CropDetailHolder(
-				farmDetail = FarmDetail(
+				cropDetail = CropDetail(
 					label = getQty(turmeric.bulbQuantity),
 					subHeading = stringResource(R.string.bulb_quantity)
 				)
@@ -391,7 +391,7 @@ private fun TurmericDetails(turmeric: Turmeric){
 		
 		if (!turmeric.turmericType.isNullOrBlank()) {
 			CropDetailHolder(
-				farmDetail = FarmDetail(
+				cropDetail = CropDetail(
 					label = turmeric.turmericType,
 					subHeading = stringResource(R.string.turmeric_type)
 				)
@@ -400,7 +400,7 @@ private fun TurmericDetails(turmeric: Turmeric){
 		
 		if (!turmeric.polishType.isNullOrBlank()) {
 			CropDetailHolder(
-				farmDetail = FarmDetail(
+				cropDetail = CropDetail(
 					label = turmeric.polishType,
 					subHeading = stringResource(R.string.polish_type_of_turmeric)
 				)
@@ -414,7 +414,7 @@ private fun BananaDetails(banana: Banana){
 	Column {
 		if (banana.numberOfTrees != null) {
 			CropDetailHolder(
-				farmDetail = FarmDetail(
+				cropDetail = CropDetail(
 					label = "${banana.numberOfTrees} " + stringResource(R.string.plants),
 					subHeading = stringResource(R.string.no_of_banana_plants)
 				)
@@ -423,7 +423,7 @@ private fun BananaDetails(banana: Banana){
 		
 		if (!banana.variety.isNullOrBlank()) {
 			CropDetailHolder(
-				farmDetail = FarmDetail(
+				cropDetail = CropDetail(
 					label = banana.variety,
 					subHeading = stringResource(R.string.variety_of_banana)
 				)
@@ -432,7 +432,7 @@ private fun BananaDetails(banana: Banana){
 		
 		if (!banana.cutType.isNullOrBlank()) {
 			CropDetailHolder(
-				farmDetail = FarmDetail(
+				cropDetail = CropDetail(
 					label = banana.cutType,
 					subHeading = stringResource(R.string.cut_type)
 				)
@@ -441,7 +441,7 @@ private fun BananaDetails(banana: Banana){
 		
 		if (banana.cutCount != null){
 			CropDetailHolder(
-				farmDetail = FarmDetail(
+				cropDetail = CropDetail(
 					label = "${banana.cutCount} " + stringResource(R.string.plants),
 					subHeading = stringResource(R.string.cut_count)
 				)
@@ -450,7 +450,7 @@ private fun BananaDetails(banana: Banana){
 		
 		if (!banana.tarShape.isNullOrBlank()){
 			CropDetailHolder(
-				farmDetail = FarmDetail(
+				cropDetail = CropDetail(
 					label = banana.tarShape,
 					subHeading = stringResource(R.string.tar_shape)
 				)
@@ -459,7 +459,7 @@ private fun BananaDetails(banana: Banana){
 		
 		if (banana.tarWeight != null) {
 			CropDetailHolder(
-				farmDetail = FarmDetail(
+				cropDetail = CropDetail(
 					label = "${banana.tarWeight} Kg",
 					subHeading = stringResource(R.string.tar_weight)
 				)

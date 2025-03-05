@@ -48,6 +48,14 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+/**
+ * View model for home module screens.
+ * It handles functionalities related to home module related functionalities like,
+ * fetch crops, filter crops,, fetch daily prices, update daily prices etc.
+ *
+ * @param homeRepository repository for home module
+ * @param cropTypeManager manager for crop type
+ */
 class HomeViewModel (
 	private val homeRepository: HomeRepository,
 	cropTypeManager: CropTypeManager,

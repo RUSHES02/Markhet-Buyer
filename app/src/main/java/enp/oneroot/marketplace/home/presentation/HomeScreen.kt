@@ -359,7 +359,7 @@ fun HomeScreen(
 		bottomSheetType = if (selectedCropId == ""){
 			BottomSheetType.FARM_LIST
 		}else{
-			BottomSheetType.FARM_DETAILS
+			BottomSheetType.CROP_DETAILS
 		}
 	}
 	LaunchedEffect(Unit) {

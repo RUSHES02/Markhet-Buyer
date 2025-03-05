@@ -18,12 +18,11 @@ import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.presentation.navigation.CreateReservationScreen
 import enp.oneroot.marketplace.home.presentation.state.GetCropState
-import enp.oneroot.marketplace.mainContainer.presentation.navigation.BottomNavScreens
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun FarmDetailsScreen(
+fun CropDetailsScreen(
 	cropId: String,
 	getCropById: (String) -> Unit,
 	cropState: GetCropState<Crop>,
@@ -74,8 +73,8 @@ fun FarmDetailsScreen(
 
 @Preview
 @Composable
-private fun FarmDetailsScreenPreview() {
-	FarmDetailsScreen(
+private fun CropDetailsScreenPreview() {
+	CropDetailsScreen(
 		cropId = "",
 		getCropById = { },
 		cropState = GetCropState<Crop>(),

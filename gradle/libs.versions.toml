@@ -34,7 +34,7 @@ playServicesLocation = "21.3.0"
 accompanistPermissions = "0.36.0"
 #ksp = "2.0.20-1.0.25"
 #androidx-sqlite = "2.5.0-beta01"
-firebaseCrashlytics = "19.4.0"
+firebaseCrashlytics = "19.4.1"
 googleFirebaseCrashlytics = "3.0.3"
 
 [libraries]

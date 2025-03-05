@@ -50,7 +50,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         super.onMessageReceived(remoteMessage)
         // data play load is used for showing the notification
         val deepLink: String? = remoteMessage.data["link"]
-        Log.d("FCM", "Received DeepLink: $deepLink")
         showNotification(
             title = remoteMessage.data["title"] ?: "Markhet Buyer",
             message = remoteMessage.data["body"] ?: "Missed to check the app",
