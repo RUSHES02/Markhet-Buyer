@@ -2,6 +2,7 @@ package enp.oneroot.marketplace.authentication.data.repository
 
 import enp.oneroot.marketplace.authentication.data.remote.networking.AuthDataSource
 import enp.oneroot.marketplace.authentication.data.remote.request.LoginRequest
+import enp.oneroot.marketplace.authentication.data.remote.request.MetaTagsRequest
 import enp.oneroot.marketplace.authentication.data.remote.request.SendOtpRequest
 import enp.oneroot.marketplace.authentication.data.remote.request.SignUpRequest
 import enp.oneroot.marketplace.authentication.data.remote.request.UpdateFcmRequest
@@ -145,7 +146,8 @@ class AuthenticationRepositoryImpl(
 		taluk: String,
 		village: String,
 		pincode: String,
-		crops: List<String>
+		crops: List<String>,
+		coordinates: Coordinates
 	) : Result<Auth, NetworkError> {
 		val response = authDataSource.signUpUser(
 			SignUpRequest(
@@ -159,7 +161,17 @@ class AuthenticationRepositoryImpl(
 				taluk = taluk,
 				village = village,
 				pincode = pincode,
-				cropNames = crops
+				cropNames = crops,
+				meta = listOf(
+					MetaTagsRequest(
+						key = "latitude",
+						value = coordinates.latitude.toString()
+					),
+					MetaTagsRequest(
+						key = "longitude",
+						value = coordinates.longitude.toString()
+					)
+				)
 			)
 		)
 		return response

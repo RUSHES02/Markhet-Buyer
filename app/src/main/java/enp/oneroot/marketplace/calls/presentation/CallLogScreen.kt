@@ -74,9 +74,7 @@ fun CallLogScreen(
 	val mixPanel: MixpanelAPI = koinInject()
 	
 	LaunchedEffect(Unit) {
-		mixPanel.track("Page", JSONObject().apply {
-			put("name", "Calls")
-		})
+		mixPanel.track("CallLogPage")
 	}
 	var callRecordList = remember(callRecordsState.calls) {
 		mutableStateOf(
@@ -161,6 +159,9 @@ fun CallLogScreen(
 								.fillMaxWidth(),
 							text = stringResource(R.string.problem_call_us),
 							onClick = {
+								mixPanel.track("CustomerService", JSONObject().apply {
+									put("source", "CallLog")
+								})
 								val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 									data = Uri.parse("tel:${BuildConfig.CUS_SER}")
 								}

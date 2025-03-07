@@ -19,6 +19,7 @@ import enp.oneroot.marketplace.core.domain.util.ErrorEvent
 import enp.oneroot.marketplace.core.domain.util.onError
 import enp.oneroot.marketplace.core.domain.util.onSuccess
 import enp.oneroot.marketplace.core.presentation.utils.ChatHelper
+import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.priceControl.domain.PriceRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -615,6 +616,8 @@ class AuthenticationViewModel(
 			// Retrieve FCM token and device ID
 			val fcmToken = ChatHelper.getFcmToken()
 			_onBoardingUserState.value.user.let { onBoardingUser ->
+				// get the coordinates according to the village
+				getCoordinates("${onBoardingUser.village}, ${onBoardingUser.pincode}")
 				authenticationRepository
 					.signUpUser(
 						deviceId = onBoardingUser.deviceId,
@@ -627,7 +630,8 @@ class AuthenticationViewModel(
 						district = onBoardingUser.district,
 						taluk = onBoardingUser.taluk,
 						pincode = onBoardingUser.pincode,
-						crops = onBoardingUser.crops
+						crops = onBoardingUser.crops,
+						coordinates = onBoardingUser.coordinates,
 					)
 					.onSuccess { auth ->
 						// if the sign up is done successfully, updates the states
@@ -643,8 +647,7 @@ class AuthenticationViewModel(
 						)
 						//save the crop selected by the buyer
 						cropTypeManager.saveCropType(auth.buyer.crops)
-						// get the coordinates according to the village
-						getCoordinates("${auth.buyer.village!!}, ${auth.buyer.pincode}")
+						
 						_authenticationState.update {
 							it.copy(
 								auth = auth,
@@ -658,7 +661,7 @@ class AuthenticationViewModel(
 						mixpanel.people.set("mobileNumber", auth.buyer.mobileNumber)
 						mixpanel.people.set("village", auth.buyer.village)
 						mixpanel.people.set("language", auth.buyer.language)
-						mixpanel.track("Page", JSONObject().apply {
+						mixpanel.track("RegistrationPage", JSONObject().apply {
 							put("name", "Registration")
 							put("success", true)
 						})
@@ -681,8 +684,7 @@ class AuthenticationViewModel(
 							)
 						}
 						// send the error event to the mixpanel
-						mixpanel.track("Page", JSONObject().apply {
-							put("name", "Registration")
+						mixpanel.track("RegistrationPage", JSONObject().apply {
 							put("success", false)
 							put("message", it.message)
 						})
@@ -722,12 +724,18 @@ class AuthenticationViewModel(
 						latitude = coordinate.latitude,
 						longitude = coordinate.longitude
 					)
+					_onBoardingUserState.update {
+						it.copy(
+							user = it.user.copy(
+								coordinates = coordinate,
+							)
+						)
+					}
 				}
 				.onError {
 					// If there's an error, reset data and indicate failure
 					_events.send(ErrorEvent.Error(it))
-					mixpanel.track("Page", JSONObject().apply {
-						put("name", "Registration")
+					mixpanel.track("RegistrationPage", JSONObject().apply {
 						put("success", false)
 						put("message", it.message)
 					})

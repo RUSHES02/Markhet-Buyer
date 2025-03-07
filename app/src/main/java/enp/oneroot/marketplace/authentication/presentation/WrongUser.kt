@@ -51,9 +51,7 @@ fun WrongUser() {
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
 	LaunchedEffect(Unit) {
-		mixPanel.track("Page", JSONObject().apply {
-			put("name", "WrongUser")
-		})
+		mixPanel.track("WrongUser")
 	}
 	//UI layout
 	Scaffold { innerPadding ->

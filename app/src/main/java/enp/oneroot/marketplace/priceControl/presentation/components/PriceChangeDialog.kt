@@ -170,7 +170,7 @@ fun PriceChangeDialog(
 								CropTypes.BANANA -> BananaFilters.varietyMap
 							}
 							updatePrice(getEnglishTranslation(map, price.cropVariety), price.price)
-							mixPanel.track("PriceChange", JSONObject().apply {
+							mixPanel.track("DailyPriceChange", JSONObject().apply {
 								put("variety", getEnglishTranslation(map, price.cropVariety))
 								put("price", price.price)
 								put("buyerId", buyerId)

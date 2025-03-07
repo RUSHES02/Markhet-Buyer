@@ -337,13 +337,11 @@ fun HomeScreen(
 	}
 	LaunchedEffect(isFirstSession) {
 		if (isFirstSession){
-			mixPanel.track("Page", JSONObject().apply {
-				put("name", "Home")
+			mixPanel.track("HomePageViewed", JSONObject().apply {
 				put("firstSession", true)
 			})
 		}else {
-			mixPanel.track("Page", JSONObject().apply {
-				put("name", "Home")
+			mixPanel.track("HomePageViewed", JSONObject().apply {
 				put("firstSession", false)
 			})
 		}
@@ -367,12 +365,10 @@ fun HomeScreen(
 			.collect{ value ->
 				if (value == SheetValue.PartiallyExpanded){
 					selectedCropId = ""
-					mixPanel.track("Page", JSONObject().apply {
-						put("name", "MapView")
+					mixPanel.track("MapView", JSONObject().apply {
 					})
 				}else {
-					mixPanel.track("Page", JSONObject().apply {
-						put("name", "FarmList")
+					mixPanel.track("FarmList", JSONObject().apply {
 					})
 				}
 //				if (value == SheetValue.Hidden){
@@ -436,9 +432,9 @@ fun HomeScreen(
 								),
 								onFarmClick = { cropId ->
 									onCropClick(cropId)
-									mixPanel.track("Page", JSONObject().apply {
-										put("name", "FarmDetails")
+									mixPanel.track("FarmDetails", JSONObject().apply {
 										put("source", "FarmHolder")
+										put("crop", cropType)
 									})
 								},
 								loading = cropsState.isLoading,
@@ -446,13 +442,14 @@ fun HomeScreen(
 									createCall(farmerId, cropId)
 									mixPanel.track("Call", JSONObject().apply {
 										put("source", "FarmHolder")
+										put("crop", cropType)
 									})
 								},
 							)
 						} else {
-							mixPanel.track("Page", JSONObject().apply {
-								put("name", "FarmDetails")
+							mixPanel.track("FarmDetails", JSONObject().apply {
 								put("source", "MapMarker")
+								put("crop", cropType)
 							})
 							FarmPage(
 								modifier = Modifier,

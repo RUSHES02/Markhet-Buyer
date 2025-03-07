@@ -94,9 +94,7 @@ fun ProfileScreen(
 	}
 	LaunchedEffect(Unit) {
 		getBuyerDetails()
-		mixPanel.track("Page", JSONObject().apply {
-			put("name", "Profile")
-		})
+		mixPanel.track("ProfilePage")
 	}
 	
 	var priceEditDialog by remember {
@@ -150,6 +148,9 @@ fun ProfileScreen(
 				cropEditDialog = false
 			},
 			changeCrop = {
+				mixPanel.track("CustomerService", JSONObject().apply {
+					put("source", "CropChange")
+				})
 				val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 					data = Uri.parse("tel:${BuildConfig.CUS_SER}")
 				}
@@ -290,6 +291,9 @@ fun ProfileScreen(
 				Row(
 					modifier = Modifier
 						.clickable {
+							mixPanel.track("CustomerService", JSONObject().apply {
+								put("source", "ProfilePage")
+							})
 							val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 								data = Uri.parse("tel:${BuildConfig.CUS_SER}")
 							}

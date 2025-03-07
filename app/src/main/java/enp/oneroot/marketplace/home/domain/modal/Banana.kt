@@ -7,6 +7,17 @@ import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
 import enp.oneroot.marketplace.home.presentation.modals.CropOptHolderUi
 import enp.oneroot.marketplace.home.presentation.modals.MapMarkerUi
 
+/**
+ * Represents a Banana crop with detailed information.
+ *
+ * This data class encapsulates information about a specific banana crop,
+ * including its growth characteristics, harvest status, farmer details,
+ * geographical location, and various quality indicators. It also provides
+ * methods to transform the banana data into different UI representations
+ * and to calculate relevant scores.
+ *
+ * It inherits the `Crop` class and implements the `CropTransformer` interface.
+ */
 data class Banana(
 	override val cropId: String,
 	override val isReadyToHarvest: Boolean = false,
@@ -25,8 +36,26 @@ data class Banana(
 	val tarWeight: Double? = null,
 	val infoTags: List<String>? = emptyList<String>(),
 ):Crop(), CropTransformer{
+	
+	/**
+	 * Sets the distance of the Banana.
+	 *
+	 * This function creates a new Banana object with the specified distance, leaving the original Banana unchanged.
+	 *
+	 * @param distance The new distance value to set for the Banana.
+	 * @return A new Banana object with the updated distance.
+	 */
 	override fun setDistance(distance: Double): Banana = copy(distance = distance)
 	
+	/**
+	 * Sets the score of the crop which will help in the sorting of the crops in the list.
+	 * Higher the score higher is the priority of the crop. The general score is send from
+	 * the server based on various params, in the app the score is updated by adding the score
+	 * of the distance.
+	 * For banana the score is calculated as for 100km radius. The lesser the distance higher will
+	 * be the score. The distance score will be only be assigned if the the distance is less than 100km.
+	 * @return a new Banana object with the updated score.
+	 */
 	override fun setScore(): Banana {
 		val distanceScore = 100 - (distance / 100 * 100).toInt()
 		return copy(
@@ -34,6 +63,10 @@ data class Banana(
 		)
 	}
 	
+	/**
+	 * Transforms the Banana data into a CropOverviewUi object. The overview details of the banana
+	 * to be shown in the ui
+	 */
 	override fun toCropOverviewUi(context: Context): CropOverviewUi {
 		return CropOverviewUi(
 			name = extractName(),
@@ -48,6 +81,10 @@ data class Banana(
 		)
 	}
 	
+	/**
+	 * Transforms the Banana data into a CropOptHolderUi object. The holder details of the banana
+	 * to be shown in the ui
+	 */
 	override fun toCropHolderUi(context: Context): CropOptHolderUi {
 		return CropOptHolderUi(
 			readyToHarvest = isReadyToHarvest,

@@ -41,6 +41,7 @@ import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.profile.presentation.state.UpdateDetailState
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
+import org.json.JSONObject
 import org.koin.compose.koinInject
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -136,6 +137,9 @@ fun LanguageChangeDialog(
 					onClick = {
 						updateLanguage(selectedLanguage)
 						mixPanel.people.set("language", selectedLanguage)
+						mixPanel.track("LanguageChange", JSONObject().apply {
+							put("language", selectedLanguage)
+						})
 						AppCompatDelegate.setApplicationLocales(
 							LocaleListCompat.forLanguageTags(selectedLanguage)
 						)

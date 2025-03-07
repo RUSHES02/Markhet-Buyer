@@ -63,9 +63,7 @@ fun BookingDetailsScreen(
 	val mixPanel: MixpanelAPI = koinInject()
 	LaunchedEffect(Unit) {
 		getReservationById(reservationId)
-		mixPanel.track("Page", JSONObject().apply {
-			put("name", "BookingDetails")
-		})
+		mixPanel.track("BookingDetailsPage")
 	}
 	val booking by remember(reservationState.data) {
 		mutableStateOf(reservationState.data?.toBookingUi(context))
@@ -80,6 +78,9 @@ fun BookingDetailsScreen(
 	
 	LaunchedEffect(serviceNumberState) {
 		if (serviceNumberState.success) {
+			mixPanel.track("CustomerService", JSONObject().apply {
+				put("source", "BookingsDetailsScreen")
+			})
 			serviceNumber = serviceNumberState.data
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")

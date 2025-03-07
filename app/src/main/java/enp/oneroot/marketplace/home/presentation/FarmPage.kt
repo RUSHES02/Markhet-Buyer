@@ -199,6 +199,7 @@ fun FarmPage(
 								goToReservation()
 								mixPanel.track("Reservation", JSONObject().apply {
 									put("action", "Initiated")
+									put("crop", cropState.crop)
 								})
 							},
 							modifier = Modifier

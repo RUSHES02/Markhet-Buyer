@@ -34,7 +34,8 @@ interface AuthenticationRepository {
 		taluk: String,
 		village: String,
 		pincode: String,
-		crops: List<String>
+		crops: List<String>,
+		coordinates: Coordinates,
 	): Result<Auth, NetworkError>
 	
 	suspend fun getPincodeInfo(

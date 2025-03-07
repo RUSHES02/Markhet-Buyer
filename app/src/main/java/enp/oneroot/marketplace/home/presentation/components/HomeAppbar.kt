@@ -45,6 +45,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.BuildConfig
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.domain.CropTypes
@@ -61,6 +62,8 @@ import enp.oneroot.marketplace.ui.theme.infoColor
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 /**
  * Custom app bar for the home tab screen.
@@ -86,6 +89,7 @@ fun HomeAppbar(
 	filterState: FiltersState
 ) {
 	val context = LocalContext.current
+	val mixpanelAPI: MixpanelAPI = koinInject()
 	// Remember the harvest filter state
 	var harvestFilter by remember { mutableStateOf(filterState.harvested) }
 	// Update the harvest filter state when the filter state changes
@@ -210,6 +214,9 @@ fun HomeAppbar(
 			// Call button to call customer support
 			IconButton(
 				onClick = {
+					mixpanelAPI.track("CustomerService", JSONObject().apply {
+						put("source", "Home")
+					})
 					val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 						data = Uri.parse("tel:${BuildConfig.CUS_SER}")
 					}

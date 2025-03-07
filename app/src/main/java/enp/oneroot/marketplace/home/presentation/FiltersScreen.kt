@@ -18,12 +18,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
@@ -40,6 +42,8 @@ import enp.oneroot.marketplace.home.presentation.state.TenderCoconutFilterState
 import enp.oneroot.marketplace.home.presentation.state.TurmericFilterState
 import enp.oneroot.marketplace.ui.theme.greySecondary1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -58,6 +62,7 @@ fun FiltersScreen(
 	filtersState: FiltersState
 ) {
 	Log.d("FiltersScreen", "Filters: ${filtersState}")
+	val mixpanelAPI: MixpanelAPI = koinInject()
 	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	val districtList = filtersState.districts.toMutableList()
 	val talukList = filtersState.taluks.toMutableList()
@@ -98,6 +103,9 @@ fun FiltersScreen(
 		FilterTagUi(name = it, category = FilterCategory.VARIETY, isSelected = false)
 	}.toMutableList()
 	
+	LaunchedEffect(Unit) {
+		mixpanelAPI.track("FiltersPage")
+	}
 	Scaffold(
 		modifier = Modifier.fillMaxSize(),
 		topBar = {

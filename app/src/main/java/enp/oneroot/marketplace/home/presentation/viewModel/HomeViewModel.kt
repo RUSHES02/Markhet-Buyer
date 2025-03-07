@@ -231,21 +231,22 @@ class HomeViewModel (
 			val buyerCoordinates = coordinateManager.getCoordinates()
 			result
 				.onSuccess { items ->
+					val newList = items
+						.map { crop ->
+							crop
+								.setDistance(
+									DistanceCalculator.haversine(
+										buyerCoordinates,
+										crop.farmer.coordinates
+									).roundToTwoDecimalPlaces()
+								)
+								.setScore()
+						}
+						.sortedByDescending { it.score }
 					_cropsState.update {
 						it.copy(
-							crops = (_cropsState.value.crops + items)
-								.distinctBy { it.cropId }
-								.map { crop ->
-									
-									crop
-										.setDistance(
-											DistanceCalculator.haversine(
-												buyerCoordinates,
-												crop.farmer.coordinates
-											).roundToTwoDecimalPlaces()
-										)
-										.setScore()
-								},
+							crops = (_cropsState.value.crops + newList)
+								.distinctBy { it.cropId },
 							page = _cropsState.value.page + 1,
 							endReached = items.isEmpty(),
 							isLoading = false,
@@ -254,24 +255,15 @@ class HomeViewModel (
 					}
 					_filterCrops.update {
 						it.copy(
-							crops = (_filterCrops.value.crops + items)
-								.distinctBy { it.cropId }
-								.map { crop ->
-									crop
-										.setDistance(
-											DistanceCalculator.haversine(
-												buyerCoordinates,
-												crop.farmer.coordinates
-											).roundToTwoDecimalPlaces()
-										)
-										.setScore()
-								},
+							crops = (_filterCrops.value.crops + newList)
+								.distinctBy { it.cropId },
 							page = _cropsState.value.page + 1,
 							endReached = items.isEmpty(),
 							isLoading = false,
 							success = true
 						)
 					}
+					applyFilters()
 				}
 				.onError { error ->
 					_cropsState.update {
@@ -345,7 +337,9 @@ class HomeViewModel (
 				}
 			}
 			_filterCrops.update { it.copy(
-				crops = filteredCrops.distinctBy { it.cropId },
+				crops = filteredCrops
+					.distinctBy { it.cropId }
+					.sortedByDescending { it.score },
 				loading = false
 			) }
 			Log.d("HomeViewModel", "Filters After: ${_filtersState.value}")

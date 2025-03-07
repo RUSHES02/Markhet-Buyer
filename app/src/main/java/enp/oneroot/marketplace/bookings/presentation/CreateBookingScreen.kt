@@ -250,6 +250,7 @@ fun CreateBookingScreen(
 					)
 					mixPanel.track("Reservation", JSONObject().apply {
 						put("action", "Confirm")
+						put("crop", createReservationState.data?.crop)
 					})
 				}
 			)

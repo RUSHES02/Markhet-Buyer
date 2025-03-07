@@ -66,7 +66,7 @@ fun FarmsList(
 			filteredCropsState
 				.crops
 				.distinctBy { it.cropId }
-				.sortedByDescending { it.score }
+//				.sortedByDescending { it.score }
 		)
 	}
 	
@@ -100,7 +100,7 @@ fun FarmsList(
 				if (i >= filteredCropsState.crops.size - 1 && !filteredCropsState.endReached && !filteredCropsState.isLoading) {
 					loadNextCrops()
 				}
-				Log.d(TAG, "FarmsList: $crop")
+				Log.d(TAG, "FarmScore: ${crops.value[i].score} || ${crops.value[i].farmer.farmerName}")
 				CropOptHolder(
 					cropOptHolderUi = crop,
 					modifier = Modifier

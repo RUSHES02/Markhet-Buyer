@@ -64,9 +64,7 @@ fun BookingsScreen(
 		mutableStateOf(emptyList<BookingUi>())
 	}
 	LaunchedEffect(Unit) {
-		mixPanel.track("Page", JSONObject().apply {
-			put("name", "Bookings")
-		})
+		mixPanel.track("BookingsPage")
 	}
 	LaunchedEffect(bookingsListState) {
 		if (bookingsListState.success) {
