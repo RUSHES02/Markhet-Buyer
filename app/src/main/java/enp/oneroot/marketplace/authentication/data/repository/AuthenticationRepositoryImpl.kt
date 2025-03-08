@@ -2,7 +2,8 @@ package enp.oneroot.marketplace.authentication.data.repository
 
 import enp.oneroot.marketplace.authentication.data.remote.networking.AuthDataSource
 import enp.oneroot.marketplace.authentication.data.remote.request.LoginRequest
-import enp.oneroot.marketplace.authentication.data.remote.request.MetaTagsRequest
+import enp.oneroot.marketplace.authentication.data.remote.request.MetaDataRequest
+import enp.oneroot.marketplace.authentication.data.remote.request.MetaTag
 import enp.oneroot.marketplace.authentication.data.remote.request.SendOtpRequest
 import enp.oneroot.marketplace.authentication.data.remote.request.SignUpRequest
 import enp.oneroot.marketplace.authentication.data.remote.request.UpdateFcmRequest
@@ -15,6 +16,7 @@ import enp.oneroot.marketplace.core.data.local.mapper.toBuyerEntity
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.domain.util.NetworkError
 import enp.oneroot.marketplace.core.domain.util.Result
+import enp.oneroot.marketplace.core.domain.util.onSuccess
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import java.net.URLEncoder
 
@@ -162,18 +164,9 @@ class AuthenticationRepositoryImpl(
 				village = village,
 				pincode = pincode,
 				cropNames = crops,
-				meta = listOf(
-					MetaTagsRequest(
-						key = "latitude",
-						value = coordinates.latitude.toString()
-					),
-					MetaTagsRequest(
-						key = "longitude",
-						value = coordinates.longitude.toString()
-					)
-				)
 			)
 		)
+		
 		return response
 	}
 	
@@ -200,5 +193,26 @@ class AuthenticationRepositoryImpl(
 	 */
 	override suspend fun saveUser(buyer: Buyer) {
 		buyerDao.updateBuyer(buyer.toBuyerEntity())
+	}
+	
+	override suspend fun updateCoordinates(coordinates: Coordinates, id: String): Result<Unit, NetworkError> {
+		val response = authDataSource
+			.updateCoordinates(
+				request = MetaDataRequest(
+					meta = listOf(
+						MetaTag(
+							key = "latitude",
+							value = coordinates.latitude
+						),
+						MetaTag(
+							key = "longitude",
+							value = coordinates.longitude
+						)
+					)
+				),
+				id = id
+			)
+		
+		return response
 	}
 }

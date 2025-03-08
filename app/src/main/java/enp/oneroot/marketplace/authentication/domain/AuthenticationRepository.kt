@@ -47,4 +47,6 @@ interface AuthenticationRepository {
 	suspend fun getCoordinates(address: String): Result<Coordinates, NetworkError>
 	
 	suspend fun saveUser(buyer: Buyer)
+	
+	suspend fun updateCoordinates(coordinates: Coordinates, id: String): Result<Unit, NetworkError>
 }

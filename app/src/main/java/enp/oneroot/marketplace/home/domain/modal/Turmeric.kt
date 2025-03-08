@@ -30,7 +30,7 @@ data class Turmeric(
 	override fun setScore(): Turmeric {
 		val distanceScore = 100 - (distance / 100 * 100).toInt()
 		return copy(
-			score = (if (distanceScore > 0) distanceScore else 0 + score)
+			score = ((if (distanceScore > 0) distanceScore else 0) + score)
 		)
 	}
 	

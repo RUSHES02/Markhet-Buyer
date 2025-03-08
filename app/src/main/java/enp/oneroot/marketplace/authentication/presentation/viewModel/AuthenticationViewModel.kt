@@ -631,7 +631,7 @@ class AuthenticationViewModel(
 						taluk = onBoardingUser.taluk,
 						pincode = onBoardingUser.pincode,
 						crops = onBoardingUser.crops,
-						coordinates = onBoardingUser.coordinates,
+						coordinates = _onBoardingUserState.value.user.coordinates
 					)
 					.onSuccess { auth ->
 						// if the sign up is done successfully, updates the states
@@ -655,6 +655,13 @@ class AuthenticationViewModel(
 						}
 						// save the user in the local database
 						saveUser()
+						
+						authenticationRepository
+							.updateCoordinates(
+								coordinates = _onBoardingUserState.value.user.coordinates,
+								id = auth.buyer.id!!
+							)
+						
 						// create the user in mixpanel
 						mixpanel.identify(auth.buyer.id, true)
 						mixpanel.people.set("name", auth.buyer.name)

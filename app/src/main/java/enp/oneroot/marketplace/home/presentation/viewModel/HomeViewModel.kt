@@ -338,8 +338,7 @@ class HomeViewModel (
 			}
 			_filterCrops.update { it.copy(
 				crops = filteredCrops
-					.distinctBy { it.cropId }
-					.sortedByDescending { it.score },
+					.distinctBy { it.cropId },
 				loading = false
 			) }
 			Log.d("HomeViewModel", "Filters After: ${_filtersState.value}")

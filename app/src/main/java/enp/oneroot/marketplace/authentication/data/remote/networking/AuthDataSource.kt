@@ -11,6 +11,7 @@ import enp.oneroot.marketplace.authentication.data.remote.mapper.toPinCodeRespon
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toRefreshToken
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toSendOtp
 import enp.oneroot.marketplace.authentication.data.remote.request.LoginRequest
+import enp.oneroot.marketplace.authentication.data.remote.request.MetaDataRequest
 import enp.oneroot.marketplace.authentication.data.remote.request.RefreshTokenRequest
 import enp.oneroot.marketplace.authentication.data.remote.request.SendOtpRequest
 import enp.oneroot.marketplace.authentication.data.remote.request.SignUpRequest
@@ -25,6 +26,9 @@ import enp.oneroot.marketplace.core.domain.util.NetworkError
 import enp.oneroot.marketplace.core.domain.util.Result
 import enp.oneroot.marketplace.core.domain.util.map
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
+import enp.oneroot.marketplace.profile.data.remote.dto.UpdateUserDto
+import enp.oneroot.marketplace.profile.data.remote.mapper.toUpdateUser
+import enp.oneroot.marketplace.profile.domain.modal.UpdateUser
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
@@ -118,5 +122,15 @@ class AuthDataSource(
 				setBody(request)
 			}
 		}
+	}
+	
+	suspend fun updateCoordinates(request: MetaDataRequest, id: String): Result<Unit, NetworkError> {
+		return safeCall<UpdateUserDto> {
+			httpClient.patch(
+				urlString = constructUrl("/users/${id}")
+			){
+				setBody(request)
+			}
+		}.map { it.toUpdateUser() }
 	}
 }

@@ -30,9 +30,9 @@ data class TenderCoconut(
 	override fun setDistance(distance: Double): TenderCoconut = copy(distance = distance)
 	
 	override fun setScore(): TenderCoconut {
-		val distanceScore = ((100 - (distance / 100 * 100).toInt()) * 0.50f).toInt()
+		val distanceScore = (100 - (distance / 100 * 100).toInt())
 		return copy(
-			score = (if (distanceScore > 0) distanceScore else 0 + score)
+			score = ((if (distanceScore > 0) distanceScore else 0) + score)
 		)
 	}
 	

@@ -15,11 +15,4 @@ data class SignUpRequest(
     val pincode: String,
     val taluk: String,
     val village: String,
-    val meta: List<MetaTagsRequest> = emptyList<MetaTagsRequest>()
-)
-
-@Serializable
-data class MetaTagsRequest(
-    val key: String,
-    val value: String,
 )

@@ -136,6 +136,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         ) {
             return
         }
-        notificationManager.notify(0, notificationBuilder.build())
+        val notificationId = System.currentTimeMillis().toInt()
+        notificationManager.notify(notificationId, notificationBuilder.build())
     }
 }
