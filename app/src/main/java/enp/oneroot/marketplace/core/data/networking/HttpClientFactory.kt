@@ -122,6 +122,7 @@ object HttpClientFactory {
 							)
 						} else {
 							// Handle case when tokens are not available
+							Log.d("HttpClient", "loadTokens: Tokens are null $accessToken")
 							throw Throwable("Tokens are null, cannot load BearerTokens")
 						}
 					}
@@ -172,7 +173,13 @@ object HttpClientFactory {
 					
 					sendWithoutRequest { request ->
 						val accessToken = tokenManager.getAccessToken()
+						Log.d("HttpClient", "sendWithoutToken: $accessToken")
+						Log.d("HttpClient", "sendWithoutToken: ${accessToken != null && (
+							request.url.host == "ec2-43-204-114-19.ap-south-1.compute.amazonaws.com" &&
+								request.url.port == 8001 || request.url.port == 8000
+							)}")
 						accessToken != null && (
+							
 							request.url.host == "ec2-43-204-114-19.ap-south-1.compute.amazonaws.com" &&
 								request.url.port == 8001 || request.url.port == 8000
 							)

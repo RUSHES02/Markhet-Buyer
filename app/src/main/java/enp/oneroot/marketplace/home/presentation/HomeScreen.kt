@@ -57,6 +57,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import com.clevertap.android.sdk.CleverTapAPI
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.google.android.gms.common.api.ResolvableApiException
@@ -126,7 +127,8 @@ fun HomeScreen(
 ) {
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
-
+	val cleverTap: CleverTapAPI = koinInject()
+	cleverTap.pushEvent("Test")
 	val sheetState = rememberStandardBottomSheetState(
 		initialValue = SheetValue.Expanded,
 		skipHiddenState = false,
@@ -444,6 +446,7 @@ fun HomeScreen(
 										put("source", "FarmHolder")
 										put("crop", cropType)
 									})
+									cleverTap.pushEvent("test")
 								},
 							)
 						} else {

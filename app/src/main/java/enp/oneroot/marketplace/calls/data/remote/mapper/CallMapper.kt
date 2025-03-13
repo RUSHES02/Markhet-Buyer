@@ -53,7 +53,7 @@ fun CallDto.toCall(): Call<out Crop> {
 		cropType = getCropType(),
 		farmCoords = crop?.farm?.coordinates?.toCoordinates() ?: Coordinates(),
 		answered = answered == true,
-		callId = callId,
+		callId = callUUID,
 		createdAt = createdAt,
 		endStamp = endStamp,
 		duration = duration,

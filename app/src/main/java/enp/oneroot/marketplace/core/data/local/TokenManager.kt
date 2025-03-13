@@ -36,6 +36,7 @@ class TokenManager(
         accessToken: String,
         refreshToken: String
     ) {
+        Log.d(TAG, "saveAccessTokens: $accessToken || $refreshToken")
         sharedPreferences.edit {
             putString(ACCESS_TOKEN_KEY, accessToken)
         }
@@ -47,6 +48,7 @@ class TokenManager(
     suspend fun saveFcmToken(
         fcmToken: String
     ){
+        Log.d(TAG, "saveFcmToken: $fcmToken")
         sharedPreferences.edit {
             putString(FCM_TOKEN_KEY, fcmToken)
         }

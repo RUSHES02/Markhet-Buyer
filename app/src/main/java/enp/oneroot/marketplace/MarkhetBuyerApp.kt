@@ -1,6 +1,9 @@
 package enp.oneroot.marketplace
 
+import android.app.Activity
 import android.app.Application
+import android.os.Bundle
+import com.clevertap.android.sdk.ActivityLifecycleCallback
 import enp.oneroot.marketplace.authentication.di.authModule
 import enp.oneroot.marketplace.bookings.di.bookingsModule
 import enp.oneroot.marketplace.calls.di.callsModule
@@ -17,7 +20,9 @@ import org.koin.core.logger.Level
 class MarkhetBuyerApp: Application() {
 	
 	override fun onCreate() {
+		ActivityLifecycleCallback.register(this)
 		super.onCreate()
+		
 		GlobalContext.startKoin {
 			androidContext(this@MarkhetBuyerApp)
 			androidLogger(Level.DEBUG)

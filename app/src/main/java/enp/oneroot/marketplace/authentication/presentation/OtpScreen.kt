@@ -160,7 +160,7 @@ fun OtpScreen(
 						message.forEachIndexed { i, code ->
 							onAction(OtpAction.OnEnterNumber(code.digitToInt(), i))
 						}
-						onVerifyClick(context, message)
+//						onVerifyClick(context, message)
 						mixPanel.track("OtpPopulate", JSONObject().apply {
 							put("success", true)
 						})
