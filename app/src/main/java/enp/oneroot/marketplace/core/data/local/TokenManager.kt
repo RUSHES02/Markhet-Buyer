@@ -31,19 +31,23 @@ class TokenManager(
     fun getFcmToken(): String? = sharedPreferences.getString(FCM_TOKEN_KEY, null).apply {
         Log.d(TAG, "getFcmToken: $this")
     }
-
-    suspend fun saveAccessTokens(
-        accessToken: String,
-        refreshToken: String
-    ) {
+    
+    fun saveAccessTokens(accessToken: String, refreshToken: String) {
         Log.d(TAG, "saveAccessTokens: $accessToken || $refreshToken")
-        sharedPreferences.edit {
+        
+        sharedPreferences.edit().apply {
             putString(ACCESS_TOKEN_KEY, accessToken)
-        }
-        sharedPreferences.edit {
             putString(REFRESH_TOKEN_KEY, refreshToken)
+            apply() // Apply once to save both at the same time
         }
+        
+        // Verify tokens are stored correctly
+        val testAccessToken = getAccessToken()
+        val testRefreshToken = getRefreshToken()
+        Log.d(TAG, "Saved Access Token: $testAccessToken")
+        Log.d(TAG, "Saved Refresh Token: $testRefreshToken")
     }
+    
     
     suspend fun saveFcmToken(
         fcmToken: String
@@ -51,6 +55,7 @@ class TokenManager(
         Log.d(TAG, "saveFcmToken: $fcmToken")
         sharedPreferences.edit {
             putString(FCM_TOKEN_KEY, fcmToken)
+            apply()
         }
     }
 

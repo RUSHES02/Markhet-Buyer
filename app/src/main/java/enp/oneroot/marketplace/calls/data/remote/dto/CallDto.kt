@@ -10,7 +10,7 @@ data class CallDto(
     val to: CallUserDto? = null,
     val crop: @Serializable(with = CropDtoSerializer::class) CropDto? = null,
     val answered: Boolean? = null,
-    val callUUID: String? = null,
+//    val callUUID: String? = null,
     val callerIdNumber: String? = null,
     val createdAt: String,
     val endStamp: String? = null,

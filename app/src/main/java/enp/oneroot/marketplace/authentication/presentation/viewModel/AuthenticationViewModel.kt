@@ -25,6 +25,7 @@ import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.priceControl.domain.PriceRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -564,12 +565,13 @@ class AuthenticationViewModel(
 					refreshToken = auth.refreshToken!!
 				)
 				tokenManager.saveFcmToken(fcmToken)
+				delay(1000) // Wait for persistence
 			}
 			//save the crop selected by the buyer
 			cropTypeManager.saveCropType(auth.buyer.crops)
 			//
 			getCoordinates("${auth.buyer.village!!}, ${auth.buyer.pincode}")
-			priceRepository.getDailyPrice()
+//			priceRepository.getDailyPrice()
 			_authenticationState.update {
 				it.copy(
 					auth = auth,
