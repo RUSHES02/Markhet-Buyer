@@ -40,12 +40,12 @@ data class TenderCoconut(
 		return CropOverviewUi(
 			name = extractName(),
 			isFarmVerified = farmer.isFarmVerified,
-			qty = if (numberOfNuts != null) {
+			qty = if (numberOfNuts != null && numberOfNuts != 0) {
 				"$numberOfNuts " + context.getString(R.string.nuts)
-			} else if (numberOfTrees != null)  {
+			} else if (numberOfTrees != null && numberOfTrees != 0)  {
 				"$numberOfTrees " + context.getString(R.string.trees)
 			} else {
-				"--"
+				"--" + context.getString(R.string.trees)
 			},
 			subHeading = subHeadingList(variety),
 			village = farmer.village,

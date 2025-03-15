@@ -41,7 +41,7 @@ data class DryCoconut(
 			isFarmVerified = farmer.isFarmVerified,
 			qty = if (isHarvested) "$numberOfNutsAvailable "+ context.getString(R.string.nuts)
 			else if (numberOfTrees != null) "$numberOfTrees " + context.getString(R.string.trees)
-			else "--",
+			else "--" + context.getString(R.string.nuts),
 			subHeading = subHeadingList(),
 			village = farmer.village,
 			distance = "$distance km",

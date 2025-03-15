@@ -156,7 +156,7 @@ class MainActivity : AppCompatActivity() {
 								Text(
 									modifier = Modifier
 										.align(Alignment.Center),
-									text = "TEST",
+									text = "Plivo",
 									style = MaterialTheme.typography.labelMedium,
 									color = surfaceColor
 								)
