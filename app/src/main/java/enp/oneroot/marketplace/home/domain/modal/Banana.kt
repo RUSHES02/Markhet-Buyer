@@ -71,8 +71,8 @@ data class Banana(
 		return CropOverviewUi(
 			name = extractName(),
 			isFarmVerified = farmer.isFarmVerified,
-			qty = if (numberOfTreesRTH != null) "$numberOfTreesRTH " + context.getString(R.string.plants)
-			else "--",
+			qty = if (numberOfTreesRTH != null && numberOfTreesRTH != 0) "$numberOfTreesRTH " + context.getString(R.string.plants)
+			else "--" + context.getString(R.string.plants),
 			subHeading = subHeadingList(variety),
 			village = farmer.village,
 			distance = "$distance km",
