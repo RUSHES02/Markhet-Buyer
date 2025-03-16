@@ -45,6 +45,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.BuildConfig
 import enp.oneroot.marketplace.R
@@ -88,6 +89,7 @@ fun ProfileScreen(
 ) {
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	
 	var loadingIndicator by remember {
 		mutableStateOf(false)
@@ -95,6 +97,7 @@ fun ProfileScreen(
 	LaunchedEffect(Unit) {
 		getBuyerDetails()
 		mixPanel.track("ProfilePage")
+		cleverTap.pushEvent("ProfilePage")
 	}
 	
 	var priceEditDialog by remember {
@@ -151,6 +154,9 @@ fun ProfileScreen(
 				mixPanel.track("CustomerService", JSONObject().apply {
 					put("source", "CropChange")
 				})
+				cleverTap.pushEvent("CustomerService", mapOf(
+					"source" to "CropChange"
+				))
 				val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 					data = Uri.parse("tel:${BuildConfig.CUS_SER}")
 				}
@@ -294,6 +300,9 @@ fun ProfileScreen(
 							mixPanel.track("CustomerService", JSONObject().apply {
 								put("source", "ProfilePage")
 							})
+							cleverTap.pushEvent("CustomerService", mapOf(
+								"source" to "ProfilePage"
+							))
 							val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 								data = Uri.parse("tel:${BuildConfig.CUS_SER}")
 							}

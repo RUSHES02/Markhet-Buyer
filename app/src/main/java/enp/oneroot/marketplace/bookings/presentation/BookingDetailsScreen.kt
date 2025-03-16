@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.bookings.presentation.components.BookingHolder
@@ -61,9 +62,11 @@ fun BookingDetailsScreen(
 	
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	LaunchedEffect(Unit) {
 		getReservationById(reservationId)
 		mixPanel.track("BookingDetailsPage")
+		cleverTap.pushEvent("BookingDetailsPage")
 	}
 	val booking by remember(reservationState.data) {
 		mutableStateOf(reservationState.data?.toBookingUi(context))
@@ -81,6 +84,9 @@ fun BookingDetailsScreen(
 			mixPanel.track("CustomerService", JSONObject().apply {
 				put("source", "BookingsDetailsScreen")
 			})
+			cleverTap.pushEvent("CustomerService", mapOf(
+				"source" to "BookingsDetailsScreen"
+			))
 			serviceNumber = serviceNumberState.data
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
@@ -151,6 +157,9 @@ fun BookingDetailsScreen(
 									mixPanel.track("Call", JSONObject().apply {
 										put("source", "BookingDetails")
 									})
+									cleverTap.pushEvent("Call", mapOf(
+										"source" to "BookingDetails"
+									))
 								},
 								buttonType = ButtonType.SECONDARY,
 								modifier = Modifier
@@ -174,6 +183,9 @@ fun BookingDetailsScreen(
 								mixPanel.track("Reservation", JSONObject().apply {
 									put("action", "Cancel")
 								})
+								cleverTap.pushEvent("Reservation", mapOf(
+									"action" to "Cancel"
+								))
 							},
 							modifier = modifier
 								.fillMaxWidth()

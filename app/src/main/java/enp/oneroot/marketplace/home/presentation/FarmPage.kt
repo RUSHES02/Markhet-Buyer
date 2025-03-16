@@ -30,6 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.clevertap.android.sdk.CleverTapAPI
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.presentation.components.ButtonType
@@ -68,6 +69,8 @@ fun FarmPage(
 ) {
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
+	
 	var crop by remember(cropState) {
 		mutableStateOf<Crop?>(cropState.crop)
 	}
@@ -186,6 +189,9 @@ fun FarmPage(
 								mixPanel.track("Call", JSONObject().apply {
 									put("source", "FarmHolder")
 								})
+								cleverTap.pushEvent("Call", mapOf(
+									"source" to "FarmHolder"
+								))
 							},
 							buttonType = ButtonType.SECONDARY,
 							modifier = Modifier
@@ -201,6 +207,10 @@ fun FarmPage(
 									put("action", "Initiated")
 									put("crop", cropState.crop)
 								})
+								cleverTap.pushEvent("Reservation", mapOf(
+									"action" to "Initiated",
+									"crop" to cropState.crop
+								))
 							},
 							modifier = Modifier
 								.weight(1f)

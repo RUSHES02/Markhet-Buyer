@@ -495,7 +495,7 @@ class AuthenticationViewModel(
 				authenticationRepository
 					.checkUser(
 						mobileNumber = loginUser.mobileNumber,
-						otp = otp,
+						otp = otp.toString(),
 						deviceId = deviceId
 					)
 					.onSuccess { auth ->
@@ -565,8 +565,7 @@ class AuthenticationViewModel(
 					refreshToken = auth.refreshToken!!
 				)
 				tokenManager.saveFcmToken(fcmToken)
-				delay(1000) // Wait for persistence
-			}
+				}
 			//save the crop selected by the buyer
 			cropTypeManager.saveCropType(auth.buyer.crops)
 			//
@@ -584,6 +583,17 @@ class AuthenticationViewModel(
 			mixpanel.people.set("mobileNumber", auth.buyer.mobileNumber)
 			mixpanel.people.set("village", auth.buyer.village)
 			mixpanel.people.set("language", auth.buyer.language)
+			auth.buyer.let { buyer ->
+				val profileUpdate = mapOf(
+					"Identity" to buyer.id,
+					"Name" to buyer.name,
+					"Phone" to buyer.mobileNumber,
+					"Village" to buyer.village,
+					"Language" to buyer.language
+				).filterValues { it != null }
+					.mapValues { it.value!! }
+				cleverTap.onUserLogin(profileUpdate)
+			}
 			_authenticationState.update {
 				it.copy(
 					loading = false,
@@ -682,6 +692,17 @@ class AuthenticationViewModel(
 							put("name", "Registration")
 							put("success", true)
 						})
+						auth.buyer.let { buyer ->
+							val profileUpdate = mapOf(
+								"Identity" to buyer.id,
+								"Name" to buyer.name,
+								"Phone" to buyer.mobileNumber,
+								"Village" to buyer.village,
+								"Language" to buyer.language
+							).filterValues { it != null }
+								.mapValues { it.value!! }
+							cleverTap.onUserLogin(profileUpdate)
+						}
 						/* update the loading and success state. This is updated at the last so that
 						the ui changes only after the whole process is done.
 						 */
