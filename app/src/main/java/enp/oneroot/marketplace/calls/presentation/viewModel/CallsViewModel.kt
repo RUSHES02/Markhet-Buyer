@@ -112,44 +112,28 @@ class CallsViewModel(
 		}
 	}
 	
-	private val _callState = MutableStateFlow(CreateCallState())
-	fun createCall(
+	fun initiateCall(
 		toId: String,
 		cropType: CropTypes,
 		cropId: String
-	) {
+	){
 		viewModelScope.launch(Dispatchers.IO) {
 			_callState.update { it.copy(loading = true) }
-			callsRepository
-				.createCall(
-					fromId = _buyerFlow.value.id!!,
+			getServiceNum()
+			if (serviceCallState.value.success){
+				createCall(
 					toId = toId,
 					cropType = cropType,
-					cropId = cropId
+					cropId = cropId,
+					serviceNumState = serviceCallState.value.data
 				)
-				.onSuccess {call ->
-					_callState.update {
-						it.copy(
-							loading = false,
-							success = true,
-							data = call
-						)
-					}
-					getServiceNum()
-				}
-				.onError {
-					_callState.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
-					}
-				}
+			}
 		}
 	}
 	
 	private val _serviceCallState = MutableStateFlow(ServiceNumState())
 	val serviceCallState = _serviceCallState.asStateFlow()
+	
 	private fun getServiceNum(){
 		viewModelScope.launch(Dispatchers.IO) {
 			_serviceCallState.update { it.copy(loading = true) }
@@ -182,6 +166,42 @@ class CallsViewModel(
 				success = false,
 				data = ""
 			)
+		}
+	}
+	
+	private val _callState = MutableStateFlow(CreateCallState())
+	private fun createCall(
+		toId: String,
+		cropType: CropTypes,
+		cropId: String,
+		serviceNumState: String
+	) {
+		viewModelScope.launch(Dispatchers.IO) {
+			callsRepository
+				.createCall(
+					fromId = _buyerFlow.value.id!!,
+					toId = toId,
+					cropType = cropType,
+					cropId = cropId,
+					serviceNumber = serviceNumState
+				)
+				.onSuccess {call ->
+					_callState.update {
+						it.copy(
+							loading = false,
+							success = true,
+							data = call
+						)
+					}
+				}
+				.onError {
+					_callState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
 		}
 	}
 }

@@ -110,14 +110,13 @@ fun NavGraphBuilder.homeNavGraph(
 							CreateReservationScreen(
 								cropId = cropId,
 								initialPrice = buyerPrice.priceList
-									.filter { it.cropVariety == cropState.crop?.variety }
-									.firstOrNull()?.price ?: 0.0
+									.firstOrNull { it.cropVariety == cropState.crop?.variety }?.price ?: 0.0
 							)
 						)
 				},
 				serviceNumberState = serviceNumberState,
 				createCall = { toId, cropId ->
-					homeViewModel.createCall(
+					homeViewModel.initiateCall(
 						toId = toId,
 						cropId = cropId
 					)
@@ -174,15 +173,14 @@ fun NavGraphBuilder.homeNavGraph(
 				navController = navController,
 				serviceNumberState = serviceNumberState,
 				createCall = { toId, cropId ->
-					homeViewModel.createCall(
+					homeViewModel.initiateCall(
 						toId = toId,
 						cropId = cropId
 					)
 				},
 				clearServiceNumState = homeViewModel::clearServiceState,
 				buyerPrice = buyerPrice.priceList
-					.filter { it.cropVariety == cropState.crop?.variety }
-					.firstOrNull()?.price ?: 0.0
+					.firstOrNull { it.cropVariety == cropState.crop?.variety }?.price ?: 0.0
 			)
 		}
 		
