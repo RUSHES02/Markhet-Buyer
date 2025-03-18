@@ -128,7 +128,6 @@ fun HomeScreen(
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
 	val cleverTap: CleverTapAPI = koinInject()
-	cleverTap.pushEvent("Test")
 	val sheetState = rememberStandardBottomSheetState(
 		initialValue = SheetValue.Expanded,
 		skipHiddenState = false,
@@ -338,15 +337,12 @@ fun HomeScreen(
 		}
 	}
 	LaunchedEffect(isFirstSession) {
-		if (isFirstSession){
-			mixPanel.track("HomePageViewed", JSONObject().apply {
-				put("firstSession", true)
-			})
-		}else {
-			mixPanel.track("HomePageViewed", JSONObject().apply {
-				put("firstSession", false)
-			})
-		}
+		mixPanel.track("HomePageViewed", JSONObject().apply {
+			put("firstSession", isFirstSession)
+		})
+		cleverTap.pushEvent("HomePage", mapOf(
+			"firstSession" to isFirstSession
+		))
 	}
 	
 	var bottomSheetType by remember {
@@ -367,11 +363,11 @@ fun HomeScreen(
 			.collect{ value ->
 				if (value == SheetValue.PartiallyExpanded){
 					selectedCropId = ""
-					mixPanel.track("MapView", JSONObject().apply {
-					})
+					mixPanel.track("MapView")
+					cleverTap.pushEvent("MapView")
 				}else {
-					mixPanel.track("FarmList", JSONObject().apply {
-					})
+					mixPanel.track("FarmList")
+					cleverTap.pushEvent("FarmList")
 				}
 //				if (value == SheetValue.Hidden){
 //					sheetState.partialExpand()
@@ -438,6 +434,10 @@ fun HomeScreen(
 										put("source", "FarmHolder")
 										put("crop", cropType)
 									})
+									cleverTap.pushEvent("FarmDetails", mapOf(
+										"source" to "FarmHolder",
+										"crop" to cropType
+									))
 								},
 								loading = cropsState.isLoading,
 								createCall = { farmerId, cropId ->
@@ -446,7 +446,10 @@ fun HomeScreen(
 										put("source", "FarmHolder")
 										put("crop", cropType)
 									})
-									cleverTap.pushEvent("test")
+									cleverTap.pushEvent("Call", mapOf(
+										"source" to "FarmHolder",
+										"crop" to cropType
+									))
 								},
 							)
 						} else {
@@ -454,6 +457,10 @@ fun HomeScreen(
 								put("source", "MapMarker")
 								put("crop", cropType)
 							})
+							cleverTap.pushEvent("FarmDetails", mapOf(
+								"source" to "MapMarker",
+								"crop" to cropType
+							))
 							FarmPage(
 								modifier = Modifier,
 								id = selectedCropId,

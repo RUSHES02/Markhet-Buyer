@@ -107,13 +107,6 @@ object HttpClientFactory {
 			
 			defaultRequest {
 				contentType(ContentType.Application.Json)
-				val accessToken = tokenManager.getAccessToken()
-				if (!accessToken.isNullOrBlank()) {
-					Log.d("HttpClient", "Adding Authorization Header: Bearer $accessToken")
-					header("Authorization", "Bearer $accessToken")
-				} else {
-					Log.d("HttpClient", "No access token found, request sent without Authorization header!")
-				}
 			}
 			
 			install(Auth){

@@ -33,6 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.bookings.presentation.components.BookingHolder
@@ -60,11 +61,13 @@ fun BookingsScreen(
 ) {
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	var bookingList by remember {
 		mutableStateOf(emptyList<BookingUi>())
 	}
 	LaunchedEffect(Unit) {
 		mixPanel.track("BookingsPage")
+		cleverTap.pushEvent("BookingsPage")
 	}
 	LaunchedEffect(bookingsListState) {
 		if (bookingsListState.success) {
@@ -136,6 +139,9 @@ fun BookingsScreen(
 								mixPanel.track("Call", JSONObject().apply {
 									put("source", "BookingHolder")
 								})
+								cleverTap.pushEvent("Call", mapOf(
+									"source" to "BookingHolder"
+								))
 							},
 						)
 					}
