@@ -81,6 +81,11 @@
             </intent-filter>
         </service>
 
+        <receiver
+            android:name="com.clevertap.android.sdk.pushnotification.CTPushNotificationReceiver"
+            android:exported="false"
+            android:enabled="true"/>
+
         <meta-data
             android:name="CLEVERTAP_ACCOUNT_ID"
             android:value="ZR5-9Z4-Z47Z"/>

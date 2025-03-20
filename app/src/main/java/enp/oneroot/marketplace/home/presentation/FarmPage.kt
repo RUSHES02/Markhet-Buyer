@@ -31,27 +31,27 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.clevertap.android.sdk.CleverTapAPI
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
-import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
+import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.marketplace.core.presentation.components.ButtonType
 import enp.oneroot.marketplace.core.presentation.components.CropOverview
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
-import enp.oneroot.marketplace.home.presentation.components.CropDetailHolder
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.core.presentation.components.Tag
+import enp.oneroot.marketplace.home.domain.modal.Banana
 import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.domain.modal.DryCoconut
 import enp.oneroot.marketplace.home.domain.modal.TenderCoconut
 import enp.oneroot.marketplace.home.domain.modal.Turmeric
 import enp.oneroot.marketplace.home.domain.modal.toCropHolderUi
+import enp.oneroot.marketplace.home.presentation.components.CropDetailHolder
 import enp.oneroot.marketplace.home.presentation.components.CropDetailsLoading
 import enp.oneroot.marketplace.home.presentation.modals.CropDetail
 import enp.oneroot.marketplace.home.presentation.state.GetCropState
 import enp.oneroot.marketplace.ui.theme.accentColor2
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.greySecondary4
-import com.mixpanel.android.mpmetrics.MixpanelAPI
-import enp.oneroot.marketplace.home.domain.modal.Banana
 import org.json.JSONObject
 import org.koin.compose.koinInject
 
@@ -63,7 +63,7 @@ fun FarmPage(
 	getCropById: (String) -> Unit,
 	cropState: GetCropState<Crop>,
 	goToReservation: () -> Unit,
-	serviceNumberState: ServiceNumState,
+	callState: CreateCallState,
 	createCall: (String, String) -> Unit,
 	clearServiceNumState: () -> Unit
 ) {
@@ -88,12 +88,12 @@ fun FarmPage(
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	var serviceNumber by remember(serviceNumberState) {
-		mutableStateOf(serviceNumberState.data)
+	var serviceNumber by remember(callState) {
+		mutableStateOf(callState.phoneNumber)
 	}
-	LaunchedEffect(serviceNumberState) {
-		if (serviceNumberState.success) {
-			serviceNumber = serviceNumberState.data
+	LaunchedEffect(callState) {
+		if (callState.success) {
+			serviceNumber = callState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
@@ -101,8 +101,8 @@ fun FarmPage(
 			clearServiceNumState()
 		}
 	}
-	LaunchedEffect(serviceNumberState.loading) {
-		loadingIndicator = serviceNumberState.loading
+	LaunchedEffect(callState.loading) {
+		loadingIndicator = callState.loading
 	}
 	
 	val farmUi = crop?.toCropHolderUi(context)
@@ -488,7 +488,7 @@ fun FarmPagePreview() {
 		cropState = GetCropState<Crop>(),
 		modifier = Modifier,
 		goToReservation = { },
-		serviceNumberState = ServiceNumState(),
+		callState = CreateCallState(),
 		createCall = { a, b -> },
 		clearServiceNumState = {  },
 	)

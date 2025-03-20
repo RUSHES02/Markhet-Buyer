@@ -127,26 +127,25 @@ class BookingsViewModel(
 	}
 	
 	private val _callState = MutableStateFlow(CreateCallState())
+	val callState = _callState.asStateFlow()
 	fun initiateCall(
 		toId: String,
 		cropId: String
 	){
 		viewModelScope.launch(Dispatchers.IO) {
 			_callState.update { it.copy(loading = true) }
-			getServiceNum()
-			if (serviceCallState.value.success){
-				createCall(
-					toId = toId,
-					cropId = cropId,
-					serviceNumState = serviceCallState.value.data
-				)
-			}
+			getServiceNum(
+				toId = toId,
+				cropId = cropId,
+			)
 		}
 	}
 	
 	private val _serviceCallState = MutableStateFlow(ServiceNumState())
-	val serviceCallState = _serviceCallState.asStateFlow()
-	private fun getServiceNum(){
+	private fun getServiceNum(
+		toId: String,
+		cropId: String
+	){
 		viewModelScope.launch(Dispatchers.IO) {
 			callsRepository
 				.getServiceNumber()
@@ -158,6 +157,11 @@ class BookingsViewModel(
 							data = number
 						)
 					}
+					createCall(
+						toId = toId,
+						cropId = cropId,
+						serviceNumState = _serviceCallState.value.data
+					)
 				}
 				.onError {
 					_serviceCallState.update {
@@ -170,12 +174,19 @@ class BookingsViewModel(
 		}
 	}
 	
-	fun clearServiceState(){
+	fun clearCallState(){
 		_serviceCallState.update {
 			it.copy(
 				loading = false,
 				success = false,
 				data = ""
+			)
+		}
+		_callState.update {
+			it.copy(
+				loading = false,
+				success = false,
+				phoneNumber = ""
 			)
 		}
 	}
@@ -200,7 +211,7 @@ class BookingsViewModel(
 						it.copy(
 							loading = false,
 							success = true,
-							data = call
+							phoneNumber = serviceNumState
 						)
 					}
 				}

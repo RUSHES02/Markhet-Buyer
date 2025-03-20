@@ -22,27 +22,27 @@ fun NavGraphBuilder.bookingsNavGraph(
 		composable<BookingsListScreen> {
 			val bookingsViewModel: BookingsViewModel = it.sharedViewModel<BookingsViewModel>(navController)
 			val bookingListState = bookingsViewModel.bookingsListState.collectAsState().value
-			val serviceNumberState = bookingsViewModel.serviceCallState.collectAsState().value
+			val callState = bookingsViewModel.callState.collectAsState().value
 			BookingsScreen(
 				bookingsListState = bookingListState,
 				selectBooking = { reservationId ->
 					navController.navigate(BookingsDetails(reservationId))
 				},
-				serviceNumberState = serviceNumberState,
+				callState = callState,
 				createCall = { toId, cropId ->
 					bookingsViewModel.initiateCall(
 						toId = toId,
 						cropId = cropId
 					)
 				},
-				clearServiceNumState = bookingsViewModel::clearServiceState,
+				clearCallState = bookingsViewModel::clearCallState,
 			)
 		}
 		
 		composable<BookingsDetails> {
 			val bookingsViewModel: BookingsViewModel = it.sharedViewModel<BookingsViewModel>(navController)
 			val bookingState = bookingsViewModel.getReservationByIdState.collectAsState().value
-			val serviceNumberState = bookingsViewModel.serviceCallState.collectAsState().value
+			val callState = bookingsViewModel.callState.collectAsState().value
 			val updateReservationState = bookingsViewModel.updateReservationState.collectAsState().value
 			val args = it.toRoute<BookingsDetails>()
 			BookingDetailsScreen(
@@ -52,14 +52,14 @@ fun NavGraphBuilder.bookingsNavGraph(
 					bookingsViewModel.getReservationById(reservationId)
 				},
 				reservationState = bookingState,
-				serviceNumberState = serviceNumberState,
+				callState = callState,
 				createCall = { toId, cropId ->
 					bookingsViewModel.initiateCall(
 						toId = toId,
 						cropId = cropId
 					)
 				},
-				clearServiceNumState = bookingsViewModel::clearServiceState,
+				clearCallState = bookingsViewModel::clearCallState,
 				cancelBookings = { reservationId ->
 					bookingsViewModel.cancelReservation(reservationId)
 				},
