@@ -14,6 +14,7 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
+import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.presentation.navigation.CreateReservationScreen
@@ -28,7 +29,7 @@ fun CropDetailsScreen(
 	cropState: GetCropState<Crop>,
 	navController: NavController,
 	buyerPrice: Double = 0.0,
-	callState: CreateCallState,
+	callState: ServiceNumState,
 	createCall: (String, String) -> Unit,
 	clearCallState: () -> Unit
 ) {
@@ -62,7 +63,7 @@ fun CropDetailsScreen(
 						)
 					)
 			},
-			callState = callState,
+			serviceNumberState = callState,
 			createCall = { toId, cropId ->
 				createCall(toId, cropId)
 			},
@@ -80,7 +81,7 @@ private fun CropDetailsScreenPreview() {
 		cropState = GetCropState<Crop>(),
 		navController = rememberNavController(),
 		buyerPrice = 5.30,
-		callState = CreateCallState(),
+		callState = ServiceNumState(),
 		createCall = { a, b -> },
 		clearCallState = {  },
 	)

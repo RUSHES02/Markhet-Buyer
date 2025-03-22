@@ -48,7 +48,7 @@ fun NavGraphBuilder.homeNavGraph(
 			val filtersState = homeViewModel.filtersState.collectAsState().value
 			val cropState = homeViewModel.getCropState.collectAsState().value
 			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
-			val callState = homeViewModel.callState.collectAsState().value
+			val callState = homeViewModel.serviceCallState.collectAsState().value
 			val coordinates = homeViewModel.coordinates.value
 			
 			LaunchedEffect(Unit) {
@@ -113,14 +113,14 @@ fun NavGraphBuilder.homeNavGraph(
 							)
 						)
 				},
-				callState = callState,
+				serviceNumberState = callState,
 				createCall = { toId, cropId ->
-					homeViewModel.initiateCall(
+					homeViewModel.createCall(
 						toId = toId,
 						cropId = cropId
 					)
 				},
-				clearCallState = homeViewModel::clearCallState,
+				clearCallState = homeViewModel::clearServiceState,
 				coordinates = coordinates,
 			)
 		}
@@ -156,7 +156,7 @@ fun NavGraphBuilder.homeNavGraph(
 			// State variables for the farm details screen.
 			val cropState = homeViewModel.getCropState.collectAsState().value
 			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
-			val callState = homeViewModel.callState.collectAsState().value
+			val callState = homeViewModel.serviceCallState.collectAsState().value
 			// fetch the arguments of the navigation route.
 			val args = entry.toRoute<CropDetails>()
 			LaunchedEffect(Unit) {
@@ -172,12 +172,12 @@ fun NavGraphBuilder.homeNavGraph(
 				navController = navController,
 				callState = callState,
 				createCall = { toId, cropId ->
-					homeViewModel.initiateCall(
+					homeViewModel.createCall(
 						toId = toId,
 						cropId = cropId
 					)
 				},
-				clearCallState = homeViewModel::clearCallState,
+				clearCallState = homeViewModel::clearServiceState,
 				buyerPrice = buyerPrice.priceList
 					.firstOrNull { it.cropVariety == cropState.crop?.variety }?.price ?: 0.0
 			)

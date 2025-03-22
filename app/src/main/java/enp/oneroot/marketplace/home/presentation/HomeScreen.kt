@@ -70,7 +70,7 @@ import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.rememberCameraPositionState
 import com.mixpanel.android.mpmetrics.MixpanelAPI
-import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
+import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
@@ -119,7 +119,7 @@ fun HomeScreen(
 	selectedCropState: GetCropState<Crop>,
 	onCropClick: (String) -> Unit,
 	goToReservation: (String) -> Unit,
-	callState: CreateCallState,
+	serviceNumberState: ServiceNumState,
 	createCall: (String, String) -> Unit,
 	clearCallState: () -> Unit,
 	coordinates: Coordinates,
@@ -378,12 +378,12 @@ fun HomeScreen(
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	var serviceNumber by remember(callState) {
-		mutableStateOf(callState.phoneNumber)
+	var serviceNumber by remember(serviceNumberState) {
+		mutableStateOf(serviceNumberState.data)
 	}
-	LaunchedEffect(callState) {
-		if (callState.success) {
-			serviceNumber = callState.phoneNumber
+	LaunchedEffect(serviceNumberState) {
+		if (serviceNumberState.success) {
+			serviceNumber = serviceNumberState.data
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
@@ -391,8 +391,8 @@ fun HomeScreen(
 			clearCallState()
 		}
 	}
-	LaunchedEffect(callState.loading) {
-		loadingIndicator = callState.loading
+	LaunchedEffect(serviceNumberState.loading) {
+		loadingIndicator = serviceNumberState.loading
 	}
 	
 	LaunchedEffect(deeplinkCropId) {
@@ -471,7 +471,7 @@ fun HomeScreen(
 								goToReservation = {
 									goToReservation(selectedCropId)
 								},
-								callState = callState,
+								serviceNumberState = serviceNumberState,
 								createCall = { toId, cropId ->
 									createCall(toId, cropId)
 								},
@@ -599,7 +599,7 @@ private fun HomeScreenPreview() {
 		dailyPriceState = TODO(),
 		getDailyPrice = TODO(),
 		checkFirstSession = TODO(),
-		callState = TODO(),
+		serviceNumberState = TODO(),
 		createCall = TODO(),
 		clearCallState = TODO(),
 		buyer = TODO(),

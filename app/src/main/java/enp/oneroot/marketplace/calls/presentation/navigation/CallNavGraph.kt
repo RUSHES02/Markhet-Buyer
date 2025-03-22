@@ -20,20 +20,20 @@ fun NavGraphBuilder.callNavGraph(
 		composable<CallLog> {
 			val callsViewModel: CallsViewModel = it.sharedViewModel<CallsViewModel>(navController)
 			val callRecordsState = callsViewModel.callRecordState.collectAsState().value
-			val callState = callsViewModel.callState.collectAsState().value
+			val callState = callsViewModel.serviceCallState.collectAsState().value
 			CallLogScreen(
 				callRecordsState = callRecordsState,
 				getCallRecord = callsViewModel::getCallRecords,
 				refreshCallRecord = callsViewModel::refreshCallRecords,
-				callState = callState,
+				serviceNumberState = callState,
 				createCall = { toId, cropType, cropId ->
-					callsViewModel.initiateCall(
+					callsViewModel.createCall(
 						toId = toId,
 						cropType = cropType,
 						cropId = cropId
 					)
 				},
-				clearCallState = callsViewModel::clearCallState
+				clearCallState = callsViewModel::clearServiceState
 			)
 		}
 	}

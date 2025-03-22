@@ -37,7 +37,7 @@ import enp.oneroot.marketplace.bookings.presentation.components.BookingHolder
 import enp.oneroot.marketplace.bookings.presentation.components.BookingStatusBar
 import enp.oneroot.marketplace.bookings.presentation.modals.toBookingUi
 import enp.oneroot.marketplace.bookings.presentation.state.BookingState
-import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
+import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.presentation.components.ButtonType
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
@@ -53,7 +53,7 @@ fun BookingDetailsScreen(
 	reservationId: String,
 	getReservationById: (String) -> Unit,
 	reservationState: BookingState,
-	callState: CreateCallState,
+	callState: ServiceNumState,
 	createCall: (String, String) -> Unit,
 	clearCallState: () -> Unit,
 	cancelBookings: (String) -> Unit,

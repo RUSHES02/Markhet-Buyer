@@ -127,25 +127,50 @@ class BookingsViewModel(
 	}
 	
 	private val _callState = MutableStateFlow(CreateCallState())
-	val callState = _callState.asStateFlow()
-	fun initiateCall(
+	fun createCall(
 		toId: String,
 		cropId: String
-	){
+	) {
 		viewModelScope.launch(Dispatchers.IO) {
 			_callState.update { it.copy(loading = true) }
-			getServiceNum(
-				toId = toId,
-				cropId = cropId,
-			)
+			_serviceCallState.update { it.copy(loading = true) }
+			callsRepository
+				.createCall(
+					fromId = buyerFlow.value.id!!,
+					toId = toId,
+					cropType = cropType,
+					cropId = cropId
+				)
+				.onSuccess {call ->
+					_callState.update {
+						it.copy(
+							loading = false,
+							success = true,
+							data = call
+						)
+					}
+					getServiceNum()
+				}
+				.onError {
+					_callState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+					_serviceCallState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
 		}
 	}
 	
 	private val _serviceCallState = MutableStateFlow(ServiceNumState())
-	private fun getServiceNum(
-		toId: String,
-		cropId: String
-	){
+	val serviceCallState = _serviceCallState.asStateFlow()
+	private fun getServiceNum(){
 		viewModelScope.launch(Dispatchers.IO) {
 			callsRepository
 				.getServiceNumber()
@@ -157,11 +182,6 @@ class BookingsViewModel(
 							data = number
 						)
 					}
-					createCall(
-						toId = toId,
-						cropId = cropId,
-						serviceNumState = _serviceCallState.value.data
-					)
 				}
 				.onError {
 					_serviceCallState.update {
@@ -174,61 +194,13 @@ class BookingsViewModel(
 		}
 	}
 	
-	fun clearCallState(){
+	fun clearServiceState(){
 		_serviceCallState.update {
 			it.copy(
 				loading = false,
 				success = false,
 				data = ""
 			)
-		}
-		_callState.update {
-			it.copy(
-				loading = false,
-				success = false,
-				phoneNumber = ""
-			)
-		}
-	}
-	
-	private fun createCall(
-		toId: String,
-		cropId: String,
-		serviceNumState: String
-	) {
-		viewModelScope.launch(Dispatchers.IO) {
-			_serviceCallState.update { it.copy(loading = true) }
-			callsRepository
-				.createCall(
-					fromId = buyerFlow.value.id!!,
-					toId = toId,
-					cropType = cropType,
-					cropId = cropId,
-					serviceNumber = serviceNumState
-				)
-				.onSuccess {call ->
-					_callState.update {
-						it.copy(
-							loading = false,
-							success = true,
-							phoneNumber = serviceNumState
-						)
-					}
-				}
-				.onError {
-					_callState.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
-					}
-					_serviceCallState.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
-					}
-				}
 		}
 	}
 }

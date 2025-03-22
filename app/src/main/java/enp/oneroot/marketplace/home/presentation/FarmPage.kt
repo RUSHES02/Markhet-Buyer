@@ -34,6 +34,7 @@ import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
+import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.presentation.components.ButtonType
 import enp.oneroot.marketplace.core.presentation.components.CropOverview
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
@@ -63,7 +64,7 @@ fun FarmPage(
 	getCropById: (String) -> Unit,
 	cropState: GetCropState<Crop>,
 	goToReservation: () -> Unit,
-	callState: CreateCallState,
+	serviceNumberState: ServiceNumState,
 	createCall: (String, String) -> Unit,
 	clearServiceNumState: () -> Unit
 ) {
@@ -88,12 +89,12 @@ fun FarmPage(
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	var serviceNumber by remember(callState) {
-		mutableStateOf(callState.phoneNumber)
+	var serviceNumber by remember(serviceNumberState) {
+		mutableStateOf(serviceNumberState.data)
 	}
-	LaunchedEffect(callState) {
-		if (callState.success) {
-			serviceNumber = callState.phoneNumber
+	LaunchedEffect(serviceNumberState) {
+		if (serviceNumberState.success) {
+			serviceNumber = serviceNumberState.data
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
@@ -101,8 +102,8 @@ fun FarmPage(
 			clearServiceNumState()
 		}
 	}
-	LaunchedEffect(callState.loading) {
-		loadingIndicator = callState.loading
+	LaunchedEffect(serviceNumberState.loading) {
+		loadingIndicator = serviceNumberState.loading
 	}
 	
 	val farmUi = crop?.toCropHolderUi(context)
@@ -488,7 +489,7 @@ fun FarmPagePreview() {
 		cropState = GetCropState<Crop>(),
 		modifier = Modifier,
 		goToReservation = { },
-		callState = CreateCallState(),
+		serviceNumberState = ServiceNumState(),
 		createCall = { a, b -> },
 		clearServiceNumState = {  },
 	)
