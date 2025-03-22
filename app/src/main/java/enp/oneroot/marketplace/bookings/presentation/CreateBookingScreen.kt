@@ -28,6 +28,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.clevertap.android.sdk.CleverTapAPI
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.bookings.presentation.components.BookingCreatedDialog
 import enp.oneroot.marketplace.bookings.presentation.state.BookingState
@@ -67,6 +68,7 @@ fun CreateBookingScreen(
 	var showDatePicker by remember { mutableStateOf(false) }
 	var reservationPrice by remember { mutableStateOf(initialPrice) }
 	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	
 	if (showDatePicker){
 		DatePickerDialog(
@@ -252,6 +254,10 @@ fun CreateBookingScreen(
 						put("action", "Confirm")
 						put("crop", createReservationState.data?.crop)
 					})
+					cleverTap.pushEvent("Reservation", mapOf(
+						"action" to "Confirm",
+						"crop" to createReservationState.data?.crop
+					))
 				}
 			)
 		}

@@ -7,6 +7,7 @@ import android.content.IntentSender
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
+import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
@@ -156,7 +157,7 @@ class MainActivity : AppCompatActivity() {
 								Text(
 									modifier = Modifier
 										.align(Alignment.Center),
-									text = "TEST",
+									text = "Plivo",
 									style = MaterialTheme.typography.labelMedium,
 									color = surfaceColor
 								)
@@ -189,6 +190,8 @@ class MainActivity : AppCompatActivity() {
 			}
 			if (isUpdateAllowed && isUpdateAvailable) {
 				startUpdateFlow(info)
+			} else if (isUpdateAvailable) {
+				forceCloseApp()
 			}
 		}
 	}
@@ -198,6 +201,7 @@ class MainActivity : AppCompatActivity() {
 		if (resultCode == 123){
 			if (resultCode != RESULT_OK){
 				println("Something went wrong updating...")
+				forceCloseApp()
 			}
 		}
 	}
@@ -218,7 +222,13 @@ class MainActivity : AppCompatActivity() {
 			)
 		} catch (e: IntentSender.SendIntentException) {
 			Log.e("MainActivity", "Failed to start update flow", e)
+			forceCloseApp()
 		}
+	}
+	
+	private fun forceCloseApp() {
+		Toast.makeText(this, "This update is required!", Toast.LENGTH_LONG).show()
+		finishAffinity()
 	}
 	
 	override fun onNewIntent(intent: Intent) {

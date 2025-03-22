@@ -69,7 +69,7 @@ android {
 			buildConfigField("Boolean", "IS_DEBUG_BUILD", "false")
 			
 			isMinifyEnabled = true
-			isDebuggable = true
+			isDebuggable = false
 //			isShrinkResources = true
 			proguardFiles(
 				getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -110,6 +110,7 @@ dependencies {
 	androidTestImplementation(libs.androidx.ui.test.junit4)
 	debugImplementation(libs.androidx.ui.tooling)
 	debugImplementation(libs.androidx.ui.test.manifest)
+	implementation(libs.androidx.core)
 	//koin
 	implementation(libs.bundles.koin)
 	//ktor
@@ -150,4 +151,7 @@ dependencies {
 	//appcompat
 	implementation (libs.androidx.appcompat)
 	implementation (libs.androidx.appcompat.resources)
+	//clervertap
+//	implementation(libs.clevertap.hms.sdk)
+	implementation(libs.clevertap.android.sdk)
 }

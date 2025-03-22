@@ -178,7 +178,7 @@ fun AuthDetailsScreen(
 			
 			//Village input field
 			//Enable this field if the pincode is entered correctly
-			if (pincode.length == 6) {
+			if (villageList.isNotEmpty()) {
 				CustomDropDown(
 					menuList = villageList.map { it.village.toString() },
 					onValueChange = {

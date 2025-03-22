@@ -1,8 +1,10 @@
 package enp.oneroot.marketplace.authentication.presentation.viewModel
 
 import android.content.Context
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.authentication.domain.AuthenticationRepository
 import enp.oneroot.marketplace.authentication.domain.modal.Auth
@@ -23,12 +25,14 @@ import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.priceControl.domain.PriceRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
 /**
@@ -53,6 +57,7 @@ class AuthenticationViewModel(
 	private val cropTypeManager: CropTypeManager,
 	private val coordinateManager: BuyerCoordinateManager,
 	private val mixpanel: MixpanelAPI,
+	private val cleverTap: CleverTapAPI
 ): ViewModel() {
 	//Channel to send error events
 	private val _events = Channel<ErrorEvent>()
@@ -285,7 +290,6 @@ class AuthenticationViewModel(
 		viewModelScope.launch(Dispatchers.IO) { // Runs on IO thread for network call
 			// Update state to indicate loading
 			_sendOtpState.update { it.copy(loading = true) }
-			
 			authenticationRepository.sendOtp(mobileNumber = mobileNumber)
 				.onSuccess { result ->
 					// If OTP is successfully sent, update state with the result
@@ -491,12 +495,13 @@ class AuthenticationViewModel(
 				authenticationRepository
 					.checkUser(
 						mobileNumber = loginUser.mobileNumber,
-						otp = otp,
+						otp = otp.toString(),
 						deviceId = deviceId
 					)
 					.onSuccess { auth ->
 						// if the check is done successfully, updates the states
 						//save the device id
+						Log.d("checkUser", "auth: $auth")
 						_onBoardingUserState.update {
 							it.copy(
 								user = it.user.copy(
@@ -506,6 +511,7 @@ class AuthenticationViewModel(
 						}
 						
 						if (auth.status != 404) { //if the user is already registered
+							
 							loginUser(
 								auth = auth,
 								fcmToken = fcmToken
@@ -530,6 +536,7 @@ class AuthenticationViewModel(
 							)
 						}
 						_events.send(ErrorEvent.Error(it))
+						Log.d("checkUser", "error: $it")
 					}
 			}
 		}
@@ -548,39 +555,52 @@ class AuthenticationViewModel(
 	 *             `auth.buyer.mobileNumber`, `auth.buyer.language`, and `auth.status` are not null.
 	 * @param fcmToken The FCM (Firebase Cloud Messaging) token for push notifications.
 	 */
-	private suspend fun loginUser(auth: Auth, fcmToken: String){
+	private fun loginUser(auth: Auth, fcmToken: String) {
+		viewModelScope.launch(Dispatchers.IO) {
 		//save the access tokens
-		tokenManager.saveAccessTokens(
-			accessToken = auth.accessToken!!,
-			refreshToken = auth.refreshToken!!
-		)
-		//save the fcm token
-		tokenManager.saveFcmToken(
-			fcmToken = fcmToken
-		)
-		//save the crop selected by the buyer
-		cropTypeManager.saveCropType(auth.buyer.crops)
-		//
-		getCoordinates("${auth.buyer.village!!}, ${auth.buyer.pincode}")
-		priceRepository.getDailyPrice()
-		_authenticationState.update {
-			it.copy(
-				auth = auth,
-			)
-		}
-		updateFcmToken(buyerId = auth.buyer.id!!, fcmToken = fcmToken)
-		saveUser()
-		mixpanel.identify(auth.buyer.id, true)
-		mixpanel.people.set("name", auth.buyer.name)
-		mixpanel.people.set("mobileNumber", auth.buyer.mobileNumber)
-		mixpanel.people.set("village", auth.buyer.village)
-		mixpanel.people.set("language", auth.buyer.language)
-		_authenticationState.update {
-			it.copy(
-				loading = false,
-				success = true,
-				state = auth.status
-			)
+			withContext(Dispatchers.IO) {
+				
+				tokenManager.saveAccessTokens(
+					accessToken = auth.accessToken!!,
+					refreshToken = auth.refreshToken!!
+				)
+				tokenManager.saveFcmToken(fcmToken)
+				}
+			//save the crop selected by the buyer
+			cropTypeManager.saveCropType(auth.buyer.crops)
+			//
+			getCoordinates("${auth.buyer.village!!}, ${auth.buyer.pincode}")
+//			priceRepository.getDailyPrice()
+			_authenticationState.update {
+				it.copy(
+					auth = auth,
+				)
+			}
+			updateFcmToken(buyerId = auth.buyer.id!!, fcmToken = fcmToken)
+			saveUser()
+			mixpanel.identify(auth.buyer.id, true)
+			mixpanel.people.set("name", auth.buyer.name)
+			mixpanel.people.set("mobileNumber", auth.buyer.mobileNumber)
+			mixpanel.people.set("village", auth.buyer.village)
+			mixpanel.people.set("language", auth.buyer.language)
+			auth.buyer.let { buyer ->
+				val profileUpdate = mapOf(
+					"Identity" to buyer.id,
+					"Name" to buyer.name,
+					"Phone" to buyer.mobileNumber,
+					"Village" to buyer.village,
+					"Language" to buyer.language
+				).filterValues { it != null }
+					.mapValues { it.value!! }
+				cleverTap.onUserLogin(profileUpdate)
+			}
+			_authenticationState.update {
+				it.copy(
+					loading = false,
+					success = true,
+					state = auth.status
+				)
+			}
 		}
 	}
 	
@@ -672,6 +692,17 @@ class AuthenticationViewModel(
 							put("name", "Registration")
 							put("success", true)
 						})
+						auth.buyer.let { buyer ->
+							val profileUpdate = mapOf(
+								"Identity" to buyer.id,
+								"Name" to buyer.name,
+								"Phone" to buyer.mobileNumber,
+								"Village" to buyer.village,
+								"Language" to buyer.language
+							).filterValues { it != null }
+								.mapValues { it.value!! }
+							cleverTap.onUserLogin(profileUpdate)
+						}
 						/* update the loading and success state. This is updated at the last so that
 						the ui changes only after the whole process is done.
 						 */

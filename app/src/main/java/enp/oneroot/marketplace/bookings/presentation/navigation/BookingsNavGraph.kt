@@ -30,7 +30,10 @@ fun NavGraphBuilder.bookingsNavGraph(
 				},
 				serviceNumberState = serviceNumberState,
 				createCall = { toId, cropId ->
-					bookingsViewModel.createCall(toId = toId, cropId = cropId)
+					bookingsViewModel.initiateCall(
+						toId = toId,
+						cropId = cropId
+					)
 				},
 				clearServiceNumState = bookingsViewModel::clearServiceState,
 			)
@@ -51,7 +54,10 @@ fun NavGraphBuilder.bookingsNavGraph(
 				reservationState = bookingState,
 				serviceNumberState = serviceNumberState,
 				createCall = { toId, cropId ->
-					bookingsViewModel.createCall(toId = toId, cropId = cropId)
+					bookingsViewModel.initiateCall(
+						toId = toId,
+						cropId = cropId
+					)
 				},
 				clearServiceNumState = bookingsViewModel::clearServiceState,
 				cancelBookings = { reservationId ->

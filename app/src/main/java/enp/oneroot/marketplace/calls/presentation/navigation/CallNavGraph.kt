@@ -27,7 +27,7 @@ fun NavGraphBuilder.callNavGraph(
 				refreshCallRecord = callsViewModel::refreshCallRecords,
 				serviceNumberState = serviceNumberState,
 				createCall = { toId, cropType, cropId ->
-					callsViewModel.createCall(
+					callsViewModel.initiateCall(
 						toId = toId,
 						cropType = cropType,
 						cropId = cropId

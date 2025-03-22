@@ -17,6 +17,7 @@ import io.ktor.client.plugins.logging.ANDROID
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
+import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
@@ -115,22 +116,27 @@ object HttpClientFactory {
 						val accessToken: String? = tokenManager.getAccessToken()
 						val refreshToken = tokenManager.getRefreshToken()
 						
-						if (accessToken != null && refreshToken != null) {
+//						if (accessToken != null && refreshToken != null) {
+						accessToken?.let {
 							BearerTokens(
 								accessToken = accessToken,
-								refreshToken = refreshToken
+								refreshToken = refreshToken!!
 							)
-						} else {
-							// Handle case when tokens are not available
-							throw Throwable("Tokens are null, cannot load BearerTokens")
 						}
+//						} else {
+//							// Handle case when tokens are not available
+//							Log.d("HttpClient", "loadTokens: Tokens are null $accessToken")
+//							throw Throwable("Tokens are null, cannot load BearerTokens")
+//						}
 					}
 					refreshTokens {
 						mutex.withLock {
 							val refreshToken = tokenManager.getRefreshToken()
+							val accessToken = tokenManager.getAccessToken()
+							Log.d("HttpClient", "refreshTokens: $accessToken")
 							try {
 								if (refreshToken.isNullOrBlank()) {
-									tokenManager.clearToken()
+									Log.d("HttpClient", "refreshTokens: Refresh token is null")
 									throw Throwable("Refresh token is null")
 								}
 								
@@ -144,10 +150,10 @@ object HttpClientFactory {
 								}
 								when (result){
 									is Result.Error -> {
-										tokenManager.clearToken()
 										null
 									}
 									is Result.Success -> {
+										Log.d("HttpClient", "refreshTokens: ${result.data.data.accessToken}")
 										tokenManager.saveAccessTokens(
 											accessToken = result.data.data.accessToken,
 											refreshToken = result.data.data.refreshToken
@@ -160,7 +166,7 @@ object HttpClientFactory {
 								}
 								
 							} catch (e: Exception){
-								tokenManager.clearToken()
+								Log.d("HttpClient", "refreshTokens: ${e.message}")
 								throw Throwable("Failed to refresh tokens")
 							}
 							finally {
@@ -172,7 +178,13 @@ object HttpClientFactory {
 					
 					sendWithoutRequest { request ->
 						val accessToken = tokenManager.getAccessToken()
+						Log.d("HttpClient", "sendWithoutToken: $accessToken")
+						Log.d("HttpClient", "sendWithoutToken: ${accessToken != null && (
+							request.url.host == "ec2-43-204-114-19.ap-south-1.compute.amazonaws.com" &&
+								request.url.port == 8001 || request.url.port == 8000
+							)}")
 						accessToken != null && (
+							
 							request.url.host == "ec2-43-204-114-19.ap-south-1.compute.amazonaws.com" &&
 								request.url.port == 8001 || request.url.port == 8000
 							)

@@ -22,7 +22,7 @@ fun CallDto.toCall(): Call<out Crop> {
 	
 	fun getCallType(): CallType {
 		return if (to?.identity.equals("BUYER")){
-			if (answered == true) CallType.RECEIVED
+			if (duration != null) CallType.RECEIVED
 			else CallType.MISSED
 		} else CallType.DIALED
 	}
@@ -53,7 +53,7 @@ fun CallDto.toCall(): Call<out Crop> {
 		cropType = getCropType(),
 		farmCoords = crop?.farm?.coordinates?.toCoordinates() ?: Coordinates(),
 		answered = answered == true,
-		callId = callId,
+		callId = uuid,
 		createdAt = createdAt,
 		endStamp = endStamp,
 		duration = duration,
