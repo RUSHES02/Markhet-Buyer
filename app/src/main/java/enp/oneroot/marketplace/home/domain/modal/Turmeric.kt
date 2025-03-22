@@ -37,7 +37,7 @@ data class Turmeric(
 	override fun toCropOverviewUi(context: Context): CropOverviewUi {
 		return CropOverviewUi(
 			name = extractName(),
-			isFarmVerified = farmer.isFarmVerified,
+			isVerified = isVerified,
 			qty = getQty(),
 			subHeading = subHeadingList(),
 			village = farmer.village,

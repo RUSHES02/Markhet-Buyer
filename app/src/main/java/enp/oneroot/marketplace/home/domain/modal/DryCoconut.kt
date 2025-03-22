@@ -38,7 +38,7 @@ data class DryCoconut(
 	override fun toCropOverviewUi(context: Context): CropOverviewUi {
 		return CropOverviewUi(
 			name = extractName(),
-			isFarmVerified = farmer.isFarmVerified,
+			isVerified = isVerified,
 			qty = if (isHarvested) "$numberOfNutsAvailable "+ context.getString(R.string.nuts)
 			else if (numberOfTrees != null) "$numberOfTrees " + context.getString(R.string.trees)
 			else "--" + context.getString(R.string.nuts),

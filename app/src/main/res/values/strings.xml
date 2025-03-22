@@ -142,4 +142,5 @@
     <string name="cut_count">Cut Count</string>
     <string name="tar_shape">Tar Shape</string>
     <string name="tar_weight">Tar Weight</string>
+    <string name="may_be_this_week">May be this week</string>
 </resources>

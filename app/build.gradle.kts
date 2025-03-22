@@ -33,7 +33,7 @@ android {
 		applicationId = "enp.oneroot.marketplace"
 		minSdk = 27
 		targetSdk = 35
-		versionCode = 40
+		versionCode = 41
 		versionName = "2.1.2"
 		
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

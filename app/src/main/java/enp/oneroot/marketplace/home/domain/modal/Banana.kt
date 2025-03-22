@@ -70,7 +70,7 @@ data class Banana(
 	override fun toCropOverviewUi(context: Context): CropOverviewUi {
 		return CropOverviewUi(
 			name = extractName(),
-			isFarmVerified = farmer.isFarmVerified,
+			isVerified = isVerified,
 			qty = if (numberOfTreesRTH != null && numberOfTreesRTH != 0) "$numberOfTreesRTH " + context.getString(R.string.plants)
 			else "--" + context.getString(R.string.plants),
 			subHeading = subHeadingList(variety),
