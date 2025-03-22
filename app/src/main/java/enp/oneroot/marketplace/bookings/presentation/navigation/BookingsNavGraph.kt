@@ -52,7 +52,7 @@ fun NavGraphBuilder.bookingsNavGraph(
 					bookingsViewModel.getReservationById(reservationId)
 				},
 				reservationState = bookingState,
-				callState = callState,
+				serviceNumberState = callState,
 				createCall = { toId, cropId ->
 					bookingsViewModel.createCall(
 						toId = toId,

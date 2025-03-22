@@ -53,7 +53,7 @@ fun BookingDetailsScreen(
 	reservationId: String,
 	getReservationById: (String) -> Unit,
 	reservationState: BookingState,
-	callState: ServiceNumState,
+	serviceNumberState: ServiceNumState,
 	createCall: (String, String) -> Unit,
 	clearCallState: () -> Unit,
 	cancelBookings: (String) -> Unit,
@@ -75,19 +75,13 @@ fun BookingDetailsScreen(
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	var serviceNumber by remember(callState) {
-		mutableStateOf(callState.phoneNumber)
+	var serviceNumber by remember(serviceNumberState) {
+		mutableStateOf(serviceNumberState.data)
 	}
 	
-	LaunchedEffect(callState) {
-		if (callState.success) {
-			mixPanel.track("CustomerService", JSONObject().apply {
-				put("source", "BookingsDetailsScreen")
-			})
-			cleverTap.pushEvent("CustomerService", mapOf(
-				"source" to "BookingsDetailsScreen"
-			))
-			serviceNumber = callState.phoneNumber
+	LaunchedEffect(serviceNumberState) {
+		if (serviceNumberState.success) {
+			serviceNumber = serviceNumberState.data
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
@@ -95,8 +89,8 @@ fun BookingDetailsScreen(
 			clearCallState()
 		}
 	}
-	LaunchedEffect(callState.loading) {
-		loadingIndicator = callState.loading
+	LaunchedEffect(serviceNumberState.loading) {
+		loadingIndicator = serviceNumberState.loading
 	}
 	LaunchedEffect(updateReservationState.loading) {
 		loadingIndicator = updateReservationState.loading
