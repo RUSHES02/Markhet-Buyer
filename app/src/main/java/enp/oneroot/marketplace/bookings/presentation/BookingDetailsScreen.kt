@@ -37,7 +37,7 @@ import enp.oneroot.marketplace.bookings.presentation.components.BookingHolder
 import enp.oneroot.marketplace.bookings.presentation.components.BookingStatusBar
 import enp.oneroot.marketplace.bookings.presentation.modals.toBookingUi
 import enp.oneroot.marketplace.bookings.presentation.state.BookingState
-import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
+import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.marketplace.core.presentation.components.ButtonType
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
@@ -53,9 +53,9 @@ fun BookingDetailsScreen(
 	reservationId: String,
 	getReservationById: (String) -> Unit,
 	reservationState: BookingState,
-	serviceNumberState: ServiceNumState,
+	callState: CreateCallState,
 	createCall: (String, String) -> Unit,
-	clearServiceNumState: () -> Unit,
+	clearCallState: () -> Unit,
 	cancelBookings: (String) -> Unit,
 	updateReservationState: BookingState
 ) {
@@ -75,28 +75,28 @@ fun BookingDetailsScreen(
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	var serviceNumber by remember(serviceNumberState) {
-		mutableStateOf(serviceNumberState.data)
+	var serviceNumber by remember(callState) {
+		mutableStateOf(callState.phoneNumber)
 	}
 	
-	LaunchedEffect(serviceNumberState) {
-		if (serviceNumberState.success) {
+	LaunchedEffect(callState) {
+		if (callState.success) {
 			mixPanel.track("CustomerService", JSONObject().apply {
 				put("source", "BookingsDetailsScreen")
 			})
 			cleverTap.pushEvent("CustomerService", mapOf(
 				"source" to "BookingsDetailsScreen"
 			))
-			serviceNumber = serviceNumberState.data
+			serviceNumber = callState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
 			context.startActivity(dialIntent)
-			clearServiceNumState()
+			clearCallState()
 		}
 	}
-	LaunchedEffect(serviceNumberState.loading) {
-		loadingIndicator = serviceNumberState.loading
+	LaunchedEffect(callState.loading) {
+		loadingIndicator = callState.loading
 	}
 	LaunchedEffect(updateReservationState.loading) {
 		loadingIndicator = updateReservationState.loading

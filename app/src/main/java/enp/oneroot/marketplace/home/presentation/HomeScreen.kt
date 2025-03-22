@@ -70,7 +70,7 @@ import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.rememberCameraPositionState
 import com.mixpanel.android.mpmetrics.MixpanelAPI
-import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
+import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
@@ -100,7 +100,7 @@ fun HomeScreen(
 	modifier: Modifier = Modifier,
 	buyer: Buyer?,
 	cropType: CropTypes,
-	checkFirstSession:() -> Unit,
+	checkFirstSession: () -> Unit,
 	isFirstSession: Boolean,
 	getDailyPrice: () -> Unit,
 	dailyPriceState: GetDailyPriceState,
@@ -119,9 +119,9 @@ fun HomeScreen(
 	selectedCropState: GetCropState<Crop>,
 	onCropClick: (String) -> Unit,
 	goToReservation: (String) -> Unit,
-	serviceNumberState: ServiceNumState,
+	callState: CreateCallState,
 	createCall: (String, String) -> Unit,
-	clearServiceNumState: () -> Unit,
+	clearCallState: () -> Unit,
 	coordinates: Coordinates,
 	deeplinkCropId: String? = null
 ) {
@@ -378,21 +378,21 @@ fun HomeScreen(
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	var serviceNumber by remember(serviceNumberState) {
-		mutableStateOf(serviceNumberState.data)
+	var serviceNumber by remember(callState) {
+		mutableStateOf(callState.phoneNumber)
 	}
-	LaunchedEffect(serviceNumberState) {
-		if (serviceNumberState.success) {
-			serviceNumber = serviceNumberState.data
+	LaunchedEffect(callState) {
+		if (callState.success) {
+			serviceNumber = callState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
 			context.startActivity(dialIntent)
-			clearServiceNumState()
+			clearCallState()
 		}
 	}
-	LaunchedEffect(serviceNumberState.loading) {
-		loadingIndicator = serviceNumberState.loading
+	LaunchedEffect(callState.loading) {
+		loadingIndicator = callState.loading
 	}
 	
 	LaunchedEffect(deeplinkCropId) {
@@ -471,11 +471,11 @@ fun HomeScreen(
 								goToReservation = {
 									goToReservation(selectedCropId)
 								},
-								serviceNumberState = serviceNumberState,
+								callState = callState,
 								createCall = { toId, cropId ->
 									createCall(toId, cropId)
 								},
-								clearServiceNumState = clearServiceNumState,
+								clearServiceNumState = clearCallState,
 							)
 						}
 					}
@@ -599,9 +599,9 @@ private fun HomeScreenPreview() {
 		dailyPriceState = TODO(),
 		getDailyPrice = TODO(),
 		checkFirstSession = TODO(),
-		serviceNumberState = TODO(),
+		callState = TODO(),
 		createCall = TODO(),
-		clearServiceNumState = TODO(),
+		clearCallState = TODO(),
 		buyer = TODO(),
 		coordinates = Coordinates(),
 		setCurrentCoordinates = TODO(),

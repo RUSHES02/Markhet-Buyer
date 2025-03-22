@@ -4,11 +4,13 @@ import android.Manifest
 import android.app.PendingIntent
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Bundle
 import android.util.Log
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.net.toUri
+import com.clevertap.android.sdk.CleverTapAPI
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import enp.oneroot.marketplace.R
@@ -49,8 +51,23 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
      */
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         super.onMessageReceived(remoteMessage)
-        // data play load is used for showing the notification
-        val deepLink: String? = remoteMessage.data["link"]
+        
+        // Check if it's from CleverTap
+        if (remoteMessage.data.isNotEmpty()) {
+            val extras = Bundle()
+            for ((key, value) in remoteMessage.data) {
+                extras.putString(key, value)
+            }
+            val info = CleverTapAPI.getNotificationInfo(extras)
+            if (info.fromCleverTap) {
+                // CleverTap will handle the notification
+                CleverTapAPI.createNotification(applicationContext, extras)
+                return
+            }
+        }
+        
+        // Manually process non-CleverTap notifications
+        val deepLink: String? = remoteMessage.data["link"] ?: remoteMessage.data["wzrk_dl"]
         showNotification(
             title = remoteMessage.data["title"] ?: "Markhet Buyer",
             message = remoteMessage.data["body"] ?: "Missed to check the app",
@@ -63,6 +80,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
      */
     override fun onNewToken(token: String) {
         super.onNewToken(token)
+        CleverTapAPI.getDefaultInstance(applicationContext)?.pushFcmRegistrationId(token, true)
         val intent = Intent("NEW_TOKEN_ACTION")
         intent.putExtra("token", token)
         sendBroadcast(intent)

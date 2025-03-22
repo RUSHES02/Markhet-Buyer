@@ -41,7 +41,7 @@ import enp.oneroot.marketplace.bookings.presentation.components.BookingHolderLoa
 import enp.oneroot.marketplace.bookings.presentation.modals.BookingUi
 import enp.oneroot.marketplace.bookings.presentation.modals.toBookingUi
 import enp.oneroot.marketplace.bookings.presentation.state.BookingListState
-import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
+import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
@@ -55,9 +55,9 @@ fun BookingsScreen(
 	modifier: Modifier = Modifier,
 	bookingsListState: BookingListState,
 	selectBooking: (String) -> Unit,
-	serviceNumberState: ServiceNumState,
+	callState: CreateCallState,
 	createCall: (String, String) -> Unit,
-	clearServiceNumState: () -> Unit
+	clearCallState: () -> Unit
 ) {
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
@@ -78,22 +78,22 @@ fun BookingsScreen(
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	var serviceNumber by remember(serviceNumberState) {
-		mutableStateOf(serviceNumberState.data)
+	var serviceNumber by remember(callState) {
+		mutableStateOf(callState.phoneNumber)
 	}
 	
-	LaunchedEffect(serviceNumberState) {
-		if (serviceNumberState.success) {
-			serviceNumber = serviceNumberState.data
+	LaunchedEffect(callState) {
+		if (callState.success) {
+			serviceNumber = callState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
 			context.startActivity(dialIntent)
-			clearServiceNumState()
+			clearCallState()
 		}
 	}
-	LaunchedEffect(serviceNumberState.loading) {
-		loadingIndicator = serviceNumberState.loading
+	LaunchedEffect(callState.loading) {
+		loadingIndicator = callState.loading
 	}
 	Scaffold(
 		topBar = {
@@ -160,9 +160,9 @@ private fun BookingsScreenPreview() {
 		modifier = Modifier,
 		bookingsListState = BookingListState(),
 		selectBooking = { },
-		serviceNumberState = ServiceNumState(),
+		callState = CreateCallState(),
 		createCall = { a, b -> },
-		clearServiceNumState = {  },
+		clearCallState = {  },
 	)
 }
 

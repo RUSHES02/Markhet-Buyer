@@ -1,7 +1,6 @@
 package enp.oneroot.marketplace.home.presentation.navigation
 
 import android.os.Build
-import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.LaunchedEffect
@@ -49,7 +48,7 @@ fun NavGraphBuilder.homeNavGraph(
 			val filtersState = homeViewModel.filtersState.collectAsState().value
 			val cropState = homeViewModel.getCropState.collectAsState().value
 			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
-			val serviceNumberState = homeViewModel.serviceCallState.collectAsState().value
+			val callState = homeViewModel.callState.collectAsState().value
 			val coordinates = homeViewModel.coordinates.value
 			
 			LaunchedEffect(Unit) {
@@ -114,14 +113,14 @@ fun NavGraphBuilder.homeNavGraph(
 							)
 						)
 				},
-				serviceNumberState = serviceNumberState,
+				callState = callState,
 				createCall = { toId, cropId ->
 					homeViewModel.initiateCall(
 						toId = toId,
 						cropId = cropId
 					)
 				},
-				clearServiceNumState = homeViewModel::clearServiceState,
+				clearCallState = homeViewModel::clearCallState,
 				coordinates = coordinates,
 			)
 		}
@@ -157,7 +156,7 @@ fun NavGraphBuilder.homeNavGraph(
 			// State variables for the farm details screen.
 			val cropState = homeViewModel.getCropState.collectAsState().value
 			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
-			val serviceNumberState = homeViewModel.serviceCallState.collectAsState().value
+			val callState = homeViewModel.callState.collectAsState().value
 			// fetch the arguments of the navigation route.
 			val args = entry.toRoute<CropDetails>()
 			LaunchedEffect(Unit) {
@@ -171,14 +170,14 @@ fun NavGraphBuilder.homeNavGraph(
 				},
 				cropState = cropState,
 				navController = navController,
-				serviceNumberState = serviceNumberState,
+				callState = callState,
 				createCall = { toId, cropId ->
 					homeViewModel.initiateCall(
 						toId = toId,
 						cropId = cropId
 					)
 				},
-				clearServiceNumState = homeViewModel::clearServiceState,
+				clearCallState = homeViewModel::clearCallState,
 				buyerPrice = buyerPrice.priceList
 					.firstOrNull { it.cropVariety == cropState.crop?.variety }?.price ?: 0.0
 			)
