@@ -190,6 +190,7 @@ fun FarmPage(
 									put("source", "FarmHolder")
 								})
 								cleverTap.pushEvent("Call", mapOf(
+									"Identity" to "BUYER",
 									"source" to "FarmHolder"
 								))
 							},
@@ -208,6 +209,7 @@ fun FarmPage(
 									put("crop", cropState.crop)
 								})
 								cleverTap.pushEvent("Reservation", mapOf(
+									"Identity" to "BUYER",
 									"action" to "Initiated",
 									"crop" to cropState.crop
 								))

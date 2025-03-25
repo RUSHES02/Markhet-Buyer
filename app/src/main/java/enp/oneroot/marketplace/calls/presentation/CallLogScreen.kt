@@ -77,7 +77,9 @@ fun CallLogScreen(
 	
 	LaunchedEffect(Unit) {
 		mixPanel.track("CallLogPage")
-		cleverTap.pushEvent("CallLogPage")
+		cleverTap.pushEvent("CallLogPage", mapOf(
+			"Identity" to "BUYER",
+		))
 	}
 	var callRecordList = remember(callRecordsState.calls) {
 		mutableStateOf(
@@ -166,6 +168,7 @@ fun CallLogScreen(
 									put("source", "CallLog")
 								})
 								cleverTap.pushEvent("CustomerService", mapOf(
+									"Identity" to "BUYER",
 									"source" to "CallLog"
 								))
 								val dialIntent = Intent(Intent.ACTION_DIAL).apply {
@@ -215,6 +218,7 @@ fun CallLogScreen(
 									put("source", "CallHolder")
 								})
 								cleverTap.pushEvent("Call", mapOf(
+									"Identity" to "BUYER",
 									"source" to "CallHolder"
 								))
 							},

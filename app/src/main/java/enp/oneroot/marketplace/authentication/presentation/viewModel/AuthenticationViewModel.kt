@@ -585,7 +585,8 @@ class AuthenticationViewModel(
 			mixpanel.people.set("language", auth.buyer.language)
 			auth.buyer.let { buyer ->
 				val profileUpdate = mapOf(
-					"Identity" to buyer.id,
+					"Identity" to "BUYER",
+					"UserId" to buyer.id,
 					"Name" to buyer.name,
 					"Phone" to buyer.mobileNumber,
 					"Village" to buyer.village,
@@ -694,7 +695,8 @@ class AuthenticationViewModel(
 						})
 						auth.buyer.let { buyer ->
 							val profileUpdate = mapOf(
-								"Identity" to buyer.id,
+								"Identity" to "BUYER",
+								"UserId" to buyer.id,
 								"Name" to buyer.name,
 								"Phone" to buyer.mobileNumber,
 								"Village" to buyer.village,

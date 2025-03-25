@@ -66,7 +66,9 @@ fun BookingDetailsScreen(
 	LaunchedEffect(Unit) {
 		getReservationById(reservationId)
 		mixPanel.track("BookingDetailsPage")
-		cleverTap.pushEvent("BookingDetailsPage")
+		cleverTap.pushEvent("BookingDetailsPage", mapOf(
+			"Identity" to "BUYER",
+		))
 	}
 	val booking by remember(reservationState.data) {
 		mutableStateOf(reservationState.data?.toBookingUi(context))
@@ -85,7 +87,8 @@ fun BookingDetailsScreen(
 				put("source", "BookingsDetailsScreen")
 			})
 			cleverTap.pushEvent("CustomerService", mapOf(
-				"source" to "BookingsDetailsScreen"
+				"source" to "BookingsDetailsScreen",
+				"Identity" to "BUYER"
 			))
 			serviceNumber = callState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
@@ -158,7 +161,8 @@ fun BookingDetailsScreen(
 										put("source", "BookingDetails")
 									})
 									cleverTap.pushEvent("Call", mapOf(
-										"source" to "BookingDetails"
+										"source" to "BookingDetails",
+										"Identity" to "BUYER",
 									))
 								},
 								buttonType = ButtonType.SECONDARY,
@@ -184,7 +188,8 @@ fun BookingDetailsScreen(
 									put("action", "Cancel")
 								})
 								cleverTap.pushEvent("Reservation", mapOf(
-									"action" to "Cancel"
+									"action" to "Cancel",
+									"Identity" to "BUYER",
 								))
 							},
 							modifier = modifier

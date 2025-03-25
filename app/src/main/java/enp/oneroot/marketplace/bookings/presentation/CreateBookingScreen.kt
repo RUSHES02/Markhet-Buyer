@@ -256,7 +256,8 @@ fun CreateBookingScreen(
 					})
 					cleverTap.pushEvent("Reservation", mapOf(
 						"action" to "Confirm",
-						"crop" to createReservationState.data?.crop
+						"crop" to createReservationState.data?.crop,
+						"Identity" to "BUYER",
 					))
 				}
 			)

@@ -43,7 +43,6 @@ import enp.oneroot.marketplace.home.presentation.state.TenderCoconutFilterState
 import enp.oneroot.marketplace.home.presentation.state.TurmericFilterState
 import enp.oneroot.marketplace.ui.theme.greySecondary1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
-import org.json.JSONObject
 import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -62,7 +61,7 @@ fun FiltersScreen(
 	) -> Unit,
 	filtersState: FiltersState
 ) {
-	Log.d("FiltersScreen", "Filters: ${filtersState}")
+	val d = Log.d("FiltersScreen", "Filters: ${filtersState}")
 	val mixpanelAPI: MixpanelAPI = koinInject()
 	val cleverTap: CleverTapAPI = koinInject()
 	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
@@ -107,7 +106,9 @@ fun FiltersScreen(
 	
 	LaunchedEffect(Unit) {
 		mixpanelAPI.track("FiltersPage")
-		cleverTap.pushEvent("FiltersPage")
+		cleverTap.pushEvent("FiltersPage", mapOf(
+			"Identity" to "BUYER",
+		))
 	}
 	Scaffold(
 		modifier = Modifier.fillMaxSize(),
