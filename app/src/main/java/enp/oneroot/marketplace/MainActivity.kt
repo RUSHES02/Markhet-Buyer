@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace
 
+import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -183,11 +184,8 @@ class MainActivity : AppCompatActivity() {
 	private fun checkForUpdates() {
 		appUpdateManager.appUpdateInfo.addOnSuccessListener {info ->
 			val isUpdateAvailable = info.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE
-			val isUpdateAllowed = when(updateType){
-				AppUpdateType.IMMEDIATE -> info.isImmediateUpdateAllowed
-				AppUpdateType.FLEXIBLE -> info.isFlexibleUpdateAllowed
-				else -> false
-			}
+			val isUpdateAllowed = info.isImmediateUpdateAllowed // Only allow IMMEDIATE updates
+			
 			if (isUpdateAllowed && isUpdateAvailable) {
 				startUpdateFlow(info)
 			} else if (isUpdateAvailable) {
@@ -199,19 +197,18 @@ class MainActivity : AppCompatActivity() {
 	override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
 		super.onActivityResult(requestCode, resultCode, data)
 		if (resultCode == 123){
-			if (resultCode != RESULT_OK){
-				println("Something went wrong updating...")
-				forceCloseApp()
+			if (requestCode == 123) {
+				if (resultCode != Activity.RESULT_OK) {
+					// User cancelled or update failed -> Exit app
+					Log.e("MainActivity", "Update failed or was canceled!")
+					forceCloseApp()
+				}
 			}
 		}
 	}
 	
 	private fun startUpdateFlow(info: AppUpdateInfo) {
-		val appUpdateOptions = when (updateType) {
-			AppUpdateType.IMMEDIATE -> AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).build()
-			AppUpdateType.FLEXIBLE -> AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build()
-			else -> throw IllegalArgumentException("Invalid update type")
-		}
+		val appUpdateOptions = AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).build()
 		
 		try {
 			appUpdateManager.startUpdateFlowForResult(
