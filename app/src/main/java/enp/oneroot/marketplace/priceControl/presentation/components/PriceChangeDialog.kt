@@ -178,6 +178,7 @@ fun PriceChangeDialog(
 								put("buyerId", buyerId)
 							})
 							cleverTap.pushEvent("DailyPriceChange", mapOf(
+								"Identity" to "BUYER",
 								"variety" to getEnglishTranslation(map, price.cropVariety),
 								"price" to price.price,
 								"buyerId" to buyerId

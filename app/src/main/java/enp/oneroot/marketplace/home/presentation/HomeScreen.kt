@@ -341,6 +341,7 @@ fun HomeScreen(
 			put("firstSession", isFirstSession)
 		})
 		cleverTap.pushEvent("HomePage", mapOf(
+			"Identity" to "BUYER",
 			"firstSession" to isFirstSession
 		))
 	}
@@ -364,10 +365,14 @@ fun HomeScreen(
 				if (value == SheetValue.PartiallyExpanded){
 					selectedCropId = ""
 					mixPanel.track("MapView")
-					cleverTap.pushEvent("MapView")
+					cleverTap.pushEvent("MapView", mapOf(
+						"Identity" to "BUYER",
+					))
 				}else {
 					mixPanel.track("FarmList")
-					cleverTap.pushEvent("FarmList")
+					cleverTap.pushEvent("FarmList", mapOf(
+						"Identity" to "BUYER",
+					))
 				}
 //				if (value == SheetValue.Hidden){
 //					sheetState.partialExpand()
@@ -435,6 +440,7 @@ fun HomeScreen(
 										put("crop", cropType)
 									})
 									cleverTap.pushEvent("FarmDetails", mapOf(
+										"Identity" to "BUYER",
 										"source" to "FarmHolder",
 										"crop" to cropType
 									))
@@ -447,6 +453,7 @@ fun HomeScreen(
 										put("crop", cropType)
 									})
 									cleverTap.pushEvent("Call", mapOf(
+										"Identity" to "BUYER",
 										"source" to "FarmHolder",
 										"crop" to cropType
 									))
@@ -458,6 +465,7 @@ fun HomeScreen(
 								put("crop", cropType)
 							})
 							cleverTap.pushEvent("FarmDetails", mapOf(
+								"Identity" to "BUYER",
 								"source" to "MapMarker",
 								"crop" to cropType
 							))

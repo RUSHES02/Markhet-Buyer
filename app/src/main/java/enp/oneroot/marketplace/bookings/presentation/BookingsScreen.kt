@@ -67,7 +67,9 @@ fun BookingsScreen(
 	}
 	LaunchedEffect(Unit) {
 		mixPanel.track("BookingsPage")
-		cleverTap.pushEvent("BookingsPage")
+		cleverTap.pushEvent("BookingsPage", mapOf(
+			"Identity" to "BUYER",
+		))
 	}
 	LaunchedEffect(bookingsListState) {
 		if (bookingsListState.success) {
@@ -140,7 +142,8 @@ fun BookingsScreen(
 									put("source", "BookingHolder")
 								})
 								cleverTap.pushEvent("Call", mapOf(
-									"source" to "BookingHolder"
+									"source" to "BookingHolder",
+									"Identity" to "BUYER",
 								))
 							},
 						)
