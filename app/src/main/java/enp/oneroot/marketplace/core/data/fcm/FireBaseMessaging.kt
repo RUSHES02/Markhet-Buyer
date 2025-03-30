@@ -55,24 +55,25 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         // Check if it's from CleverTap
         if (remoteMessage.data.isNotEmpty()) {
             val extras = Bundle()
+            Log.d("FCM","${remoteMessage.data}")
             for ((key, value) in remoteMessage.data) {
                 extras.putString(key, value)
             }
-            val info = CleverTapAPI.getNotificationInfo(extras)
-            if (info.fromCleverTap) {
-                // CleverTap will handle the notification
-                CleverTapAPI.createNotification(applicationContext, extras)
-                return
-            }
+//            val info = CleverTapAPI.getNotificationInfo(extras)
+//            if (info.fromCleverTap) {
+//                // CleverTap will handle the notification
+//                CleverTapAPI.createNotification(applicationContext, extras)
+//                return
+//            }
+
+            // Manually process non-CleverTap notifications
+            val deepLink: String? = remoteMessage.data["wzrk_dl"] ?: remoteMessage.data["link"]
+            showNotification(
+                title = remoteMessage.data["nt"] ?: remoteMessage.data["title"] ?: "Markhet Buyer",
+                message = remoteMessage.data["nm"] ?: remoteMessage.data["body"] ?: "Missed to check the app",
+                deepLink = deepLink
+            )
         }
-        
-        // Manually process non-CleverTap notifications
-        val deepLink: String? = remoteMessage.data["link"] ?: remoteMessage.data["wzrk_dl"]
-        showNotification(
-            title = remoteMessage.data["title"] ?: "Markhet Buyer",
-            message = remoteMessage.data["body"] ?: "Missed to check the app",
-            deepLink = deepLink
-        )
     }
     
     /**
@@ -119,7 +120,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
      * **Note:** This function assumes that `this` refers to a Context instance
      *
      */
-    fun showNotification(
+    private fun showNotification(
         title: String,
         message: String,
         deepLink: String? = null

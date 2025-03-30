@@ -154,4 +154,8 @@ dependencies {
 	//clervertap
 //	implementation(libs.clevertap.hms.sdk)
 	implementation(libs.clevertap.android.sdk)
+	implementation (libs.androidx.recyclerview)
+	implementation (libs.androidx.viewpager)
+	implementation (libs.material)
+	implementation (libs.glide)
 }

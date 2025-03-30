@@ -1,7 +1,6 @@
 package enp.oneroot.marketplace.home.presentation.components
 
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -45,6 +44,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.BuildConfig
 import enp.oneroot.marketplace.R
@@ -90,6 +91,7 @@ fun HomeAppbar(
 ) {
 	val context = LocalContext.current
 	val mixpanelAPI: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	// Remember the harvest filter state
 	var harvestFilter by remember { mutableStateOf(filterState.harvested) }
 	// Update the harvest filter state when the filter state changes
@@ -217,8 +219,12 @@ fun HomeAppbar(
 					mixpanelAPI.track("CustomerService", JSONObject().apply {
 						put("source", "Home")
 					})
+					cleverTap.pushEvent("CustomerService", mapOf(
+						"source" to "Home",
+						"Identifier" to "Buyer"
+					))
 					val dialIntent = Intent(Intent.ACTION_DIAL).apply {
-						data = Uri.parse("tel:${BuildConfig.CUS_SER}")
+						data = "tel:${BuildConfig.CUS_SER}".toUri()
 					}
 					context.startActivity(dialIntent)
 				},
@@ -230,6 +236,28 @@ fun HomeAppbar(
 					modifier = Modifier
 						.size(16.dp),
 					imageVector = ImageVector.vectorResource(R.drawable.ic_customer_sup),
+					contentDescription = "Customer Support",
+					tint = secondaryColor1
+				)
+			}
+
+			IconButton(
+				onClick = {
+					mixpanelAPI.track("NotificationsPage")
+					cleverTap.pushEvent("NotificationsPage", mapOf(
+						"Identifier" to "Buyer"
+					))
+					cleverTap.initializeInbox()
+					cleverTap.showAppInbox()
+				},
+				colors = IconButtonDefaults.iconButtonColors(
+					containerColor = secondaryColor2Trans1
+				)
+			) {
+				Icon(
+					modifier = Modifier
+						.size(16.dp),
+					imageVector = ImageVector.vectorResource(R.drawable.ic_notification),
 					contentDescription = "Customer Support",
 					tint = secondaryColor1
 				)

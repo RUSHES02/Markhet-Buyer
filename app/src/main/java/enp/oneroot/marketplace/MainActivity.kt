@@ -35,6 +35,8 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.clevertap.android.sdk.CTInboxListener
+import com.clevertap.android.sdk.CleverTapAPI
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailability
 import com.google.android.play.core.appupdate.AppUpdateInfo
@@ -55,9 +57,10 @@ import enp.oneroot.marketplace.ui.theme.MarkhetBuyerClientTheme
 import enp.oneroot.marketplace.ui.theme.dangerColor
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 import kotlinx.coroutines.launch
+import org.koin.android.ext.koin.androidContext
 import org.koin.compose.koinInject
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity(), CTInboxListener {
 	private lateinit var tokenReceiver: BroadcastReceiver
 	private lateinit var appUpdateManager: AppUpdateManager
 	private val updateType = AppUpdateType.IMMEDIATE
@@ -75,10 +78,15 @@ class MainActivity : AppCompatActivity() {
 		val deepLinkUri = intent?.data
 		Log.d("DeepLink", "onCreate: Intent data = $deepLinkUri")
 		setContent {
-			var tokenManager: TokenManager = koinInject()
-			var coreRepository: CoreRepository = koinInject()
+			val tokenManager: TokenManager = koinInject()
+			val coreRepository: CoreRepository = koinInject()
 			var fetchedFcmToken by remember {
 				mutableStateOf("")
+			}
+			val cleverTap: CleverTapAPI = koinInject()
+			cleverTap.apply {
+				ctNotificationInboxListener = this@MainActivity
+				initializeInbox()
 			}
 //			val list = AppSignatureHashHelper(this).appSignatures
 			val sig = getAppSignature(this)
@@ -104,10 +112,10 @@ class MainActivity : AppCompatActivity() {
 					if (tokenManager.getFcmToken() != fetchedFcmToken) {
 						lifecycleScope.launch {
 							coreRepository.updateFcmToken(
-								fcmToken = fetchedFcmToken.toString(),
+								fcmToken = fetchedFcmToken,
 								userId = ""
 							)
-							tokenManager.saveFcmToken(fetchedFcmToken.toString())
+							tokenManager.saveFcmToken(fetchedFcmToken)
 						}
 					}
 				}
@@ -242,6 +250,12 @@ class MainActivity : AppCompatActivity() {
 		intentData?.let { deepLink ->
 			navController.handleDeepLink(intent)
 		}
+	}
+
+	override fun inboxDidInitialize() {
+	}
+
+	override fun inboxMessagesDidUpdate() {
 	}
 }
 
