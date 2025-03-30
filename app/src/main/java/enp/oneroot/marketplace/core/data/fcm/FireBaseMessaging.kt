@@ -71,7 +71,8 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             showNotification(
                 title = remoteMessage.data["nt"] ?: remoteMessage.data["title"] ?: "Markhet Buyer",
                 message = remoteMessage.data["nm"] ?: remoteMessage.data["body"] ?: "Missed to check the app",
-                deepLink = deepLink
+                deepLink = deepLink,
+                page = remoteMessage.data["page"]
             )
         }
     }
@@ -123,7 +124,8 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     private fun showNotification(
         title: String,
         message: String,
-        deepLink: String? = null
+        deepLink: String? = null,
+        page: String? = null
     ) {
         Log.d("FCM", "Received DeepLink: $deepLink")
         val channelId = "default_channel_id"
