@@ -70,7 +70,7 @@ import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.rememberCameraPositionState
 import com.mixpanel.android.mpmetrics.MixpanelAPI
-import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
+import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
@@ -81,9 +81,6 @@ import enp.oneroot.marketplace.home.presentation.state.BottomSheetType
 import enp.oneroot.marketplace.home.presentation.state.FiltersState
 import enp.oneroot.marketplace.home.presentation.state.GetCropListState
 import enp.oneroot.marketplace.home.presentation.state.GetCropState
-import enp.oneroot.marketplace.home.presentation.state.GetDailyPriceState
-import enp.oneroot.marketplace.priceControl.presentation.components.PriceChangeDialog
-import enp.oneroot.marketplace.profile.presentation.state.UpdateDetailState
 import enp.oneroot.marketplace.ui.theme.greySecondary3
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2
@@ -101,11 +98,8 @@ fun HomeScreen(
 	buyer: Buyer?,
 	cropType: CropTypes,
 	checkFirstSession: () -> Unit,
+	toPriceScreen: () -> Unit,
 	isFirstSession: Boolean,
-	getDailyPrice: () -> Unit,
-	dailyPriceState: GetDailyPriceState,
-	updatePrice: (String, Double) -> Unit,
-	updatedPriceState: UpdateDetailState,
 	setCurrentCoordinates: (Coordinates) -> Unit,
 	getFarms: () -> Unit,
 	cropsState: GetCropListState<Crop>,
@@ -119,7 +113,7 @@ fun HomeScreen(
 	selectedCropState: GetCropState<Crop>,
 	onCropClick: (String) -> Unit,
 	goToReservation: (String) -> Unit,
-	serviceNumberState: ServiceNumState,
+	callState: CreateCallState,
 	createCall: (String, String) -> Unit,
 	clearCallState: () -> Unit,
 	coordinates: Coordinates,
@@ -157,33 +151,6 @@ fun HomeScreen(
 	
 	var priceEditDialog by remember {
 		mutableStateOf(false)
-	}
-	
-	if(priceEditDialog){
-		PriceChangeDialog(
-			onDismiss = {
-				priceEditDialog = false
-				checkFirstSession()
-			},
-			updatePrice = { variety, price ->
-				updatePrice(variety, price)
-			},
-			priceState = updatedPriceState,
-			priceObjectList = dailyPriceState.priceList,
-			cropType = cropType,
-			buyerId = buyer?.id ?: ""
-		)
-
-	}
-	LaunchedEffect(dailyPriceState) {
-		if (dailyPriceState.success){
-//			getDailyPrice()
-		}
-	}
-	LaunchedEffect(updatedPriceState.success) {
-		if (updatedPriceState.success){
-			getDailyPrice()
-		}
 	}
 	
 	val permissionFineLocation = Manifest.permission.ACCESS_FINE_LOCATION
@@ -330,12 +297,7 @@ fun HomeScreen(
 		}
 		Log.d("Location", "isCameraAtCurrentLocation: ${cameraPositionState.position}")
 	}
-	
-	LaunchedEffect(isFirstSession, dailyPriceState) {
-		if (isFirstSession && dailyPriceState.success) {
-			priceEditDialog = true
-		}
-	}
+
 	LaunchedEffect(isFirstSession) {
 		mixPanel.track("HomePageViewed", JSONObject().apply {
 			put("firstSession", isFirstSession)
@@ -383,12 +345,12 @@ fun HomeScreen(
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	var serviceNumber by remember(serviceNumberState) {
-		mutableStateOf(serviceNumberState.data)
+	var serviceNumber by remember(callState) {
+		mutableStateOf(callState.phoneNumber)
 	}
-	LaunchedEffect(serviceNumberState) {
-		if (serviceNumberState.success) {
-			serviceNumber = serviceNumberState.data
+	LaunchedEffect(callState) {
+		if (callState.success) {
+			serviceNumber = callState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
@@ -396,8 +358,8 @@ fun HomeScreen(
 			clearCallState()
 		}
 	}
-	LaunchedEffect(serviceNumberState.loading) {
-		loadingIndicator = serviceNumberState.loading
+	LaunchedEffect(callState.loading) {
+		loadingIndicator = callState.loading
 	}
 	
 	LaunchedEffect(deeplinkCropId) {
@@ -479,7 +441,7 @@ fun HomeScreen(
 								goToReservation = {
 									goToReservation(selectedCropId)
 								},
-								serviceNumberState = serviceNumberState,
+								callState = callState,
 								createCall = { toId, cropId ->
 									createCall(toId, cropId)
 								},
@@ -499,7 +461,7 @@ fun HomeScreen(
 				HomeAppbar(
 					modifier = Modifier
 						.fillMaxWidth(),
-					dailyPriceState = dailyPriceState,
+					toPricePage = toPriceScreen,
 					priceChange = {
 						priceEditDialog = true
 					},
@@ -587,32 +549,29 @@ private fun isLocationClose(loc1: LatLng, loc2: LatLng, tolerance: Double = 0.00
 @Composable
 private fun HomeScreenPreview() {
 	HomeScreen(
-		getFarms = {},
-		modifier = TODO(),
-		isFirstSession = TODO(),
-		updatePrice = TODO(),
-		updatedPriceState = TODO(),
-		cropType = TODO(),
-		setHarvestedFilter = { },
-		setVerifiedFilter = { },
-		filtersState = TODO(),
-		applyFilters = { },
-		toFilterPage = { },
-		cropsState = TODO(),
-		filteredCropsState = TODO(),
-		getCropById = TODO(),
-		selectedCropState = TODO(),
-		onCropClick = { },
-		goToReservation = TODO(),
-		dailyPriceState = TODO(),
-		getDailyPrice = TODO(),
-		checkFirstSession = TODO(),
-		serviceNumberState = TODO(),
-		createCall = TODO(),
-		clearCallState = TODO(),
-		buyer = TODO(),
-		coordinates = Coordinates(),
-		setCurrentCoordinates = TODO(),
-		deeplinkCropId = TODO(),
-	)
+        getFarms = {},
+        modifier = TODO(),
+        isFirstSession = TODO(),
+        cropType = TODO(),
+        setHarvestedFilter = { },
+        setVerifiedFilter = { },
+        filtersState = TODO(),
+        applyFilters = { },
+        toFilterPage = { },
+        cropsState = TODO(),
+        filteredCropsState = TODO(),
+        getCropById = TODO(),
+        selectedCropState = TODO(),
+        onCropClick = { },
+        goToReservation = TODO(),
+        checkFirstSession = TODO(),
+        callState = TODO(),
+        createCall = TODO(),
+        clearCallState = TODO(),
+        buyer = TODO(),
+        coordinates = Coordinates(),
+        setCurrentCoordinates = TODO(),
+        deeplinkCropId = TODO(),
+        toPriceScreen = { },
+    )
 }

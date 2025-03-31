@@ -9,6 +9,7 @@ import enp.oneroot.marketplace.bookings.di.bookingsModule
 import enp.oneroot.marketplace.calls.di.callsModule
 import enp.oneroot.marketplace.core.di.appModule
 import enp.oneroot.marketplace.home.di.homeModule
+import enp.oneroot.marketplace.marketPrices.di.marketPriceModule
 import enp.oneroot.marketplace.priceControl.di.priceModule
 import enp.oneroot.marketplace.profile.di.profileModule
 import enp.oneroot.marketplace.spalsh.di.splashModule
@@ -34,7 +35,8 @@ class MarkhetBuyerApp: Application() {
 				priceModule,
 				bookingsModule,
 				splashModule,
-				callsModule
+				callsModule,
+				marketPriceModule
 			)
 		}
 	}

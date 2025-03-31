@@ -43,12 +43,21 @@ import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 import androidx.compose.runtime.setValue
+import enp.oneroot.marketplace.bookings.presentation.navigation.BookingsListScreen
+import enp.oneroot.marketplace.calls.presentation.navigation.CallLog
+import enp.oneroot.marketplace.core.data.fcm.NotificationRoutes
+import enp.oneroot.marketplace.home.presentation.navigation.PriceScreen
+import enp.oneroot.marketplace.mainContainer.presentation.navigation.BookingsNavGraph
+import enp.oneroot.marketplace.mainContainer.presentation.navigation.CallNavGraph
+import enp.oneroot.marketplace.mainContainer.presentation.navigation.ProfileNavGraph
+import enp.oneroot.marketplace.profile.presentation.navigation.ProfileScreen
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 fun BottomNavContainer(
 	parentNavHost: NavHostController,
 	cropId: String? = null,
+	notificationRoute: NotificationRoutes? = null
 ){
 	val context = LocalContext.current
 	
@@ -135,6 +144,44 @@ fun BottomNavContainer(
 			modifier = Modifier
 				.padding(innerPadding)
 		){
+			LaunchedEffect(navController) {
+				when (notificationRoute) {
+					NotificationRoutes.HOME -> {
+					}
+					NotificationRoutes.CALLS -> {
+						navController.navigate(bottomNavScreenList[1].route) {
+							popUpTo(navController.graph.findStartDestination().id) {
+								saveState = true
+							}
+							launchSingleTop = true
+							restoreState = true
+						}
+					}
+
+					NotificationRoutes.BOOKINGS -> {
+						navController.navigate(bottomNavScreenList[2].route) {
+							popUpTo(navController.graph.findStartDestination().id) {
+								saveState = true
+							}
+							launchSingleTop = true
+							restoreState = true
+						}
+					}
+					NotificationRoutes.PROFILE -> {
+						navController.navigate(bottomNavScreenList[3].route) {
+							popUpTo(navController.graph.findStartDestination().id) {
+								saveState = true
+							}
+							launchSingleTop = true
+							restoreState = true
+						}
+					}
+					NotificationRoutes.PRICE -> {
+					}
+					null -> {}
+				}
+			}
+
 			NavHost(
 				modifier = Modifier,
 				navController = navController,
@@ -144,18 +191,26 @@ fun BottomNavContainer(
 				homeNavGraph(
 					navController = navController,
 					cropId = cropId,
+					notificationRoute = notificationRoute,
 					showBottomBar = {
 						navBarVisible = it
 					}
 				)
 				
-				callNavGraph(navController)
+				callNavGraph(
+					navController = navController,
+					notificationRoute = notificationRoute
+				)
 			
-				bookingsNavGraph(navController)
+				bookingsNavGraph(
+					navController = navController,
+					notificationRoute = notificationRoute
+				)
 				
 				profileNavGraph(
 					navController = navController,
 					parentNavHost = parentNavHost,
+					notificationRoute = notificationRoute,
 					toBookings = {
 						navController.navigate(bottomNavScreenList[2].route) {
 							popUpTo(navController.graph.findStartDestination().id) {

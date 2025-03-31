@@ -142,5 +142,5 @@
     <string name="cut_count">வெட்டு எண்ணிக்கை</string>
     <string name="tar_shape">டார் வடிவம்</string>
     <string name="tar_weight">டார் எடை</string>
-    <string name="may_be_this_week">இந்த வாரம் இருக்கலாம்</string>
+    <string name="updated_days_ago">%1$d நாட்களுக்கு முன்பு </string>
 </resources>

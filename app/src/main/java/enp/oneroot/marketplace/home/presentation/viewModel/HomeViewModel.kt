@@ -31,6 +31,8 @@ import enp.oneroot.marketplace.home.presentation.state.GetCropState
 import enp.oneroot.marketplace.home.presentation.state.GetDailyPriceState
 import enp.oneroot.marketplace.home.presentation.state.TenderCoconutFilterState
 import enp.oneroot.marketplace.home.presentation.state.TurmericFilterState
+import enp.oneroot.marketplace.marketPrices.domain.MarketPriceRepository
+import enp.oneroot.marketplace.marketPrices.presentation.state.MarketPriceState
 import enp.oneroot.marketplace.priceControl.domain.PriceRepository
 import enp.oneroot.marketplace.profile.presentation.state.UpdateDetailState
 import kotlinx.coroutines.Dispatchers
@@ -63,6 +65,7 @@ class HomeViewModel (
 	private val priceRepository: PriceRepository,
 	private val coordinateManager: BuyerCoordinateManager,
 	private val callsRepository: CallsRepository,
+	private val marketPriceRepository: MarketPriceRepository,
 ): ViewModel() {
 	
 	private val _events = Channel<ErrorEvent>()
@@ -499,6 +502,34 @@ class HomeViewModel (
 				success = false,
 				data = ""
 			)
+		}
+	}
+
+	private val _marketPriceState = MutableStateFlow(MarketPriceState())
+	val marketPriceState = _marketPriceState.asStateFlow()
+	fun loadMarketPrice() {
+		viewModelScope.launch(Dispatchers.IO) {
+			_marketPriceState.update { it.copy(loading = true) }
+			marketPriceRepository
+				.fetchMarkets(cropType)
+				.onSuccess { marketList ->
+					_marketPriceState.update { state ->
+						state.copy(
+							loading = false,
+							success = true,
+							marketList = marketList
+						)
+					}
+					Log.d("HomeVm", "Market Price: ${_marketPriceState.value}")
+				}
+				.onError {
+					_marketPriceState.update { state ->
+						state.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
 		}
 	}
 }

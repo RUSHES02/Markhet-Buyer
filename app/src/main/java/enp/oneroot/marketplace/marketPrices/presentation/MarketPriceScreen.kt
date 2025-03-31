@@ -1,0 +1,142 @@
+package enp.oneroot.marketplace.marketPrices.presentation
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.clevertap.android.sdk.CleverTapAPI
+import com.mixpanel.android.mpmetrics.MixpanelAPI
+import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.core.domain.CropTypes
+import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
+import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
+import enp.oneroot.marketplace.home.presentation.state.GetDailyPriceState
+import enp.oneroot.marketplace.marketPrices.presentation.components.MarketHolder
+import enp.oneroot.marketplace.marketPrices.presentation.mapper.toMarketUi
+import enp.oneroot.marketplace.marketPrices.presentation.state.MarketPriceState
+import enp.oneroot.marketplace.priceControl.presentation.components.PriceChangeDialog
+import enp.oneroot.marketplace.profile.presentation.state.UpdateDetailState
+import enp.oneroot.marketplace.ui.theme.surfaceColor
+import org.koin.compose.koinInject
+
+@Composable
+fun MarketPriceScreen(
+	marketPriceState: MarketPriceState,
+	onBackClick: () -> Unit,
+	cropType: CropTypes,
+	updatePrice: (String, Double) -> Unit,
+	updatedPriceState: UpdateDetailState,
+	dailyPriceState: GetDailyPriceState,
+	buyerId: String?
+) {
+	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
+
+	LaunchedEffect(Unit) {
+		mixPanel.track("MarketPricePage")
+		cleverTap.pushEvent("MarketPricePage", mapOf(
+			"Identity" to "BUYER",
+		))
+	}
+	val context = LocalContext.current
+	var isLoading by remember {
+		mutableStateOf(true)
+	}
+	
+	val marketList by remember(marketPriceState) {
+		mutableStateOf(marketPriceState.marketList)
+	}
+	
+	LaunchedEffect(marketPriceState) {
+		isLoading = marketPriceState.loading
+	}
+	LaunchedEffect(updatedPriceState) {
+		isLoading = updatedPriceState.loading
+	}
+	Scaffold(
+		topBar = {
+			CustomAppBar(
+				title = stringResource(R.string.market_price),
+				onBackClick = {
+					onBackClick()
+				}
+			)
+		}
+	) { innerPadding ->
+		Box{
+			Column(
+				modifier = Modifier
+					.background(surfaceColor)
+					.padding(innerPadding)
+					.fillMaxSize()
+					.padding(16.dp),
+				verticalArrangement = Arrangement.spacedBy(16.dp),
+				horizontalAlignment = Alignment.CenterHorizontally
+			){
+				PriceChangeDialog(
+					updatePrice = { variety, price ->
+						updatePrice(variety, price)
+					},
+					priceState = updatedPriceState,
+					priceObjectList = dailyPriceState.priceList,
+					cropType = cropType,
+					buyerId = buyerId ?: ""
+				)
+
+				if (!marketList.isEmpty() && !marketPriceState.loading) {
+					LazyColumn(
+						modifier = Modifier
+							.fillMaxWidth()
+							.padding(16.dp),
+						verticalArrangement = Arrangement.spacedBy(16.dp),
+						horizontalAlignment = Alignment.CenterHorizontally
+					) {
+						item{
+
+						}
+						items(marketList.size) {
+							MarketHolder(
+								cropType = cropType,
+								marketUi = marketList[it].toMarketUi(context),
+							)
+						}
+					}
+				}
+			}
+			
+			LoadingOverlay(isLoading)
+		}
+	}
+}
+
+//@Preview
+//@Composable
+//private fun MarketPriceScreenPreview(){
+//	MarketPriceScreen(
+//        cropType = CropTypes.TENDER_COCONUT,
+//        getMarketPrice = TODO(),
+//        marketPriceState = TODO(),
+//        onBackClick = TODO(),
+//        updatePrice = TODO(),
+//        updatedPriceState = TODO(),
+//        dailyPriceState = TODO(),
+//        buyerDetails = TODO(),
+//        getBuyerDetails = TODO(),
+//    )
+//}

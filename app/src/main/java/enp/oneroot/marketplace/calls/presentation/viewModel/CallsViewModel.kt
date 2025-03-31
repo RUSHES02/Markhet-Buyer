@@ -34,7 +34,8 @@ class CallsViewModel(
 	private val coordinateManager: BuyerCoordinateManager,
 	private val profileRepository: ProfileRepository
 ): ViewModel() {
-	
+	var initialize = MutableStateFlow(true)
+
 	private val _buyerFlow = MutableStateFlow(Buyer())
 	fun getBuyerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {
