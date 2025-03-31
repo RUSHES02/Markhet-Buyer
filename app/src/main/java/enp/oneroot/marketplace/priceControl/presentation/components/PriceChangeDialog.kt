@@ -1,18 +1,16 @@
 package enp.oneroot.marketplace.priceControl.presentation.components
 
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,10 +23,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
@@ -44,13 +44,12 @@ import enp.oneroot.marketplace.profile.presentation.state.UpdateDetailState
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary4
-import enp.oneroot.marketplace.ui.theme.surfaceColor
+import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans2
 import org.json.JSONObject
 import org.koin.compose.koinInject
 
 @Composable
 fun PriceChangeDialog(
-	onDismiss: () -> Unit,
 	updatePrice: (String, Double) -> Unit,
 	priceState: UpdateDetailState,
 	priceObjectList: List<Price>,
@@ -60,6 +59,15 @@ fun PriceChangeDialog(
 	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	val mixPanel: MixpanelAPI = koinInject()
 	val cleverTap: CleverTapAPI = koinInject()
+	val context = LocalContext.current
+
+	LaunchedEffect(priceState) {
+		if (priceState.success){
+			Toast.makeText(/* context = */ context, /* text = */
+				context.getString(R.string.price_updated_successfully), /* duration = */
+				Toast.LENGTH_SHORT).show()
+		}
+	}
 	val varietyList = when (cropType) {
 		CropTypes.TENDER_COCONUT -> {
 			TenderCocFilters.varietyMap[lngTag]
@@ -79,11 +87,7 @@ fun PriceChangeDialog(
 	}
 	
 	var priceObjectList by remember { mutableStateOf(priceObjectList) }
-	LaunchedEffect(priceState) {
-		if (priceState.success){
-			onDismiss()
-		}
-	}
+
 	LaunchedEffect(varietyList, cropType) {
 		priceObjectList = varietyList!!
 			.map { variety ->
@@ -92,103 +96,130 @@ fun PriceChangeDialog(
 			}
 			.sortedByDescending { it.price }
 	}
-	
-	
-	Dialog(
-		onDismissRequest = {
-			onDismiss()
-		},
-	) {
-		Column(
+
+	var expandedList by remember { mutableStateOf(false) }
+
+	Column(
+		modifier = Modifier
+			.fillMaxWidth()
+			.clip(RoundedCornerShape(40f))
+			.background(secondaryColor2Trans2)
+			.padding(
+				horizontal = 16.dp,
+				vertical = 8.dp
+			),
+		horizontalAlignment = Alignment.CenterHorizontally,
+		verticalArrangement = Arrangement.spacedBy(8.dp)
+	){
+		Row(
+			modifier = Modifier
+				.fillMaxWidth(),
+			horizontalArrangement = Arrangement.Start,
+		) {
+			Text(
+				text = stringResource(R.string.price_control_heading),
+				color = greyPrimary1,
+				style = MaterialTheme.typography.headlineMedium
+			)
+		}
+
+		Row(
 			modifier = Modifier
 				.fillMaxWidth()
-				.clip(RoundedCornerShape(40f))
-				.background(surfaceColor)
-				.padding(
-					horizontal = 16.dp,
-					vertical = 8.dp
-				),
-			horizontalAlignment = Alignment.CenterHorizontally,
-			verticalArrangement = Arrangement.spacedBy(8.dp)
-		){
-			Row {
-				Spacer(modifier = Modifier.weight(1f))
-				
-				Icon(
-					modifier = Modifier
-						.size(24.dp)
-						.clickable {
-							onDismiss()
-						},
-					imageVector = Icons.Default.Close,
-					contentDescription = "Close",
-					tint = greyPrimary3
-				)
-			}
-			
-			Row {
-				Text(
-					text = stringResource(R.string.price_control_heading),
-					color = greyPrimary1,
-					style = MaterialTheme.typography.headlineMedium
-				)
-			}
-			
-			Row(
-				modifier = Modifier
-					.fillMaxWidth()
-			) {
-				Text(
-					text = stringResource(R.string.select_your_preferred_price_per_nut),
-					color = greySecondary4,
-					style = MaterialTheme.typography.headlineSmall
-				)
-			}
-			
-			priceObjectList.forEachIndexed { i, price ->
+		) {
+			Text(
+				text = stringResource(R.string.select_your_preferred_price_per_nut),
+				color = greySecondary4,
+				style = MaterialTheme.typography.headlineSmall
+			)
+		}
+
+		priceObjectList.forEachIndexed { i, price ->
+			if (expandedList) {
 				PriceController(
 					modifier = Modifier
 						.fillMaxWidth(),
 					priceObject = price,
 //					focusRequester = focusRequester,
-					onPriceChange = {priceValue ->
-						priceObjectList[i].price = priceValue.toDouble()
+					onPriceChange = { priceValue ->
+						priceValue.also { priceObjectList[i].price = it }
+					},
+				)
+			}else if(i == 0){
+				PriceController(
+					modifier = Modifier
+						.fillMaxWidth(),
+					priceObject = price,
+//					focusRequester = focusRequester,
+					onPriceChange = { priceValue ->
+						priceValue.also { priceObjectList[i].price = it }
 					},
 				)
 			}
-			
-			CustomButton(
-				modifier = Modifier
-					.fillMaxWidth(),
-				text = stringResource(R.string.done),
-				onClick = {
-					priceObjectList.forEach { price ->
-						val originalPrice = originalPriceMap[price.cropVariety] ?: 0.0
-						if (price.price != originalPrice) {
-							val map = when(cropType){
-								CropTypes.TENDER_COCONUT -> TenderCocFilters.varietyMap
-								CropTypes.DRY_COCONUT -> DryCoconutFilters.varietyMap
-								CropTypes.TURMERIC -> TurmericFilters.varietyMap
-								CropTypes.BANANA -> BananaFilters.varietyMap
-							}
-							updatePrice(getEnglishTranslation(map, price.cropVariety), price.price)
-							mixPanel.track("DailyPriceChange", JSONObject().apply {
-								put("variety", getEnglishTranslation(map, price.cropVariety))
-								put("price", price.price)
-								put("buyerId", buyerId)
-							})
-							cleverTap.pushEvent("DailyPriceChange", mapOf(
-								"Identity" to "BUYER",
-								"variety" to getEnglishTranslation(map, price.cropVariety),
-								"price" to price.price,
-								"buyerId" to buyerId
-							))
-						}
-					}
-					onDismiss()
-				}
-			)
 		}
+
+		if (priceObjectList.size > 1) {
+			Row(
+				modifier = Modifier
+					.fillMaxWidth()
+					.clickable {
+						expandedList = !expandedList
+					}
+					.padding(vertical = 4.dp)
+				,
+				horizontalArrangement = Arrangement.spacedBy(
+					space = 4.dp,
+					alignment = Alignment.CenterHorizontally
+				),
+				verticalAlignment = Alignment.CenterVertically
+			) {
+				val text = if (expandedList) stringResource(R.string.collapse) else stringResource(R.string.enter_more_price)
+				Text(
+					text = text,
+					color = greyPrimary3,
+					style = MaterialTheme.typography.headlineSmall
+				)
+				val icon = if (expandedList) R.drawable.ic_arrow_up else R.drawable.ic_arrow_down
+				Icon(
+					modifier = Modifier
+						.size(16.dp),
+					imageVector = ImageVector.vectorResource(id = icon),
+					contentDescription = null,
+					tint = greyPrimary3,
+				)
+			}
+		}
+
+		CustomButton(
+			modifier = Modifier
+				.fillMaxWidth(),
+			text = stringResource(R.string.done),
+			onClick = {
+				priceObjectList.forEach { price ->
+					val originalPrice = originalPriceMap[price.cropVariety] ?: 0.0
+					if (price.price != originalPrice) {
+						val map = when(cropType){
+							CropTypes.TENDER_COCONUT -> TenderCocFilters.varietyMap
+							CropTypes.DRY_COCONUT -> DryCoconutFilters.varietyMap
+							CropTypes.TURMERIC -> TurmericFilters.varietyMap
+							CropTypes.BANANA -> BananaFilters.varietyMap
+						}
+						updatePrice(getEnglishTranslation(map, price.cropVariety), price.price)
+						mixPanel.track("DailyPriceChange", JSONObject().apply {
+							put("variety", getEnglishTranslation(map, price.cropVariety))
+							put("price", price.price)
+							put("buyerId", buyerId)
+						})
+						cleverTap.pushEvent("DailyPriceChange", mapOf(
+							"Identity" to "BUYER",
+							"variety" to getEnglishTranslation(map, price.cropVariety),
+							"price" to price.price,
+							"buyerId" to buyerId
+						))
+					}
+				}
+			}
+		)
 	}
 }
 
@@ -196,8 +227,7 @@ fun PriceChangeDialog(
 @Composable
 private fun PriceChangeDialogPreview() {
 	PriceChangeDialog(
-		onDismiss = { },
-		updatePrice = { a, b -> },
+		updatePrice = { _, _ -> },
 		priceState = UpdateDetailState(),
 		priceObjectList = listOf(
 			Price(

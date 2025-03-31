@@ -107,9 +107,6 @@ fun ProfileScreen(
 	}
 	if(priceEditDialog){
 		PriceChangeDialog(
-			onDismiss = {
-				priceEditDialog = false
-			},
 			updatePrice = { variety, price ->
 				updatePrice(variety, price)
 			},

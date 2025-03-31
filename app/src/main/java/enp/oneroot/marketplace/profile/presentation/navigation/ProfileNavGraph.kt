@@ -7,6 +7,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
+import enp.oneroot.marketplace.core.data.fcm.NotificationRoutes
 import enp.oneroot.marketplace.core.presentation.navigation.AuthenticationGraph
 import enp.oneroot.marketplace.core.presentation.navigation.sharedViewModel
 import enp.oneroot.marketplace.mainContainer.presentation.navigation.MainContainer
@@ -18,6 +19,7 @@ import kotlinx.serialization.Serializable
 fun NavGraphBuilder.profileNavGraph(
 	navController: NavHostController,
 	toBookings: () -> Unit,
+	notificationRoute: NotificationRoutes? = null,
 	parentNavHost: NavHostController,
 ){
 	navigation<ProfileNavGraph>(

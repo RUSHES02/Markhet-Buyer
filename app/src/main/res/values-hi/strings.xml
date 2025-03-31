@@ -142,4 +142,5 @@
     <string name="cut_count">कट गिनती</string>
     <string name="tar_shape">टार का आकार</string>
     <string name="tar_weight">टार का वजन</string>
+    <string name="updated_days_ago">%1$d दिन पहले</string>
 </resources>

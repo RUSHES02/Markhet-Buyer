@@ -81,9 +81,6 @@ import enp.oneroot.marketplace.home.presentation.state.BottomSheetType
 import enp.oneroot.marketplace.home.presentation.state.FiltersState
 import enp.oneroot.marketplace.home.presentation.state.GetCropListState
 import enp.oneroot.marketplace.home.presentation.state.GetCropState
-import enp.oneroot.marketplace.home.presentation.state.GetDailyPriceState
-import enp.oneroot.marketplace.priceControl.presentation.components.PriceChangeDialog
-import enp.oneroot.marketplace.profile.presentation.state.UpdateDetailState
 import enp.oneroot.marketplace.ui.theme.greySecondary3
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2
@@ -101,11 +98,8 @@ fun HomeScreen(
 	buyer: Buyer?,
 	cropType: CropTypes,
 	checkFirstSession: () -> Unit,
+	toPriceScreen: () -> Unit,
 	isFirstSession: Boolean,
-	getDailyPrice: () -> Unit,
-	dailyPriceState: GetDailyPriceState,
-	updatePrice: (String, Double) -> Unit,
-	updatedPriceState: UpdateDetailState,
 	setCurrentCoordinates: (Coordinates) -> Unit,
 	getFarms: () -> Unit,
 	cropsState: GetCropListState<Crop>,
@@ -157,33 +151,6 @@ fun HomeScreen(
 	
 	var priceEditDialog by remember {
 		mutableStateOf(false)
-	}
-	
-	if(priceEditDialog){
-		PriceChangeDialog(
-			onDismiss = {
-				priceEditDialog = false
-				checkFirstSession()
-			},
-			updatePrice = { variety, price ->
-				updatePrice(variety, price)
-			},
-			priceState = updatedPriceState,
-			priceObjectList = dailyPriceState.priceList,
-			cropType = cropType,
-			buyerId = buyer?.id ?: ""
-		)
-
-	}
-	LaunchedEffect(dailyPriceState) {
-		if (dailyPriceState.success){
-//			getDailyPrice()
-		}
-	}
-	LaunchedEffect(updatedPriceState.success) {
-		if (updatedPriceState.success){
-			getDailyPrice()
-		}
 	}
 	
 	val permissionFineLocation = Manifest.permission.ACCESS_FINE_LOCATION
@@ -330,12 +297,7 @@ fun HomeScreen(
 		}
 		Log.d("Location", "isCameraAtCurrentLocation: ${cameraPositionState.position}")
 	}
-	
-	LaunchedEffect(isFirstSession, dailyPriceState) {
-		if (isFirstSession && dailyPriceState.success) {
-			priceEditDialog = true
-		}
-	}
+
 	LaunchedEffect(isFirstSession) {
 		mixPanel.track("HomePageViewed", JSONObject().apply {
 			put("firstSession", isFirstSession)
@@ -499,7 +461,7 @@ fun HomeScreen(
 				HomeAppbar(
 					modifier = Modifier
 						.fillMaxWidth(),
-					dailyPriceState = dailyPriceState,
+					toPricePage = toPriceScreen,
 					priceChange = {
 						priceEditDialog = true
 					},
@@ -587,32 +549,29 @@ private fun isLocationClose(loc1: LatLng, loc2: LatLng, tolerance: Double = 0.00
 @Composable
 private fun HomeScreenPreview() {
 	HomeScreen(
-		getFarms = {},
-		modifier = TODO(),
-		isFirstSession = TODO(),
-		updatePrice = TODO(),
-		updatedPriceState = TODO(),
-		cropType = TODO(),
-		setHarvestedFilter = { },
-		setVerifiedFilter = { },
-		filtersState = TODO(),
-		applyFilters = { },
-		toFilterPage = { },
-		cropsState = TODO(),
-		filteredCropsState = TODO(),
-		getCropById = TODO(),
-		selectedCropState = TODO(),
-		onCropClick = { },
-		goToReservation = TODO(),
-		dailyPriceState = TODO(),
-		getDailyPrice = TODO(),
-		checkFirstSession = TODO(),
-		callState = TODO(),
-		createCall = TODO(),
-		clearCallState = TODO(),
-		buyer = TODO(),
-		coordinates = Coordinates(),
-		setCurrentCoordinates = TODO(),
-		deeplinkCropId = TODO(),
-	)
+        getFarms = {},
+        modifier = TODO(),
+        isFirstSession = TODO(),
+        cropType = TODO(),
+        setHarvestedFilter = { },
+        setVerifiedFilter = { },
+        filtersState = TODO(),
+        applyFilters = { },
+        toFilterPage = { },
+        cropsState = TODO(),
+        filteredCropsState = TODO(),
+        getCropById = TODO(),
+        selectedCropState = TODO(),
+        onCropClick = { },
+        goToReservation = TODO(),
+        checkFirstSession = TODO(),
+        callState = TODO(),
+        createCall = TODO(),
+        clearCallState = TODO(),
+        buyer = TODO(),
+        coordinates = Coordinates(),
+        setCurrentCoordinates = TODO(),
+        deeplinkCropId = TODO(),
+        toPriceScreen = { },
+    )
 }

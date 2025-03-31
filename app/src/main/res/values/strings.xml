@@ -142,4 +142,10 @@
     <string name="cut_count">Cut Count</string>
     <string name="tar_shape">Tar Shape</string>
     <string name="tar_weight">Tar Weight</string>
+    <string name="updated_days_ago">Updated %1$d days ago</string>
+    <string name="enter_more_price">Enter More Price</string>
+    <string name="collapse">Collapse</string>
+    <string name="market_price">Market Price</string>
+    <string name="market_prices">Market Prices</string>
+    <string name="price_updated_successfully">Price updated successfully</string>
 </resources>

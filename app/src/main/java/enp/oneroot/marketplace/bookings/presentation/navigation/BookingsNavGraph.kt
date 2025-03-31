@@ -9,12 +9,14 @@ import androidx.navigation.toRoute
 import enp.oneroot.marketplace.bookings.presentation.BookingDetailsScreen
 import enp.oneroot.marketplace.bookings.presentation.BookingsScreen
 import enp.oneroot.marketplace.bookings.presentation.viewModel.BookingsViewModel
+import enp.oneroot.marketplace.core.data.fcm.NotificationRoutes
 import enp.oneroot.marketplace.core.presentation.navigation.sharedViewModel
 import enp.oneroot.marketplace.mainContainer.presentation.navigation.BookingsNavGraph
 import kotlinx.serialization.Serializable
 
 fun NavGraphBuilder.bookingsNavGraph(
-	navController: NavHostController
+	navController: NavHostController,
+	notificationRoute: NotificationRoutes? = null
 ){
 	navigation<BookingsNavGraph>(
 		startDestination = BookingsListScreen

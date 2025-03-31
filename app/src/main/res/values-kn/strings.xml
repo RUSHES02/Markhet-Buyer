@@ -142,4 +142,5 @@
     <string name="cut_count">ಕಡಿತದ ಎಣಿಕೆ</string>
     <string name="tar_shape">ಟಾರ್ ಆಕಾರ</string>
     <string name="tar_weight">ಟಾರ್ ತೂಕ</string>
+    <string name="updated_days_ago">%1$d ದಿನಗಳ ಹಿಂದೆ</string>
 </resources>
