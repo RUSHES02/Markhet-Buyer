@@ -143,4 +143,9 @@
     <string name="tar_shape">டார் வடிவம்</string>
     <string name="tar_weight">டார் எடை</string>
     <string name="updated_days_ago">%1$d நாட்களுக்கு முன்பு </string>
+    <string name="enter_more_price">மேலும் விலை உள்ளிடவும்</string>
+    <string name="collapse">சுருக்கு</string>
+    <string name="market_price">சந்தை விலை</string>
+    <string name="market_prices">சந்தை விலைகள்</string>
+    <string name="price_updated_successfully">விலை வெற்றிகரமாக புதுப்பிக்கப்பட்டது</string>
 </resources>
