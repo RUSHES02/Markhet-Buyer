@@ -532,4 +532,32 @@ class HomeViewModel (
 				}
 		}
 	}
+
+	private val _marketPriceState = MutableStateFlow(MarketPriceState())
+	val marketPriceState = _marketPriceState.asStateFlow()
+	fun loadMarketPrice() {
+		viewModelScope.launch(Dispatchers.IO) {
+			_marketPriceState.update { it.copy(loading = true) }
+			marketPriceRepository
+				.fetchMarkets(cropType)
+				.onSuccess { marketList ->
+					_marketPriceState.update { state ->
+						state.copy(
+							loading = false,
+							success = true,
+							marketList = marketList
+						)
+					}
+					Log.d("HomeVm", "Market Price: ${_marketPriceState.value}")
+				}
+				.onError {
+					_marketPriceState.update { state ->
+						state.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
+		}
+	}
 }
