@@ -497,6 +497,7 @@ class AuthenticationViewModel(
 						mobileNumber = loginUser.mobileNumber,
 						otp = otp.toString(),
 						deviceId = deviceId
+//						deviceId = "redmi_6Pro"
 					)
 					.onSuccess { auth ->
 						// if the check is done successfully, updates the states
@@ -584,16 +585,18 @@ class AuthenticationViewModel(
 			mixpanel.people.set("village", auth.buyer.village)
 			mixpanel.people.set("language", auth.buyer.language)
 			auth.buyer.let { buyer ->
-				val profileUpdate = mapOf(
-					"Identity" to "BUYER",
+				cleverTap.onUserLogin(mapOf(
+					"UserType" to "BUYER",
 					"UserId" to buyer.id,
-					"Name" to buyer.name,
-					"Phone" to buyer.mobileNumber,
+					"UserName" to buyer.name,
+					"MobileNumber" to buyer.mobileNumber,
 					"Village" to buyer.village,
-					"Language" to buyer.language
-				).filterValues { it != null }
-					.mapValues { it.value!! }
-				cleverTap.onUserLogin(profileUpdate)
+					"Pincode" to buyer.pincode,
+					"District" to buyer.district,
+					"Taluk" to buyer.taluk,
+					"Language" to buyer.language,
+					"Crop" to buyer.crops
+				))
 			}
 			_authenticationState.update {
 				it.copy(
@@ -642,6 +645,7 @@ class AuthenticationViewModel(
 				authenticationRepository
 					.signUpUser(
 						deviceId = onBoardingUser.deviceId,
+//						deviceId = "redmi_6Pro",
 						fcmToken = fcmToken,
 						mobileNumber = onBoardingUser.mobileNumber,
 						name = onBoardingUser.name,
@@ -694,17 +698,20 @@ class AuthenticationViewModel(
 							put("success", true)
 						})
 						auth.buyer.let { buyer ->
-							val profileUpdate = mapOf(
-								"Identity" to "BUYER",
+							cleverTap.onUserLogin(mapOf(
+								"UserType" to "BUYER",
 								"UserId" to buyer.id,
-								"Name" to buyer.name,
-								"Phone" to buyer.mobileNumber,
+								"UserName" to buyer.name,
+								"MobileNumber" to buyer.mobileNumber,
 								"Village" to buyer.village,
-								"Language" to buyer.language
-							).filterValues { it != null }
-								.mapValues { it.value!! }
-							cleverTap.onUserLogin(profileUpdate)
+								"Pincode" to buyer.pincode,
+								"District" to buyer.district,
+								"Taluk" to buyer.taluk,
+								"Language" to buyer.language,
+								"Crop" to buyer.crops
+							))
 						}
+						cleverTap.pushFcmRegistrationId(fcmToken, true)
 						/* update the loading and success state. This is updated at the last so that
 						the ui changes only after the whole process is done.
 						 */
@@ -802,6 +809,7 @@ class AuthenticationViewModel(
 				buyerId = buyerId,
 				fcmToken = fcmToken
 			)
+		cleverTap.pushFcmRegistrationId(fcmToken, true)
 	}
 	
 	/**

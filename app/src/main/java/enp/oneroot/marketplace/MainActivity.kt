@@ -116,6 +116,7 @@ class MainActivity : AppCompatActivity(), CTInboxListener {
 								userId = ""
 							)
 							tokenManager.saveFcmToken(fetchedFcmToken)
+							cleverTap.pushFcmRegistrationId(fetchedFcmToken, true)
 						}
 					}
 				}
