@@ -35,6 +35,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.clevertap.android.sdk.CleverTapAPI
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.home.domain.modal.Crop
@@ -45,6 +47,8 @@ import enp.oneroot.marketplace.home.presentation.state.GetCropListState
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 import kotlinx.coroutines.launch
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -57,7 +61,8 @@ fun FarmsList(
 	onFarmClick: (String) -> Unit,
 	createCall: (String, String) -> Unit,
 ) {
-	
+	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	val lazyListState = rememberLazyListState()
 	val TAG = "FarmsList"
 	val coroutineScope = rememberCoroutineScope()
@@ -107,6 +112,16 @@ fun FarmsList(
 						.fillMaxWidth(),
 					onClick = { cropId ->
 						onFarmClick(cropId)
+						mixPanel.track("FarmDetails", JSONObject().apply {
+							put("source", "FarmHolder")
+							put("crop", crop.crop)
+						})
+						cleverTap.pushEvent("FarmDetails", mapOf(
+							"Identity" to "BUYER",
+							"source" to "FarmHolder",
+							"crop" to crop.crop,
+							"FarmerId" to crop.farmerId
+						))
 					},
 					createCall = { farmerId, cropId ->
 						createCall(farmerId, cropId)

@@ -77,7 +77,8 @@ data class DryCoconut(
 			qty = if (isHarvested) "$numberOfNutsAvailable "+ context.getString(R.string.nuts)
 			else if (numberOfTrees != null) "$numberOfTrees " + context.getString(R.string.trees)
 			else "--" + context.getString(R.string.nuts),
-			cropId = cropId
+			cropId = cropId,
+			farmerId = farmer.farmerId
 		)
 	}
 }

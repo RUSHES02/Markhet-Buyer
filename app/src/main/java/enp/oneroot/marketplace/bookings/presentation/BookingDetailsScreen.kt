@@ -163,6 +163,7 @@ fun BookingDetailsScreen(
 									cleverTap.pushEvent("Call", mapOf(
 										"source" to "BookingDetails",
 										"Identity" to "BUYER",
+										"FarmerId" to booking!!.farmerId
 									))
 								},
 								buttonType = ButtonType.SECONDARY,

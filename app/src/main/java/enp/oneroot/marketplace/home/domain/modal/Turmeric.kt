@@ -61,7 +61,8 @@ data class Turmeric(
 			longitude = farmer.coordinates.longitude,
 			distance = "$distance km",
 			qty = getQty(),
-			cropId = cropId
+			cropId = cropId,
+			farmerId = farmer.farmerId
 		)
 	}
 	

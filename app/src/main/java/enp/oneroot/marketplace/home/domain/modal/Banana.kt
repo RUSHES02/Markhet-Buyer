@@ -100,7 +100,8 @@ data class Banana(
 			distance = "$distance km",
 			qty = if (numberOfTreesRTH != null) "$numberOfTreesRTH " + context.getString(R.string.plants)
 			else "-- " + context.getString(R.string.plants),
-			cropId = cropId
+			cropId = cropId,
+			farmerId = farmer.farmerId
 		)
 	}
 	
