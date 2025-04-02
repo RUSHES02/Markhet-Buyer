@@ -148,4 +148,5 @@
     <string name="market_price">बाजार मूल्य</string>
     <string name="market_prices">बाजार मूल्य</string>
     <string name="price_updated_successfully">कीमत सफलतापूर्वक अपडेट की गई</string>
+    <string name="may_be_this_week">शायद इस हफ्ते</string>
 </resources>

@@ -148,4 +148,5 @@
     <string name="market_price">Market Price</string>
     <string name="market_prices">Market Prices</string>
     <string name="price_updated_successfully">Price updated successfully</string>
+    <string name="may_be_this_week">May be this week</string>
 </resources>

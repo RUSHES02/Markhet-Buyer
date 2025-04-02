@@ -64,9 +64,9 @@ fun FarmPage(
 	getCropById: (String) -> Unit,
 	cropState: GetCropState<Crop>,
 	goToReservation: () -> Unit,
-	serviceNumberState: ServiceNumState,
+	callState: CreateCallState,
 	createCall: (String, String) -> Unit,
-	clearServiceNumState: () -> Unit
+	clearCallState: () -> Unit
 ) {
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
@@ -89,23 +89,19 @@ fun FarmPage(
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	var serviceNumber by remember(serviceNumberState) {
-		mutableStateOf(serviceNumberState.data)
+	var serviceNumber by remember(callState) {
+		mutableStateOf(callState.phoneNumber)
 	}
-	LaunchedEffect(serviceNumberState) {
-		if (serviceNumberState.success) {
-			serviceNumber = serviceNumberState.data
+	LaunchedEffect(callState) {
+		if (callState.success) {
+			serviceNumber = callState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
 			context.startActivity(dialIntent)
-			clearServiceNumState()
+			clearCallState()
 		}
 	}
-	LaunchedEffect(serviceNumberState.loading) {
-		loadingIndicator = serviceNumberState.loading
-	}
-	
 	val farmUi = crop?.toCropHolderUi(context)
 	Box(
 		modifier = Modifier
@@ -492,8 +488,8 @@ fun FarmPagePreview() {
 		cropState = GetCropState<Crop>(),
 		modifier = Modifier,
 		goToReservation = { },
-		serviceNumberState = ServiceNumState(),
+		callState = CreateCallState(),
 		createCall = { a, b -> },
-		clearServiceNumState = {  },
+		clearCallState = {  },
 	)
 }

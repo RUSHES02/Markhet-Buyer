@@ -49,6 +49,7 @@ import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.onSuccess
 
 /**
  * View model for home module screens.
@@ -426,53 +427,30 @@ class HomeViewModel (
 				}
 		}
 	}
-	
+
 	private val _callState = MutableStateFlow(CreateCallState())
-	fun createCall(
+	val callState = _callState.asStateFlow()
+	fun initiateCall(
 		toId: String,
 		cropId: String
-	) {
+	){
 		viewModelScope.launch(Dispatchers.IO) {
 			_callState.update { it.copy(loading = true) }
-			_serviceCallState.update { it.copy(loading = true) }
-			callsRepository
-				.createCall(
-					fromId = buyerFlow.value!!.id!!,
-					toId = toId,
-					cropType = cropType,
-					cropId = cropId
-				)
-				.onSuccess {call ->
-					_callState.update {
-						it.copy(
-							loading = false,
-							success = true,
-							data = call
-						)
-					}
-					getServiceNum()
-				}
-				.onError {
-					_callState.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
-					}
-					_serviceCallState.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
-					}
-				}
+			getServiceNum(
+				toId = toId,
+				cropType = cropType,
+				cropId = cropId,
+			)
 		}
 	}
-	
 	private val _serviceCallState = MutableStateFlow(ServiceNumState())
-	val serviceCallState = _serviceCallState.asStateFlow()
-	private fun getServiceNum(){
+	private fun getServiceNum(
+		cropType: CropTypes,
+		toId: String,
+		cropId: String
+	){
 		viewModelScope.launch(Dispatchers.IO) {
+			_serviceCallState.update { it.copy(loading = true) }
 			callsRepository
 				.getServiceNumber()
 				.onSuccess { number ->
@@ -483,6 +461,12 @@ class HomeViewModel (
 							data = number
 						)
 					}
+					createCall(
+						toId = toId,
+						cropType = cropType,
+						cropId = cropId,
+						serviceNumber = number
+					)
 				}
 				.onError {
 					_serviceCallState.update {
@@ -494,8 +478,8 @@ class HomeViewModel (
 				}
 		}
 	}
-	
-	fun clearServiceState(){
+
+	fun clearCallState(){
 		_serviceCallState.update {
 			it.copy(
 				loading = false,
@@ -503,28 +487,42 @@ class HomeViewModel (
 				data = ""
 			)
 		}
+		_callState.update {
+			it.copy(
+				loading = false,
+				success = false,
+				phoneNumber = ""
+			)
+		}
 	}
 
-	private val _marketPriceState = MutableStateFlow(MarketPriceState())
-	val marketPriceState = _marketPriceState.asStateFlow()
-	fun loadMarketPrice() {
+	private fun createCall(
+		toId: String,
+		cropType: CropTypes,
+		cropId: String,
+		serviceNumber: String
+	) {
 		viewModelScope.launch(Dispatchers.IO) {
-			_marketPriceState.update { it.copy(loading = true) }
-			marketPriceRepository
-				.fetchMarkets(cropType)
-				.onSuccess { marketList ->
-					_marketPriceState.update { state ->
-						state.copy(
+			callsRepository
+				.createCall(
+					fromId = _buyerFlow.value.id!!,
+					toId = toId,
+					cropType = cropType,
+					cropId = cropId,
+					serviceNumber = serviceNumber
+				)
+				.onSuccess {call ->
+					_callState.update {
+						it.copy(
 							loading = false,
 							success = true,
-							marketList = marketList
+							phoneNumber = serviceNumber,
 						)
 					}
-					Log.d("HomeVm", "Market Price: ${_marketPriceState.value}")
 				}
 				.onError {
-					_marketPriceState.update { state ->
-						state.copy(
+					_callState.update {
+						it.copy(
 							loading = false,
 							success = false
 						)

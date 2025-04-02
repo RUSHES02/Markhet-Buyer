@@ -4,8 +4,9 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class CreateCallRequest(
-    val cropId: String,
+    val cropId: String? = null,
     val cropName: String,
     val fromId: String,
     val toId: String,
+    val serviceNumber: String
 )

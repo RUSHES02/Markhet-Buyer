@@ -47,6 +47,7 @@ import enp.oneroot.marketplace.calls.presentation.components.CallHolder
 import enp.oneroot.marketplace.calls.presentation.components.CallHolderLoader
 import enp.oneroot.marketplace.calls.presentation.mapper.toCallHolderUi
 import enp.oneroot.marketplace.calls.presentation.state.CallRecordState
+import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
@@ -67,7 +68,7 @@ fun CallLogScreen(
 	callRecordsState: CallRecordState,
 	getCallRecord: () -> Unit,
 	refreshCallRecord: () -> Unit,
-	serviceNumberState: ServiceNumState,
+	callState: CreateCallState,
 	createCall: (String, CropTypes, String) -> Unit,
 	clearCallState: () -> Unit
 ) {
@@ -89,8 +90,8 @@ fun CallLogScreen(
 		)
 	}
 	val lazyListState = rememberLazyListState()
-	var serviceNumber by remember(serviceNumberState) {
-		mutableStateOf(serviceNumberState.data)
+	var serviceNumber by remember(callState) {
+		mutableStateOf(callState.phoneNumber)
 	}
 	var isRefreshing by remember{mutableStateOf(false)}
 	val pullToRefreshState = rememberPullToRefreshState()
@@ -106,9 +107,16 @@ fun CallLogScreen(
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	LaunchedEffect(serviceNumberState) {
-		if (serviceNumberState.success) {
-			serviceNumber = serviceNumberState.data
+	LaunchedEffect(callState) {
+		if (callState.success) {
+			mixPanel.track("CustomerService", JSONObject().apply {
+				put("source", "CallLog")
+			})
+			cleverTap.pushEvent("CustomerService", mapOf(
+				"Identity" to "FARMER",
+				"source" to "CallLog"
+			))
+			serviceNumber = callState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
@@ -116,8 +124,8 @@ fun CallLogScreen(
 			clearCallState()
 		}
 	}
-	LaunchedEffect(serviceNumberState.loading) {
-		loadingIndicator = serviceNumberState.loading
+	LaunchedEffect(callState.loading) {
+		loadingIndicator = callState.loading
 	}
 	val today = LocalDate.now()
 	val yesterday = today.minusDays(1)
