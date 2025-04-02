@@ -88,10 +88,10 @@
 
         <meta-data
             android:name="CLEVERTAP_ACCOUNT_ID"
-            android:value="ZR5-9Z4-Z47Z"/>
+            android:value="${clevertap_acc_id}"/>
         <meta-data
             android:name="CLEVERTAP_TOKEN"
-            android:value="41c-521"/>
+            android:value="${clevertap_token}"/>
 
     </application>
 

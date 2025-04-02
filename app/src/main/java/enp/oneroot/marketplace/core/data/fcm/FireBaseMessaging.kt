@@ -61,12 +61,9 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             for ((key, value) in remoteMessage.data) {
                 extras.putString(key, value)
             }
-//            val info = CleverTapAPI.getNotificationInfo(extras)
-//            if (info.fromCleverTap) {
-//                // CleverTap will handle the notification
-//                CleverTapAPI.createNotification(applicationContext, extras)
-//                return
-//            }
+
+            // Process CleverTap Push Notification to avoid duplicates
+            CleverTapAPI.processPushNotification(applicationContext, extras)
 
             // Manually process non-CleverTap notifications
             val deepLink: String? = remoteMessage.data["wzrk_dl"] ?: remoteMessage.data["link"]
@@ -134,7 +131,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
      * **Note:** This function assumes that `this` refers to a Context instance
      *
      */
-    private fun showNotification(
+    fun showNotification(
         title: String,
         message: String,
         deepLink: String? = null,
