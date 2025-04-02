@@ -19,11 +19,11 @@ import io.ktor.client.request.setBody
 class CallDataSource(
 	private val httpClient: HttpClient
 ) {
-	
+
 	suspend fun createCall(request: CreateCallRequest): Result<CreateCallResponse, NetworkError> {
 		return safeCall<String> {
 			httpClient.post(
-				urlString = constructUrl("/calls")
+				urlString = constructUrl("/calls/initiate")
 			){
 				setBody(request)
 			}

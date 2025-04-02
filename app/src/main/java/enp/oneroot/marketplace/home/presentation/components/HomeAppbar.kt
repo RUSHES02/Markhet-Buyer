@@ -1,13 +1,10 @@
 package enp.oneroot.marketplace.home.presentation.components
 
 import android.content.Intent
-import android.net.Uri
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -16,12 +13,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -30,7 +23,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -38,24 +30,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.BuildConfig
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.domain.CropTypes
-import enp.oneroot.marketplace.core.presentation.components.shimmerEffect
-import enp.oneroot.marketplace.core.presentation.utils.getCropsPic
 import enp.oneroot.marketplace.home.presentation.state.FiltersState
-import enp.oneroot.marketplace.home.presentation.state.GetDailyPriceState
 import enp.oneroot.marketplace.home.presentation.state.TenderCoconutFilterState
 import enp.oneroot.marketplace.ui.theme.greyPrimary2
-import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.greySecondary3
 import enp.oneroot.marketplace.ui.theme.infoColor
@@ -64,7 +52,7 @@ import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 import org.json.JSONObject
 import org.koin.compose.koinInject
-
+import enp.oneroot.marketplace.marketPrices.presentation.components.MarketPriceButton
 /**
  * Custom app bar for the home tab screen.
  *
@@ -80,7 +68,7 @@ import org.koin.compose.koinInject
 @Composable
 fun HomeAppbar(
 	modifier: Modifier = Modifier,
-	dailyPriceState: GetDailyPriceState,
+	toPricePage: () -> Unit,
 	cropType: CropTypes,
 	priceChange: () -> Unit,
 	onHarvestFilter: (Boolean) -> Unit,
@@ -90,6 +78,7 @@ fun HomeAppbar(
 ) {
 	val context = LocalContext.current
 	val mixpanelAPI: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	// Remember the harvest filter state
 	var harvestFilter by remember { mutableStateOf(filterState.harvested) }
 	// Update the harvest filter state when the filter state changes
@@ -106,13 +95,6 @@ fun HomeAppbar(
 	LaunchedEffect(filterState.verified) {
 		verifiedFilter = filterState.verified
 		verifiedFilter = verifiedFilter.copy(name = context.getString(R.string.verified_farmer))
-	}
-	// Remember the price state
-	val price by remember(dailyPriceState.priceList) {
-		// If there are no prices, set the price to 0.00 else set the price to the first price in the list
-		mutableDoubleStateOf(if (dailyPriceState.priceList.isNotEmpty())
-			dailyPriceState.priceList[0].price
-		else 0.00)
 	}
 	
 	Column(
@@ -131,60 +113,11 @@ fun HomeAppbar(
 			horizontalArrangement = Arrangement.spacedBy(16.dp),
 			verticalAlignment = Alignment.CenterVertically
 		) {
-			// Show the first price of the crop, for the overview of the his today's daily price
-			if (dailyPriceState.loading){ // if loading, show shimmer effect
-				Box(
-					modifier = Modifier
-						.width(80.dp)
-						.height(35.dp)
-						.then(shimmerEffect())
-				)
-			}else {
-				Row(
-					modifier = Modifier
-						.wrapContentHeight()
-						.clickable {
-							priceChange()
-						},
-					verticalAlignment = Alignment.CenterVertically,
-					horizontalArrangement = Arrangement.spacedBy(2.dp)
-				) {
-					// Show the crop image he is dealing with
-					Image(
-						modifier = Modifier
-							.size(35.dp),
-						contentScale = ContentScale.Fit,
-						painter = painterResource(getCropsPic(cropType)),
-						contentDescription = ""
-					)
-					
-					Column(
-						verticalArrangement = Arrangement.Center,
-						horizontalAlignment = Alignment.Start
-					) {
-						Text(
-							text = stringResource(R.string.today),
-							color = greySecondary3,
-							style = MaterialTheme.typography.bodySmall,
-						)
-						Row(
-							verticalAlignment = Alignment.CenterVertically,
-						) {
-							// Show the price of the crop
-							Text(
-								text = "₹ $price", color = greyPrimary3,
-								style = MaterialTheme.typography.titleLarge
-							)
-							// icon to indicate there are other prices available
-							Icon(
-								imageVector = Icons.Outlined.KeyboardArrowDown,
-								contentDescription = "Price Change",
-								tint = greySecondary2
-							)
-						}
-					}
+			MarketPriceButton(
+				onClick = {
+					toPricePage()
 				}
-			}
+			)
 			
 			Spacer(modifier = Modifier.weight(1f))
 			
@@ -217,8 +150,12 @@ fun HomeAppbar(
 					mixpanelAPI.track("CustomerService", JSONObject().apply {
 						put("source", "Home")
 					})
+					cleverTap.pushEvent("CustomerService", mapOf(
+						"source" to "Home",
+						"Identifier" to "Buyer"
+					))
 					val dialIntent = Intent(Intent.ACTION_DIAL).apply {
-						data = Uri.parse("tel:${BuildConfig.CUS_SER}")
+						data = "tel:${BuildConfig.CUS_SER}".toUri()
 					}
 					context.startActivity(dialIntent)
 				},
@@ -230,6 +167,28 @@ fun HomeAppbar(
 					modifier = Modifier
 						.size(16.dp),
 					imageVector = ImageVector.vectorResource(R.drawable.ic_customer_sup),
+					contentDescription = "Customer Support",
+					tint = secondaryColor1
+				)
+			}
+
+			IconButton(
+				onClick = {
+					mixpanelAPI.track("NotificationsPage")
+					cleverTap.pushEvent("NotificationsPage", mapOf(
+						"Identifier" to "Buyer"
+					))
+					cleverTap.initializeInbox()
+					cleverTap.showAppInbox()
+				},
+				colors = IconButtonDefaults.iconButtonColors(
+					containerColor = secondaryColor2Trans1
+				)
+			) {
+				Icon(
+					modifier = Modifier
+						.size(16.dp),
+					imageVector = ImageVector.vectorResource(R.drawable.ic_notification),
 					contentDescription = "Customer Support",
 					tint = secondaryColor1
 				)
@@ -299,7 +258,7 @@ fun HomeAppbar(
 private fun HomeAppbarPreview() {
 	HomeAppbar(
 		priceChange = { },
-		dailyPriceState = GetDailyPriceState(),
+		toPricePage = {},
 		onHarvestFilter = { },
 		onVerifiedFilter = { },
 		toFilterPage = { },

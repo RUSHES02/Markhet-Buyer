@@ -24,14 +24,14 @@ import enp.oneroot.marketplace.ui.theme.surfaceColor
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun CropDetailsScreen(
-	cropId: String,
-	getCropById: (String) -> Unit,
-	cropState: GetCropState<Crop>,
-	navController: NavController,
-	buyerPrice: Double = 0.0,
-	callState: ServiceNumState,
-	createCall: (String, String) -> Unit,
-	clearCallState: () -> Unit
+    cropId: String,
+    getCropById: (String) -> Unit,
+    cropState: GetCropState<Crop>,
+    navController: NavController,
+    buyerPrice: Double = 0.0,
+    callState: CreateCallState,
+    createCall: (String, String) -> Unit,
+    clearCallState: () -> Unit
 ) {
 	Scaffold(
 		modifier = Modifier,
@@ -63,11 +63,11 @@ fun CropDetailsScreen(
 						)
 					)
 			},
-			serviceNumberState = callState,
+			callState = callState,
 			createCall = { toId, cropId ->
 				createCall(toId, cropId)
 			},
-			clearServiceNumState = clearCallState,
+			clearCallState = clearCallState,
 		)
 	}
 }
@@ -81,7 +81,7 @@ private fun CropDetailsScreenPreview() {
 		cropState = GetCropState<Crop>(),
 		navController = rememberNavController(),
 		buyerPrice = 5.30,
-		callState = ServiceNumState(),
+		callState = CreateCallState(),
 		createCall = { a, b -> },
 		clearCallState = {  },
 	)
