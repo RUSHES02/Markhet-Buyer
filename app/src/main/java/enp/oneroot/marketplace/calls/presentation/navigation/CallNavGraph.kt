@@ -38,7 +38,7 @@ fun NavGraphBuilder.callNavGraph(
 						cropId = cropId
 					)
 				},
-				clearCallState = callsViewModel::clearCallState
+				clearCallState = callsViewModel::clearCallState,
 			)
 		}
 	}
