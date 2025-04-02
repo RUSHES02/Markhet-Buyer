@@ -397,15 +397,6 @@ fun HomeScreen(
 								),
 								onFarmClick = { cropId ->
 									onCropClick(cropId)
-									mixPanel.track("FarmDetails", JSONObject().apply {
-										put("source", "FarmHolder")
-										put("crop", cropType)
-									})
-									cleverTap.pushEvent("FarmDetails", mapOf(
-										"Identity" to "BUYER",
-										"source" to "FarmHolder",
-										"crop" to cropType
-									))
 								},
 								loading = cropsState.isLoading,
 								createCall = { farmerId, cropId ->
@@ -417,20 +408,12 @@ fun HomeScreen(
 									cleverTap.pushEvent("Call", mapOf(
 										"Identity" to "BUYER",
 										"source" to "FarmHolder",
-										"crop" to cropType
+										"crop" to cropType,
+										"FarmerId" to farmerId
 									))
 								},
 							)
 						} else {
-							mixPanel.track("FarmDetails", JSONObject().apply {
-								put("source", "MapMarker")
-								put("crop", cropType)
-							})
-							cleverTap.pushEvent("FarmDetails", mapOf(
-								"Identity" to "BUYER",
-								"source" to "MapMarker",
-								"crop" to cropType
-							))
 							FarmPage(
 								modifier = Modifier,
 								id = selectedCropId,

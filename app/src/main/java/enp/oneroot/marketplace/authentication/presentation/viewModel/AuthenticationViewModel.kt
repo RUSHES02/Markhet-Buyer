@@ -595,7 +595,7 @@ class AuthenticationViewModel(
 					"District" to buyer.district,
 					"Taluk" to buyer.taluk,
 					"Language" to buyer.language,
-					"Crop" to buyer.crops
+					"Crop" to buyer.crops.toString()
 				))
 			}
 			_authenticationState.update {
@@ -708,7 +708,7 @@ class AuthenticationViewModel(
 								"District" to buyer.district,
 								"Taluk" to buyer.taluk,
 								"Language" to buyer.language,
-								"Crop" to buyer.crops
+								"Crop" to buyer.crops.toString()
 							))
 						}
 						cleverTap.pushFcmRegistrationId(fcmToken, true)

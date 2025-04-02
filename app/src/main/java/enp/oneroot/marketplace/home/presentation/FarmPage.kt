@@ -192,7 +192,8 @@ fun FarmPage(
 								})
 								cleverTap.pushEvent("Call", mapOf(
 									"Identity" to "BUYER",
-									"source" to "FarmHolder"
+									"source" to "FarmHolder",
+									"FarmerId" to crop!!.farmer.farmerId
 								))
 							},
 							buttonType = ButtonType.SECONDARY,

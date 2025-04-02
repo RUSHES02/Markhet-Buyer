@@ -169,7 +169,7 @@ fun CallLogScreen(
 								})
 								cleverTap.pushEvent("CustomerService", mapOf(
 									"Identity" to "BUYER",
-									"source" to "CallLog"
+									"source" to "CallLog",
 								))
 								val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 									data = Uri.parse("tel:${BuildConfig.CUS_SER}")
@@ -219,7 +219,8 @@ fun CallLogScreen(
 								})
 								cleverTap.pushEvent("Call", mapOf(
 									"Identity" to "BUYER",
-									"source" to "CallHolder"
+									"source" to "CallHolder",
+									"FarmerId" to toId
 								))
 							},
 						)

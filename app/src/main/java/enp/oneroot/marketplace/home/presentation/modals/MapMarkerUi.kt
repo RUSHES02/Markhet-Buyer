@@ -21,5 +21,6 @@ data class MapMarkerUi(
 	val latitude: Double,
 	val longitude: Double,
 	val distance: String,
+	val farmerId: String,
 	val qty: String = "----"
 )
