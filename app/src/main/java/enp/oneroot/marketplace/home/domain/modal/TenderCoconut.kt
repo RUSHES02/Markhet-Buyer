@@ -19,7 +19,7 @@ data class TenderCoconut(
 	val generalHarvestCycleInDays: Int? = null,
 	val heightOfTree: Int? = null,
 	val images: List<String>? = emptyList<String>(),
-	val isCropVerified: Boolean = false,
+	val isVerified: Boolean = false,
 	val lastHarvestDate: String? = null,
 	val nextHarvestDate: String? = null,
 	val numberOfNuts: Int? = null,
@@ -39,7 +39,7 @@ data class TenderCoconut(
 	override fun toCropOverviewUi(context: Context): CropOverviewUi {
 		return CropOverviewUi(
 			name = extractName(),
-			isFarmVerified = farmer.isFarmVerified,
+			isVerified = isVerified,
 			qty = if (numberOfNuts != null && numberOfNuts != 0) {
 				"$numberOfNuts " + context.getString(R.string.nuts)
 			} else if (numberOfTrees != null && numberOfTrees != 0)  {
@@ -76,7 +76,8 @@ data class TenderCoconut(
 			} else {
 				"--" + context.getString(R.string.trees)
 			},
-			cropId = cropId
+			cropId = cropId,
+			farmerId = farmer.farmerId
 		)
 	}
 	

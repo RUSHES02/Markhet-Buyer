@@ -47,7 +47,7 @@ import enp.oneroot.marketplace.calls.presentation.components.CallHolder
 import enp.oneroot.marketplace.calls.presentation.components.CallHolderLoader
 import enp.oneroot.marketplace.calls.presentation.mapper.toCallHolderUi
 import enp.oneroot.marketplace.calls.presentation.state.CallRecordState
-import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
+import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
@@ -67,7 +67,7 @@ fun CallLogScreen(
 	callRecordsState: CallRecordState,
 	getCallRecord: () -> Unit,
 	refreshCallRecord: () -> Unit,
-	callState: CreateCallState,
+	serviceNumberState: ServiceNumState,
 	createCall: (String, CropTypes, String) -> Unit,
 	clearCallState: () -> Unit
 ) {
@@ -89,8 +89,8 @@ fun CallLogScreen(
 		)
 	}
 	val lazyListState = rememberLazyListState()
-	var serviceNumber by remember(callState) {
-		mutableStateOf(callState.phoneNumber)
+	var serviceNumber by remember(serviceNumberState) {
+		mutableStateOf(serviceNumberState.data)
 	}
 	var isRefreshing by remember{mutableStateOf(false)}
 	val pullToRefreshState = rememberPullToRefreshState()
@@ -106,9 +106,9 @@ fun CallLogScreen(
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	LaunchedEffect(callState) {
-		if (callState.success) {
-			serviceNumber = callState.phoneNumber
+	LaunchedEffect(serviceNumberState) {
+		if (serviceNumberState.success) {
+			serviceNumber = serviceNumberState.data
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
@@ -116,8 +116,8 @@ fun CallLogScreen(
 			clearCallState()
 		}
 	}
-	LaunchedEffect(callState.loading) {
-		loadingIndicator = callState.loading
+	LaunchedEffect(serviceNumberState.loading) {
+		loadingIndicator = serviceNumberState.loading
 	}
 	val today = LocalDate.now()
 	val yesterday = today.minusDays(1)
@@ -169,7 +169,7 @@ fun CallLogScreen(
 								})
 								cleverTap.pushEvent("CustomerService", mapOf(
 									"Identity" to "BUYER",
-									"source" to "CallLog"
+									"source" to "CallLog",
 								))
 								val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 									data = Uri.parse("tel:${BuildConfig.CUS_SER}")
@@ -219,7 +219,8 @@ fun CallLogScreen(
 								})
 								cleverTap.pushEvent("Call", mapOf(
 									"Identity" to "BUYER",
-									"source" to "CallHolder"
+									"source" to "CallHolder",
+									"FarmerId" to toId
 								))
 							},
 						)

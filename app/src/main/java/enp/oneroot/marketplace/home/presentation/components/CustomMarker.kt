@@ -20,17 +20,16 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.google.android.gms.maps.model.LatLng
+import com.google.maps.android.compose.GoogleMapComposable
+import com.google.maps.android.compose.MarkerComposable
+import com.google.maps.android.compose.MarkerState
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.utils.getCropsPic
 import enp.oneroot.marketplace.home.presentation.modals.MapMarkerUi
 import enp.oneroot.marketplace.ui.theme.accentColor1
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.primaryColor3
-import com.google.android.gms.maps.model.LatLng
-import com.google.maps.android.compose.GoogleMapComposable
-import com.google.maps.android.compose.MarkerComposable
-import com.google.maps.android.compose.MarkerState
-import com.google.maps.android.compose.MarkerState.Companion.invoke
 
 /**
  * A custom composable function to display a marker on the Google Map.
@@ -132,7 +131,8 @@ private fun CustomMarkerPreview() {
 			longitude = 0.0,
 			distance = "0.0",
 			qty = "856",
-			cropId = "0010100000030303"
+			cropId = "0010100000030303",
+			farmerId = ""
 		),
 		onMarkerClick = { },
 		cropType = CropTypes.BANANA,

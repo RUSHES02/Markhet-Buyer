@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.Log
+import androidx.compose.ui.text.toLowerCase
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -14,6 +15,7 @@ import com.clevertap.android.sdk.CleverTapAPI
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import enp.oneroot.marketplace.R
+import java.util.Locale
 import java.util.UUID
 
 /**
@@ -59,20 +61,28 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             for ((key, value) in remoteMessage.data) {
                 extras.putString(key, value)
             }
-//            val info = CleverTapAPI.getNotificationInfo(extras)
-//            if (info.fromCleverTap) {
-//                // CleverTap will handle the notification
-//                CleverTapAPI.createNotification(applicationContext, extras)
-//                return
-//            }
+
+            // Process CleverTap Push Notification to avoid duplicates
+            CleverTapAPI.processPushNotification(applicationContext, extras)
 
             // Manually process non-CleverTap notifications
             val deepLink: String? = remoteMessage.data["wzrk_dl"] ?: remoteMessage.data["link"]
+            val page = remoteMessage.data["page"]
+            val notificationRoute = "https://oneroot.farm/buyer/" +
+                    when(page?.toUpperCase(Locale.ROOT)){
+                        "HOME" -> NotificationRoutes.HOME
+                        "PRICE" -> NotificationRoutes.PRICE
+                        "PROFILE" -> NotificationRoutes.PROFILE
+                        "CALLS" -> NotificationRoutes.CALLS
+                        "BOOKINGS" -> NotificationRoutes.BOOKINGS
+                        else -> NotificationRoutes.HOME
+                    }
+            Log.d("FCM", "Page: $page")
+            Log.d("FCM", "NotificationRoute: $notificationRoute")
             showNotification(
                 title = remoteMessage.data["nt"] ?: remoteMessage.data["title"] ?: "Markhet Buyer",
                 message = remoteMessage.data["nm"] ?: remoteMessage.data["body"] ?: "Missed to check the app",
-                deepLink = deepLink,
-                page = remoteMessage.data["page"]
+                deepLink = if(deepLink != null) deepLink else notificationRoute,
             )
         }
     }
@@ -121,11 +131,10 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
      * **Note:** This function assumes that `this` refers to a Context instance
      *
      */
-    private fun showNotification(
+    fun showNotification(
         title: String,
         message: String,
         deepLink: String? = null,
-        page: String? = null
     ) {
         Log.d("FCM", "Received DeepLink: $deepLink")
         val channelId = "default_channel_id"

@@ -20,7 +20,6 @@ class CallsRepositoryImpl(
 		toId: String,
 		cropType: CropTypes,
 		cropId: String,
-		serviceNumber: String
 	): Result<Call<out Crop>, NetworkError> {
 		val response = callDataSource.createCall(
 			request = CreateCallRequest(
@@ -28,7 +27,6 @@ class CallsRepositoryImpl(
 				toId = toId,
 				cropName = getCropName(cropType),
 				cropId = cropId,
-				serviceNumber = serviceNumber
 			)
 		).map { it.data.toCall() }
 		return response

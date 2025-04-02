@@ -8,7 +8,7 @@ package enp.oneroot.marketplace.core.presentation.modal
  * presentation in a user interface.
  *
  * @property name The name of the crop. This is a mandatory field.
- * @property isFarmVerified Indicates whether the farm associated with the crop is verified. Defaults to `false`.
+ * @property isVerified Indicates whether the farm associated with the crop is verified. Defaults to `false`.
  * @property qty The quantity of the crop. This is a mandatory field, representing a numerical value with units.
  * @property subHeading A list of strings providing additional sub-headings related to the crop. Defaults to an empty list.
  * @property village The name of the village where the crop is located. Defaults to an empty string.
@@ -18,7 +18,7 @@ package enp.oneroot.marketplace.core.presentation.modal
  */
 data class CropOverviewUi(
 	val name: String,
-	val isFarmVerified: Boolean = false,
+	val isVerified: Boolean = false,
 	val qty: String,
 	val subHeading: List<String> = emptyList<String>(),
 	val village: String = "",

@@ -79,7 +79,8 @@ fun CropOptHolder(
 			// label to show if the crop is ready to harvest or not
 			if (cropOptHolderUi.readyToHarvest) {
 				Text(
-					text = stringResource(R.string.ready_to_harvest_on),
+					text = if(cropOptHolderUi.crop.isVerified) stringResource(R.string.ready_to_harvest_on)
+					else stringResource(R.string.may_be_this_week),
 					style = MaterialTheme.typography.bodySmall,
 					color = greySecondary2
 				)

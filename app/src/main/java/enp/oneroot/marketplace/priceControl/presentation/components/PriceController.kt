@@ -37,6 +37,8 @@ import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.priceControl.domain.modal.Price
 import enp.oneroot.marketplace.ui.theme.greySecondary1
 import enp.oneroot.marketplace.ui.theme.greySecondary4
+import enp.oneroot.marketplace.ui.theme.primaryColor1
+import enp.oneroot.marketplace.ui.theme.primaryColor3
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans2
 
@@ -72,7 +74,10 @@ fun PriceController(
 		)
 		
 		Row(
-			modifier = modifier,
+			modifier = modifier
+				.clip(RoundedCornerShape(20f))
+				.background(primaryColor1)
+				.padding(vertical = 8.dp),
 			horizontalArrangement = Arrangement.SpaceEvenly,
 			verticalAlignment = Alignment.CenterVertically
 		) {
@@ -120,7 +125,7 @@ fun PriceController(
 						),
 						modifier = Modifier
 							.clip(RoundedCornerShape(20f))
-							.background(secondaryColor2Trans2)
+							.background(primaryColor3)
 							.padding(
 								vertical = 8.dp,
 								horizontal = 16.dp

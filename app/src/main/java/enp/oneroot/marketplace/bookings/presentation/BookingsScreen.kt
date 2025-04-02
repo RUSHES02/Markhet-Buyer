@@ -41,7 +41,7 @@ import enp.oneroot.marketplace.bookings.presentation.components.BookingHolderLoa
 import enp.oneroot.marketplace.bookings.presentation.modals.BookingUi
 import enp.oneroot.marketplace.bookings.presentation.modals.toBookingUi
 import enp.oneroot.marketplace.bookings.presentation.state.BookingListState
-import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
+import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
@@ -55,7 +55,7 @@ fun BookingsScreen(
 	modifier: Modifier = Modifier,
 	bookingsListState: BookingListState,
 	selectBooking: (String) -> Unit,
-	callState: CreateCallState,
+	serviceNumberState: ServiceNumState,
 	createCall: (String, String) -> Unit,
 	clearCallState: () -> Unit
 ) {
@@ -80,13 +80,13 @@ fun BookingsScreen(
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	var serviceNumber by remember(callState) {
-		mutableStateOf(callState.phoneNumber)
+	var serviceNumber by remember(serviceNumberState) {
+		mutableStateOf(serviceNumberState.data)
 	}
 	
-	LaunchedEffect(callState) {
-		if (callState.success) {
-			serviceNumber = callState.phoneNumber
+	LaunchedEffect(serviceNumberState) {
+		if (serviceNumberState.success) {
+			serviceNumber = serviceNumberState.data
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
@@ -94,8 +94,8 @@ fun BookingsScreen(
 			clearCallState()
 		}
 	}
-	LaunchedEffect(callState.loading) {
-		loadingIndicator = callState.loading
+	LaunchedEffect(serviceNumberState.loading) {
+		loadingIndicator = serviceNumberState.loading
 	}
 	Scaffold(
 		topBar = {
@@ -144,6 +144,7 @@ fun BookingsScreen(
 								cleverTap.pushEvent("Call", mapOf(
 									"source" to "BookingHolder",
 									"Identity" to "BUYER",
+									"FarmerId" to toId
 								))
 							},
 						)
@@ -163,7 +164,7 @@ private fun BookingsScreenPreview() {
 		modifier = Modifier,
 		bookingsListState = BookingListState(),
 		selectBooking = { },
-		callState = CreateCallState(),
+		serviceNumberState = ServiceNumState(),
 		createCall = { a, b -> },
 		clearCallState = {  },
 	)
