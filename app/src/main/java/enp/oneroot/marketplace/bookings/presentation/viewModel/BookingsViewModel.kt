@@ -9,6 +9,7 @@ import enp.oneroot.marketplace.calls.domain.CallsRepository
 import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.data.local.CropTypeManager
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.domain.util.onError
 import enp.oneroot.marketplace.core.domain.util.onSuccess
@@ -21,6 +22,7 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlin.onSuccess
 
 class BookingsViewModel(
 	private val bookingsRepository: BookingsRepository,
@@ -125,53 +127,31 @@ class BookingsViewModel(
 				}
 		}
 	}
-	
+
 	private val _callState = MutableStateFlow(CreateCallState())
-	fun createCall(
+	val callState = _callState.asStateFlow()
+	fun initiateCall(
 		toId: String,
 		cropId: String
-	) {
+	){
 		viewModelScope.launch(Dispatchers.IO) {
 			_callState.update { it.copy(loading = true) }
-			_serviceCallState.update { it.copy(loading = true) }
-			callsRepository
-				.createCall(
-					fromId = buyerFlow.value.id!!,
-					toId = toId,
-					cropType = cropType,
-					cropId = cropId
-				)
-				.onSuccess {call ->
-					_callState.update {
-						it.copy(
-							loading = false,
-							success = true,
-							data = call
-						)
-					}
-					getServiceNum()
-				}
-				.onError {
-					_callState.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
-					}
-					_serviceCallState.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
-					}
-				}
+			getServiceNum(
+				toId = toId,
+				cropType = cropType,
+				cropId = cropId,
+			)
 		}
 	}
-	
+
 	private val _serviceCallState = MutableStateFlow(ServiceNumState())
-	val serviceCallState = _serviceCallState.asStateFlow()
-	private fun getServiceNum(){
+	private fun getServiceNum(
+		cropType: CropTypes,
+		toId: String,
+		cropId: String
+	){
 		viewModelScope.launch(Dispatchers.IO) {
+			_serviceCallState.update { it.copy(loading = true) }
 			callsRepository
 				.getServiceNumber()
 				.onSuccess { number ->
@@ -182,6 +162,12 @@ class BookingsViewModel(
 							data = number
 						)
 					}
+					createCall(
+						toId = toId,
+						cropType = cropType,
+						cropId = cropId,
+						serviceNumState = number
+					)
 				}
 				.onError {
 					_serviceCallState.update {
@@ -193,14 +179,56 @@ class BookingsViewModel(
 				}
 		}
 	}
-	
-	fun clearServiceState(){
+
+	fun clearCallState(){
 		_serviceCallState.update {
 			it.copy(
 				loading = false,
 				success = false,
 				data = ""
 			)
+		}
+		_callState.update {
+			it.copy(
+				loading = false,
+				success = false,
+				phoneNumber = ""
+			)
+		}
+	}
+
+	private fun createCall(
+		toId: String,
+		cropType: CropTypes,
+		cropId: String,
+		serviceNumState: String
+	) {
+		viewModelScope.launch(Dispatchers.IO) {
+			callsRepository
+				.createCall(
+					fromId = _buyerFlow.value.id!!,
+					toId = toId,
+					cropType = cropType,
+					cropId = cropId,
+					serviceNumber = serviceNumState
+				)
+				.onSuccess {call ->
+					_callState.update {
+						it.copy(
+							loading = false,
+							success = true,
+							phoneNumber = serviceNumState
+						)
+					}
+				}
+				.onError {
+					_callState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
 		}
 	}
 }

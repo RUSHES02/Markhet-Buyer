@@ -37,7 +37,7 @@ import enp.oneroot.marketplace.bookings.presentation.components.BookingHolder
 import enp.oneroot.marketplace.bookings.presentation.components.BookingStatusBar
 import enp.oneroot.marketplace.bookings.presentation.modals.toBookingUi
 import enp.oneroot.marketplace.bookings.presentation.state.BookingState
-import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
+import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.marketplace.core.presentation.components.ButtonType
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
@@ -53,7 +53,7 @@ fun BookingDetailsScreen(
 	reservationId: String,
 	getReservationById: (String) -> Unit,
 	reservationState: BookingState,
-	serviceNumberState: ServiceNumState,
+	serviceNumberState: CreateCallState,
 	createCall: (String, String) -> Unit,
 	clearCallState: () -> Unit,
 	cancelBookings: (String) -> Unit,
@@ -66,7 +66,9 @@ fun BookingDetailsScreen(
 	LaunchedEffect(Unit) {
 		getReservationById(reservationId)
 		mixPanel.track("BookingDetailsPage")
-		cleverTap.pushEvent("BookingDetailsPage")
+		cleverTap.pushEvent("BookingDetailsPage", mapOf(
+			"Identity" to "BUYER",
+		))
 	}
 	val booking by remember(reservationState.data) {
 		mutableStateOf(reservationState.data?.toBookingUi(context))
@@ -76,12 +78,19 @@ fun BookingDetailsScreen(
 		mutableStateOf(false)
 	}
 	var serviceNumber by remember(serviceNumberState) {
-		mutableStateOf(serviceNumberState.data)
+		mutableStateOf(serviceNumberState.phoneNumber)
 	}
 	
 	LaunchedEffect(serviceNumberState) {
 		if (serviceNumberState.success) {
-			serviceNumber = serviceNumberState.data
+			mixPanel.track("CustomerService", JSONObject().apply {
+				put("source", "BookingsDetailsScreen")
+			})
+			cleverTap.pushEvent("CustomerService", mapOf(
+				"source" to "BookingsDetailsScreen",
+				"Identity" to "BUYER"
+			))
+			serviceNumber = serviceNumberState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
@@ -152,7 +161,9 @@ fun BookingDetailsScreen(
 										put("source", "BookingDetails")
 									})
 									cleverTap.pushEvent("Call", mapOf(
-										"source" to "BookingDetails"
+										"source" to "BookingDetails",
+										"Identity" to "BUYER",
+										"FarmerId" to booking!!.farmerId
 									))
 								},
 								buttonType = ButtonType.SECONDARY,
@@ -178,7 +189,8 @@ fun BookingDetailsScreen(
 									put("action", "Cancel")
 								})
 								cleverTap.pushEvent("Reservation", mapOf(
-									"action" to "Cancel"
+									"action" to "Cancel",
+									"Identity" to "BUYER",
 								))
 							},
 							modifier = modifier

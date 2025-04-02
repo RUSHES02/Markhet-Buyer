@@ -41,6 +41,7 @@ import enp.oneroot.marketplace.bookings.presentation.components.BookingHolderLoa
 import enp.oneroot.marketplace.bookings.presentation.modals.BookingUi
 import enp.oneroot.marketplace.bookings.presentation.modals.toBookingUi
 import enp.oneroot.marketplace.bookings.presentation.state.BookingListState
+import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
@@ -52,12 +53,12 @@ import org.koin.compose.koinInject
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BookingsScreen(
-	modifier: Modifier = Modifier,
-	bookingsListState: BookingListState,
-	selectBooking: (String) -> Unit,
-	serviceNumberState: ServiceNumState,
-	createCall: (String, String) -> Unit,
-	clearCallState: () -> Unit
+    modifier: Modifier = Modifier,
+    bookingsListState: BookingListState,
+    selectBooking: (String) -> Unit,
+    serviceNumberState: CreateCallState,
+    createCall: (String, String) -> Unit,
+    clearCallState: () -> Unit
 ) {
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
@@ -67,7 +68,9 @@ fun BookingsScreen(
 	}
 	LaunchedEffect(Unit) {
 		mixPanel.track("BookingsPage")
-		cleverTap.pushEvent("BookingsPage")
+		cleverTap.pushEvent("BookingsPage", mapOf(
+			"Identity" to "BUYER",
+		))
 	}
 	LaunchedEffect(bookingsListState) {
 		if (bookingsListState.success) {
@@ -79,12 +82,11 @@ fun BookingsScreen(
 		mutableStateOf(false)
 	}
 	var serviceNumber by remember(serviceNumberState) {
-		mutableStateOf(serviceNumberState.data)
+		mutableStateOf(serviceNumberState.phoneNumber)
 	}
-	
 	LaunchedEffect(serviceNumberState) {
 		if (serviceNumberState.success) {
-			serviceNumber = serviceNumberState.data
+			serviceNumber = serviceNumberState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
@@ -140,7 +142,9 @@ fun BookingsScreen(
 									put("source", "BookingHolder")
 								})
 								cleverTap.pushEvent("Call", mapOf(
-									"source" to "BookingHolder"
+									"source" to "BookingHolder",
+									"Identity" to "BUYER",
+									"FarmerId" to toId
 								))
 							},
 						)
@@ -160,7 +164,7 @@ private fun BookingsScreenPreview() {
 		modifier = Modifier,
 		bookingsListState = BookingListState(),
 		selectBooking = { },
-		serviceNumberState = ServiceNumState(),
+		serviceNumberState = CreateCallState(),
 		createCall = { a, b -> },
 		clearCallState = {  },
 	)

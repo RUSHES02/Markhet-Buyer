@@ -97,7 +97,9 @@ fun ProfileScreen(
 	LaunchedEffect(Unit) {
 		getBuyerDetails()
 		mixPanel.track("ProfilePage")
-		cleverTap.pushEvent("ProfilePage")
+		cleverTap.pushEvent("ProfilePage", mapOf(
+			"Identity" to "BUYER",
+		))
 	}
 	
 	var priceEditDialog by remember {
@@ -105,9 +107,6 @@ fun ProfileScreen(
 	}
 	if(priceEditDialog){
 		PriceChangeDialog(
-			onDismiss = {
-				priceEditDialog = false
-			},
 			updatePrice = { variety, price ->
 				updatePrice(variety, price)
 			},
@@ -155,6 +154,7 @@ fun ProfileScreen(
 					put("source", "CropChange")
 				})
 				cleverTap.pushEvent("CustomerService", mapOf(
+					"Identity" to "BUYER",
 					"source" to "CropChange"
 				))
 				val dialIntent = Intent(Intent.ACTION_DIAL).apply {
@@ -301,6 +301,7 @@ fun ProfileScreen(
 								put("source", "ProfilePage")
 							})
 							cleverTap.pushEvent("CustomerService", mapOf(
+								"Identity" to "BUYER",
 								"source" to "ProfilePage"
 							))
 							val dialIntent = Intent(Intent.ACTION_DIAL).apply {

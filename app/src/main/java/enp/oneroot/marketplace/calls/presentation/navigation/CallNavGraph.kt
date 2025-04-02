@@ -7,12 +7,17 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import enp.oneroot.marketplace.calls.presentation.CallLogScreen
 import enp.oneroot.marketplace.calls.presentation.viewModel.CallsViewModel
+import enp.oneroot.marketplace.core.data.fcm.NotificationRoutes
 import enp.oneroot.marketplace.core.presentation.navigation.sharedViewModel
+import enp.oneroot.marketplace.home.presentation.navigation.CropDetails
+import enp.oneroot.marketplace.home.presentation.navigation.Home
+import enp.oneroot.marketplace.home.presentation.navigation.PriceScreen
 import enp.oneroot.marketplace.mainContainer.presentation.navigation.CallNavGraph
 import kotlinx.serialization.Serializable
 
 fun NavGraphBuilder.callNavGraph(
-	navController: NavHostController
+	navController: NavHostController,
+	notificationRoute: NotificationRoutes? = null
 ){
 	navigation<CallNavGraph>(
 		startDestination = CallLog,
@@ -20,20 +25,20 @@ fun NavGraphBuilder.callNavGraph(
 		composable<CallLog> {
 			val callsViewModel: CallsViewModel = it.sharedViewModel<CallsViewModel>(navController)
 			val callRecordsState = callsViewModel.callRecordState.collectAsState().value
-			val callState = callsViewModel.serviceCallState.collectAsState().value
+			val callState = callsViewModel.callState.collectAsState().value
 			CallLogScreen(
 				callRecordsState = callRecordsState,
 				getCallRecord = callsViewModel::getCallRecords,
 				refreshCallRecord = callsViewModel::refreshCallRecords,
-				serviceNumberState = callState,
+				callState = callState,
 				createCall = { toId, cropType, cropId ->
-					callsViewModel.createCall(
+					callsViewModel.initiateCall(
 						toId = toId,
 						cropType = cropType,
 						cropId = cropId
 					)
 				},
-				clearCallState = callsViewModel::clearServiceState
+				clearCallState = callsViewModel::clearCallState,
 			)
 		}
 	}
