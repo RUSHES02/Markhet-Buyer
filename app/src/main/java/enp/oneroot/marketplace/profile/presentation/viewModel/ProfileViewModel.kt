@@ -1,6 +1,7 @@
 package enp.oneroot.marketplace.profile.presentation.viewModel
 
 import android.content.Context
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import enp.oneroot.marketplace.core.data.local.CropTypeManager
@@ -13,6 +14,8 @@ import enp.oneroot.marketplace.core.domain.util.onSuccess
 import enp.oneroot.marketplace.core.presentation.utils.ChatHelper
 import enp.oneroot.marketplace.core.presentation.utils.getCropName
 import enp.oneroot.marketplace.home.presentation.state.GetDailyPriceState
+import enp.oneroot.marketplace.marketPrices.domain.MarketPriceRepository
+import enp.oneroot.marketplace.marketPrices.presentation.state.MarketPriceState
 import enp.oneroot.marketplace.priceControl.domain.PriceRepository
 import enp.oneroot.marketplace.profile.domain.ProfileRepository
 import enp.oneroot.marketplace.profile.presentation.state.LogoutState
@@ -32,7 +35,8 @@ class ProfileViewModel(
 	private val profileRepository: ProfileRepository,
 	private val tokenManager: TokenManager,
 	private val cropTypeManager: CropTypeManager,
-	private val priceRepository: PriceRepository
+	private val priceRepository: PriceRepository,
+	private val marketPriceRepository: MarketPriceRepository,
 ): ViewModel() {
 	
 	var cropType = cropTypeManager.getCropType()
@@ -242,6 +246,34 @@ class ProfileViewModel(
 						loading = false,
 						success = false
 					) }
+				}
+		}
+	}
+
+	private val _marketPriceState = MutableStateFlow(MarketPriceState())
+	val marketPriceState = _marketPriceState.asStateFlow()
+	fun loadMarketPrice() {
+		viewModelScope.launch(Dispatchers.IO) {
+			_marketPriceState.update { it.copy(loading = true) }
+			marketPriceRepository
+				.fetchMarkets(cropType)
+				.onSuccess { marketList ->
+					_marketPriceState.update { state ->
+						state.copy(
+							loading = false,
+							success = true,
+							marketList = marketList
+						)
+					}
+					Log.d("HomeVm", "Market Price: ${_marketPriceState.value}")
+				}
+				.onError {
+					_marketPriceState.update { state ->
+						state.copy(
+							loading = false,
+							success = false
+						)
+					}
 				}
 		}
 	}

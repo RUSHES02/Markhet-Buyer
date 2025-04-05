@@ -53,8 +53,6 @@ import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
-import enp.oneroot.marketplace.home.presentation.state.GetDailyPriceState
-import enp.oneroot.marketplace.priceControl.presentation.components.PriceChangeDialog
 import enp.oneroot.marketplace.profile.presentation.components.CropChangeDialog
 import enp.oneroot.marketplace.profile.presentation.components.LanguageChangeDialog
 import enp.oneroot.marketplace.profile.presentation.components.LogOutDialog
@@ -79,9 +77,7 @@ fun ProfileScreen(
 	updateLanguage: (String) -> Unit = {},
 	languageState: UpdateDetailState,
 	clearLanguageState: () -> Unit,
-	dailyPriceState: GetDailyPriceState,
-	updatePrice: (String, Double) -> Unit,
-	updatedPriceState: UpdateDetailState,
+	toPriceScreen: () -> Unit,
 	buyerDetails: Buyer?,
 	logout: () -> Unit,
 	logoutState: LogoutState,
@@ -101,26 +97,7 @@ fun ProfileScreen(
 			"Identity" to "BUYER",
 		))
 	}
-	
-	var priceEditDialog by remember {
-		mutableStateOf(false)
-	}
-	if(priceEditDialog){
-		PriceChangeDialog(
-			updatePrice = { variety, price ->
-				updatePrice(variety, price)
-			},
-			priceState = updatedPriceState,
-			priceObjectList = dailyPriceState.priceList,
-			cropType = cropType,
-			buyerId = buyerDetails?.id ?: ""
-		)
-	}
-	LaunchedEffect(updatedPriceState) {
-		loadingIndicator = updatedPriceState.loading
-		Log.d("ProfileScreen", "Price: ${updatedPriceState.loading}")
-	}
-	
+
 	var languageEditDialog by remember {
 		mutableStateOf(false)
 	}
@@ -275,7 +252,7 @@ fun ProfileScreen(
 					ProfileOptions(
 						name = stringResource(R.string.change_price),
 						onClick = {
-							priceEditDialog = true
+							toPriceScreen()
 						}
 					)
 					ProfileOptions(
@@ -341,20 +318,18 @@ fun restartActivity(context: Context) {
 @Composable
 private fun ProfileScreenPreview() {
 	ProfileScreen(
-		toBookings = {},
-		updateLanguage = { },
-		languageState = UpdateDetailState(),
-		buyerDetails = Buyer(
-			name = "Abhijaan",
-			isVerified = true
-		),
-		logout = {},
-		logoutState = LogoutState(),
-		getBuyerDetails = {},
-		dailyPriceState = GetDailyPriceState(),
-		updatePrice = { a, b -> },
-		updatedPriceState = UpdateDetailState(),
-		cropType = CropTypes.TENDER_COCONUT,
-		clearLanguageState = {  },
-	)
+        toBookings = {},
+        updateLanguage = { },
+        languageState = UpdateDetailState(),
+        buyerDetails = Buyer(
+            name = "Abhijaan",
+            isVerified = true
+        ),
+        logout = {},
+        logoutState = LogoutState(),
+        getBuyerDetails = {},
+        cropType = CropTypes.TENDER_COCONUT,
+        clearLanguageState = { },
+        toPriceScreen = {},
+    )
 }

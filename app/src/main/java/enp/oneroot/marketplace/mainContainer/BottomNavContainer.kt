@@ -219,6 +219,9 @@ fun BottomNavContainer(
 							launchSingleTop = true
 							restoreState = true
 						}
+					},
+					showBottomBar = {
+						navBarVisible = it
 					}
 				)
 			}

@@ -100,13 +100,12 @@ class HomeViewModel (
 			}
 		}
 	}
-	
+
 	private val _getDailyPrice = MutableStateFlow(GetDailyPriceState())
 	val getDailyPrice = _getDailyPrice.asStateFlow()
 	fun getDailyPrice(){
 		viewModelScope.launch(Dispatchers.IO){
 			_getDailyPrice.update { it.copy(loading = true) }
-			_updatePrice.update { it.copy(loading = true, success = false) }
 			priceRepository
 				.getDailyPrice()
 				.onSuccess { priceList ->
@@ -129,7 +128,7 @@ class HomeViewModel (
 				}
 		}
 	}
-	
+
 	private val _updatePrice = MutableStateFlow(UpdateDetailState())
 	val updatePrice = _updatePrice.asStateFlow()
 	fun updatePrice(price: Double, variety: String){
@@ -140,13 +139,13 @@ class HomeViewModel (
 				priceRepository
 					.createDailyPrice(getCropName(cropType), variety, price)
 					.onSuccess {
+						getDailyPrice()
 						_updatePrice.update {
 							it.copy(
 								success = true,
 								loading = false
 							)
 						}
-						getDailyPrice()
 					}
 					.onError {
 						_updatePrice.update {
@@ -167,7 +166,6 @@ class HomeViewModel (
 								loading = false
 							)
 						}
-						getDailyPrice()
 					}
 					.onError {
 						_updatePrice.update {

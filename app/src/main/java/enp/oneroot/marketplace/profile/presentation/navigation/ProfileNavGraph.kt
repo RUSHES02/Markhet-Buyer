@@ -8,10 +8,10 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import enp.oneroot.marketplace.core.data.fcm.NotificationRoutes
-import enp.oneroot.marketplace.core.presentation.navigation.AuthenticationGraph
 import enp.oneroot.marketplace.core.presentation.navigation.sharedViewModel
-import enp.oneroot.marketplace.mainContainer.presentation.navigation.MainContainer
+import enp.oneroot.marketplace.home.presentation.navigation.PriceScreen
 import enp.oneroot.marketplace.mainContainer.presentation.navigation.ProfileNavGraph
+import enp.oneroot.marketplace.marketPrices.presentation.MarketPriceScreen
 import enp.oneroot.marketplace.profile.presentation.ProfileScreen
 import enp.oneroot.marketplace.profile.presentation.viewModel.ProfileViewModel
 import kotlinx.serialization.Serializable
@@ -21,6 +21,7 @@ fun NavGraphBuilder.profileNavGraph(
 	toBookings: () -> Unit,
 	notificationRoute: NotificationRoutes? = null,
 	parentNavHost: NavHostController,
+	showBottomBar: (Boolean) -> Unit
 ){
 	navigation<ProfileNavGraph>(
 		startDestination = ProfileScreen
@@ -31,28 +32,17 @@ fun NavGraphBuilder.profileNavGraph(
 			val languageState = profileViewModel.updateLanguage.collectAsState()
 			val buyerDetails = profileViewModel.buyerFlow.collectAsState().value
 			val logoutState = profileViewModel.logoutState.collectAsState().value
-			val dailyPriceState = profileViewModel.getDailyPrice.collectAsState().value
-			val updateDetailState = profileViewModel.updatePrice.collectAsState().value
-			LaunchedEffect(logoutState) {
-				if (logoutState.success){
-//					parentNavHost.navigate(AuthenticationGraph){
-//						popUpTo(MainContainer){
-//							inclusive = true
-//  					    }
-//					}
-				}
+			LaunchedEffect(Unit) {
+				showBottomBar(true)
 			}
-			
 			ProfileScreen(
 				toBookings = {
 					toBookings()
 				},
 				cropType = profileViewModel.cropType,
-				dailyPriceState = dailyPriceState,
-				updatePrice = { variety, price ->
-					profileViewModel.updatePrice(price = price, variety = variety)
+				toPriceScreen = {
+					navController.navigate(PriceScreen)
 				},
-				updatedPriceState = updateDetailState,
 				updateLanguage = {language ->
 					profileViewModel.updateLanguage(language)
 				},
@@ -64,6 +54,31 @@ fun NavGraphBuilder.profileNavGraph(
 				},
 				logoutState = logoutState,
 				getBuyerDetails = profileViewModel::getBuyerDetails
+			)
+		}
+
+		composable<PriceScreen> { entry ->
+			val profileViewModel: ProfileViewModel = entry.sharedViewModel<ProfileViewModel>(navController)
+			val dailyPriceState = profileViewModel.getDailyPrice.collectAsState().value
+			val updateDetailState = profileViewModel.updatePrice.collectAsState().value
+			val marketPriceState = profileViewModel.marketPriceState.collectAsState().value
+			val buyerDetails = profileViewModel.buyerFlow.value
+			LaunchedEffect(Unit) {
+				showBottomBar(false)
+				profileViewModel.loadMarketPrice()
+			}
+			MarketPriceScreen(
+				marketPriceState = marketPriceState,
+				onBackClick = {
+					navController.popBackStack()
+				},
+				cropType = profileViewModel.cropType,
+				updatePrice = { variety, price ->
+					profileViewModel.updatePrice(price = price, variety = variety)
+				},
+				updatedPriceState = updateDetailState,
+				dailyPriceState = dailyPriceState,
+				buyerId = buyerDetails.id
 			)
 		}
 	}

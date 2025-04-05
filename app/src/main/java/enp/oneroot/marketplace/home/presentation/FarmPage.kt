@@ -176,7 +176,7 @@ fun FarmPage(
 						horizontalArrangement = Arrangement.spacedBy(16.dp)
 					) {
 						CustomButton(
-							text = stringResource(R.string.calls),
+							text = stringResource(R.string.call),
 							icon = R.drawable.ic_outline_call,
 							onClick = {
 								createCall(
