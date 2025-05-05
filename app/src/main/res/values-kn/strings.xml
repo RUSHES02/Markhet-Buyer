@@ -149,4 +149,6 @@
     <string name="market_prices">ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳು</string>
     <string name="price_updated_successfully">ಬೆಲೆ ಯಶಸ್ವಿಯಾಗಿ ಅಪ್‌ಡೇಟ್ ಮಾಡಲಾಗಿದೆ</string>
     <string name="may_be_this_week">ಬಹುಷಃ ಈ ವಾರ</string>
+    <string name="pakka_ready">ಪಕ್ಕಾ ತಯಾರಾಗಿದೆ</string>
+    <string name="may_be_ready">ಬಹುಷಃ ತಯಾರಾಗಿರಬಹುದು</string>
 </resources>

@@ -57,7 +57,13 @@ data class Banana(
 	 * @return a new Banana object with the updated score.
 	 */
 	override fun setScore(): Banana {
-		val distanceScore = 100 - (distance / 100 * 100).toInt()
+		val distanceScore = if (isReadyToHarvest && isVerified){
+			(100 - (distance / 100 * 100).toInt())
+		} else if (isReadyToHarvest && !isVerified){
+			(100 - (distance / 100 * 60).toInt())
+		} else {
+			(100 - (distance / 100 * 25).toInt())
+		}
 		return copy(
 			score = ((if (distanceScore > 0) distanceScore else 0) + score)
 		)
@@ -74,7 +80,7 @@ data class Banana(
 			qty = if (numberOfTreesRTH != null && numberOfTreesRTH != 0) "$numberOfTreesRTH " + context.getString(R.string.plants)
 			else "--" + context.getString(R.string.plants),
 			subHeading = subHeadingList(variety),
-			village = farmer.village,
+			location = farmer.village,
 			distance = "$distance km",
 			info = infoTags,
 			cropId = cropId

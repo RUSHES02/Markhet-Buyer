@@ -31,10 +31,12 @@ import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.presentation.components.CropOverview
 import enp.oneroot.marketplace.core.presentation.components.Tag
 import enp.oneroot.marketplace.home.presentation.modals.CropOptHolderUi
+import enp.oneroot.marketplace.ui.theme.accentColor1
 import enp.oneroot.marketplace.ui.theme.accentColor2
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.primaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
+import enp.oneroot.marketplace.ui.theme.secondaryColor2
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
 
 /**
@@ -77,21 +79,27 @@ fun CropOptHolder(
 			horizontalArrangement = Arrangement.spacedBy(4.dp)
 		) {
 			// label to show if the crop is ready to harvest or not
-			if (cropOptHolderUi.readyToHarvest) {
-				Text(
-					text = if(cropOptHolderUi.crop.isVerified) stringResource(R.string.ready_to_harvest_on)
-					else stringResource(R.string.may_be_this_week),
-					style = MaterialTheme.typography.bodySmall,
-					color = greySecondary2
-				)
-			}
+	//			if (cropOptHolderUi.readyToHarvest) {
+	//				Text(
+//						text = if(cropOptHolderUi.crop.isVerified) stringResource(R.string.ready_to_harvest_on)
+	//					else stringResource(R.string.may_be_this_week),
+	//					style = MaterialTheme.typography.bodySmall,
+	//					color = greySecondary2
+	//				)
+	//			}
 			Row (
 				horizontalArrangement = Arrangement.spacedBy(8.dp)
 			) {
-				// Tag to show ready to harvest
-				if (cropOptHolderUi.readyToHarvest) {
+				// Tag to show verified ready to harvest
+				if (cropOptHolderUi.readyToHarvest && cropOptHolderUi.crop.isVerified) {
 					Tag(
-						text = stringResource(R.string.this_week)
+						bgColor = secondaryColor2,
+						text = stringResource(R.string.pakka_ready)
+					)
+				}else if (cropOptHolderUi.readyToHarvest){
+					Tag(
+						bgColor = accentColor1,
+						text = stringResource(R.string.may_be_ready)
 					)
 				}
 				

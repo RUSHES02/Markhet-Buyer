@@ -46,10 +46,15 @@ import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import com.google.android.play.core.appupdate.AppUpdateOptions
 import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.UpdateAvailability
-import com.google.android.play.core.ktx.isFlexibleUpdateAllowed
 import com.google.android.play.core.ktx.isImmediateUpdateAllowed
 import enp.oneroot.marketplace.authentication.presentation.utils.getAppSignature
-import enp.oneroot.marketplace.core.data.fcm.createNotificationChannel
+import enp.oneroot.marketplace.core.data.fcm.createConversationNotificationChannel
+import enp.oneroot.marketplace.core.data.fcm.createDefaultNotificationChannel
+import enp.oneroot.marketplace.core.data.fcm.createEngageNotificationChannel
+import enp.oneroot.marketplace.core.data.fcm.createHarvestNotificationChannel
+import enp.oneroot.marketplace.core.data.fcm.createMarketPriceNotificationChannel
+import enp.oneroot.marketplace.core.data.fcm.createSurveysNotificationChannel
+import enp.oneroot.marketplace.core.data.fcm.createUpdatesNotificationChannel
 import enp.oneroot.marketplace.core.data.local.TokenManager
 import enp.oneroot.marketplace.core.domain.CoreRepository
 import enp.oneroot.marketplace.core.presentation.navigation.RootNavigationGraph
@@ -58,7 +63,6 @@ import enp.oneroot.marketplace.ui.theme.MarkhetBuyerClientTheme
 import enp.oneroot.marketplace.ui.theme.dangerColor
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 import kotlinx.coroutines.launch
-import org.koin.android.ext.koin.androidContext
 import org.koin.compose.koinInject
 
 class MainActivity : AppCompatActivity(), CTInboxListener {
@@ -72,7 +76,15 @@ class MainActivity : AppCompatActivity(), CTInboxListener {
 		super.onCreate(savedInstanceState)
 		appUpdateManager = AppUpdateManagerFactory.create(applicationContext)
 		checkForUpdates()
-		createNotificationChannel()
+
+		createDefaultNotificationChannel()
+		createHarvestNotificationChannel()
+		createMarketPriceNotificationChannel()
+		createEngageNotificationChannel()
+		createConversationNotificationChannel()
+		createSurveysNotificationChannel()
+		createUpdatesNotificationChannel()
+
 		enableEdgeToEdge()
 		WindowCompat.setDecorFitsSystemWindows(window, false)
 		AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO) // Forces light mode

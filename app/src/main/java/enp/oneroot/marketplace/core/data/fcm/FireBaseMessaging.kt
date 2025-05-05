@@ -68,6 +68,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             // Manually process non-CleverTap notifications
             val deepLink: String? = remoteMessage.data["wzrk_dl"] ?: remoteMessage.data["link"]
             val page = remoteMessage.data["page"]
+            val channel = remoteMessage.data["wzrk_cid"] ?: "default"
             val notificationRoute = "https://oneroot.farm/buyer/" +
                     when(page?.toUpperCase(Locale.ROOT)){
                         "HOME" -> NotificationRoutes.HOME
@@ -83,6 +84,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                 title = remoteMessage.data["nt"] ?: remoteMessage.data["title"] ?: "Markhet Buyer",
                 message = remoteMessage.data["nm"] ?: remoteMessage.data["body"] ?: "Missed to check the app",
                 deepLink = if(deepLink != null) deepLink else notificationRoute,
+                channel = channel
             )
         }
     }
@@ -135,9 +137,21 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         title: String,
         message: String,
         deepLink: String? = null,
+        channel: String
     ) {
         Log.d("FCM", "Received DeepLink: $deepLink")
-        val channelId = "default_channel_id"
+
+        val channelId = when(channel.toLowerCase(Locale.ROOT)){
+            "default" -> NotiChannel.Default().channelId
+            "harvest" -> NotiChannel.Harvest().channelId
+            "price" -> NotiChannel.MarketPrice().channelId
+            "engage" -> NotiChannel.Engage().channelId
+            "conversation" -> NotiChannel.Conversation().channelId
+            "surveys" -> NotiChannel.Surveys().channelId
+            "updates" -> NotiChannel.Updates().channelId
+            else -> NotiChannel.Default().channelId
+        }
+
         val intent = Intent(Intent.ACTION_VIEW).apply {
             data = deepLink?.toUri()
             setPackage(packageName)

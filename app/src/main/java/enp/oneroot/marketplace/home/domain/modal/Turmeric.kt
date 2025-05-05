@@ -28,7 +28,13 @@ data class Turmeric(
 	override fun setDistance(distance: Double): Turmeric = copy(distance = distance)
 	
 	override fun setScore(): Turmeric {
-		val distanceScore = 100 - (distance / 100 * 100).toInt()
+		val distanceScore = if (isReadyToHarvest && isVerified){
+			(100 - (distance / 100 * 100).toInt())
+		} else if (isReadyToHarvest && !isVerified){
+			(100 - (distance / 100 * 60).toInt())
+		} else {
+			(100 - (distance / 100 * 25).toInt())
+		}
 		return copy(
 			score = ((if (distanceScore > 0) distanceScore else 0) + score)
 		)
@@ -40,7 +46,7 @@ data class Turmeric(
 			isVerified = isVerified,
 			qty = getQty(),
 			subHeading = subHeadingList(),
-			village = farmer.village,
+			location = farmer.village,
 			distance = "$distance km",
 			info = infoTags,
 			cropId = cropId

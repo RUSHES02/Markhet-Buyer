@@ -8,19 +8,19 @@ coilCompose = "3.0.2"
 glide = "4.16.0"
 gson = "2.10.1"
 kotlin = "2.0.21"
-coreKtx = "1.15.0"
+coreKtx = "1.16.0"
 junit = "4.13.2"
 junitVersion = "1.2.1"
 espressoCore = "3.6.1"
 lifecycleRuntimeKtx = "2.8.7"
 activityCompose = "1.10.1"
-composeBom = "2025.03.01"
+composeBom = "2025.04.01"
 ktor = "2.3.12"
 koin = "4.0.0"
 compose-material-icons-extended = "1.7.8"
 mapsCompose = "6.2.1"
 material = "1.12.0"
-mixpanelAndroid = "8.0.2"
+mixpanelAndroid = "8.0.3"
 navigationCompose = "2.8.9"
 kotlinxSerializationJson = "2.0.20"
 pagingRuntime = "3.3.6"
@@ -28,7 +28,7 @@ pagingRuntime = "3.3.6"
 playServicesAuth = "21.3.0"
 #playServicesMaps = "19.0.0"
 recyclerview = "1.4.0"
-roomRuntime = "2.6.1"
+roomRuntime = "2.7.1"
 serialization = "1.7.3"
 googleGmsGoogleServices = "4.4.2"
 firebaseMessaging = "24.1.1"
@@ -38,7 +38,7 @@ playServicesLocation = "21.3.0"
 accompanistPermissions = "0.36.0"
 #ksp = "2.0.20-1.0.25"
 #androidx-sqlite = "2.5.0-beta01"
-firebaseCrashlytics = "19.4.2"
+firebaseCrashlytics = "19.4.3"
 googleFirebaseCrashlytics = "3.0.3"
 viewpager = "1.1.0"
 
@@ -125,7 +125,7 @@ android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin_serialization = { id =  "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlinxSerializationJson"}
-google-gms-google-services = { id = "com.google.gms.google-services", version.ref = "googleGmsGoogleServices" }
+    google-gms-google-services = { id = "com.google.gms.google-services", version.ref = "googleGmsGoogleServices" }
 #ksp = { id = "androidx.room", version.ref = "roomRuntime" }
 androidx-room = { id = "androidx.room", version.ref = "roomRuntime" }
 google-firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "googleFirebaseCrashlytics" }

@@ -39,7 +39,7 @@
     <string name="cont">Continue</string>
     <string name="reserve_farm">Reserve Farm</string>
     <string name="date_warning">Please select a valid date</string>
-    <string name="ready_to_harvest_on">Ready to Harvest on</string>
+    <string name="ready_to_harvest_on">Ready to Harvest</string>
     <string name="this_week">This Week</string>
     <string name="ready_now">Ready Now</string>
     <string name="plants">Plants</string>
@@ -149,4 +149,6 @@
     <string name="market_prices">Market Prices</string>
     <string name="price_updated_successfully">Price updated successfully</string>
     <string name="may_be_this_week">May be this week</string>
+    <string name="pakka_ready">Pakka Ready</string>
+    <string name="may_be_ready">May be ready</string>
 </resources>

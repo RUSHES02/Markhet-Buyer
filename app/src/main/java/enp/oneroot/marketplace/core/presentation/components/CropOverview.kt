@@ -125,7 +125,7 @@ fun CropOverview(
 		) {
 			// village text
 			Text(
-				text = cropOverviewUi.village,
+				text = cropOverviewUi.location,
 				style = MaterialTheme.typography.titleMedium,
 				color = greySecondary2
 			)
@@ -187,7 +187,7 @@ private fun CropOverviewPreview() {
 			),
 			cropId = "",
 			distance = "0.3",
-			village = "Allahabad",
+			location = "Allahabad",
 			info = listOf(
 				"Info1",
 				"Info2",

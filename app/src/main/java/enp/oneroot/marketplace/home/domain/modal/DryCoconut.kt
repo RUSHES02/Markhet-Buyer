@@ -29,7 +29,13 @@ data class DryCoconut(
 	override fun setDistance(distance: Double): DryCoconut = copy(distance = distance)
 	
 	override fun setScore(): DryCoconut {
-		val distanceScore = 100 - (distance / 100 * 100).toInt()
+		val distanceScore = if (isHarvested && isVerified){
+			(100 - (distance / 100 * 100).toInt())
+		} else if (isHarvested && !isVerified){
+			(100 - (distance / 100 * 60).toInt())
+		} else {
+			(100 - (distance / 100 * 25).toInt())
+		}
 		return copy(
 			score = ((if (distanceScore > 0) distanceScore else 0) + score)
 		)
@@ -43,7 +49,7 @@ data class DryCoconut(
 			else if (numberOfTrees != null) "$numberOfTrees " + context.getString(R.string.trees)
 			else "--" + context.getString(R.string.nuts),
 			subHeading = subHeadingList(),
-			village = farmer.village,
+			location = farmer.village,
 			distance = "$distance km",
 			info = infoTags,
 			cropId = cropId
