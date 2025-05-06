@@ -1,6 +1,7 @@
 package enp.oneroot.marketplace.home.domain.modal
 
 import android.content.Context
+import android.util.Log
 import enp.oneroot.marketplace.core.presentation.mapper.CropTransformer
 import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
 import enp.oneroot.marketplace.home.presentation.modals.CropOptHolderUi
@@ -33,11 +34,12 @@ data class TenderCoconut(
 		val distanceScore = if (isReadyToHarvest && isVerified){
 			(100 - (distance / 100 * 100).toInt())
 		} else if (isReadyToHarvest && !isVerified){
-			(100 - (distance / 100 * 60).toInt())
+			(100 - (distance / 100 * 0.25).toInt())
 		} else {
-			(100 - (distance / 100 * 25).toInt())
+			0
 		}
 //		val distanceScore = (100 - (distance / 100 * 100).toInt())
+		Log.d("distanceScore", "${farmer.farmerName} || ${score} || ${distanceScore} || ${isReadyToHarvest} || ${isVerified}")
 		return copy(
 			score = ((if (distanceScore > 0) distanceScore else 0) + score)
 		)

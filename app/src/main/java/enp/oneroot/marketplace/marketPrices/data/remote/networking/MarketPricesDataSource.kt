@@ -24,6 +24,7 @@ class MarketPricesDataSource(
 				parameter("page", 1)
 				parameter("limit", 100)
 				parameter("cropNames__contains[]", crop)
+				parameter("origin", "BUYER")
 			}
 		}.map { it.data.map { it.toMarket() } }
 	}
