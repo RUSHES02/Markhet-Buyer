@@ -11,8 +11,8 @@ import enp.oneroot.marketplace.home.presentation.modals.FilterTagUi
  * banana variety. It inherits from [FiltersState], suggesting that it is part of a larger
  * filtering system.
  *
- * @property harvested Represents the filter tag for bananas that are "Ready to Harvest".
- * @property verified Represents the filter tag for bananas from "Verified Farmers".
+ * @property cnfReady Represents the filter tag for bananas that are "Ready to Harvest".
+ * @property mayBeReady Represents the filter tag for bananas from "Verified Farmers".
  * @property districts A list of [FilterTagUi] representing the selected districts.
  *                    Defaults to an empty list, indicating no districts are selected initially.
  * @property taluks A list of [FilterTagUi] representing the selected taluks (sub-districts).
@@ -25,12 +25,12 @@ import enp.oneroot.marketplace.home.presentation.modals.FilterTagUi
  * @see FiltersState
  */
 data class DryCoconutFilterState(
-	override val harvested: FilterTagUi = FilterTagUi(
+	override val cnfReady: FilterTagUi = FilterTagUi(
 		name = "Harvest",
 		category = FilterCategory.HARVEST,
 		isSelected = false
 	),
-	override val verified: FilterTagUi = FilterTagUi(
+	override val mayBeReady: FilterTagUi = FilterTagUi(
 		name = "Verified Farmer",
 		category = FilterCategory.VERIFIED,
 		isSelected = false

@@ -9,9 +9,9 @@ import enp.oneroot.marketplace.home.presentation.modals.FilterTagUi
  *
  * This class is designed to be extended by concrete filter state classes that represent specific filter configurations.
  *
- * @property harvested Represents the filter for items that are ready to be harvested.
+ * @property cnfReady Represents the filter for items that are ready to be harvested.
  *                     It's a [FilterTagUi] object with the name "Ready to Harvest", category [FilterCategory.HARVEST], and initially not selected.
- * @property verified Represents the filter for items associated with a verified farmer.
+ * @property mayBeReady Represents the filter for items associated with a verified farmer.
  *                    It's a [FilterTagUi] object with the name "Verified farmer", category [FilterCategory.VERIFIED], and initially not selected.
  * @property districts Represents the list of filters for different districts.
  *                     It's a list of [FilterTagUi] objects, initially empty.
@@ -21,13 +21,13 @@ import enp.oneroot.marketplace.home.presentation.modals.FilterTagUi
  *                    It's a list of [FilterTagUi] objects, initially empty.
  */
 abstract class FiltersState(
-	open val harvested: FilterTagUi = FilterTagUi(
-		name = "Ready to Harvest",
+	open val cnfReady: FilterTagUi = FilterTagUi(
+		name = "Pakka Ready",
 		category = FilterCategory.HARVEST,
 		isSelected = false
 	),
-	open val verified: FilterTagUi = FilterTagUi(
-		name = "Verified farmer",
+	open val mayBeReady: FilterTagUi = FilterTagUi(
+		name = "May be ready",
 		category = FilterCategory.VERIFIED,
 		isSelected = false
 	),

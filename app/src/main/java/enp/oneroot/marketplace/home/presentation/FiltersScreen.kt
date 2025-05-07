@@ -68,10 +68,10 @@ fun FiltersScreen(
 	val districtList = filtersState.districts.toMutableList()
 	val talukList = filtersState.taluks.toMutableList()
 	val varietyFilterList = filtersState.varieties.toMutableList()
-	var harvestFilter = filtersState.harvested
-	harvestFilter = if (cropType == CropTypes.DRY_COCONUT) harvestFilter.copy(name = stringResource(R.string.harvested))
-		else harvestFilter.copy(name = stringResource(R.string.ready_to_harvest))
-	var verifiedFilter = filtersState.verified.copy(name = stringResource(R.string.verified_farmer))
+	var cnfReadyFilter = filtersState.cnfReady
+	cnfReadyFilter = if (cropType == CropTypes.DRY_COCONUT) cnfReadyFilter.copy(name = stringResource(R.string.harvested))
+		else cnfReadyFilter.copy(name = stringResource(R.string.pakka_ready))
+	var mayBeReadyFilter = filtersState.mayBeReady.copy(name = stringResource(R.string.may_be_ready))
 	val polishedFilterList = (filtersState as? TurmericFilterState)?.polished?.toMutableList() ?: mutableListOf()
 	val typeFilterList = (filtersState as? TurmericFilterState)?.type?.toMutableList() ?: mutableListOf()
 	
@@ -185,20 +185,20 @@ fun FiltersScreen(
 			
 			CategoryFilter(
 				category = stringResource(R.string.is_farm_verified),
-				list = mutableListOf(verifiedFilter),
-				selectedList = mutableListOf(verifiedFilter),
+				list = mutableListOf(mayBeReadyFilter),
+				selectedList = mutableListOf(mayBeReadyFilter),
 				onAddFilter = { tag, selected ->
-					verifiedFilter = verifiedFilter.copy(isSelected = selected)
+					mayBeReadyFilter = mayBeReadyFilter.copy(isSelected = selected)
 				}
 			)
 			
 			CategoryFilter(
 				category = if (cropType != CropTypes.DRY_COCONUT) stringResource(R.string.is_crop_ready_to_harvest)
 					else stringResource(R.string.is_harvested),
-				list = mutableListOf(harvestFilter),
-				selectedList = mutableListOf(harvestFilter),
+				list = mutableListOf(cnfReadyFilter),
+				selectedList = mutableListOf(cnfReadyFilter),
 				onAddFilter = { tag, selected ->
-					harvestFilter = harvestFilter.copy(isSelected = selected)
+					cnfReadyFilter = cnfReadyFilter.copy(isSelected = selected)
 				}
 			)
 			
@@ -210,8 +210,8 @@ fun FiltersScreen(
 				onClick = {
 					Log.d("FiltersScreen", "Filters: $districtList || $talukList || $varietyFilterList")
 					setFilters(
-						harvestFilter.isSelected,
-						verifiedFilter.isSelected,
+						cnfReadyFilter.isSelected,
+						mayBeReadyFilter.isSelected,
 						districtList,
 						talukList,
 						varietyFilterList,

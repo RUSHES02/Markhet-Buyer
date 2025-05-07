@@ -13,6 +13,7 @@ data class Turmeric(
 	override val farmer: Farmer,
 	override val distance: Double = 0.0,
 	override val score: Int = 0,
+	override val isVerified: Boolean = false,
 	val bulbQuantity: Double? = null,
 	val fingerQuantity: Double? = null,
 	val totalQuantity: Double? = null,
@@ -20,7 +21,6 @@ data class Turmeric(
 	val polishType: String? = null,
 	val turmericType: String? = null,
 	val region: String? = null,
-	val isVerified: Boolean = false,
 	val generalHarvestCycleInDays: Int? = null,
 	val readyToHarvestDate: String? = null,
 	val infoTags: List<String>? = emptyList<String>(),
@@ -31,9 +31,9 @@ data class Turmeric(
 		val distanceScore = if (isReadyToHarvest && isVerified){
 			(100 - (distance / 100 * 100).toInt())
 		} else if (isReadyToHarvest && !isVerified){
-			(100 - (distance / 100 * 60).toInt())
+			((100 - distance) / 4).toInt()
 		} else {
-			(100 - (distance / 100 * 25).toInt())
+			0
 		}
 		return copy(
 			score = ((if (distanceScore > 0) distanceScore else 0) + score)

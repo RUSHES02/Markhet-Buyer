@@ -13,6 +13,7 @@ sealed class Crop{
 	abstract val isReadyToHarvest: Boolean
 	abstract val score: Int
 	abstract val distance: Double
+	abstract val isVerified: Boolean
 	
 	abstract fun setDistance(distance: Double): Crop
 	abstract fun setScore(): Crop

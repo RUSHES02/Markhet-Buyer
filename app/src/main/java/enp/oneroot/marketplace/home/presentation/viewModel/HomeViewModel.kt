@@ -49,7 +49,6 @@ import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import kotlin.onSuccess
 
 /**
  * View model for home module screens.
@@ -320,8 +319,8 @@ class HomeViewModel (
 			val filteredCrops = _cropsState.value.crops.filter { crop ->
 				val locationFilter = (selectedDistricts.isEmpty() || selectedDistricts.contains(crop.farmer.district)) &&
 					(selectedTaluks.isEmpty() || selectedTaluks.contains(crop.farmer.taluk))
-				val verifiedFilter = !filters.verified.isSelected || crop.farmer.isFarmVerified
-				val harvestedFilter = !filters.harvested.isSelected || crop.isReadyToHarvest
+				val verifiedFilter = !filters.mayBeReady.isSelected || crop.isReadyToHarvest
+				val harvestedFilter = !filters.cnfReady.isSelected || (crop.isReadyToHarvest && crop.isVerified)
 				val varietyFilter = (selectedVarieties.isEmpty() || selectedVarieties.contains(crop.variety))
 				
 				when (filters){
@@ -359,24 +358,24 @@ class HomeViewModel (
 		_filtersState.update { currentFiltersState ->
 			when (currentFiltersState) {
 				is TenderCoconutFilterState -> currentFiltersState.copy(
-					harvested = currentFiltersState.harvested.copy(isSelected = harvest ?: currentFiltersState.harvested.isSelected),
-					verified = verified?.let { currentFiltersState.verified.copy(isSelected = it) } ?: currentFiltersState.verified,
+					cnfReady = currentFiltersState.cnfReady.copy(isSelected = harvest ?: currentFiltersState.cnfReady.isSelected),
+					mayBeReady = verified?.let { currentFiltersState.mayBeReady.copy(isSelected = it) } ?: currentFiltersState.mayBeReady,
 					districts = districts ?: currentFiltersState.districts,
 					taluks = taluks ?: currentFiltersState.taluks,
 					varieties = varieties ?: currentFiltersState.varieties
 				)
 				
 				is DryCoconutFilterState -> currentFiltersState.copy(
-					harvested = currentFiltersState.harvested.copy(isSelected = harvest ?: currentFiltersState.harvested.isSelected),
-					verified = verified?.let { currentFiltersState.verified.copy(isSelected = it) } ?: currentFiltersState.verified,
+					cnfReady = currentFiltersState.cnfReady.copy(isSelected = harvest ?: currentFiltersState.cnfReady.isSelected),
+					mayBeReady = verified?.let { currentFiltersState.mayBeReady.copy(isSelected = it) } ?: currentFiltersState.mayBeReady,
 					districts = districts ?: currentFiltersState.districts,
 					taluks = taluks ?: currentFiltersState.taluks,
 					varieties = varieties ?: currentFiltersState.varieties
 				)
 				
 				is TurmericFilterState -> currentFiltersState.copy(
-					harvested = currentFiltersState.harvested.copy(isSelected = harvest ?: currentFiltersState.harvested.isSelected),
-					verified = verified?.let { currentFiltersState.verified.copy(isSelected = it) } ?: currentFiltersState.verified,
+					cnfReady = currentFiltersState.cnfReady.copy(isSelected = harvest ?: currentFiltersState.cnfReady.isSelected),
+					mayBeReady = verified?.let { currentFiltersState.mayBeReady.copy(isSelected = it) } ?: currentFiltersState.mayBeReady,
 					districts = districts ?: currentFiltersState.districts,
 					taluks = taluks ?: currentFiltersState.taluks,
 					varieties = varieties ?: currentFiltersState.varieties,
@@ -385,8 +384,8 @@ class HomeViewModel (
 				)
 				
 				is BananaFilterState -> currentFiltersState.copy(
-					harvested = currentFiltersState.harvested.copy(isSelected = harvest ?: currentFiltersState.harvested.isSelected),
-					verified = verified?.let { currentFiltersState.verified.copy(isSelected = it) } ?: currentFiltersState.verified,
+					cnfReady = currentFiltersState.cnfReady.copy(isSelected = harvest ?: currentFiltersState.cnfReady.isSelected),
+					mayBeReady = verified?.let { currentFiltersState.mayBeReady.copy(isSelected = it) } ?: currentFiltersState.mayBeReady,
 					districts = districts ?: currentFiltersState.districts,
 					taluks = taluks ?: currentFiltersState.taluks,
 					varieties = varieties ?: currentFiltersState.varieties

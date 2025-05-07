@@ -25,10 +25,10 @@ data class Banana(
 	override val farmer: Farmer,
 	override val distance: Double = 0.0,
 	override val score: Int = 0,
+	override val isVerified: Boolean = false,
 	val cutCount: Int? = null,
 	val cutType: String? = null,
 	val generalHarvestCycleInDays: Int? = null,
-	val isVerified: Boolean = false,
 	val numberOfTrees: Int? = null,
 	val numberOfTreesRTH: Int? = null,
 	val readyToHarvestDate: String? = null,
@@ -60,9 +60,9 @@ data class Banana(
 		val distanceScore = if (isReadyToHarvest && isVerified){
 			(100 - (distance / 100 * 100).toInt())
 		} else if (isReadyToHarvest && !isVerified){
-			(100 - (distance / 100 * 60).toInt())
+			((100 - distance) / 4).toInt()
 		} else {
-			(100 - (distance / 100 * 25).toInt())
+			0
 		}
 		return copy(
 			score = ((if (distanceScore > 0) distanceScore else 0) + score)

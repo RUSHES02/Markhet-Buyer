@@ -63,7 +63,7 @@ fun MarketPriceButton(
         modifier = Modifier
             .clip(RoundedCornerShape(20f))
             .background(secondaryColor2Trans1)
-            .clickable{
+            .clickable {
                 onClick()
             }
             .border(
@@ -85,7 +85,7 @@ fun MarketPriceButton(
         )
 
         Text(
-            text = stringResource(R.string.market_prices),
+            text = stringResource(R.string.mandi_prices),
             style = MaterialTheme.typography.titleLarge,
             color = greyPrimary3,
         )

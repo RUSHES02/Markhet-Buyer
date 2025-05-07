@@ -80,21 +80,21 @@ fun HomeAppbar(
 	val mixpanelAPI: MixpanelAPI = koinInject()
 	val cleverTap: CleverTapAPI = koinInject()
 	// Remember the harvest filter state
-	var harvestFilter by remember { mutableStateOf(filterState.harvested) }
+	var cnfReadyFilter by remember { mutableStateOf(filterState.cnfReady) }
 	// Update the harvest filter state when the filter state changes
-	LaunchedEffect(filterState.harvested) {
-		harvestFilter = filterState.harvested
+	LaunchedEffect(filterState.cnfReady) {
+		cnfReadyFilter = filterState.cnfReady
 		// Set the name of the filter based on the crop type. If dry coconut, set the name to "Harvested", else "Ready to Harvest"
-		harvestFilter = if (cropType == CropTypes.DRY_COCONUT) harvestFilter.copy(name = context.getString(R.string.harvested))
-		else harvestFilter.copy(name = context.getString(R.string.ready_to_harvest))
+		cnfReadyFilter = if (cropType == CropTypes.DRY_COCONUT) cnfReadyFilter.copy(name = context.getString(R.string.harvested))
+		else cnfReadyFilter.copy(name = context.getString(R.string.pakka_ready))
 	}
 	
 	// Remember the verified filter state
-	var verifiedFilter by remember { mutableStateOf(filterState.verified.copy(name = context.getString(R.string.verified_farmer))) }
+	var mayBeReadyFilter by remember { mutableStateOf(filterState.mayBeReady.copy(name = context.getString(R.string.may_be_ready))) }
 	// Update the verified filter state when the filter state changes
-	LaunchedEffect(filterState.verified) {
-		verifiedFilter = filterState.verified
-		verifiedFilter = verifiedFilter.copy(name = context.getString(R.string.verified_farmer))
+	LaunchedEffect(filterState.mayBeReady) {
+		mayBeReadyFilter = filterState.mayBeReady
+		mayBeReadyFilter = mayBeReadyFilter.copy(name = context.getString(R.string.may_be_ready))
 	}
 	
 	Column(
@@ -235,7 +235,7 @@ fun HomeAppbar(
 			) {
 				// harvest filter tag
 				FilterTag(
-					filterTag = harvestFilter,
+					filterTag = cnfReadyFilter,
 					onClick = { applied ->
 						onHarvestFilter(applied)
 					},
@@ -243,7 +243,7 @@ fun HomeAppbar(
 				
 				// verified farmer filter tag
 				FilterTag(
-					filterTag = verifiedFilter,
+					filterTag = mayBeReadyFilter,
 					onClick = { applied ->
 						onVerifiedFilter(applied)
 					},

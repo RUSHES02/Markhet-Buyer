@@ -15,12 +15,12 @@ data class TenderCoconut(
 	override val farmer: Farmer,
 	override val distance: Double = 0.0,
 	override val score: Int = 0,
-	val ageOfTree: Int? = null,
+    override val isVerified: Boolean = false,
+    val ageOfTree: Int? = null,
 	val chutePercentage: Int? = null,
 	val generalHarvestCycleInDays: Int? = null,
 	val heightOfTree: Int? = null,
 	val images: List<String>? = emptyList<String>(),
-	val isVerified: Boolean = false,
 	val lastHarvestDate: String? = null,
 	val nextHarvestDate: String? = null,
 	val numberOfNuts: Int? = null,
@@ -34,7 +34,7 @@ data class TenderCoconut(
 		val distanceScore = if (isReadyToHarvest && isVerified){
 			(100 - (distance / 100 * 100).toInt())
 		} else if (isReadyToHarvest && !isVerified){
-			(100 - (distance / 100 * 0.25).toInt())
+			((100 - distance) / 4).toInt()
 		} else {
 			0
 		}
