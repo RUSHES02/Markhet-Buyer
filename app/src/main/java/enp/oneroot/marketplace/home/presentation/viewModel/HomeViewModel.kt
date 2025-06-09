@@ -234,6 +234,8 @@ class HomeViewModel (
 				.onSuccess { items ->
 					val newList = items
 						.map { crop ->
+							Log.d("homeViewModel", "FarmScoreVM: ${crop.score} || ${crop.farmer.farmerName} ||  ${crop.isReadyToHarvest} || ${crop.isVerified}")
+
 							crop
 								.setDistance(
 									DistanceCalculator.haversine(

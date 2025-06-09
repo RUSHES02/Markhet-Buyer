@@ -105,7 +105,7 @@ fun FarmsList(
 				if (i >= filteredCropsState.crops.size - 1 && !filteredCropsState.endReached && !filteredCropsState.isLoading) {
 					loadNextCrops()
 				}
-				Log.d(TAG, "FarmScore: ${crops.value[i].score} || ${crops.value[i].farmer.farmerName}")
+				Log.d(TAG, "FarmScore: ${crops.value[i].score} || ${crops.value[i].farmer.farmerName} ||  ${crops.value[i].isReadyToHarvest} || ${crops.value[i].isVerified}")
 				CropOptHolder(
 					cropOptHolderUi = crop,
 					modifier = Modifier
