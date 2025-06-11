@@ -223,6 +223,8 @@ class HomeViewModel (
 			_filterCrops.update { it.copy(isLoading = loading)}
 		},
 		onRequest = { nextPage ->
+			Log.d("homeViewModel", "FarmsCheck: OR $nextPage")
+			Log.d("homeViewModel", "FarmsCheck: NP ${_cropsState.value.page}")
 			homeRepository.getCropList(nextPage, 10)
 		},
 		getNextKey = {
@@ -234,7 +236,7 @@ class HomeViewModel (
 				.onSuccess { items ->
 					val newList = items
 						.map { crop ->
-							Log.d("homeViewModel", "FarmScoreVM: ${crop.score} || ${crop.farmer.farmerName} ||  ${crop.isReadyToHarvest} || ${crop.isVerified}")
+							Log.d("homeViewModel", "FarmsCheck: ${crop.score} || ${crop.farmer.farmerName} ||  ${crop.isReadyToHarvest} || ${crop.isVerified}")
 
 							crop
 								.setDistance(
@@ -250,7 +252,7 @@ class HomeViewModel (
 						it.copy(
 							crops = (_cropsState.value.crops + newList)
 								.distinctBy { it.cropId },
-							page = _cropsState.value.page + 1,
+							page = _cropsState.value.page,
 							endReached = items.isEmpty(),
 							isLoading = false,
 							success = true
@@ -260,7 +262,7 @@ class HomeViewModel (
 						it.copy(
 							crops = (_filterCrops.value.crops + newList)
 								.distinctBy { it.cropId },
-							page = _cropsState.value.page + 1,
+							page = _cropsState.value.page,
 							endReached = items.isEmpty(),
 							isLoading = false,
 							success = true

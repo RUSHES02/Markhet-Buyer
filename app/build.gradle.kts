@@ -165,4 +165,5 @@ dependencies {
 	implementation (libs.androidx.viewpager)
 	implementation (libs.material)
 	implementation (libs.glide)
+//	implementation (libs.smartlook.android)
 }

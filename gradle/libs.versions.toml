@@ -1,27 +1,27 @@
 [versions]
 agp = "8.10.1"
-appcompat = "1.7.0"
+appcompat = "1.7.1"
 appUpdateKtx = "2.1.0"
 appUpdate = "2.1.0"
-clevertapAndroidSdk = "7.3.1"
+clevertapAndroidSdk = "7.4.0"
 coilCompose = "3.0.2"
 glide = "4.16.0"
-gson = "2.10.1"
+gson = "2.11.0"
 kotlin = "2.0.21"
 coreKtx = "1.16.0"
 junit = "4.13.2"
 junitVersion = "1.2.1"
 espressoCore = "3.6.1"
-lifecycleRuntimeKtx = "2.8.7"
+lifecycleRuntimeKtx = "2.9.1"
 activityCompose = "1.10.1"
-composeBom = "2025.04.01"
+composeBom = "2025.06.00"
 ktor = "2.3.12"
 koin = "4.0.0"
 compose-material-icons-extended = "1.7.8"
 mapsCompose = "6.2.1"
 material = "1.12.0"
-mixpanelAndroid = "8.0.3"
-navigationCompose = "2.8.9"
+mixpanelAndroid = "8.2.0"
+navigationCompose = "2.9.0"
 kotlinxSerializationJson = "2.0.20"
 pagingRuntime = "3.3.6"
 #playServices = "17.0.0"
@@ -38,8 +38,9 @@ playServicesLocation = "21.3.0"
 accompanistPermissions = "0.36.0"
 #ksp = "2.0.20-1.0.25"
 #androidx-sqlite = "2.5.0-beta01"
-firebaseCrashlytics = "19.4.3"
-googleFirebaseCrashlytics = "3.0.3"
+firebaseCrashlytics = "19.4.4"
+googleFirebaseCrashlytics = "3.0.4"
+smartlookAndroid = "1.7"
 viewpager = "1.1.0"
 
 [libraries]
@@ -119,6 +120,7 @@ androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-man
 androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 androidx-runner = { group = "androidx.test", name = "runner", version.ref = "runner" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+smartlook-android = { module = "com.smartlook.recording:smartlook-android", version.ref = "smartlookAndroid" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
