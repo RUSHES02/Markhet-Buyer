@@ -61,6 +61,7 @@ android {
 			properties.load(project.rootProject.file("local.properties").inputStream())
 			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("DEV_URL")}\"")
 			buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("MIXPANEL")}\"")
+			buildConfigField("String", "SMARTLOOK", "\"${properties.getProperty("SMARTLOOK")}\"")
 			buildConfigField("Boolean", "IS_DEBUG_BUILD", "true")
 
 			manifestPlaceholders["clevertap_acc_id"] = properties.getProperty("DEBUG_CT_ACC_ID")
@@ -71,6 +72,7 @@ android {
 			properties.load(project.rootProject.file("local.properties").inputStream())
 			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("PROD_URL")}\"")
 			buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("PROD_MIXPANEL")}\"")
+			buildConfigField("String", "SMARTLOOK", "\"${properties.getProperty("SMARTLOOK")}\"")	
 			buildConfigField("Boolean", "IS_DEBUG_BUILD", "false")
 
 			manifestPlaceholders["clevertap_acc_id"] = properties.getProperty("RELEASE_CT_ACC_ID")
@@ -165,5 +167,8 @@ dependencies {
 	implementation (libs.androidx.viewpager)
 	implementation (libs.material)
 	implementation (libs.glide)
-//	implementation (libs.smartlook.android)
+	//smartlook
+//	implementation (libs.sentry.android)
+//	implementation (libs.sentry.compose.android)
+	implementation(libs.smartlook.analytics)
 }

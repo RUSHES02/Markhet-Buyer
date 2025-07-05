@@ -16,6 +16,7 @@ dependencyResolutionManagement {
 	repositories {
 		google()
 		mavenCentral()
+		maven("https://sdk.smartlook.com/android/release")
 	}
 }
 

@@ -29,6 +29,8 @@ playServicesAuth = "21.3.0"
 #playServicesMaps = "19.0.0"
 recyclerview = "1.4.0"
 roomRuntime = "2.7.1"
+sentryAndroid = "8.13.2"
+sentryComposeAndroid = "8.13.2"
 serialization = "1.7.3"
 googleGmsGoogleServices = "4.4.2"
 firebaseMessaging = "24.1.1"
@@ -40,7 +42,7 @@ accompanistPermissions = "0.36.0"
 #androidx-sqlite = "2.5.0-beta01"
 firebaseCrashlytics = "19.4.4"
 googleFirebaseCrashlytics = "3.0.4"
-smartlookAndroid = "1.7"
+smartlookAnalytics = "2.1.0"
 viewpager = "1.1.0"
 
 [libraries]
@@ -120,14 +122,16 @@ androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-man
 androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 androidx-runner = { group = "androidx.test", name = "runner", version.ref = "runner" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
-smartlook-android = { module = "com.smartlook.recording:smartlook-android", version.ref = "smartlookAndroid" }
+sentry-android = { module = "io.sentry:sentry-android", version.ref = "sentryAndroid" }
+sentry-compose-android = { module = "io.sentry:sentry-compose-android", version.ref = "sentryComposeAndroid" }
+smartlook-analytics = { module = "com.smartlook.android:smartlook-analytics", version.ref = "smartlookAnalytics" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin_serialization = { id =  "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlinxSerializationJson"}
-    google-gms-google-services = { id = "com.google.gms.google-services", version.ref = "googleGmsGoogleServices" }
+google-gms-google-services = { id = "com.google.gms.google-services", version.ref = "googleGmsGoogleServices" }
 #ksp = { id = "androidx.room", version.ref = "roomRuntime" }
 androidx-room = { id = "androidx.room", version.ref = "roomRuntime" }
 google-firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "googleFirebaseCrashlytics" }
