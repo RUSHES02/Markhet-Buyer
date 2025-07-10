@@ -70,7 +70,7 @@ class MarkhetBuyerApp: Application(), CTPushAmpListener {
 		val deepLink = p0?.getString("wzrk_dl") ?: p0?.getString("link")
 		val page = p0?.getString("page")
 		val notificationRoute = "https://oneroot.farm/buyer/" +
-				when(page?.toUpperCase(Locale.ROOT)){
+				when(page?.uppercase(Locale.ROOT)){
 					"HOME" -> NotificationRoutes.HOME
 					"PRICE" -> NotificationRoutes.PRICE
 					"PROFILE" -> NotificationRoutes.PROFILE

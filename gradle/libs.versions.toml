@@ -1,5 +1,6 @@
 [versions]
 agp = "8.11.0"
+analyticsAndroid = "1.21.3"
 appcompat = "1.7.1"
 appUpdateKtx = "2.1.0"
 appUpdate = "2.1.0"
@@ -47,6 +48,7 @@ viewpager = "1.1.0"
 
 [libraries]
 
+analytics-android = { module = "com.amplitude:analytics-android", version.ref = "analyticsAndroid" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 androidx-appcompat-resources = { module = "androidx.appcompat:appcompat-resources", version.ref = "appcompat" }
 androidx-core = { module = "androidx.core:core", version.ref = "coreKtx" }

@@ -36,6 +36,8 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.amplitude.android.Amplitude
+import com.amplitude.android.Configuration
 import com.clevertap.android.sdk.CTInboxListener
 import com.clevertap.android.sdk.CleverTapAPI
 import com.google.android.gms.common.ConnectionResult
@@ -142,7 +144,15 @@ class MainActivity : AppCompatActivity(), CTInboxListener {
 					}
 				}
 			}
-			
+
+			val amplitude = Amplitude(
+				Configuration(
+					apiKey = "BuildConfig",
+					context = applicationContext,
+					flushIntervalMillis = 50000,
+					flushQueueSize = 20,
+				)
+			)
 			MarkhetBuyerClientTheme {
 				Scaffold(
 					modifier = Modifier.fillMaxSize()
