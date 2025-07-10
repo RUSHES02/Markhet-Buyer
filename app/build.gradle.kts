@@ -13,7 +13,7 @@ plugins {
 
 android {
 	namespace = "enp.oneroot.marketplace"
-	compileSdk = 35
+	compileSdk = 36
 	
 	signingConfigs {
 		create("release") {
@@ -32,7 +32,7 @@ android {
 	defaultConfig {
 		applicationId = "enp.oneroot.marketplace"
 		minSdk = 27
-		targetSdk = 35
+		targetSdk = 36
 		versionCode = 48
 		versionName = "2.2.0"
 		
