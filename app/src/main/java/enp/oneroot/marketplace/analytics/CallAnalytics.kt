@@ -3,6 +3,7 @@ package enp.oneroot.marketplace.analytics
 import com.amplitude.android.Amplitude
 import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
+import enp.oneroot.marketplace.core.domain.CropTypes
 import org.json.JSONObject
 
 class CallAnalytics(
@@ -12,23 +13,23 @@ class CallAnalytics(
 ){
     enum class CallSource(val value: String) {
         FARM_HOLDER("FarmHolder"),
-        MARKETPLACE("Marketplace"),
-        SUPPORT("Support"),
-        OTHER("Other")
+        FARM_PAGE("FarmPage"),
         // Add more as needed
     }
 
-    fun trackCallSource(source: CallSource, farmerId: String) {
+    fun trackCallSource(source: CallSource, farmerId: String, cropType: CropTypes) {
         // Mixpanel
         mixpanel.track("Call", JSONObject().apply {
             put("source", source.value)
+            put("CropType", cropType.name)
         })
 
         // CleverTap
         cleverTap.pushEvent("Call", mapOf(
             "Identity" to "BUYER",
             "source" to source.value,
-            "FarmerId" to farmerId
+            "FarmerId" to farmerId,
+            "CropType" to cropType
         ))
 
         // Amplitude
@@ -37,7 +38,8 @@ class CallAnalytics(
             mutableMapOf(
                 "Identity" to "BUYER",
                 "source" to source.value,
-                "FarmerId" to farmerId
+                "FarmerId" to farmerId,
+                "CropType" to cropType
             )
         )
     }

@@ -12,4 +12,5 @@ class Analytics(
     val auth = AuthAnalytics(mixpanel, cleverTap, amplitude)
     val call = CallAnalytics(mixpanel, cleverTap, amplitude)
     val reservation = ReservationAnalytics(mixpanel, cleverTap, amplitude)
+    val farm = FarmAnalytics(mixpanel, cleverTap, amplitude)
 }

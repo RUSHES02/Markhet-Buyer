@@ -25,9 +25,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
-import com.clevertap.android.sdk.CleverTapAPI
-import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.analytics.Analytics
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
@@ -62,8 +61,7 @@ fun FiltersScreen(
 	filtersState: FiltersState
 ) {
 	val d = Log.d("FiltersScreen", "Filters: ${filtersState}")
-	val mixpanelAPI: MixpanelAPI = koinInject()
-	val cleverTap: CleverTapAPI = koinInject()
+	val analytics: Analytics = koinInject()
 	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	val districtList = filtersState.districts.toMutableList()
 	val talukList = filtersState.taluks.toMutableList()
@@ -105,10 +103,7 @@ fun FiltersScreen(
 	}.toMutableList()
 	
 	LaunchedEffect(Unit) {
-		mixpanelAPI.track("FiltersPage")
-		cleverTap.pushEvent("FiltersPage", mapOf(
-			"Identity" to "BUYER",
-		))
+		analytics.farm.trackFiltersPage()
 	}
 	Scaffold(
 		modifier = Modifier.fillMaxSize(),

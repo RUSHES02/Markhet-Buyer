@@ -57,7 +57,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import com.clevertap.android.sdk.CleverTapAPI
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.google.android.gms.common.api.ResolvableApiException
@@ -69,7 +68,8 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.rememberCameraPositionState
-import com.mixpanel.android.mpmetrics.MixpanelAPI
+import enp.oneroot.marketplace.analytics.Analytics
+import enp.oneroot.marketplace.analytics.CallAnalytics
 import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.Buyer
@@ -120,8 +120,7 @@ fun HomeScreen(
 	deeplinkCropId: String? = null
 ) {
 	val context = LocalContext.current
-	val mixPanel: MixpanelAPI = koinInject()
-	val cleverTap: CleverTapAPI = koinInject()
+	val analytics: Analytics = koinInject()
 	val sheetState = rememberStandardBottomSheetState(
 		initialValue = SheetValue.Expanded,
 		skipHiddenState = false,
@@ -299,13 +298,7 @@ fun HomeScreen(
 	}
 
 	LaunchedEffect(isFirstSession) {
-		mixPanel.track("HomePageViewed", JSONObject().apply {
-			put("firstSession", isFirstSession)
-		})
-		cleverTap.pushEvent("HomePage", mapOf(
-			"Identity" to "BUYER",
-			"firstSession" to isFirstSession
-		))
+		analytics.farm.trackHomePageViewed(isFirstSession)
 	}
 	
 	var bottomSheetType by remember {
@@ -326,15 +319,9 @@ fun HomeScreen(
 			.collect{ value ->
 				if (value == SheetValue.PartiallyExpanded){
 					selectedCropId = ""
-					mixPanel.track("MapView")
-					cleverTap.pushEvent("MapView", mapOf(
-						"Identity" to "BUYER",
-					))
+					analytics.farm.trackHomeViewEvent("MapView")
 				}else {
-					mixPanel.track("FarmList")
-					cleverTap.pushEvent("FarmList", mapOf(
-						"Identity" to "BUYER",
-					))
+					analytics.farm.trackHomeViewEvent("FarmList")
 				}
 //				if (value == SheetValue.Hidden){
 //					sheetState.partialExpand()
@@ -401,16 +388,11 @@ fun HomeScreen(
 								loading = cropsState.isLoading,
 								createCall = { farmerId, cropId ->
 									createCall(farmerId, cropId)
-									mixPanel.track("Call", JSONObject().apply {
-										put("source", "FarmHolder")
-										put("crop", cropType)
-									})
-									cleverTap.pushEvent("Call", mapOf(
-										"Identity" to "BUYER",
-										"source" to "FarmHolder",
-										"crop" to cropType,
-										"FarmerId" to farmerId
-									))
+									analytics.call.trackCallSource(
+										source = CallAnalytics.CallSource.FARM_PAGE,
+										farmerId = farmerId,
+										cropType = cropType
+									)
 								},
 							)
 						} else {

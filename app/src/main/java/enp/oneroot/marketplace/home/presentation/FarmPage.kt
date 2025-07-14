@@ -35,6 +35,7 @@ import enp.oneroot.marketplace.analytics.Analytics
 import enp.oneroot.marketplace.analytics.CallAnalytics
 import enp.oneroot.marketplace.analytics.ReservationAnalytics
 import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.ButtonType
 import enp.oneroot.marketplace.core.presentation.components.CropOverview
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
@@ -53,7 +54,6 @@ import enp.oneroot.marketplace.home.presentation.state.GetCropState
 import enp.oneroot.marketplace.ui.theme.accentColor2
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.greySecondary4
-import org.json.JSONObject
 import org.koin.compose.koinInject
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -182,10 +182,17 @@ fun FarmPage(
 									crop!!.farmer.farmerId,
 									crop!!.cropId
 								)
-
+								val cropType = when(crop){
+									is TenderCoconut -> CropTypes.TENDER_COCONUT
+									is DryCoconut -> CropTypes.DRY_COCONUT
+									is Turmeric -> CropTypes.TURMERIC
+									is Banana -> CropTypes.BANANA
+									else -> CropTypes.TENDER_COCONUT
+								}
 								analytics.call.trackCallSource(
-									source = CallAnalytics.CallSource.FARM_HOLDER,
-									farmerId = crop!!.farmer.farmerId
+									source = CallAnalytics.CallSource.FARM_PAGE,
+									farmerId = crop!!.farmer.farmerId,
+									cropType = cropType
 								)
 							},
 							buttonType = ButtonType.SECONDARY,
@@ -198,9 +205,16 @@ fun FarmPage(
 							icon = R.drawable.ic_reserve,
 							onClick = {
 								goToReservation()
+								val cropType = when(crop){
+									is TenderCoconut -> CropTypes.TENDER_COCONUT
+									is DryCoconut -> CropTypes.DRY_COCONUT
+									is Turmeric -> CropTypes.TURMERIC
+									is Banana -> CropTypes.BANANA
+									else -> CropTypes.TENDER_COCONUT
+								}
 								analytics.reservation.trackReservation(
 									action = ReservationAnalytics.ReservationAction.INITIATED,
-									crop = cropState.crop
+									crop = cropType
 								)
 							},
 							modifier = Modifier

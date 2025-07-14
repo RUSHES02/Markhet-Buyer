@@ -3,7 +3,7 @@ package enp.oneroot.marketplace.analytics
 import com.amplitude.android.Amplitude
 import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
-import enp.oneroot.marketplace.home.domain.modal.Crop
+import enp.oneroot.marketplace.core.domain.CropTypes
 import org.json.JSONObject
 
 class ReservationAnalytics(
@@ -19,7 +19,7 @@ class ReservationAnalytics(
         // Add more as needed
     }
 
-    fun trackReservation(action: ReservationAction, crop: Crop?) {
+    fun trackReservation(action: ReservationAction, crop: CropTypes) {
         val eventName = "Reservation"
 
         // Mixpanel
