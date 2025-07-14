@@ -53,8 +53,9 @@ val appModule = module {
 			Configuration(
 				apiKey = BuildConfig.AMPLITUDE,
 				context = androidContext(),
-				flushIntervalMillis = 50000,
+				flushIntervalMillis = 10000,
 				flushQueueSize = 20,
+				flushEventsOnClose = true,
 			)
 		)
 	}
