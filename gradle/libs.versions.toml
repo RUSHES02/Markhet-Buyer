@@ -1,5 +1,5 @@
 [versions]
-agp = "8.11.0"
+agp = "8.11.1"
 analyticsAndroid = "1.21.3"
 appcompat = "1.7.1"
 appUpdateKtx = "2.1.0"
@@ -28,6 +28,7 @@ pagingRuntime = "3.3.6"
 #playServices = "17.0.0"
 playServicesAuth = "21.3.0"
 #playServicesMaps = "19.0.0"
+pluginSessionReplayAndroid = "0.20.8"
 recyclerview = "1.4.0"
 roomRuntime = "2.7.2"
 sentryAndroid = "8.16.0"
@@ -124,6 +125,7 @@ androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-man
 androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 androidx-runner = { group = "androidx.test", name = "runner", version.ref = "runner" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+plugin-session-replay-android = { module = "com.amplitude:plugin-session-replay-android", version.ref = "pluginSessionReplayAndroid" }
 sentry-android = { module = "io.sentry:sentry-android", version.ref = "sentryAndroid" }
 sentry-compose-android = { module = "io.sentry:sentry-compose-android", version.ref = "sentryComposeAndroid" }
 smartlook-analytics = { module = "com.smartlook.android:smartlook-analytics", version.ref = "smartlookAnalytics" }

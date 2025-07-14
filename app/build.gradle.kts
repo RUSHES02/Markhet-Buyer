@@ -172,5 +172,7 @@ dependencies {
 //	implementation (libs.sentry.android)
 //	implementation (libs.sentry.compose.android)
 	implementation(libs.smartlook.analytics)
+	//amplitude
 	implementation(libs.analytics.android)
+	implementation(libs.plugin.session.replay.android)
 }

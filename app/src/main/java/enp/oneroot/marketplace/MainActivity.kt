@@ -38,6 +38,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.amplitude.android.Amplitude
 import com.amplitude.android.Configuration
+import com.amplitude.android.plugins.SessionReplayPlugin
 import com.clevertap.android.sdk.CTInboxListener
 import com.clevertap.android.sdk.CleverTapAPI
 import com.google.android.gms.common.ConnectionResult
@@ -144,15 +145,17 @@ class MainActivity : AppCompatActivity(), CTInboxListener {
 					}
 				}
 			}
-
-			val amplitude = Amplitude(
-				Configuration(
-					apiKey = "BuildConfig",
-					context = applicationContext,
-					flushIntervalMillis = 50000,
-					flushQueueSize = 20,
+			val amplitude: Amplitude = koinInject()
+			// Create and Install Session Replay Plugin
+			// Recording will be handled automatically
+			val sessionReplayPlugin = SessionReplayPlugin(
+				sampleRate = 0.6,
+				enableRemoteConfig = true
 				)
-			)
+			amplitude.add(sessionReplayPlugin)
+
+			// Send replay data to the server
+			amplitude.flush()
 			MarkhetBuyerClientTheme {
 				Scaffold(
 					modifier = Modifier.fillMaxSize()
