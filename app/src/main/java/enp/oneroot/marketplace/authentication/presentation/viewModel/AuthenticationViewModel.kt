@@ -4,15 +4,11 @@ import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.amplitude.android.events.Identify
-import com.amplitude.core.Amplitude
-import com.clevertap.android.sdk.CleverTapAPI
-import com.mixpanel.android.mpmetrics.MixpanelAPI
+import enp.oneroot.marketplace.analytics.Analytics
 import enp.oneroot.marketplace.authentication.domain.AuthenticationRepository
 import enp.oneroot.marketplace.authentication.domain.modal.Auth
 import enp.oneroot.marketplace.authentication.domain.modal.PincodeInfo
 import enp.oneroot.marketplace.authentication.domain.modal.SendOtp
-import enp.oneroot.marketplace.authentication.presentation.analytics.UserAnalyticsTracker
 import enp.oneroot.marketplace.authentication.presentation.state.AuthenticationState
 import enp.oneroot.marketplace.authentication.presentation.state.OnBoardingUserSate
 import enp.oneroot.marketplace.authentication.presentation.state.OtpState
@@ -34,7 +30,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.json.JSONObject
 
 /**
  * The `AuthenticationViewModel` class manages the authentication process and related user data.
@@ -60,7 +55,7 @@ class AuthenticationViewModel(
 //	private val mixpanel: MixpanelAPI,
 //	private val cleverTap: CleverTapAPI,
 //	private val amplitude: Amplitude,
-	private val userAnalyticsTracker: UserAnalyticsTracker
+	private val analytics: Analytics
 ): ViewModel() {
 	//Channel to send error events
 	private val _events = Channel<ErrorEvent>()
@@ -583,7 +578,7 @@ class AuthenticationViewModel(
 			updateFcmToken(buyerId = auth.buyer.id!!, fcmToken = fcmToken)
 			saveUser()
 			auth.buyer.let { buyer ->
-				userAnalyticsTracker.trackUserLogin(buyer)
+				analytics.auth.identifyUser(buyer)
 			}
 			_authenticationState.update {
 				it.copy(
@@ -675,9 +670,9 @@ class AuthenticationViewModel(
 							)
 
 						auth.buyer.let { buyer ->
-							userAnalyticsTracker.trackUserLogin(buyer)
+							analytics.auth.identifyUser(buyer)
 						}
-						userAnalyticsTracker.registerForNotification(fcmToken)
+						analytics.auth.registerForNotification(fcmToken)
 						/* update the loading and success state. This is updated at the last so that
 						the ui changes only after the whole process is done.
 						 */
@@ -696,7 +691,7 @@ class AuthenticationViewModel(
 								success = false
 							)
 						}
-						userAnalyticsTracker.registrationStatus(false, it.message)
+						analytics.auth.registrationStatus(false, it.message)
 						_events.send(ErrorEvent.Error(it))
 					}
 			}
@@ -744,7 +739,7 @@ class AuthenticationViewModel(
 				.onError {
 					// If there's an error, reset data and indicate failure
 					_events.send(ErrorEvent.Error(it))
-					userAnalyticsTracker.registrationStatus(false, it.message)
+					analytics.auth.registrationStatus(false, it.message)
 				}
 		}
 	}
@@ -768,7 +763,7 @@ class AuthenticationViewModel(
 				buyerId = buyerId,
 				fcmToken = fcmToken
 			)
-		userAnalyticsTracker.registerForNotification(fcmToken)
+		analytics.auth.registerForNotification(fcmToken)
 	}
 	
 	/**

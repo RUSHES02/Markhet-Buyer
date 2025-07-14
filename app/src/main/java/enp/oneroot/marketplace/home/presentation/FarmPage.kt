@@ -30,11 +30,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.clevertap.android.sdk.CleverTapAPI
-import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.analytics.Analytics
+import enp.oneroot.marketplace.analytics.CallAnalytics
+import enp.oneroot.marketplace.analytics.ReservationAnalytics
 import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
-import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.presentation.components.ButtonType
 import enp.oneroot.marketplace.core.presentation.components.CropOverview
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
@@ -69,9 +69,8 @@ fun FarmPage(
 	clearCallState: () -> Unit
 ) {
 	val context = LocalContext.current
-	val mixPanel: MixpanelAPI = koinInject()
-	val cleverTap: CleverTapAPI = koinInject()
-	
+	val analytics: Analytics = koinInject()
+
 	var crop by remember(cropState) {
 		mutableStateOf<Crop?>(cropState.crop)
 	}
@@ -183,14 +182,11 @@ fun FarmPage(
 									crop!!.farmer.farmerId,
 									crop!!.cropId
 								)
-								mixPanel.track("Call", JSONObject().apply {
-									put("source", "FarmHolder")
-								})
-								cleverTap.pushEvent("Call", mapOf(
-									"Identity" to "BUYER",
-									"source" to "FarmHolder",
-									"FarmerId" to crop!!.farmer.farmerId
-								))
+
+								analytics.call.trackCallSource(
+									source = CallAnalytics.CallSource.FARM_HOLDER,
+									farmerId = crop!!.farmer.farmerId
+								)
 							},
 							buttonType = ButtonType.SECONDARY,
 							modifier = Modifier
@@ -202,15 +198,10 @@ fun FarmPage(
 							icon = R.drawable.ic_reserve,
 							onClick = {
 								goToReservation()
-								mixPanel.track("Reservation", JSONObject().apply {
-									put("action", "Initiated")
-									put("crop", cropState.crop)
-								})
-								cleverTap.pushEvent("Reservation", mapOf(
-									"Identity" to "BUYER",
-									"action" to "Initiated",
-									"crop" to cropState.crop
-								))
+								analytics.reservation.trackReservation(
+									action = ReservationAnalytics.ReservationAction.INITIATED,
+									crop = cropState.crop
+								)
 							},
 							modifier = Modifier
 								.weight(1f)
@@ -241,7 +232,7 @@ fun FarmPage(
 							}
 							
 							is Banana -> {
-							
+								BananaDetails(banana = crop as Banana)
 							}
 							
 							else -> {}
