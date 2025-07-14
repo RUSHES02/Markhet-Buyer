@@ -4,12 +4,15 @@ import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.amplitude.android.events.Identify
+import com.amplitude.core.Amplitude
 import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.authentication.domain.AuthenticationRepository
 import enp.oneroot.marketplace.authentication.domain.modal.Auth
 import enp.oneroot.marketplace.authentication.domain.modal.PincodeInfo
 import enp.oneroot.marketplace.authentication.domain.modal.SendOtp
+import enp.oneroot.marketplace.authentication.presentation.analytics.UserAnalyticsTracker
 import enp.oneroot.marketplace.authentication.presentation.state.AuthenticationState
 import enp.oneroot.marketplace.authentication.presentation.state.OnBoardingUserSate
 import enp.oneroot.marketplace.authentication.presentation.state.OtpState
@@ -21,11 +24,9 @@ import enp.oneroot.marketplace.core.domain.util.ErrorEvent
 import enp.oneroot.marketplace.core.domain.util.onError
 import enp.oneroot.marketplace.core.domain.util.onSuccess
 import enp.oneroot.marketplace.core.presentation.utils.ChatHelper
-import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.priceControl.domain.PriceRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -56,8 +57,10 @@ class AuthenticationViewModel(
 	private val tokenManager: TokenManager,
 	private val cropTypeManager: CropTypeManager,
 	private val coordinateManager: BuyerCoordinateManager,
-	private val mixpanel: MixpanelAPI,
-	private val cleverTap: CleverTapAPI
+//	private val mixpanel: MixpanelAPI,
+//	private val cleverTap: CleverTapAPI,
+//	private val amplitude: Amplitude,
+	private val userAnalyticsTracker: UserAnalyticsTracker
 ): ViewModel() {
 	//Channel to send error events
 	private val _events = Channel<ErrorEvent>()
@@ -579,24 +582,8 @@ class AuthenticationViewModel(
 			}
 			updateFcmToken(buyerId = auth.buyer.id!!, fcmToken = fcmToken)
 			saveUser()
-			mixpanel.identify(auth.buyer.id, true)
-			mixpanel.people.set("name", auth.buyer.name)
-			mixpanel.people.set("mobileNumber", auth.buyer.mobileNumber)
-			mixpanel.people.set("village", auth.buyer.village)
-			mixpanel.people.set("language", auth.buyer.language)
 			auth.buyer.let { buyer ->
-				cleverTap.onUserLogin(mapOf(
-					"UserType" to "BUYER",
-					"UserId" to buyer.id,
-					"UserName" to buyer.name,
-					"MobileNumber" to buyer.mobileNumber,
-					"Village" to buyer.village,
-					"Pincode" to buyer.pincode,
-					"District" to buyer.district,
-					"Taluk" to buyer.taluk,
-					"Language" to buyer.language,
-					"Crop" to buyer.crops.toString()
-				))
+				userAnalyticsTracker.trackUserLogin(buyer)
 			}
 			_authenticationState.update {
 				it.copy(
@@ -686,32 +673,11 @@ class AuthenticationViewModel(
 								coordinates = _onBoardingUserState.value.user.coordinates,
 								id = auth.buyer.id!!
 							)
-						
-						// create the user in mixpanel
-						mixpanel.identify(auth.buyer.id, true)
-						mixpanel.people.set("name", auth.buyer.name)
-						mixpanel.people.set("mobileNumber", auth.buyer.mobileNumber)
-						mixpanel.people.set("village", auth.buyer.village)
-						mixpanel.people.set("language", auth.buyer.language)
-						mixpanel.track("RegistrationPage", JSONObject().apply {
-							put("name", "Registration")
-							put("success", true)
-						})
+
 						auth.buyer.let { buyer ->
-							cleverTap.onUserLogin(mapOf(
-								"UserType" to "BUYER",
-								"UserId" to buyer.id,
-								"UserName" to buyer.name,
-								"MobileNumber" to buyer.mobileNumber,
-								"Village" to buyer.village,
-								"Pincode" to buyer.pincode,
-								"District" to buyer.district,
-								"Taluk" to buyer.taluk,
-								"Language" to buyer.language,
-								"Crop" to buyer.crops.toString()
-							))
+							userAnalyticsTracker.trackUserLogin(buyer)
 						}
-						cleverTap.pushFcmRegistrationId(fcmToken, true)
+						userAnalyticsTracker.registerForNotification(fcmToken)
 						/* update the loading and success state. This is updated at the last so that
 						the ui changes only after the whole process is done.
 						 */
@@ -730,11 +696,7 @@ class AuthenticationViewModel(
 								success = false
 							)
 						}
-						// send the error event to the mixpanel
-						mixpanel.track("RegistrationPage", JSONObject().apply {
-							put("success", false)
-							put("message", it.message)
-						})
+						userAnalyticsTracker.registrationStatus(false, it.message)
 						_events.send(ErrorEvent.Error(it))
 					}
 			}
@@ -782,10 +744,7 @@ class AuthenticationViewModel(
 				.onError {
 					// If there's an error, reset data and indicate failure
 					_events.send(ErrorEvent.Error(it))
-					mixpanel.track("RegistrationPage", JSONObject().apply {
-						put("success", false)
-						put("message", it.message)
-					})
+					userAnalyticsTracker.registrationStatus(false, it.message)
 				}
 		}
 	}
@@ -809,7 +768,7 @@ class AuthenticationViewModel(
 				buyerId = buyerId,
 				fcmToken = fcmToken
 			)
-		cleverTap.pushFcmRegistrationId(fcmToken, true)
+		userAnalyticsTracker.registerForNotification(fcmToken)
 	}
 	
 	/**
