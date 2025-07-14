@@ -14,6 +14,8 @@ class CallAnalytics(
     enum class CallSource(val value: String) {
         FARM_HOLDER("FarmHolder"),
         FARM_PAGE("FarmPage"),
+        CALL_LOG("CallLog"),
+        CALL_HOLDER("CallHolder")
         // Add more as needed
     }
 
@@ -43,4 +45,52 @@ class CallAnalytics(
             )
         )
     }
+
+    fun trackCallLogPage() {
+        // Mixpanel: no props
+        mixpanel.track("CallLogPage")
+
+        // CleverTap: with Identity
+        cleverTap.pushEvent("CallLogPage", mapOf(
+            "Identity" to "BUYER"
+        ))
+
+        // Amplitude: matching CleverTap props
+        amplitude.track(
+            "CallLogPage",
+            mutableMapOf(
+                "Identity" to "BUYER"
+            )
+        )
+    }
+
+
+    enum class CustomerServiceSource(val value: String) {
+        CALL_LOG("CallLog"),
+    }
+
+    fun trackCustomerService(source: CustomerServiceSource) {
+        val sourceValue = source.value
+
+        // Mixpanel
+        mixpanel.track("CustomerService", JSONObject().apply {
+            put("source", sourceValue)
+        })
+
+        // CleverTap
+        cleverTap.pushEvent("CustomerService", mapOf(
+            "Identity" to "BUYER",
+            "source" to sourceValue
+        ))
+
+        // Amplitude
+        amplitude.track(
+            "CustomerService",
+            mutableMapOf(
+                "Identity" to "BUYER",
+                "source" to sourceValue
+            )
+        )
+    }
+
 }

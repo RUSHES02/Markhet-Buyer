@@ -39,16 +39,15 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.clevertap.android.sdk.CleverTapAPI
-import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.BuildConfig
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.analytics.Analytics
+import enp.oneroot.marketplace.analytics.CallAnalytics
 import enp.oneroot.marketplace.calls.presentation.components.CallHolder
 import enp.oneroot.marketplace.calls.presentation.components.CallHolderLoader
 import enp.oneroot.marketplace.calls.presentation.mapper.toCallHolderUi
 import enp.oneroot.marketplace.calls.presentation.state.CallRecordState
 import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
-import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
@@ -57,7 +56,6 @@ import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
-import org.json.JSONObject
 import org.koin.compose.koinInject
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -73,14 +71,11 @@ fun CallLogScreen(
 	clearCallState: () -> Unit
 ) {
 	val context = LocalContext.current
-	val mixPanel: MixpanelAPI = koinInject()
-	val cleverTap: CleverTapAPI = koinInject()
+	val analytics: Analytics = koinInject()
+
 	
 	LaunchedEffect(Unit) {
-		mixPanel.track("CallLogPage")
-		cleverTap.pushEvent("CallLogPage", mapOf(
-			"Identity" to "BUYER",
-		))
+		analytics.call.trackCallLogPage()
 	}
 	var callRecordList = remember(callRecordsState.calls) {
 		mutableStateOf(
@@ -109,13 +104,6 @@ fun CallLogScreen(
 	}
 	LaunchedEffect(callState) {
 		if (callState.success) {
-			mixPanel.track("CustomerService", JSONObject().apply {
-				put("source", "CallLog")
-			})
-			cleverTap.pushEvent("CustomerService", mapOf(
-				"Identity" to "FARMER",
-				"source" to "CallLog"
-			))
 			serviceNumber = callState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
@@ -172,13 +160,9 @@ fun CallLogScreen(
 								.fillMaxWidth(),
 							text = stringResource(R.string.problem_call_us),
 							onClick = {
-								mixPanel.track("CustomerService", JSONObject().apply {
-									put("source", "CallLog")
-								})
-								cleverTap.pushEvent("CustomerService", mapOf(
-									"Identity" to "BUYER",
-									"source" to "CallLog",
-								))
+								analytics.call.trackCustomerService(
+									source = CallAnalytics.CustomerServiceSource.CALL_LOG
+								)
 								val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 									data = Uri.parse("tel:${BuildConfig.CUS_SER}")
 								}
@@ -222,14 +206,11 @@ fun CallLogScreen(
 							callHolderUi = call,
 							createCall = { toId, cropType, cropId ->
 								createCall(toId, cropType, cropId)
-								mixPanel.track("Call", JSONObject().apply {
-									put("source", "CallHolder")
-								})
-								cleverTap.pushEvent("Call", mapOf(
-									"Identity" to "BUYER",
-									"source" to "CallHolder",
-									"FarmerId" to toId
-								))
+								analytics.call.trackCallSource(
+									source = CallAnalytics.CallSource.CALL_HOLDER,
+									farmerId = toId,
+									cropType = cropType
+								)
 							},
 						)
 					}
