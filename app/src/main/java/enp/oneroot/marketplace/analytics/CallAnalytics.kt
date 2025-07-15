@@ -15,7 +15,9 @@ class CallAnalytics(
         FARM_HOLDER("FarmHolder"),
         FARM_PAGE("FarmPage"),
         CALL_LOG("CallLog"),
-        CALL_HOLDER("CallHolder")
+        CALL_HOLDER("CallHolder"),
+        BOOKINGS_DETAILS("BookingDetails"),
+        BOOKING_HOLDER("BookingHolder")
         // Add more as needed
     }
 
@@ -67,6 +69,7 @@ class CallAnalytics(
 
     enum class CustomerServiceSource(val value: String) {
         CALL_LOG("CallLog"),
+        BOOKINGS_DETAILS_SCREEN("BookingsDetailsScreen")
     }
 
     fun trackCustomerService(source: CustomerServiceSource) {

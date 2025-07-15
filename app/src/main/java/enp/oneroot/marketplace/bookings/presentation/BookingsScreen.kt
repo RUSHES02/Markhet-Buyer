@@ -36,6 +36,8 @@ import androidx.compose.ui.unit.dp
 import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.analytics.Analytics
+import enp.oneroot.marketplace.analytics.CallAnalytics
 import enp.oneroot.marketplace.bookings.presentation.components.BookingHolder
 import enp.oneroot.marketplace.bookings.presentation.components.BookingHolderLoader
 import enp.oneroot.marketplace.bookings.presentation.modals.BookingUi
@@ -45,6 +47,7 @@ import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
+import enp.oneroot.marketplace.core.presentation.utils.getCropType
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 import org.json.JSONObject
@@ -61,16 +64,14 @@ fun BookingsScreen(
     clearCallState: () -> Unit
 ) {
 	val context = LocalContext.current
-	val mixPanel: MixpanelAPI = koinInject()
-	val cleverTap: CleverTapAPI = koinInject()
+//	val mixPanel: MixpanelAPI = koinInject()
+//	val cleverTap: CleverTapAPI = koinInject()
+	val analytics: Analytics = koinInject()
 	var bookingList by remember {
 		mutableStateOf(emptyList<BookingUi>())
 	}
 	LaunchedEffect(Unit) {
-		mixPanel.track("BookingsPage")
-		cleverTap.pushEvent("BookingsPage", mapOf(
-			"Identity" to "BUYER",
-		))
+		analytics.reservation.trackBookingsPage()
 	}
 	LaunchedEffect(bookingsListState) {
 		if (bookingsListState.success) {
@@ -138,14 +139,11 @@ fun BookingsScreen(
 							},
 							createCall = { toId, cropId ->
 								createCall(toId, cropId)
-								mixPanel.track("Call", JSONObject().apply {
-									put("source", "BookingHolder")
-								})
-								cleverTap.pushEvent("Call", mapOf(
-									"source" to "BookingHolder",
-									"Identity" to "BUYER",
-									"FarmerId" to toId
-								))
+								analytics.call.trackCallSource(
+									source = CallAnalytics.CallSource.BOOKING_HOLDER,
+									farmerId = toId,
+									cropType = getCropType(it.crop!!.name)
+								)
 							},
 						)
 					}

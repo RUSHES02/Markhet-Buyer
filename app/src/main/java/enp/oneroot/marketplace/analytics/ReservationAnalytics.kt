@@ -14,7 +14,7 @@ class ReservationAnalytics(
     enum class ReservationAction(val value: String) {
         INITIATED("Initiated"),
         CONFIRMED("Confirmed"),
-        CANCELLED("Cancelled"),
+        CANCEL("Cancel"),
         COMPLETED("Completed")
         // Add more as needed
     }
@@ -46,5 +46,43 @@ class ReservationAnalytics(
         )
     }
 
+    fun trackBookingsPage() {
+        // Mixpanel
+        mixpanel.track("BookingsPage")
+
+        // CleverTap
+        cleverTap.pushEvent("BookingsPage", mapOf(
+            "Identity" to "BUYER"
+        ))
+
+        // Amplitude
+        amplitude.track(
+            "BookingsPage",
+            mutableMapOf(
+                "Identity" to "BUYER"
+            )
+        )
+    }
+
+
+    fun trackBookingDetailsPage() {
+        val eventName = "BookingDetailsPage"
+
+        // Mixpanel
+        mixpanel.track(eventName)
+
+        // CleverTap
+        cleverTap.pushEvent(eventName, mapOf(
+            "Identity" to "BUYER"
+        ))
+
+        // Amplitude
+        amplitude.track(
+            eventName,
+            mutableMapOf(
+                "Identity" to "BUYER"
+            )
+        )
+    }
 
 }
