@@ -45,10 +45,10 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.clevertap.android.sdk.CleverTapAPI
-import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.BuildConfig
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.analytics.Analytics
+import enp.oneroot.marketplace.analytics.CallAnalytics
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
@@ -66,7 +66,6 @@ import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.primaryColor3
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
-import org.json.JSONObject
 import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -84,18 +83,14 @@ fun ProfileScreen(
 	getBuyerDetails: () -> Unit
 ) {
 	val context = LocalContext.current
-	val mixPanel: MixpanelAPI = koinInject()
-	val cleverTap: CleverTapAPI = koinInject()
-	
+	val analytics: Analytics = koinInject()
+
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
 	LaunchedEffect(Unit) {
 		getBuyerDetails()
-		mixPanel.track("ProfilePage")
-		cleverTap.pushEvent("ProfilePage", mapOf(
-			"Identity" to "BUYER",
-		))
+		analytics.profile.trackProfilePage()
 	}
 
 	var languageEditDialog by remember {
@@ -127,13 +122,9 @@ fun ProfileScreen(
 				cropEditDialog = false
 			},
 			changeCrop = {
-				mixPanel.track("CustomerService", JSONObject().apply {
-					put("source", "CropChange")
-				})
-				cleverTap.pushEvent("CustomerService", mapOf(
-					"Identity" to "BUYER",
-					"source" to "CropChange"
-				))
+				analytics.call.trackCustomerService(
+					source = CallAnalytics.CustomerServiceSource.CROP_CHANGE
+				)
 				val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 					data = Uri.parse("tel:${BuildConfig.CUS_SER}")
 				}
@@ -274,13 +265,9 @@ fun ProfileScreen(
 				Row(
 					modifier = Modifier
 						.clickable {
-							mixPanel.track("CustomerService", JSONObject().apply {
-								put("source", "ProfilePage")
-							})
-							cleverTap.pushEvent("CustomerService", mapOf(
-								"Identity" to "BUYER",
-								"source" to "ProfilePage"
-							))
+							analytics.call.trackCustomerService(
+								source = CallAnalytics.CustomerServiceSource.PROFILE_PAGE
+							)
 							val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 								data = Uri.parse("tel:${BuildConfig.CUS_SER}")
 							}

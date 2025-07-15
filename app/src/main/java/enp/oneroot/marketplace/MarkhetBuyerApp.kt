@@ -16,6 +16,7 @@ import com.clevertap.android.sdk.ActivityLifecycleCallback
 import com.clevertap.android.sdk.pushnotification.amp.CTPushAmpListener
 import com.clevertap.android.sdk.pushnotification.fcm.CTFcmMessageHandler
 import com.smartlook.android.core.api.Smartlook
+import enp.oneroot.marketplace.analytics.analyticsModule
 import enp.oneroot.marketplace.authentication.di.authModule
 import enp.oneroot.marketplace.bookings.di.bookingsModule
 import enp.oneroot.marketplace.calls.di.callsModule
@@ -56,7 +57,8 @@ class MarkhetBuyerApp: Application(), CTPushAmpListener {
 				bookingsModule,
 				splashModule,
 				callsModule,
-				marketPriceModule
+				marketPriceModule,
+				analyticsModule
 			)
 		}
 	}

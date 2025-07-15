@@ -69,7 +69,10 @@ class CallAnalytics(
 
     enum class CustomerServiceSource(val value: String) {
         CALL_LOG("CallLog"),
-        BOOKINGS_DETAILS_SCREEN("BookingsDetailsScreen")
+        BOOKINGS_DETAILS_SCREEN("BookingsDetailsScreen"),
+        CROP_CHANGE("CropChange"),
+        PROFILE_PAGE("ProfilePage"),
+        // Add more as needed
     }
 
     fun trackCustomerService(source: CustomerServiceSource) {

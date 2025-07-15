@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.analytics.Analytics
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
@@ -45,14 +46,12 @@ fun MarketPriceScreen(
 	dailyPriceState: GetDailyPriceState,
 	buyerId: String?
 ) {
-	val mixPanel: MixpanelAPI = koinInject()
-	val cleverTap: CleverTapAPI = koinInject()
+//	val mixPanel: MixpanelAPI = koinInject()
+//	val cleverTap: CleverTapAPI = koinInject()
+	val analytics: Analytics = koinInject()
 
 	LaunchedEffect(Unit) {
-		mixPanel.track("MarketPricePage")
-		cleverTap.pushEvent("MarketPricePage", mapOf(
-			"Identity" to "BUYER",
-		))
+		analytics.farm.trackMarketPricePage()
 	}
 	val context = LocalContext.current
 	var isLoading by remember {

@@ -106,5 +106,24 @@ class FarmAnalytics(
         )
     }
 
+    fun trackMarketPricePage() {
+        val eventName = "MarketPricePage"
+
+        // Mixpanel
+        mixpanel.track(eventName)
+
+        // CleverTap
+        cleverTap.pushEvent(eventName, mapOf(
+            "Identity" to "BUYER"
+        ))
+
+        // Amplitude
+        amplitude.track(
+            eventName,
+            mutableMapOf(
+                "Identity" to "BUYER"
+            )
+        )
+    }
 
 }

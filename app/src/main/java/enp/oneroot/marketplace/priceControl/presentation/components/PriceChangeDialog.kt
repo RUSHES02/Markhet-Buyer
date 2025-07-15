@@ -29,9 +29,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.clevertap.android.sdk.CleverTapAPI
-import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.analytics.Analytics
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.home.domain.BananaFilters
@@ -57,8 +56,7 @@ fun PriceChangeDialog(
 	buyerId: String
 ) {
 	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
-	val mixPanel: MixpanelAPI = koinInject()
-	val cleverTap: CleverTapAPI = koinInject()
+	val analytics: Analytics = koinInject()
 	val context = LocalContext.current
 
 	LaunchedEffect(priceState) {
@@ -205,17 +203,11 @@ fun PriceChangeDialog(
 							CropTypes.BANANA -> BananaFilters.varietyMap
 						}
 						updatePrice(getEnglishTranslation(map, price.cropVariety), price.price)
-						mixPanel.track("DailyPriceChange", JSONObject().apply {
-							put("variety", getEnglishTranslation(map, price.cropVariety))
-							put("price", price.price)
-							put("buyerId", buyerId)
-						})
-						cleverTap.pushEvent("DailyPriceChange", mapOf(
-							"Identity" to "BUYER",
-							"variety" to getEnglishTranslation(map, price.cropVariety),
-							"price" to price.price,
-							"buyerId" to buyerId
-						))
+						analytics.profile.trackDailyPriceChange(
+							variety = getEnglishTranslation(map, price.cropVariety),
+							price = price.price.toInt(),
+							buyerId = buyerId
+						)
 					}
 				}
 			}
