@@ -323,7 +323,7 @@ class HomeViewModel (
 			val filteredCrops = _cropsState.value.crops.filter { crop ->
 				val locationFilter = (selectedDistricts.isEmpty() || selectedDistricts.contains(crop.farmer.district)) &&
 					(selectedTaluks.isEmpty() || selectedTaluks.contains(crop.farmer.taluk))
-				val verifiedFilter = !filters.mayBeReady.isSelected || crop.isReadyToHarvest
+				val verifiedFilter = !filters.mayBeReady.isSelected || (crop.isReadyToHarvest && !crop.isVerified)
 				val harvestedFilter = !filters.cnfReady.isSelected || (crop.isReadyToHarvest && crop.isVerified)
 				val varietyFilter = (selectedVarieties.isEmpty() || selectedVarieties.contains(crop.variety))
 				
