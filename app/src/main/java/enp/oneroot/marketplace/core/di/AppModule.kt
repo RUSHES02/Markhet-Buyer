@@ -3,6 +3,7 @@ package enp.oneroot.marketplace.core.di
 import androidx.room.Room
 import com.amplitude.android.Amplitude
 import com.amplitude.android.Configuration
+import com.amplitude.core.ServerZone
 import com.clevertap.android.sdk.CleverTapAPI
 import enp.oneroot.marketplace.BuildConfig
 import enp.oneroot.marketplace.core.data.local.BuyerCoordinateManager
@@ -53,6 +54,7 @@ val appModule = module {
 			Configuration(
 				apiKey = BuildConfig.AMPLITUDE,
 				context = androidContext(),
+				serverZone = ServerZone.US,
 				flushIntervalMillis = 10000,
 				flushQueueSize = 20,
 				flushEventsOnClose = true,

@@ -96,7 +96,7 @@ fun LanguageHolder(
 			} else {
 				greySecondary1
 			},
-			style = MaterialTheme.typography.headlineLarge.copy(fontSize = 42.sp),
+			style = MaterialTheme.typography.headlineLarge.copy(fontSize = 36.sp),
 		)
 	}
 }

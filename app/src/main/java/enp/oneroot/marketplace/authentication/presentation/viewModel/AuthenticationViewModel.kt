@@ -52,9 +52,6 @@ class AuthenticationViewModel(
 	private val tokenManager: TokenManager,
 	private val cropTypeManager: CropTypeManager,
 	private val coordinateManager: BuyerCoordinateManager,
-//	private val mixpanel: MixpanelAPI,
-//	private val cleverTap: CleverTapAPI,
-//	private val amplitude: Amplitude,
 	private val analytics: Analytics
 ): ViewModel() {
 	//Channel to send error events

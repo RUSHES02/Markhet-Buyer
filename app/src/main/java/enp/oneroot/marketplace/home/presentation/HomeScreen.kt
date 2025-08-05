@@ -362,13 +362,13 @@ fun HomeScreen(
 				.fillMaxSize()
 				.background(secondaryColor2),
 			scaffoldState = scaffoldState,
-			sheetPeekHeight = screenHeight * 0.20f,
+			sheetPeekHeight = screenHeight * 0.15f,
 			sheetContainerColor = surfaceColor,
 			sheetContent = {
 				Box(
 					modifier = Modifier
 						.fillMaxWidth()
-						.fillMaxHeight(0.50f)
+						.fillMaxHeight(0.75f)
 						.clip(RoundedCornerShape(20f)),
 					contentAlignment = Alignment.TopEnd
 				) {
