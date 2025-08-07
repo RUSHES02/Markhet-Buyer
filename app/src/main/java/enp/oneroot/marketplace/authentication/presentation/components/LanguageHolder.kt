@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -59,29 +60,21 @@ fun LanguageHolder(
 	Box(
 		modifier = modifier
 			.fillMaxWidth(0.4f)
-			.aspectRatio(1f)
+			.aspectRatio(1.5f)
+			.shadow(
+				elevation = 5.dp,
+				shape = RoundedCornerShape(40f), // or any other shape
+				clip = true
+			)
 			.clip(RoundedCornerShape(40f))
-			.background(surfaceColor)
-			// Apply border color and border based on selection state
-			.border(
-				1.dp,
+			.background(
 				if (isSelected) {
 					secondaryColor1
 				} else {
-					primaryColor2
-				},
-				shape = RoundedCornerShape(40f)
+					surfaceColor
+				}
 			)
-			.padding(if (isSelected) 8.dp else 0.dp)
-			// Apply background color and border based on selection state
-			.background(
-				if (isSelected) {
-					secondaryColor2Trans1
-				} else {
-					primaryColor2
-				},
-				RoundedCornerShape(40f)
-			)
+			.padding(8.dp )
 			.clickable{
 				onClick()
 			},
@@ -92,11 +85,15 @@ fun LanguageHolder(
 			text = getLanguageText(language),
 			// Apply text color and border based on selection state
 			color = if (isSelected) {
-				secondaryColor1
+				surfaceColor
 			} else {
-				greySecondary1
+				secondaryColor1
 			},
-			style = MaterialTheme.typography.headlineLarge.copy(fontSize = 36.sp),
+			style = MaterialTheme.typography.headlineLarge
+				.copy(
+					fontSize = 30.sp,
+					lineHeight = 30.sp
+				),
 		)
 	}
 }
@@ -106,7 +103,7 @@ fun LanguageHolder(
 private fun LanguageHolderPreview(){
 	LanguageHolder(
 		onClick = {},
-		isSelected = false,
+		isSelected = true,
 		language = Language(
 			name = "English",
 			code = "en"
@@ -126,8 +123,8 @@ private fun LanguageHolderPreview(){
  */
 private fun getLanguageText(language: Language): String {
 	return when (language.code) {
-		"en" -> "En"
-		"hi" -> "हिं"
+		"en" -> "English"
+		"hi" -> "हिंदी"
 		"ta" -> "த"
 		"kn" -> "ಕ"
 		else -> "English"
