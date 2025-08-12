@@ -10,6 +10,9 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.TextSelectionColors
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -20,9 +23,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.ui.theme.dangerColor
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greySecondary1
@@ -44,6 +49,7 @@ import enp.oneroot.marketplace.ui.theme.surfaceColor
  * @param maxLines The maximum number of lines for the text field.
  * @param value The current
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomTextField(
 	modifier: Modifier = Modifier,
@@ -57,7 +63,9 @@ fun CustomTextField(
 	onValueChange: (String) -> Unit,
 	keyboardOptions: KeyboardOptions? = null,
 	actions: ImeActions = ImeActions.NEXT,
-	onClick: () -> Unit = {}
+	onClick: () -> Unit = {},
+	trailingIcon: Int? = null,
+	trailingIconClick: () -> Unit = {}
 ) {
 	// Create a MutableInteractionSource to track clicks on the text filed
 	val source = remember { MutableInteractionSource() }
@@ -114,6 +122,22 @@ fun CustomTextField(
 					color = greyTertiary1
 				)
 			},
+			trailingIcon = {
+				if (trailingIcon != null) {
+					IconButton(
+						modifier = Modifier,
+						onClick = {
+							trailingIconClick()
+						}
+					) {
+						Icon(
+							painter = painterResource(id = trailingIcon),
+							tint = secondaryColor1,
+							contentDescription = ""
+						)
+					}
+				}
+			},
 			colors = OutlinedTextFieldDefaults.colors(
 				unfocusedContainerColor = surfaceColor,
 				unfocusedBorderColor = greyTertiary1,
@@ -147,10 +171,12 @@ fun CustomTextField(
 @Composable
 private fun CustomTextFieldPreview() {
 	CustomTextField(
-		value = "",
+		value = "9140205526",
 		onValueChange = {},
 		label = "Label",
-		placeholder = "Placeholder")
+		placeholder = "Placeholder",
+		trailingIcon = R.drawable.ic_arrow_right
+	)
 }
 
 enum class ImeActions{
