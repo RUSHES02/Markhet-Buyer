@@ -75,7 +75,8 @@ fun AuthQuesPage1(
     talukListState: LocationListState,
     getVillages: (String, String, String) -> Unit,
     villageListState: LocationListState,
-    onLoadingChanged: (Boolean) -> Unit
+    onLoadingChanged: (Boolean) -> Unit,
+    changePage: (Int) -> Unit
 ){
 
     val context = LocalContext.current
@@ -375,6 +376,7 @@ fun AuthQuesPage1(
                 onClick = {
                     //check if all the field are entered correctly and invoke the onNextClick callback
                     errorName = if (name.isBlank()) context.getString(R.string.error_name) else ""
+                    changePage(2)
                 }
             )
         }

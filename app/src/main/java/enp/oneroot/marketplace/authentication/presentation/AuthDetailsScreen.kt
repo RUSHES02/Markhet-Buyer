@@ -195,14 +195,14 @@ fun AuthDetailsScreen(
 					Box(
 						modifier = Modifier
 							.clip(RoundedCornerShape(50f))
-							.background(secondaryColor1)
+							.background(if (pageCount >= 1) secondaryColor1 else greyTertiary1)
 							.height(8.dp)
 							.weight(1f)
 					)
 					Box(
 						modifier = Modifier
 							.clip(RoundedCornerShape(50f))
-							.background(greyTertiary2)
+							.background(if (pageCount >= 2) secondaryColor1 else greyTertiary1)
 							.height(8.dp)
 							.weight(1f)
 					)
@@ -221,8 +221,11 @@ fun AuthDetailsScreen(
 					talukListState = talukListState,
 					getVillages = getVillages,
 					villageListState = villageListState,
-					onLoadingChanged = { loadingIndicator = it }
+					onLoadingChanged = { loadingIndicator = it },
+					changePage = { pageCount = it }
 				)
+			}else if (pageCount == 2) {
+
 			}
 		}
 
