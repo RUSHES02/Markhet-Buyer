@@ -57,4 +57,6 @@ interface AuthenticationRepository {
 	suspend fun getTaluks(state: String, district: String): Result<List<String>, NetworkError>
 
 	suspend fun getVillages(state: String, district: String, taluk: String): Result<List<String>, NetworkError>
+
+	suspend fun getPincode(state: String, district: String, taluk: String, village: String): Result<String, NetworkError>
 }

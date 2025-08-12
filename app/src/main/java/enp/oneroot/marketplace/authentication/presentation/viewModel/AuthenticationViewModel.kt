@@ -538,6 +538,36 @@ class AuthenticationViewModel(
 		}
 	}
 
+	private val _pincodeState = MutableStateFlow<LocationListState>(LocationListState())
+	val pincodeState: StateFlow<LocationListState> = _pincodeState
+
+	fun getPincode(state: String, district: String, taluk: String, village: String){
+		viewModelScope.launch(Dispatchers.IO) { // Runs on IO thread for network call
+			authenticationRepository
+				.getPincode(state = state, district = district, taluk = taluk, village = village)
+				.onSuccess { pincode ->
+					// if the info is fetched successfully, update the state with the result
+					_pincodeState.update {
+						it.copy(
+							loading = false,
+							success = false,
+							data = listOf(pincode)
+						)
+					}
+				}
+				.onError {
+					// If there's an error, reset data and indicate failure
+					_pincodeState.update {
+						it.copy(
+							loading = false,
+							success = false,
+							data = emptyList()
+						)
+					}
+				}
+		}
+	}
+
 	/**
 	 * Saves the user's authentication details, including name, selected crop, pincode, and village.
 	 *
@@ -551,27 +581,36 @@ class AuthenticationViewModel(
 	 * @param pincode The pincode associated with the user's location.
 	 * @param village The village where the user is located.
 	 */
-	fun saveAuthDetails(
+	fun saveQ1details(
 		name: String,
-		selectedCrop: String,
-		pincode: String,
-		village: String
+		state: String,
+		district: String,
+		taluk: String,
+		village: String,
 	) {
-		// Find the matching village in the pincode info list
-		val locationDetails: PincodeInfo = _pincodeInfoList.value.findLast {
-			it.village == village  // Check if village matches
-		} ?: _pincodeInfoList.value[0]  // Default to the first entry if not found
-		
 		// Update the onboarding user state with the new details
 		_onBoardingUserState.update {
 			it.copy(
 				user = it.user.copy(
-					name = name,                  // Update user's name
-					pincode = pincode,            // Update pincode
-					village = village,            // Update village
-					district = locationDetails.district,  // Get district from locationDetails
-					taluk = locationDetails.taluk,        // Get taluk from locationDetails
-					crops = listOf(selectedCrop)  // Store the selected crop as a list
+					name = name,
+					state = state,
+					taluk = taluk,
+					district = district,
+					village = village,
+					pincode = pincodeState.value.data[0],
+				)
+			)
+		}
+	}
+
+	fun saveQ2Details(
+		cropList: List<String>
+	){
+		// Update the onboarding user state with the new details
+		_onBoardingUserState.update {
+			it.copy(
+				user = it.user.copy(
+					crops = cropList
 				)
 			)
 		}

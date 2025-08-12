@@ -82,7 +82,7 @@ import java.util.Date
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AuthDetailsScreen(
-	onNextClick: (String, String, String, String) -> Unit,
+	onNextClick: (String, String, String, String, String) -> Unit,
 	onSuccess: () -> Unit,
 	authState: AuthenticationState,
 	getPincodeInfo: (String) -> Unit,
@@ -227,7 +227,7 @@ fun createImageUri(context: Context): Uri {
 @Composable
 private fun AuthDetailsScreenPreview() {
 	AuthDetailsScreen(
-        onNextClick = { a, b, c, d -> },
+        onNextClick = { a, b, c, d, e -> },
         onSuccess = { },
         authState = AuthenticationState(),
         getPincodeInfo = { },

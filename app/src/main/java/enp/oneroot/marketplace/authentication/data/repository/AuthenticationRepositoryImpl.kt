@@ -242,4 +242,14 @@ class AuthenticationRepositoryImpl(
 		val response = authDataSource.getVillages(state = state, district = district, taluk = taluk)
 		return response
 	}
+
+	override suspend fun getPincode(
+		state: String,
+		district: String,
+		taluk: String,
+		village: String
+	): Result<String, NetworkError> {
+		val response = authDataSource.getPincode(state = state, district = district, taluk = taluk, village = village)
+		return response
+	}
 }

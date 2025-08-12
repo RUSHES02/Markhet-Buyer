@@ -176,4 +176,17 @@ class AuthDataSource(
 			}
 		}.map { it.data }
 	}
+
+	suspend fun getPincode(state: String, district: String, taluk: String, village: String): Result<String, NetworkError>{
+		return safeCall<String> {
+			httpClient.get(
+				urlString = constructUrl("/locations/villages")
+			){
+				parameter("state", state)
+				parameter("district", district)
+				parameter("taluk", taluk)
+				parameter("village", village)
+			}
+		}
+	}
 }
