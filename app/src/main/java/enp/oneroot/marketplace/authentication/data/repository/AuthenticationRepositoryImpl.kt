@@ -215,4 +215,31 @@ class AuthenticationRepositoryImpl(
 		
 		return response
 	}
+
+	override suspend fun getStates(): Result<List<String>, NetworkError> {
+		val response = authDataSource.getStates()
+		return response
+	}
+
+	override suspend fun getDistricts(state: String): Result<List<String>, NetworkError> {
+		val response = authDataSource.getDistricts(state = state)
+		return response
+	}
+
+	override suspend fun getTaluks(
+		state: String,
+		district: String
+	): Result<List<String>, NetworkError> {
+		val response = authDataSource.getTaluk(state = state, district = district)
+		return response
+	}
+
+	override suspend fun getVillages(
+		state: String,
+		district: String,
+		taluk: String
+	): Result<List<String>, NetworkError> {
+		val response = authDataSource.getVillages(state = state, district = district, taluk = taluk)
+		return response
+	}
 }

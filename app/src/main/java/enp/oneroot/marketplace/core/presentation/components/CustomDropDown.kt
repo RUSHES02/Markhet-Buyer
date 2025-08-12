@@ -61,6 +61,7 @@ fun CustomDropDown(
 	readOnly: Boolean = false,
 	value: String = "",
 	onValueChange: (String) -> Unit,
+	onSelectOpt: () -> Unit = {},
 	error: String
 ) {
 	var menuExpanded by remember { mutableStateOf(false) } // Track whether the dropdown menu is expanded
@@ -182,6 +183,7 @@ fun CustomDropDown(
 							textFieldValue = option // Set the selected value
 							menuExpanded = false // Close dropdown
 							onValueChange(option) // Notify parent
+							onSelectOpt()
 						},
 						modifier = Modifier
 							.background(Color.White)

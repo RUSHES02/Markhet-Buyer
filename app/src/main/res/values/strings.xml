@@ -153,4 +153,7 @@
     <string name="may_be_ready">May be ready</string>
     <string name="mandi_prices">Mandi Prices</string>
     <string name="enter_otp">Enter OTP</string>
+    <string name="states">States</string>
+    <string name="district">District</string>
+    <string name="taluk">Taluk</string>
 </resources>

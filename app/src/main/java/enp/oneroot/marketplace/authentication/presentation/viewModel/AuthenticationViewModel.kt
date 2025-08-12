@@ -10,6 +10,7 @@ import enp.oneroot.marketplace.authentication.domain.modal.Auth
 import enp.oneroot.marketplace.authentication.domain.modal.PincodeInfo
 import enp.oneroot.marketplace.authentication.domain.modal.SendOtp
 import enp.oneroot.marketplace.authentication.presentation.state.AuthenticationState
+import enp.oneroot.marketplace.authentication.presentation.state.LocationListState
 import enp.oneroot.marketplace.authentication.presentation.state.OnBoardingUserSate
 import enp.oneroot.marketplace.authentication.presentation.state.OtpState
 import enp.oneroot.marketplace.authentication.presentation.state.SendOtpState
@@ -412,7 +413,131 @@ class AuthenticationViewModel(
 			)
 		}
 	}
-	
+
+	private val _statesList = MutableStateFlow<LocationListState>(LocationListState())
+	val statesList: StateFlow<LocationListState> = _statesList
+
+	fun getStates(){
+		viewModelScope.launch(Dispatchers.IO) { // Runs on IO thread for network call
+			_statesList.update { it.copy(loading = true) }
+			authenticationRepository
+				.getStates()
+				.onSuccess { states ->
+					// if the info is fetched successfully, update the state with the result
+					_statesList.update {
+						it.copy(
+							loading = false,
+							success = true,
+							data = states
+						)
+					}
+				}
+				.onError {
+					// If there's an error, reset data and indicate failure
+					_statesList.update {
+						it.copy(
+							loading = false,
+							success = false,
+							data = emptyList()
+						)
+					}
+				}
+		}
+	}
+
+	private val _districtList = MutableStateFlow<LocationListState>(LocationListState())
+	val districtList: StateFlow<LocationListState> = _districtList
+
+	fun getDistricts(state: String){
+		viewModelScope.launch(Dispatchers.IO) { // Runs on IO thread for network call
+			_districtList.update { it.copy(loading = true) }
+			authenticationRepository
+				.getDistricts(state = state)
+				.onSuccess { districts ->
+					// if the info is fetched successfully, update the state with the result
+					_districtList.update {
+						it.copy(
+							loading = false,
+							success = true,
+							data = districts
+						)
+					}
+				}
+				.onError {
+					// If there's an error, reset data and indicate failure
+					_districtList.update {
+						it.copy(
+							loading = false,
+							success = false,
+							data = emptyList()
+						)
+					}
+				}
+		}
+	}
+
+	private val _taluksList = MutableStateFlow<LocationListState>(LocationListState())
+	val taluksList: StateFlow<LocationListState> = _taluksList
+
+	fun getTaluks(state: String, district: String){
+		viewModelScope.launch(Dispatchers.IO) { // Runs on IO thread for network call
+			_taluksList.update { it.copy(loading = true) }
+			authenticationRepository
+				.getTaluks(state = state, district = district)
+				.onSuccess { taluks ->
+					// if the info is fetched successfully, update the state with the result
+					_taluksList.update {
+						it.copy(
+							loading = false,
+							success = true,
+							data = taluks
+						)
+					}
+				}
+				.onError {
+					// If there's an error, reset data and indicate failure
+					_taluksList.update {
+						it.copy(
+							loading = false,
+							success = false,
+							data = emptyList()
+						)
+					}
+				}
+		}
+	}
+
+	private val _villagesList = MutableStateFlow<LocationListState>(LocationListState())
+	val villagesList: StateFlow<LocationListState> = _villagesList
+
+	fun getVillages(state: String, district: String, taluk: String){
+		viewModelScope.launch(Dispatchers.IO) { // Runs on IO thread for network call
+			_villagesList.update { it.copy(loading = true) }
+			authenticationRepository
+				.getVillages(state = state, district = district, taluk = taluk)
+				.onSuccess { villages ->
+					// if the info is fetched successfully, update the state with the result
+					_villagesList.update {
+						it.copy(
+							loading = false,
+							success = true,
+							data = villages
+						)
+					}
+				}
+				.onError {
+					// If there's an error, reset data and indicate failure
+					_villagesList.update {
+						it.copy(
+							loading = false,
+							success = false,
+							data = emptyList()
+						)
+					}
+				}
+		}
+	}
+
 	/**
 	 * Saves the user's authentication details, including name, selected crop, pincode, and village.
 	 *

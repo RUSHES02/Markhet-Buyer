@@ -59,6 +59,7 @@ import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.authentication.domain.modal.PincodeInfo
 import enp.oneroot.marketplace.authentication.presentation.components.CropTile
 import enp.oneroot.marketplace.authentication.presentation.state.AuthenticationState
+import enp.oneroot.marketplace.authentication.presentation.state.LocationListState
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.core.presentation.components.CustomDropDown
 import enp.oneroot.marketplace.core.presentation.components.CustomTextField
@@ -104,6 +105,14 @@ fun AuthDetailsScreen(
 	onSuccess: () -> Unit,
 	authState: AuthenticationState,
 	getPincodeInfo: (String) -> Unit,
+	getStates: () -> Unit,
+	stateListState: LocationListState,
+	getDistricts: (String) -> Unit,
+	districtListState: LocationListState,
+	getTaluks: (String, String) -> Unit,
+	talukListState: LocationListState,
+	getVillages: (String, String, String) -> Unit,
+	villageListState: LocationListState,
 	villageList: List<PincodeInfo> = emptyList(),
 ) {
 	val context = LocalContext.current
@@ -114,7 +123,7 @@ fun AuthDetailsScreen(
 	var errorName by remember { mutableStateOf("") }
 	var pincode by remember { mutableStateOf("") }
 	var errorPincode by remember { mutableStateOf("") }
-	var village by remember { mutableStateOf("") }
+
 	var errorVillage by remember { mutableStateOf("") }
 	//List of supported crops
 	var cropList = listOf(
@@ -136,6 +145,61 @@ fun AuthDetailsScreen(
 	var selectCropIndex by remember {
 		mutableIntStateOf(-1)
 	}
+
+	//location list states
+	LaunchedEffect(Unit) {
+		getStates()
+	}
+
+	var state by remember { mutableStateOf("") }
+	val stateList = remember { mutableListOf<String>() }
+	LaunchedEffect(stateListState.success)  {
+		if (stateListState.success) {
+			stateList.clear()
+			stateList.addAll(stateListState.data)
+		}
+	}
+	LaunchedEffect(stateListState.loading)  {
+		loadingIndicator = stateListState.loading
+	}
+
+	var district by remember { mutableStateOf("") }
+	val districtList = remember {mutableListOf<String>() }
+	LaunchedEffect(districtListState.success)  {
+		if (districtListState.success) {
+			districtList.clear()
+			districtList.addAll(districtListState.data)
+		}
+	}
+	LaunchedEffect(districtListState.loading)  {
+		loadingIndicator = districtListState.loading
+	}
+
+	var taluk by remember { mutableStateOf("") }
+	val talukList = remember { mutableListOf<String>() }
+	LaunchedEffect(talukListState.success)  {
+		if (talukListState.success) {
+			talukList.clear()
+			talukList.addAll(talukListState.data)
+		}
+	}
+	LaunchedEffect(talukListState.loading)  {
+		loadingIndicator = talukListState.loading
+	}
+
+	var village by remember { mutableStateOf("") }
+	val villageList = remember { mutableListOf<String>() }
+	LaunchedEffect(villageListState.success)  {
+		if (talukListState.success) {
+			villageList.clear()
+			villageList.addAll(villageListState.data)
+		}
+	}
+	LaunchedEffect(villageListState.loading)  {
+		loadingIndicator = villageListState.loading
+	}
+
+
 	//Effect to handle navigation based on authentication state
 	LaunchedEffect(authState) {
 		//if the user is successfully authenticated, navigate to the next screen
@@ -289,34 +353,63 @@ fun AuthDetailsScreen(
 				placeholder = stringResource(R.string.ph_name),
 				error = errorName
 			)
-			
-			//Pincode input field
-			CustomTextField(
-				modifier = Modifier
-					.fillMaxWidth(),
-				value = pincode,
-				onValueChange = {
-					if (it.length <= 6)
-						pincode = it
-				},
-				label = stringResource(R.string.pin_code),
-				placeholder = stringResource(R.string.ph_pincode),
-				error = errorPincode,
-				keyboardOptions = KeyboardOptions.Default.copy(
-					keyboardType = KeyboardType.Number
-				),
-			)
-			
-			//Village input field
-			//Enable this field if the pincode is entered correctly
+
+			//Enable this field if the states list is filled
+			if (stateListState.success) {
+				CustomDropDown(
+					menuList = stateList,
+					onValueChange = {
+						state = it
+					},
+					label = stringResource(R.string.states),
+					error = errorVillage,
+					onSelectOpt = {
+						getDistricts(state)
+					}
+				)
+			}
+
+			//Enable this field if the states list is filled
+			if (districtList.isNotEmpty()) {
+				CustomDropDown(
+					menuList = districtList,
+					onValueChange = {
+						district = it
+					},
+					label = stringResource(R.string.district),
+					error = errorVillage,
+					onSelectOpt = {
+						getTaluks(state, district)
+					}
+				)
+			}
+
+			//Enable this field if the states list is filled
+			if (talukList.isNotEmpty()) {
+				CustomDropDown(
+					menuList = talukList,
+					onValueChange = {
+						taluk = it
+					},
+					label = stringResource(R.string.taluk),
+					error = errorVillage,
+					onSelectOpt = {
+						getVillages(state, district, taluk)
+					}
+				)
+			}
+
 			if (villageList.isNotEmpty()) {
 				CustomDropDown(
-					menuList = villageList.map { it.village.toString() },
+					menuList = villageList,
 					onValueChange = {
 						village = it
 					},
 					label = stringResource(R.string.village),
-					error = errorVillage
+					error = errorVillage,
+					onSelectOpt = {
+
+					}
 				)
 			}
 			
@@ -380,10 +473,18 @@ fun createImageUri(context: Context): Uri {
 @Composable
 private fun AuthDetailsScreenPreview() {
 	AuthDetailsScreen(
-		onNextClick = { a, b, c, d -> },
-		onSuccess = { },
-		authState = AuthenticationState(),
-		getPincodeInfo = {  },
-		villageList = emptyList(),
-	)
+        onNextClick = { a, b, c, d -> },
+        onSuccess = { },
+        authState = AuthenticationState(),
+        getPincodeInfo = { },
+        villageList = emptyList(),
+        getStates = TODO(),
+        stateListState = TODO(),
+        getDistricts = TODO(),
+        districtListState = TODO(),
+        getTaluks = TODO(),
+        talukListState = TODO(),
+        getVillages = TODO(),
+        villageListState = TODO(),
+    )
 }

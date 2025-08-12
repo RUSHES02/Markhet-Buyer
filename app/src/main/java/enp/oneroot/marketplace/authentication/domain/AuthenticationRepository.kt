@@ -49,4 +49,12 @@ interface AuthenticationRepository {
 	suspend fun saveUser(buyer: Buyer)
 	
 	suspend fun updateCoordinates(coordinates: Coordinates, id: String): Result<Unit, NetworkError>
+
+	suspend fun getStates(): Result<List<String>, NetworkError>
+
+	suspend fun getDistricts(state: String): Result<List<String>, NetworkError>
+
+	suspend fun getTaluks(state: String, district: String): Result<List<String>, NetworkError>
+
+	suspend fun getVillages(state: String, district: String, taluk: String): Result<List<String>, NetworkError>
 }

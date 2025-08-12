@@ -15,6 +15,8 @@ data class OnBoardingUser(
 	val mobileNumber: String = "",
 	val name: String = "",
 	val otp: String = "",
+	val state: String = "",
+	val districtId: String = "",
 	val taluk: String = "",
 	val village: String = "",
 	val pincode: String = "",

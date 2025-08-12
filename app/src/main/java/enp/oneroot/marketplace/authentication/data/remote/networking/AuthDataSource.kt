@@ -1,7 +1,9 @@
 package enp.oneroot.marketplace.authentication.data.remote.networking
 
+import android.R
 import enp.oneroot.marketplace.authentication.data.remote.dto.AuthenticateDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.GetCoordinatesDto
+import enp.oneroot.marketplace.authentication.data.remote.dto.LocationListDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.PinCodeResponseDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.RefreshTokenDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.SendOtpDto
@@ -132,5 +134,46 @@ class AuthDataSource(
 				setBody(request)
 			}
 		}.map { it.toUpdateUser() }
+	}
+
+	suspend fun getStates(): Result<List<String>, NetworkError>{
+		return safeCall<LocationListDto> {
+			httpClient.get(
+				urlString = constructUrl("/locations/states")
+			)
+		}.map { it.data }
+	}
+
+	suspend fun getDistricts(state: String): Result<List<String>, NetworkError>{
+		return safeCall<LocationListDto> {
+			httpClient.get(
+				urlString = constructUrl("/locations/districts")
+			){
+				parameter("state", state)
+			}
+		}.map { it.data }
+	}
+
+	suspend fun getTaluk(state: String, district: String): Result<List<String>, NetworkError>{
+		return safeCall<LocationListDto> {
+			httpClient.get(
+				urlString = constructUrl("/locations/taluks")
+			){
+				parameter("state", state)
+				parameter("district", district)
+			}
+		}.map { it.data }
+	}
+
+	suspend fun getVillages(state: String, district: String, taluk: String): Result<List<String>, NetworkError>{
+		return safeCall<LocationListDto> {
+			httpClient.get(
+				urlString = constructUrl("/locations/villages")
+			){
+				parameter("state", state)
+				parameter("district", district)
+				parameter("taluk", taluk)
+			}
+		}.map { it.data }
 	}
 }

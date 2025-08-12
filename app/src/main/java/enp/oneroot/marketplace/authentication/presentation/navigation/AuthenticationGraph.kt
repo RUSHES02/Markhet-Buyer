@@ -1,32 +1,19 @@
 package enp.oneroot.marketplace.authentication.presentation.navigation
 
-import android.widget.Toast
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
-import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.authentication.presentation.AuthDetailsScreen
 import enp.oneroot.marketplace.authentication.presentation.LanguageScreen
 import enp.oneroot.marketplace.authentication.presentation.MobileNumScreen
-import enp.oneroot.marketplace.authentication.presentation.OtpScreen
 import enp.oneroot.marketplace.authentication.presentation.WrongUser
 import enp.oneroot.marketplace.authentication.presentation.viewModel.AuthenticationViewModel
-import enp.oneroot.marketplace.authentication.presentation.viewModel.OtpAction
-import enp.oneroot.marketplace.core.domain.util.ErrorEvent
 import enp.oneroot.marketplace.core.presentation.navigation.AuthenticationGraph
 import enp.oneroot.marketplace.core.presentation.navigation.AppNavGraph
 import enp.oneroot.marketplace.core.presentation.navigation.sharedViewModel
-import enp.oneroot.marketplace.core.presentation.utils.ObserveAsEvents
 import kotlinx.serialization.Serializable
 
 /**
@@ -119,29 +106,50 @@ fun NavGraphBuilder.authenticationGraph(
 			// Collect authentication-related state values
 			val authState by authenticationViewModel.authenticationState.collectAsState()
 			val filteredVillages by authenticationViewModel.pincodeInfoList.collectAsState()
+			val stateListState by authenticationViewModel.statesList.collectAsState()
+			val districtListState by authenticationViewModel.districtList.collectAsState()
+			val talukListState by authenticationViewModel.taluksList.collectAsState()
+			val villageListState by authenticationViewModel.villagesList.collectAsState()
+
 			AuthDetailsScreen(
-				onNextClick = { name, pincode, selectedCrop, village ->
-					// Save authentication details to the ViewModel
-					authenticationViewModel.saveAuthDetails(
-						name = name,
-						selectedCrop = selectedCrop,
-						pincode = pincode,
-						village = village
-					)
-					// Sign up the new user
-					authenticationViewModel.signUpUser()
+                onNextClick = { name, pincode, selectedCrop, village ->
+                    // Save authentication details to the ViewModel
+                    authenticationViewModel.saveAuthDetails(
+                        name = name,
+                        selectedCrop = selectedCrop,
+                        pincode = pincode,
+                        village = village
+                    )
+                    // Sign up the new user
+                    authenticationViewModel.signUpUser()
+                },
+                onSuccess = {
+                    // Navigate to the app navigation graph
+                    navController.navigate(AppNavGraph)
+                },
+                authState = authState,
+                getPincodeInfo = {
+                    // Fetch pincode information using the AuthenticationViewModel
+                    authenticationViewModel.getPincodeInfoList(it)
+                },
+                villageList = filteredVillages,
+                getStates = {
+					authenticationViewModel.getStates()
 				},
-				onSuccess = {
-					// Navigate to the app navigation graph
-					navController.navigate(AppNavGraph)
+                stateListState = stateListState,
+                getDistricts = { state ->
+					authenticationViewModel.getDistricts(state)
 				},
-				authState = authState,
-				getPincodeInfo = {
-					// Fetch pincode information using the AuthenticationViewModel
-					authenticationViewModel.getPincodeInfoList(it)
+                districtListState = districtListState,
+                getTaluks = { state, district ->
+					authenticationViewModel.getTaluks(state, district)
 				},
-				villageList = filteredVillages,
-			)
+                talukListState = talukListState,
+                getVillages = { state, district, taluk ->
+					authenticationViewModel.getVillages(state, district, taluk)
+				},
+                villageListState = villageListState,
+            )
 		}
 		
 		//Navigation route for wrong user screen
