@@ -22,7 +22,7 @@
     <string name="otp_subheading">We sent you an code on the number %1$s</string>
     <string name="resend_otp">Resend will be available in</string>
     <string name="didnt_receive_otp">Didn’t receive a code?</string>
-    <string name="resend">Resend</string>
+    <string name="resend">Resend OTP</string>
     <string name="auth_details_heading">Enter your personal details</string>
     <string name="auth_details_subheading">We will use these details to create your account</string>
     <string name="ph_name">eg. Ramesh</string>
@@ -152,4 +152,5 @@
     <string name="pakka_ready">Pakka Ready</string>
     <string name="may_be_ready">May be ready</string>
     <string name="mandi_prices">Mandi Prices</string>
+    <string name="enter_otp">Enter OTP</string>
 </resources>

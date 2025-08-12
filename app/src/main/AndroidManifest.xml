@@ -37,6 +37,7 @@
             android:launchMode="singleTop"
             android:label="@string/app_name"
             android:theme="@style/Theme.MarkhetBuyerClient"
+            android:windowSoftInputMode="adjustResize"
             android:screenOrientation="portrait">
             <tools:validation testUrl="https://oneroot.farm/buyer/fbfc2cb1-eaf4-45c3-a32e-6a746100e6a3" />
 

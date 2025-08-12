@@ -60,23 +60,57 @@ fun NavGraphBuilder.authenticationGraph(
 			val authenticationViewModel: AuthenticationViewModel = entry.sharedViewModel<AuthenticationViewModel>(navController)
 			// Collect authentication-related state values
 			val sendOtpState by authenticationViewModel.sendOtpState.collectAsState()
+			// Collect authentication-related state values
+			val authenticationState by authenticationViewModel.authenticationState.collectAsState()
+//			val state by authenticationViewModel.state.collectAsStateWithLifecycle()
+			val otpLoading = authenticationViewModel.isOtpLoading.collectAsState().value
+			val mobileNumber = authenticationViewModel.onBoardingUserState.collectAsState().value.user.mobileNumber
+			//list of 4 focus requester for 4 digits of the otp
 			MobileNumScreen(
-				onSendOtp = { mobileNumber ->
-					// Send OTP to the provided mobile number
-					authenticationViewModel.sendOtp(mobileNumber)
-					// Save the mobile number to the ViewModel
-					authenticationViewModel.saveMobileNumber(mobileNumber)
+                onSendOtp = { mobileNumber ->
+                    // Send OTP to the provided mobile number
+                    authenticationViewModel.sendOtp(mobileNumber)
+                    // Save the mobile number to the ViewModel
+                    authenticationViewModel.saveMobileNumber(mobileNumber)
+                },
+                onSuccess = {
+                    // Navigate to the OTP screen
+                    navController.navigate(OtpScreen)
+                },
+                onBackClick = {
+                    // Navigate back to the previous screen
+                    navController.popBackStack()
+                },
+				onVerifyClick = { context, otpCode ->
+					// Verify the OTP code using the AuthenticationViewModel
+					authenticationViewModel.checkUser(
+						context = context,
+						otp = otpCode
+					)
 				},
-				onSuccess = {
-					// Navigate to the OTP screen
-					navController.navigate(OtpScreen)
-				},
-				onBackClick = {
-					// Navigate back to the previous screen
-					navController.popBackStack()
-				},
-				sendOtpState = sendOtpState
-			)
+                sendOtpState = sendOtpState,
+                onResendOtp = { ->
+                    // Resend OTP if needed
+                    authenticationViewModel.sendOtp(mobileNumber)
+                    // Save the mobile number to the ViewModel
+                    authenticationViewModel.saveMobileNumber(mobileNumber)
+                },
+                onLoginSuccess = {
+                    // Navigate to the app navigation graph if the user already exists
+                    navController.navigate(AppNavGraph)
+                },
+                onVerifyOtpSuccess = {
+                    // Navigate to the authentication details screen for new users
+                    navController.navigate(AuthDetailsScreen)
+                },
+                onWrongUser = {
+                    // Navigate to the wrong user screen for farmers
+                    navController.navigate(WrongUser)
+                },
+                authenticationState = authenticationState,
+                clearOtpState = authenticationViewModel::clearOTPState,
+                otpLoadingState = otpLoading,
+            )
 		}
 		
 		// Navigation route for OTP screen
