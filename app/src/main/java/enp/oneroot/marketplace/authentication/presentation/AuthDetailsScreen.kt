@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContent
 import androidx.compose.foundation.layout.size
@@ -29,6 +30,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -65,8 +67,11 @@ import enp.oneroot.marketplace.core.presentation.components.CustomDropDown
 import enp.oneroot.marketplace.core.presentation.components.CustomTextField
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
+import enp.oneroot.marketplace.ui.theme.greySecondary1
 import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.greyTertiary1
+import enp.oneroot.marketplace.ui.theme.greyTertiary2
+import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 import java.io.File
 import java.text.SimpleDateFormat
@@ -118,87 +123,6 @@ fun AuthDetailsScreen(
 	val context = LocalContext.current
 	// State variable to track loading state and display loading indicator
 	var loadingIndicator by remember { mutableStateOf(false) }
-	// State variables to track user input and errors
-	var name by remember { mutableStateOf("") }
-	var errorName by remember { mutableStateOf("") }
-	var pincode by remember { mutableStateOf("") }
-	var errorPincode by remember { mutableStateOf("") }
-
-	var errorVillage by remember { mutableStateOf("") }
-	//List of supported crops
-	var cropList = listOf(
-		"Tender Coconut",
-		"Turmeric",
-		"Banana",
-		"Dry Coconut"
-	)
-	//State variable to track selected crop
-	var selectedCrop by remember {
-		mutableStateOf(
-			cropList.first()
-		)
-	}
-	var errorCrops by remember {
-		mutableStateOf("")
-	}
-	//State variable to track selected crop index
-	var selectCropIndex by remember {
-		mutableIntStateOf(-1)
-	}
-
-	//location list states
-	LaunchedEffect(Unit) {
-		getStates()
-	}
-
-	var state by remember { mutableStateOf("") }
-	val stateList = remember { mutableListOf<String>() }
-	LaunchedEffect(stateListState.success)  {
-		if (stateListState.success) {
-			stateList.clear()
-			stateList.addAll(stateListState.data)
-		}
-	}
-	LaunchedEffect(stateListState.loading)  {
-		loadingIndicator = stateListState.loading
-	}
-
-	var district by remember { mutableStateOf("") }
-	val districtList = remember {mutableListOf<String>() }
-	LaunchedEffect(districtListState.success)  {
-		if (districtListState.success) {
-			districtList.clear()
-			districtList.addAll(districtListState.data)
-		}
-	}
-	LaunchedEffect(districtListState.loading)  {
-		loadingIndicator = districtListState.loading
-	}
-
-	var taluk by remember { mutableStateOf("") }
-	val talukList = remember { mutableListOf<String>() }
-	LaunchedEffect(talukListState.success)  {
-		if (talukListState.success) {
-			talukList.clear()
-			talukList.addAll(talukListState.data)
-		}
-	}
-	LaunchedEffect(talukListState.loading)  {
-		loadingIndicator = talukListState.loading
-	}
-
-	var village by remember { mutableStateOf("") }
-	val villageList = remember { mutableListOf<String>() }
-	LaunchedEffect(villageListState.success)  {
-		if (talukListState.success) {
-			villageList.clear()
-			villageList.addAll(villageListState.data)
-		}
-	}
-	LaunchedEffect(villageListState.loading)  {
-		loadingIndicator = villageListState.loading
-	}
-
 
 	//Effect to handle navigation based on authentication state
 	LaunchedEffect(authState) {
@@ -214,47 +138,11 @@ fun AuthDetailsScreen(
 	LaunchedEffect(authState.loading) {
 		loadingIndicator = authState.loading
 	}
-	//Fetch village list based on the provided pincode
-	LaunchedEffect(pincode) {
-		if (pincode.length == 6) {
-			getPincodeInfo(pincode)
-		}
-	}
 
-	var imageUri by remember { mutableStateOf<Uri?>(null) }
-	var showDialog by remember { mutableStateOf(false) }
-	var tempCameraUri by remember { mutableStateOf<Uri?>(null) }
-
-	// Registers a photo picker activity launcher in single-select mode.
-	val pickMedia = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-		// Callback is invoked after the user selects a media item or closes the
-		// photo picker.
-		if (uri != null) {
-			Log.d("PhotoPicker", "Selected URI: $uri")
-		} else {
-			Log.d("PhotoPicker", "No media selected")
-		}
-	}
-	// Launch the photo picker and let the user choose only images.
+	//page number counter
+	var pageCount by remember { mutableIntStateOf(1) }
 
 
-
-	// Camera launcher
-	val cameraLauncher = rememberLauncherForActivityResult(
-		contract = ActivityResultContracts.TakePicture()
-	) { success ->
-		if (success) imageUri = tempCameraUri
-	}
-
-	// Camera permission (needed for API < 33)
-	val requestCameraPermissionLauncher = rememberLauncherForActivityResult(
-		ActivityResultContracts.RequestPermission()
-	) { granted ->
-		if (granted) {
-			tempCameraUri = createImageUri(context)
-			cameraLauncher.launch(tempCameraUri!!)
-		}
-	}
 	//UI Layout
 	Box(
 		modifier = Modifier
@@ -279,7 +167,7 @@ fun AuthDetailsScreen(
 				color = greyPrimary1,
 				textAlign = TextAlign.Left
 			)
-			
+
 			//Subheading text
 			Text(
 				modifier = Modifier
@@ -290,171 +178,58 @@ fun AuthDetailsScreen(
 				textAlign = TextAlign.Left
 			)
 
-			Image(
-				painter = rememberAsyncImagePainter(
-					model = imageUri?.toCoilUri() ?: R.drawable.ic_outline_me),
-				contentDescription = null,
-				modifier = Modifier
-					.size(150.dp)
-					.clip(CircleShape)
-					.border(2.dp, greyTertiary1, CircleShape)
-					.clickable { showDialog = true },
-				contentScale = ContentScale.Fit
-			)
-
-			// Dialog for camera/gallery choice
-			if (showDialog) {
-				AlertDialog(
-					onDismissRequest = { showDialog = false },
-					title = { Text("Select Image Source") },
-					confirmButton = {},
-					text = {
-						Row(
-							modifier = Modifier
-								.fillMaxWidth(),
-							horizontalArrangement = Arrangement.SpaceEvenly,
-							verticalAlignment = Alignment.CenterVertically
-						) {
-							Image(
-								painter = rememberAsyncImagePainter(R.drawable.ic_camera),
-								contentDescription = null,
-								modifier = Modifier
-									.size(40.dp)
-									.clickable {
-										showDialog = false
-										requestCameraPermissionLauncher.launch(Manifest.permission.CAMERA)
-									}
-							)
-
-							Image(
-								painter = rememberAsyncImagePainter(R.drawable.ic_gallery),
-								contentDescription = null,
-								modifier = Modifier
-									.size(40.dp)
-									.clickable {
-										showDialog = false
-										pickMedia.launch(
-											PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-										)
-
-									}
-							)
-						}
-					}
-				)
-			}
-			//Name input field
-			CustomTextField(
-				modifier = Modifier
-					.fillMaxWidth(),
-				value = name,
-				onValueChange = { name = it },
-				label = stringResource(R.string.name),
-				placeholder = stringResource(R.string.ph_name),
-				error = errorName
-			)
-
-			//Enable this field if the states list is filled
-			if (stateListState.success) {
-				CustomDropDown(
-					menuList = stateList,
-					onValueChange = {
-						state = it
-					},
-					label = stringResource(R.string.states),
-					error = errorVillage,
-					onSelectOpt = {
-						getDistricts(state)
-					}
-				)
-			}
-
-			//Enable this field if the states list is filled
-			if (districtList.isNotEmpty()) {
-				CustomDropDown(
-					menuList = districtList,
-					onValueChange = {
-						district = it
-					},
-					label = stringResource(R.string.district),
-					error = errorVillage,
-					onSelectOpt = {
-						getTaluks(state, district)
-					}
-				)
-			}
-
-			//Enable this field if the states list is filled
-			if (talukList.isNotEmpty()) {
-				CustomDropDown(
-					menuList = talukList,
-					onValueChange = {
-						taluk = it
-					},
-					label = stringResource(R.string.taluk),
-					error = errorVillage,
-					onSelectOpt = {
-						getVillages(state, district, taluk)
-					}
-				)
-			}
-
-			if (villageList.isNotEmpty()) {
-				CustomDropDown(
-					menuList = villageList,
-					onValueChange = {
-						village = it
-					},
-					label = stringResource(R.string.village),
-					error = errorVillage,
-					onSelectOpt = {
-
-					}
-				)
-			}
-			
-			// Crop selection tiles
-			FlowRow(
-				modifier = Modifier
-					.fillMaxWidth(),
-				horizontalArrangement = Arrangement.SpaceAround,
-				verticalArrangement = Arrangement.spacedBy(20.dp)
+			Column(
+				verticalArrangement = Arrangement.spacedBy(4.dp),
+				horizontalAlignment = Alignment.Start
 			) {
-				cropList.forEachIndexed { i, crop ->
-					CropTile(
-						onClick = {
-							selectedCrop = crop
-							selectCropIndex = i
-						},
-						isSelected = i == selectCropIndex,
-						name = crop,
+				Text(
+					text = stringResource(R.string.page_of_2, pageCount),
+					style = MaterialTheme.typography.bodySmall,
+					color = greySecondary1
+				)
+				Row(
+					modifier = Modifier
+						.fillMaxWidth(),
+					horizontalArrangement = Arrangement.spacedBy(8.dp),
+				) {
+					Box(
+						modifier = Modifier
+							.clip(RoundedCornerShape(50f))
+							.background(secondaryColor1)
+							.height(8.dp)
+							.weight(1f)
+					)
+					Box(
+						modifier = Modifier
+							.clip(RoundedCornerShape(50f))
+							.background(greyTertiary2)
+							.height(8.dp)
+							.weight(1f)
 					)
 				}
 			}
-			
-			Spacer(modifier = Modifier.weight(1f))
-		}
-		
-		//Register button
-		CustomButton(
-			modifier = Modifier
-				.fillMaxWidth()
-				.align(Alignment.BottomCenter),
-			text = stringResource(R.string.register),
-			onClick = {
-				//check if all the field are entered correctly and invoke the onNextClick callback
-				errorName = if (name.isBlank()) context.getString(R.string.error_name) else ""
-				errorPincode = if (pincode.length < 6) context.getString(R.string.error_pincode) else  ""
-				errorVillage = if (village.isEmpty()) context.getString(R.string.error_village) else ""
-				errorVillage = if (selectCropIndex < 0) context.getString(R.string.error_crop) else ""
-				if (errorName.isEmpty() && errorPincode.isEmpty() && errorVillage.isEmpty() && errorCrops.isEmpty()) {
-					onNextClick(name, pincode, selectedCrop, village)
-				}
+
+			if (pageCount == 1){
+				AuthQuesPage1(
+					modifier = Modifier
+						.fillMaxSize(),
+					getStates = getStates,
+					stateListState = stateListState,
+					getDistricts = getDistricts,
+					districtListState = districtListState,
+					getTaluks = getTaluks,
+					talukListState = talukListState,
+					getVillages = getVillages,
+					villageListState = villageListState,
+					onLoadingChanged = { loadingIndicator = it }
+				)
 			}
-		)
+		}
+
 		//Loading indicator overlay
 		LoadingOverlay(isLoading = loadingIndicator)
 	}
+
 }
 
 // Create a file URI for storing the camera image

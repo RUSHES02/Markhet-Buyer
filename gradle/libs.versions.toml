@@ -128,7 +128,6 @@ androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "j
 plugin-session-replay-android = { module = "com.amplitude:plugin-session-replay-android", version.ref = "pluginSessionReplayAndroid" }
 #sentry-android = { module = "io.sentry:sentry-android", version.ref = "sentryAndroid" }
 #sentry-compose-android = { module = "io.sentry:sentry-compose-android", version.ref = "sentryComposeAndroid" }
-smartlook-analytics = { module = "com.smartlook.android:smartlook-analytics", version.ref = "smartlookAnalytics" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

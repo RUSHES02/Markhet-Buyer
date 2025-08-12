@@ -14,8 +14,6 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.net.toUri
 import com.clevertap.android.sdk.ActivityLifecycleCallback
 import com.clevertap.android.sdk.pushnotification.amp.CTPushAmpListener
-import com.clevertap.android.sdk.pushnotification.fcm.CTFcmMessageHandler
-import com.smartlook.android.core.api.Smartlook
 import enp.oneroot.marketplace.analytics.analyticsModule
 import enp.oneroot.marketplace.authentication.di.authModule
 import enp.oneroot.marketplace.bookings.di.bookingsModule
@@ -40,10 +38,6 @@ class MarkhetBuyerApp: Application(), CTPushAmpListener {
 	override fun onCreate() {
 		ActivityLifecycleCallback.register(this)
 		super.onCreate()
-
-		val smartlook = Smartlook.instance
-		smartlook.preferences.projectKey = BuildConfig.SMARTLOOK
-		smartlook.start()
 
 		GlobalContext.startKoin {
 			androidContext(this@MarkhetBuyerApp)
