@@ -13,29 +13,17 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeContent
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -50,19 +38,13 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.rememberAsyncImagePainter
 import coil3.toCoilUri
 import enp.oneroot.marketplace.R
-import enp.oneroot.marketplace.authentication.presentation.components.CropTile
 import enp.oneroot.marketplace.authentication.presentation.state.LocationListState
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.core.presentation.components.CustomDropDown
 import enp.oneroot.marketplace.core.presentation.components.CustomTextField
-import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
-import enp.oneroot.marketplace.ui.theme.greySecondary1
 import enp.oneroot.marketplace.ui.theme.greySecondary4
-import enp.oneroot.marketplace.ui.theme.greyTertiary1
 import enp.oneroot.marketplace.ui.theme.greyTertiary2
-import enp.oneroot.marketplace.ui.theme.secondaryColor1
-import enp.oneroot.marketplace.ui.theme.surfaceColor
 
 @Composable
 fun AuthQuesPage1(
@@ -229,11 +211,12 @@ fun AuthQuesPage1(
                     model = imageUri?.toCoilUri() ?: R.drawable.ic_outline_me),
                 contentDescription = null,
                 modifier = Modifier
-                    .size(150.dp)
+                    .size(80.dp)
                     .clip(CircleShape)
-                    .border(2.dp, greyTertiary1, CircleShape)
+                    .border(2.dp, greyTertiary2, CircleShape)
+                    .background(greyTertiary2)
                     .clickable { showDialog = true },
-                contentScale = ContentScale.Fit
+                contentScale = ContentScale.Inside
             )
 
             // Dialog for camera/gallery choice
