@@ -26,7 +26,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -54,7 +53,8 @@ fun LanguageScreen(
 		Language(name = "English", code = "en"),
 		Language(name = "Hindi", code = "hi"),
 		Language(name = "Tamil", code = "ta"),
-		Language(name = "Kannada", code = "kn")
+		Language(name = "Kannada", code = "kn"),
+		Language(name = "Telugu", code = "te")
 	)
 	//State variable to track selected language index
 	var selectedLanguageIndex by remember { mutableIntStateOf(0) }
@@ -68,8 +68,7 @@ fun LanguageScreen(
 				.takeIf { it.isNotBlank() } ?: "en"
 		)
 	}
-	val context = LocalContext.current
-	
+
 	//UI Layout
 	Box {
 		Column(
@@ -98,7 +97,7 @@ fun LanguageScreen(
 				modifier = Modifier
 					.fillMaxWidth(),
 				maxItemsInEachRow = 2,
-				horizontalArrangement = Arrangement.SpaceAround,
+				horizontalArrangement = Arrangement.SpaceEvenly,
 				verticalArrangement = Arrangement.spacedBy(16.dp)
 			) {
 				languageList.forEachIndexed { i, language ->

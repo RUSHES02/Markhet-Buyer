@@ -125,8 +125,9 @@ private fun getLanguageText(language: Language): String {
 	return when (language.code) {
 		"en" -> "English"
 		"hi" -> "हिंदी"
-		"ta" -> "த"
-		"kn" -> "ಕ"
+		"ta" -> "தமிழ்"
+		"kn" -> "ಕನ್ನಡ"
+		"te" -> "తెలుగు"
 		else -> "English"
 	}
 }
