@@ -50,7 +50,7 @@ fun NavGraphBuilder.authenticationGraph(
 						lang = language
 					)
 					// Navigate to the mobile number screen
-					navController.navigate(MobileNumScreen)
+					navController.navigate(AuthDetailsScreen)
 				},
 			)
 		}

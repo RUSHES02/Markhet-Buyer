@@ -26,6 +26,11 @@ fun SplashScreen(
 	navController: NavController
 ) {
 	val context = LocalContext.current
+	LaunchedEffect(Unit) {
+		navController.navigate(AuthenticationGraph) {
+			popUpTo(SplashScreen) { inclusive = true }
+		}
+	}
 	LaunchedEffect(verifyTokenState) {
 		if (!verifyTokenState.loading) {
 			if (verifyTokenState.success) {

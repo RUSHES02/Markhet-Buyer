@@ -1,21 +1,60 @@
 package enp.oneroot.marketplace.authentication.presentation
 
+import android.Manifest
+import android.content.Context
+import android.net.Uri
+import android.os.Environment
+import android.util.Log
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeContent
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Divider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
+import coil3.compose.rememberAsyncImagePainter
+import coil3.toCoilUri
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.authentication.domain.modal.PincodeInfo
 import enp.oneroot.marketplace.authentication.presentation.components.CropTile
@@ -26,7 +65,11 @@ import enp.oneroot.marketplace.core.presentation.components.CustomTextField
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greySecondary4
+import enp.oneroot.marketplace.ui.theme.greyTertiary1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
 
 /**
  * @author Abhijaan Ganguly
@@ -113,6 +156,41 @@ fun AuthDetailsScreen(
 			getPincodeInfo(pincode)
 		}
 	}
+
+	var imageUri by remember { mutableStateOf<Uri?>(null) }
+	var showDialog by remember { mutableStateOf(false) }
+	var tempCameraUri by remember { mutableStateOf<Uri?>(null) }
+
+	// Registers a photo picker activity launcher in single-select mode.
+	val pickMedia = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+		// Callback is invoked after the user selects a media item or closes the
+		// photo picker.
+		if (uri != null) {
+			Log.d("PhotoPicker", "Selected URI: $uri")
+		} else {
+			Log.d("PhotoPicker", "No media selected")
+		}
+	}
+	// Launch the photo picker and let the user choose only images.
+
+
+
+	// Camera launcher
+	val cameraLauncher = rememberLauncherForActivityResult(
+		contract = ActivityResultContracts.TakePicture()
+	) { success ->
+		if (success) imageUri = tempCameraUri
+	}
+
+	// Camera permission (needed for API < 33)
+	val requestCameraPermissionLauncher = rememberLauncherForActivityResult(
+		ActivityResultContracts.RequestPermission()
+	) { granted ->
+		if (granted) {
+			tempCameraUri = createImageUri(context)
+			cameraLauncher.launch(tempCameraUri!!)
+		}
+	}
 	//UI Layout
 	Box(
 		modifier = Modifier
@@ -147,7 +225,60 @@ fun AuthDetailsScreen(
 				style = MaterialTheme.typography.headlineSmall,
 				textAlign = TextAlign.Left
 			)
-			
+
+			Image(
+				painter = rememberAsyncImagePainter(
+					model = imageUri?.toCoilUri() ?: R.drawable.ic_outline_me),
+				contentDescription = null,
+				modifier = Modifier
+					.size(150.dp)
+					.clip(CircleShape)
+					.border(2.dp, greyTertiary1, CircleShape)
+					.clickable { showDialog = true },
+				contentScale = ContentScale.Fit
+			)
+
+			// Dialog for camera/gallery choice
+			if (showDialog) {
+				AlertDialog(
+					onDismissRequest = { showDialog = false },
+					title = { Text("Select Image Source") },
+					confirmButton = {},
+					text = {
+						Row(
+							modifier = Modifier
+								.fillMaxWidth(),
+							horizontalArrangement = Arrangement.SpaceEvenly,
+							verticalAlignment = Alignment.CenterVertically
+						) {
+							Image(
+								painter = rememberAsyncImagePainter(R.drawable.ic_camera),
+								contentDescription = null,
+								modifier = Modifier
+									.size(40.dp)
+									.clickable {
+										showDialog = false
+										requestCameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+									}
+							)
+
+							Image(
+								painter = rememberAsyncImagePainter(R.drawable.ic_gallery),
+								contentDescription = null,
+								modifier = Modifier
+									.size(40.dp)
+									.clickable {
+										showDialog = false
+										pickMedia.launch(
+											PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+										)
+
+									}
+							)
+						}
+					}
+				)
+			}
 			//Name input field
 			CustomTextField(
 				modifier = Modifier
@@ -231,6 +362,18 @@ fun AuthDetailsScreen(
 		//Loading indicator overlay
 		LoadingOverlay(isLoading = loadingIndicator)
 	}
+}
+
+// Create a file URI for storing the camera image
+fun createImageUri(context: Context): Uri {
+	val timeStamp: String = SimpleDateFormat("yyyyMMdd_HHmmss").format(Date())
+	val storageDir: File? = context.getExternalFilesDir(Environment.DIRECTORY_PICTURES)
+	val file = File.createTempFile("JPEG_${timeStamp}_", ".jpg", storageDir)
+	return FileProvider.getUriForFile(
+		context,
+		"${context.packageName}.provider",
+		file
+	)
 }
 
 @Preview

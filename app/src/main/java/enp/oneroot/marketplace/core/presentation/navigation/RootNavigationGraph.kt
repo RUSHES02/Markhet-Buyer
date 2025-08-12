@@ -53,7 +53,7 @@ fun RootNavigationGraph(
 			val splashViewModel: SplashViewModel = it.sharedViewModel<SplashViewModel>(navController)
 			val verifyTokenState = splashViewModel.verifyTokenState.collectAsState().value
 			LaunchedEffect(Unit) {
-				splashViewModel.verifyToken()
+//				splashViewModel.verifyToken()
 			}
 			SplashScreen(
 				verifyTokenState = verifyTokenState,
