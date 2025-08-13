@@ -87,7 +87,6 @@ fun AuthDetailsScreen(
 	onRegister: (List<String>) -> Unit,
 	onSuccess: () -> Unit,
 	authState: AuthenticationState,
-	getPincodeInfo: (String) -> Unit,
 	getStates: () -> Unit,
 	stateListState: LocationListState,
 	getDistricts: (String) -> Unit,
@@ -96,6 +95,7 @@ fun AuthDetailsScreen(
 	talukListState: LocationListState,
 	getVillages: (String, String, String) -> Unit,
 	villageListState: LocationListState,
+	getPincode: (String, String, String, String) -> Unit,
 	villageList: List<PincodeInfo> = emptyList(),
 ) {
 	val context = LocalContext.current
@@ -199,6 +199,7 @@ fun AuthDetailsScreen(
 					talukListState = talukListState,
 					getVillages = getVillages,
 					villageListState = villageListState,
+					getPincode = getPincode,
 					onLoadingChanged = { loadingIndicator = it },
 					changePage = { pageCount = it },
 					saveQ1Details = { name, state, district, taluk, village, image ->

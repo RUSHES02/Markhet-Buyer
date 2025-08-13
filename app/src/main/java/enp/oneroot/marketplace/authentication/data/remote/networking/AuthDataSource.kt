@@ -4,12 +4,12 @@ import enp.oneroot.marketplace.authentication.data.remote.dto.AuthenticateDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.GetCoordinatesDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.LocationListDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.PinCodeResponseDto
+import enp.oneroot.marketplace.authentication.data.remote.dto.PincodeDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.RefreshTokenDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.SendOtpDto
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toAuth
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toCoordinates
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toMultipartFormData
-import enp.oneroot.marketplace.authentication.data.remote.mapper.toPinCodeResponse
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toRefreshToken
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toSendOtp
 import enp.oneroot.marketplace.authentication.data.remote.request.LoginRequest
@@ -75,15 +75,7 @@ class AuthDataSource(
 			}
 		}.map { it.toAuth() }
 	}
-	
-	suspend fun getPincodeInfo(pincode: String): Result<PincodeInfoList, NetworkError> {
-		return safeCall<PinCodeResponseDto> {
-			httpClient.get(
-				urlString = constructUrl("/locations/$pincode")
-			)
-		}.map { it.toPinCodeResponse() }
-	}
-	
+
 //	suspend fun signUpUser(request: SignUpRequest): Result<Auth, NetworkError> {
 //		return safeCall<AuthenticateDto> {
 //			httpClient.post(
@@ -187,15 +179,15 @@ class AuthDataSource(
 	}
 
 	suspend fun getPincode(state: String, district: String, taluk: String, village: String): Result<String, NetworkError>{
-		return safeCall<String> {
+		return safeCall<PincodeDto> {
 			httpClient.get(
-				urlString = constructUrl("/locations/villages")
+				urlString = constructUrl("/locations/pincode/by-location")
 			){
 				parameter("state", state)
 				parameter("district", district)
 				parameter("taluk", taluk)
 				parameter("village", village)
 			}
-		}
+		}.map { it.data }
 	}
 }

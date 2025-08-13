@@ -37,7 +37,7 @@ fun NavGraphBuilder.authenticationGraph(
 						lang = language
 					)
 					// Navigate to the mobile number screen
-					navController.navigate(AuthDetailsScreen)
+					navController.navigate(MobileNumScreen)
 				},
 			)
 		}
@@ -131,10 +131,6 @@ fun NavGraphBuilder.authenticationGraph(
                     navController.navigate(AppNavGraph)
                 },
                 authState = authState,
-                getPincodeInfo = {
-                    // Fetch pincode information using the AuthenticationViewModel
-                    authenticationViewModel.getPincodeInfoList(it)
-                },
                 villageList = filteredVillages,
                 getStates = {
 					authenticationViewModel.getStates()
@@ -151,6 +147,9 @@ fun NavGraphBuilder.authenticationGraph(
                 getVillages = { state, district, taluk ->
 					authenticationViewModel.getVillages(state, district, taluk)
 				},
+                getPincode = { state, district, taluk, village ->
+                    authenticationViewModel.getPincode(state, district, taluk, village)
+                },
                 villageListState = villageListState,
             )
 		}

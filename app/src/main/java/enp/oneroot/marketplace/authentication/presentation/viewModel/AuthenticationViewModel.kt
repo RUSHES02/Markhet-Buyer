@@ -143,40 +143,7 @@ class AuthenticationViewModel(
 	// MutableStateFlow to hold the pincode information
 	private val _pincodeInfoList = MutableStateFlow<List<PincodeInfo>>(emptyList())
 	val pincodeInfoList: StateFlow<List<PincodeInfo>> = _pincodeInfoList
-	
 
-	/**
-	 * Retrieves a list of pincode information for a given pincode.
-	 *
-	 * This function fetches pincode-related details from the `authenticationRepository`.
-	 *
-	 * @param pincode The pincode (postal code) for which to retrieve information.
-	 *   This is a `String` representing the pincode to search for.
-	 *
-	 * **Use:** Call this function to initiate a network request to get pincode information based on the provided `pincode`.
-	 */
-	fun getPincodeInfoList(pincode: String){
-		viewModelScope.launch(Dispatchers.IO) { // Runs on IO thread for network call
-			authenticationRepository
-				.getPincodeInfo(
-					pincode = pincode
-				)
-				.onSuccess { pincodeInfoList ->
-					// if the info is fetched successfully, update the state with the result
-					_pincodeInfoList.value = pincodeInfoList.data
-				}
-				.onError {
-					// If there's an error, reset data and indicate failure
-					_authenticationState.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
-					}
-					_events.send(ErrorEvent.Error(it))
-				}
-		}
-	}
 	
 	// MutableStateFlow to hold the onboarding user's authentication details
 	private val _onBoardingUserState = MutableStateFlow(OnBoardingUserSate())
@@ -406,6 +373,7 @@ class AuthenticationViewModel(
 				)
 			)
 		}
+		Log.d("AuthenticationViewModel", "saveQ1details: ${pincodeState.value.data[0]}")
 	}
 
 	fun saveQ2Details(
@@ -419,6 +387,7 @@ class AuthenticationViewModel(
 				)
 			)
 		}
+		signUpUser()
 	}
 	
 	// MutableStateFlow to hold the authentication state

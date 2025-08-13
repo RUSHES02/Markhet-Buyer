@@ -123,34 +123,24 @@ fun CustomTextField(
 					color = greyTertiary1
 				)
 			},
-			leadingIcon = {
-				if (leadingIcon != null) {
-					IconButton(
-						modifier = Modifier,
-						onClick = {
-							trailingIconClick()
-						}
-					) {
+			leadingIcon = leadingIcon?.let {
+				{
+					IconButton(onClick = { trailingIconClick() }) {
 						Icon(
-							painter = painterResource(id = leadingIcon),
+							painter = painterResource(id = it),
 							tint = greySecondary1,
-							contentDescription = ""
+							contentDescription = null
 						)
 					}
 				}
 			},
-			trailingIcon = {
-				if (trailingIcon != null) {
-					IconButton(
-						modifier = Modifier,
-						onClick = {
-							trailingIconClick()
-						}
-					) {
+			trailingIcon = trailingIcon?.let {
+				{
+					IconButton(onClick = { trailingIconClick() }) {
 						Icon(
-							painter = painterResource(id = trailingIcon),
+							painter = painterResource(id = it),
 							tint = secondaryColor1,
-							contentDescription = ""
+							contentDescription = null
 						)
 					}
 				}

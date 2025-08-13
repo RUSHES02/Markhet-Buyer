@@ -156,30 +156,25 @@ class AuthenticationRepositoryImpl(
 	) : Result<Auth, NetworkError> {
 		val response = authDataSource.signUpUser(
 			SignUpRequest(
+				name = name,
+				state = state,
+				district = district,
+				taluk = taluk,
+				village = village,
+				pincode = pincode,
+				mobileNumber = mobileNumber,
                 deviceId = deviceId,
-                district = district,
                 fcmToken = fcmToken,
                 identity = identity,
                 language = language,
-                mobileNumber = mobileNumber,
-                name = name,
-                taluk = taluk,
-                village = village,
-                pincode = pincode,
                 cropNames = crops,
-                state = state,
                 profileImage = profileImage,
             )
 		)
 		
 		return response
 	}
-	
-	override suspend fun getPincodeInfo(pincode: String): Result<PincodeInfoList, NetworkError> {
-		val response = authDataSource.getPincodeInfo(pincode = pincode)
-		return  response
-	}
-	
+
 	override suspend fun getCoordinates(address: String): Result<Coordinates, NetworkError> {
 		val response = authDataSource.getCoordinates(address = address)
 		return  response

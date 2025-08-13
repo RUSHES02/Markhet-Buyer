@@ -40,11 +40,7 @@ interface AuthenticationRepository {
 		coordinates: Coordinates,
 		profileImage: File? = null
 	): Result<Auth, NetworkError>
-	
-	suspend fun getPincodeInfo(
-		pincode: String
-	): Result<PincodeInfoList, NetworkError>
-	
+
 	suspend fun updateFcmToken(buyerId: String, fcmToken: String): Result<Unit, NetworkError>
 	
 	suspend fun getCoordinates(address: String): Result<Coordinates, NetworkError>

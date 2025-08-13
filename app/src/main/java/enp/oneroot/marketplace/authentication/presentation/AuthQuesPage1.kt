@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Context
 import android.net.Uri
 import android.os.Environment
+import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -67,6 +68,7 @@ fun AuthQuesPage1(
     talukListState: LocationListState,
     getVillages: (String, String, String) -> Unit,
     villageListState: LocationListState,
+    getPincode: (String, String, String, String) -> Unit,
     onLoadingChanged: (Boolean) -> Unit,
     changePage: (Int) -> Unit
 ){
@@ -236,7 +238,7 @@ fun AuthQuesPage1(
                     .border(2.dp, greyTertiary2, CircleShape)
                     .background(greyTertiary2)
                     .clickable { showDialog = true },
-                contentScale = ContentScale.Crop
+                contentScale = ContentScale.Fit
             )
 
             if (showDialog) {
@@ -318,7 +320,7 @@ fun AuthQuesPage1(
             }
 
             //Enable this field if the states list is filled
-            if (districtList.isNotEmpty()) {
+            if (districtListState.success) {
                 CustomDropDown(
                     menuList = districtList,
                     onValueChange = {
@@ -333,7 +335,7 @@ fun AuthQuesPage1(
             }
 
             //Enable this field if the states list is filled
-            if (talukList.isNotEmpty()) {
+            if (talukListState.success) {
                 CustomDropDown(
                     menuList = talukList,
                     onValueChange = {
@@ -347,7 +349,7 @@ fun AuthQuesPage1(
                 )
             }
 
-            if (villageList.isNotEmpty()) {
+            if (villageListState.success) {
                 CustomDropDown(
                     menuList = villageList,
                     onValueChange = {
@@ -356,7 +358,7 @@ fun AuthQuesPage1(
                     label = stringResource(R.string.village),
                     error = errorVillage,
                     onSelectOpt = {
-
+                        getPincode(state, district, taluk, village)
                     }
                 )
             }
@@ -369,6 +371,7 @@ fun AuthQuesPage1(
                 onClick = {
                     //check if all the field are entered correctly and invoke the onNextClick callback
                     errorName = if (name.isBlank()) context.getString(R.string.error_name) else ""
+                    Log.d("SignUpRequest", "screen: $name $state $district $taluk $village ")
                     saveQ1Details(name, state, district, taluk, village, imageFile)
                     changePage(2)
                 }
