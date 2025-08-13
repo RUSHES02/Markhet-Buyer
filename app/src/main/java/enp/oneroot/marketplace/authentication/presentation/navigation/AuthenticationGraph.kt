@@ -62,7 +62,7 @@ fun NavGraphBuilder.authenticationGraph(
                 },
                 onSuccess = {
                     // Navigate to the OTP screen
-                    navController.navigate(OtpScreen)
+                    navController.navigate(AppNavGraph)
                 },
                 onBackClick = {
                     // Navigate back to the previous screen
