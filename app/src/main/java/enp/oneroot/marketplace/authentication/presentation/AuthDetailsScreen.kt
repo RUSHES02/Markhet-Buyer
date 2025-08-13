@@ -83,7 +83,7 @@ import java.util.Date
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AuthDetailsScreen(
-	saveQ1Details: (String, String, String, String, String) -> Unit,
+	saveQ1Details: (String, String, String, String, String, File?) -> Unit,
 	onRegister: (List<String>) -> Unit,
 	onSuccess: () -> Unit,
 	authState: AuthenticationState,
@@ -200,7 +200,10 @@ fun AuthDetailsScreen(
 					getVillages = getVillages,
 					villageListState = villageListState,
 					onLoadingChanged = { loadingIndicator = it },
-					changePage = { pageCount = it }
+					changePage = { pageCount = it },
+					saveQ1Details = { name, state, district, taluk, village, image ->
+						saveQ1Details(name, state, district, taluk, village, image)
+					}
 				)
 			}else if (pageCount == 2) {
 				AuthQuesPage2(

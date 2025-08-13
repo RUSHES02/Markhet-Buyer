@@ -1,10 +1,10 @@
 package enp.oneroot.marketplace.authentication.presentation
 
 import android.Manifest
+import android.content.Context
 import android.net.Uri
-import android.util.Log
+import android.os.Environment
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,8 +37,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
 import coil3.compose.rememberAsyncImagePainter
-import coil3.toCoilUri
+import coil3.request.CachePolicy
+import coil3.request.ImageRequest
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.authentication.presentation.state.LocationListState
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
@@ -45,9 +49,15 @@ import enp.oneroot.marketplace.core.presentation.components.CustomTextField
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.greyTertiary2
+import enp.oneroot.marketplace.ui.theme.secondaryColor1
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 @Composable
 fun AuthQuesPage1(
+    saveQ1Details: (String, String, String, String, String, File?) -> Unit,
     modifier: Modifier = Modifier,
     getStates: () -> Unit,
     stateListState: LocationListState,
@@ -126,36 +136,61 @@ fun AuthQuesPage1(
 
     //image picker
     var imageUri by remember { mutableStateOf<Uri?>(null) }
+    var imageFile by remember { mutableStateOf<File?>(null) }
     var showDialog by remember { mutableStateOf(false) }
     var tempCameraUri by remember { mutableStateOf<Uri?>(null) }
 
-    // Registers a photo picker activity launcher in single-select mode.
-    val pickMedia = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        // Callback is invoked after the user selects a media item or closes the
-        // photo picker.
-        if (uri != null) {
-            Log.d("PhotoPicker", "Selected URI: $uri")
-        } else {
-            Log.d("PhotoPicker", "No media selected")
-        }
-    }
-    // Launch the photo picker and let the user choose only images.
-    // Camera launcher
-    val cameraLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.TakePicture()
-    ) { success ->
-        if (success) imageUri = tempCameraUri
+    // Function to create a temp file for camera
+    fun createImageFile(context: Context): File {
+        val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
+        val storageDir = context.getExternalFilesDir(Environment.DIRECTORY_PICTURES)
+        return File.createTempFile("JPEG_${timeStamp}_", ".jpg", storageDir)
     }
 
-    // Camera permission (needed for API < 33)
+    // Camera launcher
+    val cameraLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.TakePicture()
+    ) { success ->
+        if (success && tempCameraUri != null) {
+            val uri = tempCameraUri!! // safe now
+            context.contentResolver.notifyChange(uri, null)
+            imageUri = uri
+            imageFile = File(uri.path ?: "")
+        }
+    }
+
     val requestCameraPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
         if (granted) {
-            tempCameraUri = createImageUri(context)
-            cameraLauncher.launch(tempCameraUri!!)
+            val photoFile = createImageFile(context)
+            imageFile = photoFile
+            val uri = FileProvider.getUriForFile(
+                context,
+                "${context.packageName}.provider",
+                photoFile
+            )
+            tempCameraUri = uri
+            cameraLauncher.launch(uri)
         }
     }
+
+    // Gallery launcher
+    val pickMedia = rememberLauncherForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri: Uri? ->
+        if (uri != null) {
+            imageUri = uri
+            // Convert gallery Uri to File
+            val inputStream = context.contentResolver.openInputStream(uri)
+            val tempFile = createImageFile(context)
+            inputStream?.use { input ->
+                tempFile.outputStream().use { output -> input.copyTo(output) }
+            }
+            imageFile = tempFile
+        }
+    }
+
 
     Box(
         modifier = modifier
@@ -188,7 +223,12 @@ fun AuthQuesPage1(
 
             Image(
                 painter = rememberAsyncImagePainter(
-                    model = imageUri?.toCoilUri() ?: R.drawable.ic_outline_me),
+                    model = ImageRequest.Builder(context)
+                        .data(imageUri ?: R.drawable.ic_outline_me)
+                        .diskCachePolicy(CachePolicy.DISABLED) // disable disk cache
+                        .memoryCachePolicy(CachePolicy.DISABLED) // disable memory cache
+                        .build()
+                ),
                 contentDescription = null,
                 modifier = Modifier
                     .size(80.dp)
@@ -196,46 +236,57 @@ fun AuthQuesPage1(
                     .border(2.dp, greyTertiary2, CircleShape)
                     .background(greyTertiary2)
                     .clickable { showDialog = true },
-                contentScale = ContentScale.Inside
+                contentScale = ContentScale.Crop
             )
 
-            // Dialog for camera/gallery choice
             if (showDialog) {
                 AlertDialog(
                     onDismissRequest = { showDialog = false },
-                    title = { Text("Select Image Source") },
+                    title = {
+                        Text(
+                            modifier = Modifier
+                                .fillMaxWidth(),
+                            text = stringResource(R.string.select_your_image_source),
+                            color = greySecondary4,
+                            style = MaterialTheme.typography.headlineSmall,
+                            textAlign = TextAlign.Left
+                        )
+                    },
                     confirmButton = {},
                     text = {
                         Row(
-                            modifier = Modifier
-                                .fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceEvenly,
-                            verticalAlignment = Alignment.CenterVertically
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceEvenly
                         ) {
-                            Image(
-                                painter = rememberAsyncImagePainter(R.drawable.ic_camera),
-                                contentDescription = null,
+                            IconButton(
+                                onClick = {
+                                    showDialog = false
+                                    requestCameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+                                },
                                 modifier = Modifier
-                                    .size(40.dp)
-                                    .clickable {
-                                        showDialog = false
-                                        requestCameraPermissionLauncher.launch(Manifest.permission.CAMERA)
-                                    }
-                            )
+                                    .border(1.dp, secondaryColor1, CircleShape)
+                            ) {
+                                Icon(
+                                    painter = rememberAsyncImagePainter(R.drawable.ic_camera),
+                                    contentDescription = null,
+                                    tint = secondaryColor1
+                                )
+                            }
 
-                            Image(
-                                painter = rememberAsyncImagePainter(R.drawable.ic_gallery),
-                                contentDescription = null,
+                            IconButton(
+                                onClick = {
+                                    showDialog = false
+                                    pickMedia.launch("image/*")
+                                },
                                 modifier = Modifier
-                                    .size(40.dp)
-                                    .clickable {
-                                        showDialog = false
-                                        pickMedia.launch(
-                                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                                        )
-
-                                    }
-                            )
+                                    .border(1.dp, secondaryColor1, CircleShape)
+                            ) {
+                                Icon(
+                                    painter = rememberAsyncImagePainter(R.drawable.ic_gallery),
+                                    contentDescription = null,
+                                    tint = secondaryColor1
+                                )
+                            }
                         }
                     }
                 )
@@ -318,11 +369,10 @@ fun AuthQuesPage1(
                 onClick = {
                     //check if all the field are entered correctly and invoke the onNextClick callback
                     errorName = if (name.isBlank()) context.getString(R.string.error_name) else ""
+                    saveQ1Details(name, state, district, taluk, village, imageFile)
                     changePage(2)
                 }
             )
         }
-
-
     }
 }

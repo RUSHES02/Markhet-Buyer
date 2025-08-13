@@ -112,14 +112,15 @@ fun NavGraphBuilder.authenticationGraph(
 			val villageListState by authenticationViewModel.villagesList.collectAsState()
 
 			AuthDetailsScreen(
-                saveQ1Details = { name, state, district, taluk, village ->
+                saveQ1Details = { name, state, district, taluk, village, profileImage ->
                     // Save authentication details to the ViewModel
                     authenticationViewModel.saveQ1details(
                         name = name,
                         state = state,
                         district = district,
                         taluk = taluk,
-                        village = village
+                        village = village,
+                        profileImage = profileImage
                     )
                 },
                 onRegister = { crops ->

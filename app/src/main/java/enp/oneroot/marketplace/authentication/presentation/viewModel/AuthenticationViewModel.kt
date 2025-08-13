@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 
 /**
  * The `AuthenticationViewModel` class manages the authentication process and related user data.
@@ -389,6 +390,7 @@ class AuthenticationViewModel(
 		district: String,
 		taluk: String,
 		village: String,
+		profileImage: File? = null
 	) {
 		// Update the onboarding user state with the new details
 		_onBoardingUserState.update {
@@ -400,6 +402,7 @@ class AuthenticationViewModel(
 					district = district,
 					village = village,
 					pincode = pincodeState.value.data[0],
+					profileImage = profileImage
 				)
 			)
 		}
