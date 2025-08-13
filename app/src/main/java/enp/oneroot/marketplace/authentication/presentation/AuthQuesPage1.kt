@@ -70,26 +70,6 @@ fun AuthQuesPage1(
     var errorName by remember { mutableStateOf("") }
 
     var errorVillage by remember { mutableStateOf("") }
-//    //List of supported crops
-//    var cropList = listOf(
-//        "Tender Coconut",
-//        "Turmeric",
-//        "Banana",
-//        "Dry Coconut"
-//    )
-//    //State variable to track selected crop
-//    var selectedCrop by remember {
-//        mutableStateOf(
-//            cropList.first()
-//        )
-//    }
-//    var errorCrops by remember {
-//        mutableStateOf("")
-//    }
-//    //State variable to track selected crop index
-//    var selectCropIndex by remember {
-//        mutableIntStateOf(-1)
-//    }
 
     //location list states
     LaunchedEffect(Unit) {
@@ -329,27 +309,6 @@ fun AuthQuesPage1(
                     }
                 )
             }
-
-//            // Crop selection tiles
-//            FlowRow(
-//                modifier = Modifier
-//                    .fillMaxWidth(),
-//                horizontalArrangement = Arrangement.SpaceAround,
-//                verticalArrangement = Arrangement.spacedBy(20.dp)
-//            ) {
-//                cropList.forEachIndexed { i, crop ->
-//                    CropTile(
-//                        onClick = {
-//                            selectedCrop = crop
-//                            selectCropIndex = i
-//                        },
-//                        isSelected = i == selectCropIndex,
-//                        name = crop,
-//                    )
-//                }
-//            }
-//
-//            Spacer(modifier = Modifier.weight(1f))
 
             //Register button
             CustomButton(

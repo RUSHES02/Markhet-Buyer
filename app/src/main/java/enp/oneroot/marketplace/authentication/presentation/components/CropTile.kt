@@ -13,6 +13,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,15 +50,18 @@ import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
  *   - `secondaryColor1` (when selected)
  *
  * @param onClick Callback function invoked when the crop is clicked.
- * @param isSelected Boolean indicating whether the crop is currently selected.
+ * @param selected Boolean indicating whether the crop is currently selected.
  * @param name String representing the crop's name.
  */
 @Composable
 fun CropTile(
-	onClick: () -> Unit,
-	isSelected: Boolean = false,
+	onClick: (Boolean) -> Unit,
+	selected: Boolean = false,
 	name: String
 ) {
+	var isSelected by remember(selected) {
+		mutableStateOf(selected)
+	}
 	// Column layout for displaying the crop image and name
 	Column(
 		horizontalAlignment = Alignment.CenterHorizontally,
@@ -85,7 +92,8 @@ fun CropTile(
 					shape = RoundedCornerShape(40f)
 				)
 				.clickable {
-					onClick()
+					isSelected = !isSelected
+					onClick(isSelected)
 				},
 		) {
 			// Display the crop image
@@ -116,7 +124,7 @@ fun CropTile(
 private fun CropTilePreview() {
 	CropTile(
 		onClick = {  },
-		isSelected = true,
+		selected = true,
 		name = "dry coconut"
 	)
 }

@@ -85,7 +85,8 @@ fun CustomButton(
 			containerColor = containerColor,
 			contentColor = contentColor,
 		),
-		border = BorderStroke(1.dp, borderColor)
+		border = BorderStroke(1.dp, borderColor),
+		enabled = !buttonDisabled,
 	) {
 		Row (
 			horizontalArrangement = Arrangement.spacedBy(8.dp),

@@ -3,6 +3,7 @@ package enp.oneroot.marketplace.authentication.presentation
 import android.content.Context
 import android.net.Uri
 import android.os.Environment
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -56,7 +57,7 @@ import java.util.Date
 /**
  * @author Abhijaan Ganguly
  * This screen collects buyer details during registration.
- * @param onNextClick Function invoked when the user proceeds to the next step.
+ * @param saveQ1Details Function invoked when the user proceeds to the next step.
  * @param onSuccess Function invoked upon successful authentication.
  * @param authState Current authentication state.
  * @param getPincodeInfo Function to fetch village list based on pincode.
@@ -67,7 +68,7 @@ import java.util.Date
  * The screen handles validation of user input and provides feedback to the user.
  * It also manages the loading state and navigation upon successful authentication.
  *
- * @param onNextClick A callback function invoked when the user clicks the "Register"
+ * @param saveQ1Details A callback function invoked when the user clicks the "Register"
  *   button and all input fields are validated. It provides the entered name, pincode,
  *   selected crop, and village as parameters.
  * @param onSuccess A callback function invoked when the authentication state changes to
@@ -82,7 +83,8 @@ import java.util.Date
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AuthDetailsScreen(
-	onNextClick: (String, String, String, String, String) -> Unit,
+	saveQ1Details: (String, String, String, String, String) -> Unit,
+	onRegister: (List<String>) -> Unit,
 	onSuccess: () -> Unit,
 	authState: AuthenticationState,
 	getPincodeInfo: (String) -> Unit,
@@ -201,7 +203,12 @@ fun AuthDetailsScreen(
 					changePage = { pageCount = it }
 				)
 			}else if (pageCount == 2) {
-
+				AuthQuesPage2(
+                    modifier = Modifier,
+                    onSubmit = { crops ->
+						onRegister(crops)
+					}
+                )
 			}
 		}
 
@@ -226,19 +233,4 @@ fun createImageUri(context: Context): Uri {
 @Preview
 @Composable
 private fun AuthDetailsScreenPreview() {
-	AuthDetailsScreen(
-        onNextClick = { a, b, c, d, e -> },
-        onSuccess = { },
-        authState = AuthenticationState(),
-        getPincodeInfo = { },
-        villageList = emptyList(),
-        getStates = TODO(),
-        stateListState = TODO(),
-        getDistricts = TODO(),
-        districtListState = TODO(),
-        getTaluks = TODO(),
-        talukListState = TODO(),
-        getVillages = TODO(),
-        villageListState = TODO(),
-    )
 }

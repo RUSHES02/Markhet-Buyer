@@ -64,6 +64,7 @@ fun CustomTextField(
 	keyboardOptions: KeyboardOptions? = null,
 	actions: ImeActions = ImeActions.NEXT,
 	onClick: () -> Unit = {},
+	leadingIcon: Int? = null,
 	trailingIcon: Int? = null,
 	trailingIconClick: () -> Unit = {}
 ) {
@@ -121,6 +122,22 @@ fun CustomTextField(
 					style = MaterialTheme.typography.titleSmall,
 					color = greyTertiary1
 				)
+			},
+			leadingIcon = {
+				if (leadingIcon != null) {
+					IconButton(
+						modifier = Modifier,
+						onClick = {
+							trailingIconClick()
+						}
+					) {
+						Icon(
+							painter = painterResource(id = leadingIcon),
+							tint = greySecondary1,
+							contentDescription = ""
+						)
+					}
+				}
 			},
 			trailingIcon = {
 				if (trailingIcon != null) {
