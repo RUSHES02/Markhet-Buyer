@@ -7,6 +7,7 @@ import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.domain.util.NetworkError
 import enp.oneroot.marketplace.core.domain.util.Result
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
+import java.io.File
 
 /**
  * Interface for auth layer repository
@@ -25,17 +26,19 @@ interface AuthenticationRepository {
 	
 	suspend fun signUpUser(
 		deviceId: String,
+		state: String,
 		district: String,
+		taluk: String,
+		village: String,
+		pincode: String,
+		crops: List<String>,
 		fcmToken: String,
 		identity: String,
 		language: String,
 		mobileNumber: String,
 		name: String,
-		taluk: String,
-		village: String,
-		pincode: String,
-		crops: List<String>,
 		coordinates: Coordinates,
+		profileImage: File? = null
 	): Result<Auth, NetworkError>
 	
 	suspend fun getPincodeInfo(

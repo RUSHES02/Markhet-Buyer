@@ -18,6 +18,7 @@ import enp.oneroot.marketplace.core.domain.util.NetworkError
 import enp.oneroot.marketplace.core.domain.util.Result
 import enp.oneroot.marketplace.core.domain.util.onSuccess
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
+import java.io.File
 import java.net.URLEncoder
 
 /**
@@ -139,32 +140,36 @@ class AuthenticationRepositoryImpl(
 	 */
 	override suspend fun signUpUser(
 		deviceId: String,
+		state: String,
 		district: String,
+		taluk: String,
+		village: String,
+		pincode: String,
+		crops: List<String>,
 		fcmToken: String,
 		identity: String,
 		language: String,
 		mobileNumber: String,
 		name: String,
-		taluk: String,
-		village: String,
-		pincode: String,
-		crops: List<String>,
-		coordinates: Coordinates
+		coordinates: Coordinates,
+		profileImage: File?,
 	) : Result<Auth, NetworkError> {
 		val response = authDataSource.signUpUser(
 			SignUpRequest(
-				deviceId = deviceId,
-				district = district,
-				fcmToken = fcmToken,
-				identity = identity,
-				language = language,
-				mobileNumber = mobileNumber,
-				name = name,
-				taluk = taluk,
-				village = village,
-				pincode = pincode,
-				cropNames = crops,
-			)
+                deviceId = deviceId,
+                district = district,
+                fcmToken = fcmToken,
+                identity = identity,
+                language = language,
+                mobileNumber = mobileNumber,
+                name = name,
+                taluk = taluk,
+                village = village,
+                pincode = pincode,
+                cropNames = crops,
+                state = state,
+                profileImage = profileImage,
+            )
 		)
 		
 		return response

@@ -7,6 +7,7 @@ import enp.oneroot.marketplace.authentication.data.remote.dto.PinCodeResponseDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.PincodeDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.RefreshTokenDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.SendOtpDto
+import enp.oneroot.marketplace.authentication.data.remote.request.SignUpRequest
 import enp.oneroot.marketplace.authentication.domain.modal.Auth
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.authentication.domain.modal.PincodeInfo
@@ -15,6 +16,9 @@ import enp.oneroot.marketplace.authentication.domain.modal.RefreshToken
 import enp.oneroot.marketplace.authentication.domain.modal.SendOtp
 import enp.oneroot.marketplace.core.presentation.utils.getCropType
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
+import io.ktor.http.content.PartData
+import io.ktor.client.request.forms.*
+import io.ktor.http.*
 
 /**
  * Auth remote to domain layer mapper
@@ -86,4 +90,34 @@ fun RefreshTokenDto.toRefreshToken(): RefreshToken {
 		accessToken = accessToken,
 		refreshToken = refreshToken
 	)
+}
+
+fun SignUpRequest.toMultipartFormData(): List<PartData> {
+	return formData {
+		append("name", name)
+		append("state", state)
+		append("district", district)
+		append("taluk", taluk)
+		append("village", village)
+		append("pincode", pincode)
+		append("mobileNumber", mobileNumber)
+		append("identity", identity)
+		append("language", language)
+		cropNames.forEach { crop ->
+			append("cropNames", crop)
+		}
+		append("deviceId", deviceId)
+		append("fcmToken", fcmToken)
+
+		profileImage?.let { file ->
+			append(
+				key = "profileImage",
+				value = file.readBytes(),
+				headers = Headers.build {
+					append(HttpHeaders.ContentType, ContentType.Image.JPEG.toString())
+					append(HttpHeaders.ContentDisposition, "filename=\"${file.name}\"")
+				}
+			)
+		}
+	}
 }

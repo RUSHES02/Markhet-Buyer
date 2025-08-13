@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.authentication.data.remote.networking
 
-import android.R
 import enp.oneroot.marketplace.authentication.data.remote.dto.AuthenticateDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.GetCoordinatesDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.LocationListDto
@@ -9,6 +8,7 @@ import enp.oneroot.marketplace.authentication.data.remote.dto.RefreshTokenDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.SendOtpDto
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toAuth
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toCoordinates
+import enp.oneroot.marketplace.authentication.data.remote.mapper.toMultipartFormData
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toPinCodeResponse
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toRefreshToken
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toSendOtp
@@ -30,8 +30,8 @@ import enp.oneroot.marketplace.core.domain.util.map
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.profile.data.remote.dto.UpdateUserDto
 import enp.oneroot.marketplace.profile.data.remote.mapper.toUpdateUser
-import enp.oneroot.marketplace.profile.domain.modal.UpdateUser
 import io.ktor.client.HttpClient
+import io.ktor.client.request.forms.submitFormWithBinaryData
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.client.request.patch
@@ -84,14 +84,23 @@ class AuthDataSource(
 		}.map { it.toPinCodeResponse() }
 	}
 	
+//	suspend fun signUpUser(request: SignUpRequest): Result<Auth, NetworkError> {
+//		return safeCall<AuthenticateDto> {
+//			httpClient.post(
+//				urlString = constructUrl("/auth/signup")
+//			){
+//				setBody(request)
+//				contentType(ContentType.Application.Json)
+//			}
+//		}.map { it.toAuth() }
+//	}
+
 	suspend fun signUpUser(request: SignUpRequest): Result<Auth, NetworkError> {
 		return safeCall<AuthenticateDto> {
-			httpClient.post(
-				urlString = constructUrl("/auth/signup")
-			){
-				setBody(request)
-				contentType(ContentType.Application.Json)
-			}
+			httpClient.submitFormWithBinaryData(
+				url = constructUrl("/auth/signup"),
+				formData = request.toMultipartFormData(),
+            )
 		}.map { it.toAuth() }
 	}
 	
