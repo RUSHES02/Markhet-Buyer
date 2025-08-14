@@ -501,7 +501,7 @@ class AuthenticationViewModel(
 				tokenManager.saveFcmToken(fcmToken)
 				}
 			//save the crop selected by the buyer
-			cropTypeManager.saveCropType(auth.buyer.crops)
+			cropTypeManager.saveCropType(auth.buyer.crops[0])
 			//
 			getCoordinates("${auth.buyer.village!!}, ${auth.buyer.pincode}")
 //			priceRepository.getDailyPrice()
@@ -590,7 +590,7 @@ class AuthenticationViewModel(
 							fcmToken = fcmToken
 						)
 						//save the crop selected by the buyer
-						cropTypeManager.saveCropType(auth.buyer.crops)
+						cropTypeManager.saveCropType(auth.buyer.crops[0])
 						
 						_authenticationState.update {
 							it.copy(

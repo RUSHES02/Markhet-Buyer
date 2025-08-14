@@ -14,7 +14,8 @@ import androidx.room.PrimaryKey
 data class BuyerEntity (
 	@PrimaryKey
 	val id: String,
-	val crops: String,
+	val crops: List<String>,
+	val state: String,
 	val district: String,
 	val isVerified: Boolean,
 	val language: String,

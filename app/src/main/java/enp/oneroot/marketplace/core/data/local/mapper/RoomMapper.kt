@@ -10,7 +10,7 @@ import enp.oneroot.marketplace.core.presentation.utils.getCropType
 fun Buyer.toBuyerEntity(): BuyerEntity{
 	return BuyerEntity(
 		id = id ?: "",
-		crops = getCropName(crops),
+		crops = crops.map { getCropName(it) },
 		district = district ?: "",
 		isVerified = isVerified == true,
 		language = language ?: "",
@@ -25,7 +25,7 @@ fun Buyer.toBuyerEntity(): BuyerEntity{
 fun BuyerEntity.toBuyer(): Buyer{
 	return Buyer(
 		id = id,
-		crops = getCropType(crops),
+		crops = crops.map { getCropType(it) },
 		district = district,
 		isVerified = isVerified == true,
 		language = language,

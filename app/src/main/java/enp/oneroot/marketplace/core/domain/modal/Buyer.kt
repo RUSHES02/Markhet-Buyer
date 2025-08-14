@@ -16,5 +16,5 @@ data class Buyer(
 	val taluk: String? = "",
 	val village: String? = "",
 	val district: String?= "",
-	val crops: CropTypes = CropTypes.TENDER_COCONUT,
+	val crops: List<CropTypes> = emptyList(),
 )

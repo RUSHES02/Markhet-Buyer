@@ -16,5 +16,17 @@ data class BuyerDto(
     val name: String,
     val pincode: String,
     val taluk: String,
-    val village: String
+    val village: String,
+
+    val activity: Int,
+    val createdAt: String,
+    val lastActiveAt: String,
+    val latitude: Double,
+    val longitude: Double,
+    val onApp: Boolean,
+    val profileImage: String,
+    val score: Int,
+    val updatedAt: String,
+    val userPlan: String,
+    val userStatus: String,
 )
