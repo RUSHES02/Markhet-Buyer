@@ -19,6 +19,9 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
                 taluk TEXT NOT NULL,
                 village TEXT NOT NULL,
                 state TEXT NOT NULL DEFAULT '',
+                profileImage TEXT DEFAULT NULL,
+                score INTEGER NOT NULL DEFAULT 0,
+                userPlan TEXT NOT NULL DEFAULT 'Free'
             )
         """)
 

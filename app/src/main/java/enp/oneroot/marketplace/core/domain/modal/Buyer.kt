@@ -17,4 +17,12 @@ data class Buyer(
 	val village: String? = "",
 	val district: String?= "",
 	val crops: List<CropTypes> = emptyList(),
+	val state: String? = "",
+	val profileImage: String? = null,
+	val score: Int = 0,
+	val userPlan: UserPlan = UserPlan.FREE,
 )
+
+enum class UserPlan {
+	FREE, PREMIUM
+}

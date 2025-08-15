@@ -39,6 +39,7 @@ val greyTertiary2 = Color(0xFFEDEDED)
 
 val surfaceColor = Color(0xFFFDFDFD)
 val colorTransparent = Color(0x00000000)
+val colorGolden = Color(0xFFdaa843)
 
 
 

@@ -27,7 +27,7 @@ class ProfileRepositoryImpl(
 	
 	override suspend fun updateCrop(crop: String): Result<UpdateUser, NetworkError> {
 		var buyerEntity = getBuyerEntity().first()
-		buyerEntity = buyerEntity.copy(crops = crop)
+		buyerEntity = buyerEntity.copy(crops = buyerEntity.crops.plus(crop))
 		buyerDao.updateBuyer(buyerEntity)
 		val response = profileDataSource.updateCrop(listOf(crop), buyerEntity.id)
 		return response

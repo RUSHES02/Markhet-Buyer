@@ -24,7 +24,7 @@ class AuthAnalytics(
             "District" to buyer.district,
             "Taluk" to buyer.taluk,
             "Language" to buyer.language,
-            "Crop" to buyer.crops.name
+            "Crop" to buyer.crops
         )
 
         mixpanelIdentify(userId, mappedBuyer)

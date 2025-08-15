@@ -9,17 +9,21 @@ import enp.oneroot.marketplace.core.presentation.utils.getCropType
 
 fun Buyer.toBuyerEntity(): BuyerEntity{
 	return BuyerEntity(
-		id = id ?: "",
-		crops = crops.map { getCropName(it) },
-		district = district ?: "",
-		isVerified = isVerified == true,
-		language = language ?: "",
-		mobileNumber = mobileNumber ?: "",
-		name = name ?: "",
-		pincode = pincode ?: "",
-		taluk = taluk ?: "",
-		village = village ?: ""
-	)
+        id = id ?: "",
+        crops = crops.map { getCropName(it) },
+        district = district ?: "",
+        isVerified = isVerified == true,
+        language = language ?: "",
+        mobileNumber = mobileNumber ?: "",
+        name = name ?: "",
+        pincode = pincode ?: "",
+        taluk = taluk ?: "",
+        village = village ?: "",
+        state = state ?: "",
+        profileImage = profileImage ?: "",
+        score = score,
+        userPlan = userPlan.toString()
+    )
 }
 
 fun BuyerEntity.toBuyer(): Buyer{
@@ -33,6 +37,15 @@ fun BuyerEntity.toBuyer(): Buyer{
 		name = name,
 		pincode = pincode,
 		taluk = taluk,
-		village = village
+		village = village,
+		state = state,
+		profileImage = profileImage,
+		score = score,
+		userPlan = when (userPlan){
+			"FREE" -> enp.oneroot.marketplace.core.domain.modal.UserPlan.FREE
+			"PAID" -> enp.oneroot.marketplace.core.domain.modal.UserPlan.PREMIUM
+			else -> enp.oneroot.marketplace.core.domain.modal.UserPlan.FREE
+		}
+
 	)
 }

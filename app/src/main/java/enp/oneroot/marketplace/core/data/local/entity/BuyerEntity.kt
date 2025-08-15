@@ -2,6 +2,7 @@ package enp.oneroot.marketplace.core.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import enp.oneroot.marketplace.core.domain.modal.UserPlan
 
 /**
  * Represents a buyer entity in the local rooms database.
@@ -23,5 +24,8 @@ data class BuyerEntity (
 	val name: String,
 	val pincode: String,
 	val taluk: String,
-	val village: String
+	val village: String,
+	val profileImage: String,
+	val score: Int = 0,
+	val userPlan: String = "Free",
 )

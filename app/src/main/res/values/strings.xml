@@ -158,4 +158,5 @@
     <string name="taluk">Taluk</string>
     <string name="page_of_2">Page %1$d of 2</string>
     <string name="select_your_image_source">Select your Image source</string>
+    <string name="paid_plan">Paid Plan</string>
 </resources>

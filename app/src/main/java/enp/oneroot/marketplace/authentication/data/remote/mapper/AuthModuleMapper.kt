@@ -53,7 +53,7 @@ fun BuyerDto?.toBuyer(): Buyer {
 			isVerified = it.isVerified,
 			language = it.language,
 			pincode = it.pincode,
-			crops = getCropType(it.cropNames[0])
+			crops = cropNames.map { getCropType(it) }
 		)
 	}
 	return Buyer()
