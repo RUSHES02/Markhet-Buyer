@@ -21,6 +21,7 @@ import enp.oneroot.marketplace.home.data.repository.GetCropsPaginator
 import enp.oneroot.marketplace.home.domain.HomeRepository
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.home.domain.modal.Crop
+import enp.oneroot.marketplace.home.domain.modal.CropReportedType
 import enp.oneroot.marketplace.home.domain.modal.Turmeric
 import enp.oneroot.marketplace.home.presentation.modals.FilterTagUi
 import enp.oneroot.marketplace.home.presentation.state.BananaFilterState
@@ -323,8 +324,8 @@ class HomeViewModel (
 			val filteredCrops = _cropsState.value.crops.filter { crop ->
 				val locationFilter = (selectedDistricts.isEmpty() || selectedDistricts.contains(crop.farmer.district)) &&
 					(selectedTaluks.isEmpty() || selectedTaluks.contains(crop.farmer.taluk))
-				val verifiedFilter = !filters.mayBeReady.isSelected || (crop.isReadyToHarvest && !crop.isVerified)
-				val harvestedFilter = !filters.cnfReady.isSelected || (crop.isReadyToHarvest && crop.isVerified)
+				val maybeReadyFilter = !filters.mayBeReady.isSelected || (crop.cropReportedType == CropReportedType.MAYBE_READY)
+				val pakkaReadyFilter = !filters.cnfReady.isSelected || (crop.cropReportedType == CropReportedType.PAKKA_READY)
 				val varietyFilter = (selectedVarieties.isEmpty() || selectedVarieties.contains(crop.variety))
 				
 				when (filters){
@@ -334,10 +335,10 @@ class HomeViewModel (
 					
 						val polishFilter = (selectedPolish.isEmpty() || selectedPolish.contains((crop as Turmeric).polishType))
 						val turmericTypeFilter = (selectedTurmericType.isEmpty() || selectedTurmericType.contains((crop as Turmeric).turmericType))
-						locationFilter && verifiedFilter && harvestedFilter && varietyFilter && polishFilter && turmericTypeFilter
+						locationFilter && maybeReadyFilter && pakkaReadyFilter && varietyFilter && polishFilter && turmericTypeFilter
 					}
 					else ->{
-						locationFilter && verifiedFilter && harvestedFilter && varietyFilter
+						locationFilter && maybeReadyFilter && pakkaReadyFilter && varietyFilter
 					}
 				}
 			}

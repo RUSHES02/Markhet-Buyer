@@ -159,4 +159,6 @@
     <string name="page_of_2">Page %1$d of 2</string>
     <string name="select_your_image_source">Select your Image source</string>
     <string name="paid_plan">Paid Plan</string>
+    <string name="switch_crop_selection">Switch crop selection?</string>
+    <string name="select_the_crop_that_you_want_to_buy">Select the crop that you want to buy</string>
 </resources>

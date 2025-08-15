@@ -48,7 +48,6 @@ val appModule = module {
 			"app_database"
 		)
 			.addMigrations(MIGRATION_1_2)
-			.fallbackToDestructiveMigration()
 		.build()
 	}
 	single<BuyerDao> { get<AppDatabase>().buyerDao }

@@ -80,13 +80,6 @@ fun CropOverview(
 					style = MaterialTheme.typography.labelLarge,
 					color = greyPrimary3
 				)
-				// display the divider if there are any sub-heading
-				if (cropOverviewUi.subHeading.isNotEmpty()) {
-					VerticalDivider(
-						thickness = 2.dp,
-						color = greyPrimary3,
-					)
-				}
 			}
 		}
 		FlowRow  (

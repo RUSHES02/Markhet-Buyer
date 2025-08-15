@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -128,7 +129,9 @@ fun CropOptHolder(
 		) {
 			Row(
 				horizontalArrangement = Arrangement.SpaceBetween,
-				verticalAlignment = Alignment.CenterVertically
+				verticalAlignment = Alignment.CenterVertically,
+				modifier = Modifier
+					.height(IntrinsicSize.Min)
 			) {
 				when (cropOptHolderUi.crop.cropReportedType) {
 					CropReportedType.MAYBE_READY -> {
@@ -160,19 +163,21 @@ fun CropOptHolder(
 				if (cropOptHolderUi.crop.isPremium != null) {
 					if (cropOptHolderUi.crop.isPremium) {
 						Image(
-							imageVector = ImageVector.vectorResource(id = R.drawable.ic_locked),
+							painter = painterResource(R.drawable.ic_locked),
 							contentDescription = "Locked",
 							contentScale = ContentScale.Fit,
 							modifier = Modifier
 								.padding(8.dp)
+								.size(20.dp)
 						)
 					}else {
 						Image(
-							imageVector = ImageVector.vectorResource(id = R.drawable.ic_unlocked),
-							contentDescription = "Unlocked",
+							painter = painterResource(R.drawable.ic_unlocked),
+							contentDescription = "Locked",
 							contentScale = ContentScale.Fit,
 							modifier = Modifier
 								.padding(8.dp)
+								.size(20.dp)
 						)
 					}
 				}
@@ -182,12 +187,14 @@ fun CropOptHolder(
 				modifier = Modifier
 					.fillMaxWidth()
 					.height(IntrinsicSize.Min),
+				horizontalArrangement = Arrangement.spacedBy(8.dp),
+				verticalAlignment = Alignment.CenterVertically
 			) {
 
 				if (cropOptHolderUi.crop.image != null) {
 					Box(
 						modifier = Modifier
-							.weight(0.2f)
+							.weight(0.4f)
 					) {
 						AsyncImage(
 							model = ImageRequest.Builder(LocalContext.current)
@@ -199,15 +206,17 @@ fun CropOptHolder(
 							contentScale = ContentScale.Crop,
 							modifier = modifier
 								.align(Alignment.Center)
+								.fillMaxHeight()
 						)
 
 						// distance text
 						Text(
-							text = cropOptHolderUi.crop.distance + " km",
+							text = cropOptHolderUi.crop.distance,
 							style = MaterialTheme.typography.titleMedium,
 							color = greySecondary2,
 							modifier = Modifier
 								.fillMaxWidth()
+								.align(Alignment.BottomEnd)
 								.background(accentColor1)
 								.padding(2.dp)
 						)
@@ -217,7 +226,8 @@ fun CropOptHolder(
 				// basic info of the crop
 				CropOverview(
 					modifier = Modifier
-						.weight(1f),
+						.weight(1f)
+						.fillMaxHeight(),
 					cropOverviewUi = cropOptHolderUi.crop
 				)
 

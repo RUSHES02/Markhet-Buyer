@@ -49,6 +49,7 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 		},
         hasSpots = hasSpots,
         isImageVarified = isImageVarified,
+		createdAt = createdAt
     )
 }
 
@@ -81,6 +82,7 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 
 			else -> null
 		},
+		createdAt = createdAt
 	)
 }
 
@@ -113,6 +115,7 @@ fun BananaDto.toBanana(): Banana {
 
 			else -> null
 		},
+		createdAt = createdAt
 	)
 }
 
@@ -161,6 +164,7 @@ fun TurmericDto.toTurmeric(): Turmeric {
 
 			else -> null
 		},
+		createdAt = createdAt
 	)
 }
 

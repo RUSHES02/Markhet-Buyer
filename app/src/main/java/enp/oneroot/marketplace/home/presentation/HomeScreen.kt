@@ -20,6 +20,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -109,7 +110,7 @@ fun HomeScreen(
 	buyer: Buyer?,
 	cropType: CropTypes,
 	checkFirstSession: () -> Unit,
-	toPriceScreen: () -> Unit,
+	changeCrop: (CropTypes) -> Unit,
 	isFirstSession: Boolean,
 	setCurrentCoordinates: (Coordinates) -> Unit,
 	getFarms: () -> Unit,
@@ -398,7 +399,9 @@ fun HomeScreen(
 				HomeAppbar(
 					modifier = Modifier
 						.fillMaxWidth(),
-					toPricePage = toPriceScreen,
+					changeCrop = { cropType ->
+						changeCrop(cropType)
+					},
 					priceChange = {
 						priceEditDialog = true
 					},
@@ -421,108 +424,113 @@ fun HomeScreen(
 				Box(
 					modifier = Modifier
 						.fillMaxWidth()
-						.fillMaxHeight(0.75f)
+						.fillMaxHeight(0.9f)
 						.clip(RoundedCornerShape(20f)),
 					contentAlignment = Alignment.TopEnd
 				) {
-					Row(
-						modifier = Modifier
-							.height(IntrinsicSize.Max)
-							// navigate to filter page
-							.clickable {
-								toFilterPage()
-							},
-						verticalAlignment = Alignment.CenterVertically,
-						horizontalArrangement = Arrangement.spacedBy(8.dp)
-					) {
+					Column {
 						Row(
 							modifier = Modifier
-								.clickable{
+								.height(IntrinsicSize.Max)
+								.fillMaxWidth()
+								.padding(horizontal = 16.dp)
+								// navigate to filter page
+								.clickable {
 									toFilterPage()
 								},
 							verticalAlignment = Alignment.CenterVertically,
-							horizontalArrangement = Arrangement.spacedBy(4.dp)
+							horizontalArrangement = Arrangement.spacedBy(8.dp)
 						) {
-							Icon(
-								imageVector = ImageVector.vectorResource(R.drawable.ic_filter),
-								contentDescription = "Filter",
-								tint = greyPrimary2
-							)
+							Row(
+								modifier = Modifier
+									.clickable {
+										toFilterPage()
+									},
+								verticalAlignment = Alignment.CenterVertically,
+								horizontalArrangement = Arrangement.spacedBy(4.dp)
+							) {
+								Icon(
+									imageVector = ImageVector.vectorResource(R.drawable.ic_filter),
+									contentDescription = "Filter",
+									tint = greyPrimary2
+								)
 
-							Text(
-								text = stringResource(R.string.filter_by),
-								color = greyPrimary2,
-								style = MaterialTheme.typography.titleSmall
-							)
+								Text(
+									text = stringResource(R.string.filter_by),
+									color = greyPrimary2,
+									style = MaterialTheme.typography.titleSmall
+								)
+							}
+
+							// few frequently used filters
+							Row(
+								modifier = Modifier
+									.weight(1f)
+									.horizontalScroll(rememberScrollState()),
+								horizontalArrangement = Arrangement.spacedBy(8.dp),
+							) {
+								// harvest filter tag
+								FilterTag(
+									filterTag = cnfReadyFilter,
+									onClick = { applied ->
+										setHarvestedFilter(applied)
+										applyFilters()
+									},
+								)
+
+								// verified farmer filter tag
+								FilterTag(
+									filterTag = mayBeReadyFilter,
+									onClick = { applied ->
+										setVerifiedFilter(applied)
+										applyFilters()
+									},
+								)
+							}
 						}
 
-						// few frequently used filters
-						Row(
-							modifier = Modifier
-								.weight(1f)
-								.horizontalScroll(rememberScrollState()),
-							horizontalArrangement = Arrangement.spacedBy(8.dp),
-						) {
-							// harvest filter tag
-							FilterTag(
-								filterTag = cnfReadyFilter,
-								onClick = { applied ->
-									setHarvestedFilter(applied)
-									applyFilters()
-								},
-							)
 
-							// verified farmer filter tag
-							FilterTag(
-								filterTag = mayBeReadyFilter,
-								onClick = { applied ->
-									setVerifiedFilter(applied)
-									applyFilters()
-								},
-							)
-						}
-					}
-
-					if (cropsState != null) {
-						if (bottomSheetType == BottomSheetType.FARM_LIST) {
-							FarmsList(
-								sheetState = sheetState,
-								loadNextCrops = getFarms,
-								filteredCropsState = filteredCropsState,
-								currentLocation = Coordinates(
-									latitude = cameraPositionState.position.target.latitude,
-									longitude = cameraPositionState.position.target.longitude
-								),
-								onFarmClick = { cropId ->
-									onCropClick(cropId)
-								},
-								loading = cropsState.isLoading,
-								createCall = { farmerId, cropId ->
-									createCall(farmerId, cropId)
-									analytics.call.trackCallSource(
-										source = CallAnalytics.CallSource.FARM_PAGE,
-										farmerId = farmerId,
-										cropType = cropType
-									)
-								},
-							)
-						} else {
-							FarmPage(
-								modifier = Modifier,
-								id = selectedCropId,
-								getCropById = { id ->
-									getCropById(id)
-								},
-								cropState = selectedCropState,
-								goToReservation = {
-									goToReservation(selectedCropId)
-								},
-								callState = callState,
-								createCall = { toId, cropId ->
-									createCall(toId, cropId)
-								},
-								clearCallState = clearCallState,
-							)
+						if (cropsState != null) {
+							if (bottomSheetType == BottomSheetType.FARM_LIST) {
+								FarmsList(
+									sheetState = sheetState,
+									loadNextCrops = getFarms,
+									filteredCropsState = filteredCropsState,
+									currentLocation = Coordinates(
+										latitude = cameraPositionState.position.target.latitude,
+										longitude = cameraPositionState.position.target.longitude
+									),
+									onFarmClick = { cropId ->
+										onCropClick(cropId)
+									},
+									loading = cropsState.isLoading,
+									createCall = { farmerId, cropId ->
+										createCall(farmerId, cropId)
+										analytics.call.trackCallSource(
+											source = CallAnalytics.CallSource.FARM_PAGE,
+											farmerId = farmerId,
+											cropType = cropType
+										)
+									},
+								)
+							} else {
+								FarmPage(
+									modifier = Modifier,
+									id = selectedCropId,
+									getCropById = { id ->
+										getCropById(id)
+									},
+									cropState = selectedCropState,
+									goToReservation = {
+										goToReservation(selectedCropId)
+									},
+									callState = callState,
+									createCall = { toId, cropId ->
+										createCall(toId, cropId)
+									},
+									clearCallState = clearCallState,
+								)
+							}
 						}
 					}
 				}
@@ -624,6 +632,6 @@ private fun HomeScreenPreview() {
         coordinates = Coordinates(),
         setCurrentCoordinates = TODO(),
         deeplinkCropId = TODO(),
-        toPriceScreen = { },
+        changeCrop = { },
     )
 }

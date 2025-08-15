@@ -74,7 +74,8 @@ fun NavGraphBuilder.homeNavGraph(
 				buyer = buyerDetails,
 				checkFirstSession = homeViewModel::isFirstSession,
 				isFirstSession = isFirstSession,
-				toPriceScreen = { navController.navigate(PriceScreen)},
+				changeCrop = { cropType ->
+			 	},
 				setCurrentCoordinates = { coordinates ->
 					homeViewModel.setCurrentLocation(coordinates)
 				},

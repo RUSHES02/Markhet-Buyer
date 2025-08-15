@@ -52,7 +52,7 @@ import enp.oneroot.marketplace.ui.theme.surfaceColor
 @Composable
 fun HomeAppbar(
 	modifier: Modifier = Modifier,
-	toPricePage: () -> Unit,
+	changeCrop: (CropTypes) -> Unit,
 	cropType: CropTypes,
 	priceChange: () -> Unit,
 	onHarvestFilter: (Boolean) -> Unit,
@@ -182,7 +182,7 @@ fun PaidIndicator() {
 private fun HomeAppbarPreview() {
 	HomeAppbar(
 		priceChange = { },
-		toPricePage = {},
+		changeCrop = {},
 		onHarvestFilter = { },
 		onVerifiedFilter = { },
 		toFilterPage = { },
