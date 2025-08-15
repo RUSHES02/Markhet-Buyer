@@ -19,8 +19,6 @@ import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
  * @property farmerId The unique identifier of the farmer who owns/manages this crop.
  */
 data class CropOptHolderUi(
-	val readyToHarvest: Boolean = false,
-	val distress: Boolean = false,
 	val crop: CropOverviewUi,
 	val farmerId: String,
 )

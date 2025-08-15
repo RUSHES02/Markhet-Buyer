@@ -1,5 +1,7 @@
 package enp.oneroot.marketplace.core.presentation.modal
 
+import enp.oneroot.marketplace.home.domain.modal.CropReportedType
+
 /**
  * Data class representing the overview of a crop for display in the UI.
  *
@@ -24,5 +26,11 @@ data class CropOverviewUi(
     val location: String = "",
     val distance: String = "",
     val info: List<String>? = emptyList<String>(),
-    val cropId: String
+    val cropId: String,
+
+    val isNew: Boolean = false,
+    val isLocked: Boolean? = null,
+    val cropReportedType: CropReportedType? = null,
+    val price : String? = null,
+    val image: String? = null
 )

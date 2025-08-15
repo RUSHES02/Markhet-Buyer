@@ -62,7 +62,6 @@ data class Turmeric(
 	
 	override fun toCropHolderUi(context: Context): CropOptHolderUi {
 		return CropOptHolderUi(
-			readyToHarvest = isReadyToHarvest,
 			crop = toCropOverviewUi(context),
 			farmerId = farmer.farmerId
 		)

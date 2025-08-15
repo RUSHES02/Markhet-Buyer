@@ -1,13 +1,16 @@
 package enp.oneroot.marketplace.home.presentation.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -23,21 +26,31 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.presentation.components.CropOverview
 import enp.oneroot.marketplace.core.presentation.components.Tag
+import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
+import enp.oneroot.marketplace.home.domain.modal.CropReportedType
 import enp.oneroot.marketplace.home.presentation.modals.CropOptHolderUi
 import enp.oneroot.marketplace.ui.theme.accentColor1
 import enp.oneroot.marketplace.ui.theme.accentColor2
+import enp.oneroot.marketplace.ui.theme.farmerSaidColor
+import enp.oneroot.marketplace.ui.theme.greyPrimary2
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.primaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
+import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans2
 
 /**
  * A composable function that displays a card-like holder of the crop information.
@@ -59,95 +72,179 @@ fun CropOptHolder(
 	onClick: (String) -> Unit,
 	createCall: (String, String) -> Unit,
 ) {
-	Column (
-		modifier = modifier
-			.clip(RoundedCornerShape(20f))
-			.background(primaryColor1)
-			.clickable {
-				onClick(cropOptHolderUi.crop.cropId)
-			}
-			.padding(
-				horizontal = 16.dp,
-				vertical = 8.dp
-			),
-		verticalArrangement = Arrangement.spacedBy(8.dp)
-	){
-		FlowRow (
-			modifier = Modifier
-				.fillMaxWidth(),
-			verticalArrangement = Arrangement.spacedBy(4.dp),
-			horizontalArrangement = Arrangement.spacedBy(4.dp)
-		) {
-			// label to show if the crop is ready to harvest or not
-	//			if (cropOptHolderUi.readyToHarvest) {
-	//				Text(
-//						text = if(cropOptHolderUi.crop.isVerified) stringResource(R.string.ready_to_harvest_on)
-	//					else stringResource(R.string.may_be_this_week),
-	//					style = MaterialTheme.typography.bodySmall,
-	//					color = greySecondary2
-	//				)
-	//			}
-			Row (
-				horizontalArrangement = Arrangement.spacedBy(8.dp)
-			) {
-				// Tag to show verified ready to harvest
-				if (cropOptHolderUi.readyToHarvest && cropOptHolderUi.crop.isVerified) {
-					Tag(
-						bgColor = secondaryColor2,
-						text = stringResource(R.string.pakka_ready)
-					)
-				}else if (cropOptHolderUi.readyToHarvest){
-					Tag(
-						bgColor = accentColor1,
-						text = stringResource(R.string.may_be_ready)
-					)
-				}
-				
-				//tag to denote if there is emergency in selling the crop
-				if (cropOptHolderUi.distress) {
-					Tag(
-						bgColor = accentColor2,
-						text = stringResource(R.string.ready_now)
-					)
-				}
-			}
-		}
-		
+	Column(
+		modifier = Modifier
+			.fillMaxWidth(),
+		verticalArrangement = Arrangement.spacedBy(4.dp)
+	) {
 		Row(
 			modifier = Modifier
 				.fillMaxWidth()
 				.height(IntrinsicSize.Min),
+			horizontalArrangement = Arrangement.SpaceBetween,
+			verticalAlignment = Alignment.CenterVertically
 		) {
-			// basic info of the crop
-			CropOverview(
-				modifier = Modifier
-					.weight(1f),
-				cropOverviewUi = cropOptHolderUi.crop
-			)
-			
-			Column (
-				modifier = Modifier
-					.fillMaxHeight(),
-				verticalArrangement = Arrangement.Center,
-				horizontalAlignment = Alignment.End
-			){
-				// call button
-				IconButton(
+			if (cropOptHolderUi.crop.isNew) {
+				Image(
+					imageVector = ImageVector.vectorResource(id = R.drawable.tag_new),
+					contentDescription = "New",
+					contentScale = ContentScale.Fit,
 					modifier = Modifier
-						.clip(CircleShape)
-						.background(secondaryColor2Trans1),
-					onClick = {
-						createCall(
-							cropOptHolderUi.farmerId,
-							cropOptHolderUi.crop.cropId
+						.padding(8.dp)
+				)
+			}
+
+			Spacer(modifier = Modifier.weight(1f))
+			
+			if (cropOptHolderUi.crop.price != null) {
+				Text(
+					text = "₹ ${cropOptHolderUi.crop.price}",
+					style = MaterialTheme.typography.bodySmall,
+					color = greyPrimary2,
+					modifier = Modifier
+						.clip(RoundedCornerShape(20f))
+						.background(secondaryColor2Trans2)
+						.padding(4.dp)
+				)
+			}
+		}
+		Column(
+			modifier = modifier
+				.clip(RoundedCornerShape(20f))
+				.background(primaryColor1)
+				.clickable {
+					onClick(cropOptHolderUi.crop.cropId)
+				}
+				.border(
+					width = 1.dp,
+					color = secondaryColor2,
+					shape = RoundedCornerShape(20f)
+				)
+				.padding(
+					horizontal = 16.dp,
+					vertical = 8.dp
+				),
+			verticalArrangement = Arrangement.spacedBy(8.dp)
+		) {
+			Row(
+				horizontalArrangement = Arrangement.SpaceBetween,
+				verticalAlignment = Alignment.CenterVertically
+			) {
+				when (cropOptHolderUi.crop.cropReportedType) {
+					CropReportedType.MAYBE_READY -> {
+						Tag(
+							bgColor = accentColor1,
+							text = stringResource(R.string.may_be_ready)
 						)
 					}
+
+					CropReportedType.PAKKA_READY -> {
+						Tag(
+							bgColor = accentColor2,
+							text = stringResource(R.string.pakka_ready)
+						)
+					}
+
+					CropReportedType.FARMER_SAID -> {
+						Tag(
+							bgColor = farmerSaidColor,
+							text = stringResource(R.string.ready_now)
+						)
+					}
+
+					null -> {}
+				}
+
+				Spacer(modifier = Modifier.weight(1f))
+
+				if (cropOptHolderUi.crop.isLocked != null) {
+					if (cropOptHolderUi.crop.isLocked) {
+						Image(
+							imageVector = ImageVector.vectorResource(id = R.drawable.ic_locked),
+							contentDescription = "Locked",
+							contentScale = ContentScale.Fit,
+							modifier = Modifier
+								.padding(8.dp)
+						)
+					}else {
+						Image(
+							imageVector = ImageVector.vectorResource(id = R.drawable.ic_unlocked),
+							contentDescription = "Unlocked",
+							contentScale = ContentScale.Fit,
+							modifier = Modifier
+								.padding(8.dp)
+						)
+					}
+				}
+			}
+
+			Row(
+				modifier = Modifier
+					.fillMaxWidth()
+					.height(IntrinsicSize.Min),
+			) {
+
+				if (cropOptHolderUi.crop.image != null) {
+					Box(
+						modifier = Modifier
+							.weight(0.2f)
+					) {
+						AsyncImage(
+							model = ImageRequest.Builder(LocalContext.current)
+								.data(cropOptHolderUi.crop.image)
+								.build(),
+							contentDescription = null,
+							placeholder = painterResource(R.drawable.crop_null), // local drawable
+							error = painterResource(R.drawable.crop_null), // optional error image
+							contentScale = ContentScale.Crop,
+							modifier = modifier
+								.align(Alignment.Center)
+						)
+
+						// distance text
+						Text(
+							text = cropOptHolderUi.crop.distance + " km",
+							style = MaterialTheme.typography.titleMedium,
+							color = greySecondary2,
+							modifier = Modifier
+								.fillMaxWidth()
+								.background(accentColor1)
+								.padding(2.dp)
+						)
+					}
+				}
+
+				// basic info of the crop
+				CropOverview(
+					modifier = Modifier
+						.weight(1f),
+					cropOverviewUi = cropOptHolderUi.crop
+				)
+
+				Column(
+					modifier = Modifier
+						.fillMaxHeight(),
+					verticalArrangement = Arrangement.Center,
+					horizontalAlignment = Alignment.End
 				) {
-					Icon(
-						imageVector = ImageVector.vectorResource(id = R.drawable.ic_call),
-						contentDescription = "Call",
-						tint = secondaryColor1
-					)
+					// call button
+					IconButton(
+						modifier = Modifier
+							.clip(CircleShape)
+							.background(secondaryColor2Trans1),
+						onClick = {
+							createCall(
+								cropOptHolderUi.farmerId,
+								cropOptHolderUi.crop.cropId
+							)
+						}
+					) {
+						Icon(
+							imageVector = ImageVector.vectorResource(id = R.drawable.ic_call),
+							contentDescription = "Call",
+							tint = secondaryColor1
+						)
+					}
 				}
 			}
 		}
@@ -158,15 +255,33 @@ fun CropOptHolder(
 @Composable
 private fun FarmOptHolderPreview() {
 	CropOptHolder(
-		modifier = Modifier
-			.fillMaxWidth(),
-		cropOptHolderUi = CropOptHolderUi(
-			readyToHarvest = TODO(),
-			distress = TODO(),
-			crop = TODO(),
-			farmerId = TODO()
-		),
-		onClick = { },
-		createCall = { a, b -> },
-	)
+        cropOptHolderUi = CropOptHolderUi(
+            crop = CropOverviewUi(
+                name = "Abhijaan",
+                qty = "5000 Nuts",
+                subHeading = listOf(
+                    "Info1",
+                    "Info2",
+                    "Info3",
+                ),
+                cropId = "",
+                distance = "0.3",
+                location = "Allahabad",
+                info = listOf(
+                    "Info1",
+                    "Info2",
+                    "Info3"
+                ),
+                isVerified = true,
+                isNew = true,
+                isLocked = true,
+                cropReportedType = CropReportedType.MAYBE_READY,
+                price = "30-35",
+                image = "TODO()",
+            ),
+            farmerId = "TODO()"
+        ),
+        onClick = { TODO() },
+        createCall = { a, b -> }
+    )
 }

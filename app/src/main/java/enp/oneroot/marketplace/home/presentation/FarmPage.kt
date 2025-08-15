@@ -134,28 +134,28 @@ fun FarmPage(
 							verticalArrangement = Arrangement.spacedBy(4.dp),
 							horizontalArrangement = Arrangement.spacedBy(4.dp)
 						) {
-							if (farmUi.readyToHarvest) {
-								Text(
-									text = stringResource(R.string.ready_to_harvest_on),
-									style = MaterialTheme.typography.bodySmall,
-									color = greySecondary4
-								)
-							}
-							Row(
-								horizontalArrangement = Arrangement.spacedBy(8.dp)
-							) {
-								if (farmUi.readyToHarvest) {
-									Tag(
-										text = stringResource(R.string.this_week)
-									)
-								}
-								if (farmUi.distress) {
-									Tag(
-										bgColor = accentColor2,
-										text = stringResource(R.string.ready_now)
-									)
-								}
-							}
+//							if (farmUi.readyToHarvest) {
+//								Text(
+//									text = stringResource(R.string.ready_to_harvest_on),
+//									style = MaterialTheme.typography.bodySmall,
+//									color = greySecondary4
+//								)
+//							}
+//							Row(
+//								horizontalArrangement = Arrangement.spacedBy(8.dp)
+//							) {
+//								if (farmUi.readyToHarvest) {
+//									Tag(
+//										text = stringResource(R.string.this_week)
+//									)
+//								}
+//								if (farmUi.distress) {
+//									Tag(
+//										bgColor = accentColor2,
+//										text = stringResource(R.string.ready_now)
+//									)
+//								}
+//							}
 						}
 						
 						Row(

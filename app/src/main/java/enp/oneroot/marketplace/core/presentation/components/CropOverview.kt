@@ -29,6 +29,7 @@ import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.greySecondary4
+import enp.oneroot.marketplace.ui.theme.secondaryColor1
 
 /**
  * Composable to show crop overview details.
@@ -65,14 +66,8 @@ fun CropOverview(
 				)
 			}
 		}
-		
-		FlowRow  (
-			modifier = Modifier
-				.height(IntrinsicSize.Min),
-			horizontalArrangement = Arrangement.spacedBy(4.dp),
-			verticalArrangement = Arrangement.spacedBy(4.dp),
-			overflow = FlowRowOverflow.Clip
-		) {
+
+		Row {
 			// quantity of the crop that the farmer has. The unit varies with crop type
 			Row(
 				modifier = Modifier
@@ -93,6 +88,14 @@ fun CropOverview(
 					)
 				}
 			}
+		}
+		FlowRow  (
+			modifier = Modifier
+				.height(IntrinsicSize.Min),
+			horizontalArrangement = Arrangement.spacedBy(4.dp),
+			verticalArrangement = Arrangement.spacedBy(4.dp),
+			overflow = FlowRowOverflow.Clip
+		) {
 			// if the sub-heading is not empty display the list. The content varies with crop type
 			cropOverviewUi.subHeading.forEachIndexed { i, subHeading ->
 				Row(
@@ -123,25 +126,18 @@ fun CropOverview(
 			horizontalArrangement = Arrangement.spacedBy(4.dp),
 			verticalAlignment = Alignment.CenterVertically
 		) {
+			Icon(
+				imageVector = ImageVector.vectorResource(id = R.drawable.ic_location),
+				contentDescription = "Location",
+				tint = secondaryColor1
+			)
 			// village text
 			Text(
 				text = cropOverviewUi.location,
 				style = MaterialTheme.typography.titleMedium,
 				color = greySecondary2
 			)
-			// dot divider
-			Box(
-				modifier = Modifier
-					.padding(horizontal = 2.dp)
-					.size(3.dp)
-					.background(color = greySecondary2, shape = CircleShape)
-			)
-			// distance text
-			Text(
-				text = cropOverviewUi.distance,
-				style = MaterialTheme.typography.titleMedium,
-				color = greySecondary2
-			)
+
 		}
 		
 		// list of extra info tags
