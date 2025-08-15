@@ -15,4 +15,5 @@ sealed class CropDto {
 	abstract  val quantity: Int?
 	abstract val cropCoordinates: CoordinatesDto?
 	abstract val cropReportedType: String?
+	abstract val createdAt: String?
 }

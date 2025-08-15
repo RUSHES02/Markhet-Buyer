@@ -1,11 +1,14 @@
 package enp.oneroot.marketplace.home.domain.modal
 
 import android.content.Context
+import android.util.Log
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.presentation.mapper.CropTransformer
 import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
 import enp.oneroot.marketplace.home.presentation.modals.CropOptHolderUi
 import enp.oneroot.marketplace.home.presentation.modals.MapMarkerUi
+import java.time.Instant
+import java.time.temporal.ChronoUnit
 
 data class DryCoconut(
 	override val cropId: String,
@@ -21,6 +24,7 @@ data class DryCoconut(
 	override val quantity: Int?,
 	override val cropReportedType: CropReportedType? = null,
 	override val cropCoordinates: Coordinates? = null,
+	override val createdAt: String?,
 
 	val generalHarvestCycleInDays: Int? = null,
 	val images: List<String> = emptyList<String>(),
@@ -36,13 +40,14 @@ data class DryCoconut(
 	override fun setDistance(distance: Double): DryCoconut = copy(distance = distance)
 	
 	override fun setScore(): DryCoconut {
-		val distanceScore = if (isReadyToHarvest && isVerified){
-			(100 - (distance / 100 * 100).toInt())
-		} else if (isReadyToHarvest && !isVerified){
-			((100 - distance) / 4).toInt()
-		} else {
-			0
+		val distanceScore = when(cropReportedType){
+			CropReportedType.MAYBE_READY -> 100 - (distance / 100 * 100).toInt()
+			CropReportedType.PAKKA_READY -> ((100 - distance) / 4).toInt()
+			CropReportedType.FARMER_SAID -> ((100 - distance) / 4).toInt()
+			null -> 0
 		}
+//		val distanceScore = (100 - (distance / 100 * 100).toInt())
+		Log.d("distanceScore", "${farmer.farmerName} || ${score} || ${distanceScore} || ${isReadyToHarvest} || ${isVerified}")
 		return copy(
 			score = ((if (distanceScore > 0) distanceScore else 0) + score)
 		)
@@ -52,14 +57,17 @@ data class DryCoconut(
 		return CropOverviewUi(
 			name = extractName(),
 			isVerified = isVerified,
-			qty = if (isHarvested) "$numberOfNutsAvailable "+ context.getString(R.string.nuts)
-			else if (numberOfTrees != null) "$numberOfTrees " + context.getString(R.string.trees)
-			else "--" + context.getString(R.string.nuts),
+			qty = "${quantity ?: "--"} ${measure ?: ""}",
 			subHeading = subHeadingList(),
-			location = farmer.village,
+			location = "${farmer.village}, ${farmer.taluk}",
 			distance = "$distance km",
 			info = infoTags,
-			cropId = cropId
+			cropId = cropId,
+			isNew = isOlderThan7Days(createdAt!!),
+			cropReportedType = cropReportedType,
+			price = price,
+			image = images?.firstOrNull(),
+			isPremium = isPremium
 		)
 	}
 	
@@ -85,11 +93,16 @@ data class DryCoconut(
 			latitude = farmer.coordinates.latitude,
 			longitude = farmer.coordinates.longitude,
 			distance = "$distance km",
-			qty = if (isHarvested) "$numberOfNutsAvailable "+ context.getString(R.string.nuts)
-			else if (numberOfTrees != null) "$numberOfTrees " + context.getString(R.string.trees)
-			else "--" + context.getString(R.string.nuts),
+			qty = "${quantity ?: "--"} ${measure ?: ""}",
 			cropId = cropId,
 			farmerId = farmer.farmerId
 		)
+	}
+
+	fun isOlderThan7Days(createdAt: String): Boolean {
+		val parsedInstant = Instant.parse(createdAt) // Parses ISO-8601 format
+		val now = Instant.now()
+		val daysDiff = ChronoUnit.DAYS.between(parsedInstant, now)
+		return daysDiff > 7
 	}
 }

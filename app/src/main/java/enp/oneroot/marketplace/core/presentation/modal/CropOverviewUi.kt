@@ -29,7 +29,7 @@ data class CropOverviewUi(
     val cropId: String,
 
     val isNew: Boolean = false,
-    val isLocked: Boolean? = null,
+    val isPremium: Boolean? = null,
     val cropReportedType: CropReportedType? = null,
     val price : String? = null,
     val image: String? = null

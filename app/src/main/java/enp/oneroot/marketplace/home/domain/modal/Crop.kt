@@ -20,6 +20,8 @@ sealed class Crop{
 	abstract  val quantity: Int?
 	abstract val cropReportedType: CropReportedType?
 	abstract val cropCoordinates: Coordinates?
+	abstract val createdAt: String?
+
 	abstract fun setDistance(distance: Double): Crop
 	abstract fun setScore(): Crop
 }

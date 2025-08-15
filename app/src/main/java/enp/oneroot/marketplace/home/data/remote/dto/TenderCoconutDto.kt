@@ -17,10 +17,10 @@ data class TenderCoconutDto(
     override val quantity: Int? = null,
     override val cropCoordinates: CoordinatesDto?,
     override val cropReportedType: String?,
+    override val createdAt: String?,
 
     val ageOfTree: Int? = null,
     val chutePercentage: Int? = null,
-    val createdAt: String? = null,
     val generalHarvestCycleInDays: Int? = null,
     val heightOfTree: Int? = null,
     val images: List<String> = emptyList<String>(),

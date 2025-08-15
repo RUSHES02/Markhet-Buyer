@@ -7,7 +7,8 @@ import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
 import enp.oneroot.marketplace.home.presentation.modals.CropOptHolderUi
 import enp.oneroot.marketplace.home.presentation.modals.MapMarkerUi
 import enp.oneroot.marketplace.R
-
+import java.time.Instant
+import java.time.temporal.ChronoUnit
 data class TenderCoconut(
 	override val cropId: String,
 	override val isReadyToHarvest: Boolean = false,
@@ -22,6 +23,7 @@ data class TenderCoconut(
 	override val quantity: Int?,
 	override val cropReportedType: CropReportedType? = null,
 	override val cropCoordinates: Coordinates? = null,
+	override val createdAt: String?,
 
 	val hasSpots: Boolean? = null,
 	val isImageVarified: Boolean? = null,
@@ -40,13 +42,13 @@ data class TenderCoconut(
 	override fun setDistance(distance: Double): TenderCoconut = copy(distance = distance)
 	
 	override fun setScore(): TenderCoconut {
-		val distanceScore = if (isReadyToHarvest && isVerified){
-			(100 - (distance / 100 * 100).toInt())
-		} else if (isReadyToHarvest && !isVerified){
-			((100 - distance) / 4).toInt()
-		} else {
-			0
-		}
+
+		val distanceScore = when(cropReportedType){
+            CropReportedType.MAYBE_READY -> 100 - (distance / 100 * 100).toInt()
+            CropReportedType.PAKKA_READY -> ((100 - distance) / 4).toInt()
+            CropReportedType.FARMER_SAID -> ((100 - distance) / 4).toInt()
+            null -> 0
+        }
 //		val distanceScore = (100 - (distance / 100 * 100).toInt())
 		Log.d("distanceScore", "${farmer.farmerName} || ${score} || ${distanceScore} || ${isReadyToHarvest} || ${isVerified}")
 		return copy(
@@ -56,21 +58,20 @@ data class TenderCoconut(
 	
 	override fun toCropOverviewUi(context: Context): CropOverviewUi {
 		return CropOverviewUi(
-			name = extractName(),
-			isVerified = isVerified,
-			qty = if (numberOfNuts != null && numberOfNuts != 0) {
-				"$numberOfNuts " + context.getString(R.string.nuts)
-			} else if (numberOfTrees != null && numberOfTrees != 0)  {
-				"$numberOfTrees " + context.getString(R.string.trees)
-			} else {
-				"--" + context.getString(R.string.trees)
-			},
-			subHeading = subHeadingList(variety),
-			location = farmer.taluk,
-			distance = "$distance km",
-			info = infoTags,
-			cropId = cropId
-		)
+            name = extractName(),
+            isVerified = isVerified,
+            qty = "${quantity ?: "--"} ${measure ?: ""}",
+            subHeading = subHeadingList(variety),
+            location = "${farmer.village}, ${farmer.taluk}",
+            distance = "$distance km",
+            info = infoTags,
+            cropId = cropId,
+            isNew = isOlderThan7Days(createdAt!!),
+            cropReportedType = cropReportedType,
+            price = price,
+            image = images?.firstOrNull(),
+			isPremium = isPremium
+        )
 	}
 	
 	override fun toCropHolderUi(context: Context): CropOptHolderUi {
@@ -84,14 +85,7 @@ data class TenderCoconut(
 		return MapMarkerUi(
 			latitude = farmer.coordinates.latitude,
 			longitude = farmer.coordinates.longitude,
-			distance = "$distance km",
-			qty = if (numberOfTrees != null) {
-				"$numberOfTrees " + context.getString(R.string.trees)
-			} else if (numberOfNuts != null) {
-				"$numberOfNuts " + context.getString(R.string.nuts)
-			} else {
-				"--" + context.getString(R.string.trees)
-			},
+			distance = "${quantity?: "--"} ${measure?: ""}",
 			cropId = cropId,
 			farmerId = farmer.farmerId
 		)
@@ -105,5 +99,12 @@ data class TenderCoconut(
 		val subHeadingList = mutableListOf<String>()
 		variety?.let { subHeadingList.add(it) }
 		return subHeadingList
+	}
+
+	fun isOlderThan7Days(createdAt: String): Boolean {
+		val parsedInstant = Instant.parse(createdAt) // Parses ISO-8601 format
+		val now = Instant.now()
+		val daysDiff = ChronoUnit.DAYS.between(parsedInstant, now)
+		return daysDiff > 7
 	}
 }

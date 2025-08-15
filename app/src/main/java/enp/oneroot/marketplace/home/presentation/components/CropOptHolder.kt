@@ -157,8 +157,8 @@ fun CropOptHolder(
 
 				Spacer(modifier = Modifier.weight(1f))
 
-				if (cropOptHolderUi.crop.isLocked != null) {
-					if (cropOptHolderUi.crop.isLocked) {
+				if (cropOptHolderUi.crop.isPremium != null) {
+					if (cropOptHolderUi.crop.isPremium) {
 						Image(
 							imageVector = ImageVector.vectorResource(id = R.drawable.ic_locked),
 							contentDescription = "Locked",
@@ -274,7 +274,7 @@ private fun FarmOptHolderPreview() {
                 ),
                 isVerified = true,
                 isNew = true,
-                isLocked = true,
+                isPremium = true,
                 cropReportedType = CropReportedType.MAYBE_READY,
                 price = "30-35",
                 image = "TODO()",

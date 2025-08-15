@@ -1,11 +1,14 @@
 package enp.oneroot.marketplace.home.domain.modal
 
 import android.content.Context
+import android.util.Log
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.presentation.mapper.CropTransformer
 import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
 import enp.oneroot.marketplace.home.presentation.modals.CropOptHolderUi
 import enp.oneroot.marketplace.home.presentation.modals.MapMarkerUi
+import java.time.Instant
+import java.time.temporal.ChronoUnit
 
 /**
  * Represents a Banana crop with detailed information.
@@ -32,7 +35,9 @@ data class Banana(
 	override val quantity: Int?,
 	override val cropReportedType: CropReportedType? = null,
 	override val cropCoordinates: Coordinates? = null,
+	override val createdAt: String?,
 
+	val images: List<String>? = emptyList<String>(),
 	val cutCount: Int? = null,
 	val cutType: String? = null,
 	val generalHarvestCycleInDays: Int? = null,
@@ -64,13 +69,14 @@ data class Banana(
 	 * @return a new Banana object with the updated score.
 	 */
 	override fun setScore(): Banana {
-		val distanceScore = if (isReadyToHarvest && isVerified){
-			(100 - (distance / 100 * 100).toInt())
-		} else if (isReadyToHarvest && !isVerified){
-			((100 - distance) / 4).toInt()
-		} else {
-			0
+		val distanceScore = when(cropReportedType){
+			CropReportedType.MAYBE_READY -> 100 - (distance / 100 * 100).toInt()
+			CropReportedType.PAKKA_READY -> ((100 - distance) / 4).toInt()
+			CropReportedType.FARMER_SAID -> ((100 - distance) / 4).toInt()
+			null -> 0
 		}
+//		val distanceScore = (100 - (distance / 100 * 100).toInt())
+		Log.d("distanceScore", "${farmer.farmerName} || ${score} || ${distanceScore} || ${isReadyToHarvest} || ${isVerified}")
 		return copy(
 			score = ((if (distanceScore > 0) distanceScore else 0) + score)
 		)
@@ -84,13 +90,17 @@ data class Banana(
 		return CropOverviewUi(
 			name = extractName(),
 			isVerified = isVerified,
-			qty = if (numberOfTreesRTH != null && numberOfTreesRTH != 0) "$numberOfTreesRTH " + context.getString(R.string.plants)
-			else "--" + context.getString(R.string.plants),
+			qty = "${quantity ?: "--"} ${measure ?: ""}",
 			subHeading = subHeadingList(variety),
-			location = farmer.village,
+			location = "${farmer.village}, ${farmer.taluk}",
 			distance = "$distance km",
 			info = infoTags,
-			cropId = cropId
+			cropId = cropId,
+			isNew = isOlderThan7Days(createdAt!!),
+			cropReportedType = cropReportedType,
+			price = price,
+			image = images?.firstOrNull(),
+			isPremium = isPremium
 		)
 	}
 	
@@ -110,8 +120,7 @@ data class Banana(
 			latitude = farmer.coordinates.latitude,
 			longitude = farmer.coordinates.longitude,
 			distance = "$distance km",
-			qty = if (numberOfTreesRTH != null) "$numberOfTreesRTH " + context.getString(R.string.plants)
-			else "-- " + context.getString(R.string.plants),
+			qty = "${quantity ?: "--"} ${measure ?: ""}",
 			cropId = cropId,
 			farmerId = farmer.farmerId
 		)
@@ -126,4 +135,11 @@ data class Banana(
 		variety?.let { subHeadingList.add(it) }
 		return subHeadingList
 	}
+	fun isOlderThan7Days(createdAt: String): Boolean {
+		val parsedInstant = Instant.parse(createdAt) // Parses ISO-8601 format
+		val now = Instant.now()
+		val daysDiff = ChronoUnit.DAYS.between(parsedInstant, now)
+		return daysDiff > 7
+	}
+
 }

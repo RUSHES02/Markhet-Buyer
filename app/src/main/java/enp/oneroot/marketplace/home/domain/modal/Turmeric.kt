@@ -1,10 +1,13 @@
 package enp.oneroot.marketplace.home.domain.modal
 
 import android.content.Context
+import android.util.Log
 import enp.oneroot.marketplace.core.presentation.mapper.CropTransformer
 import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
 import enp.oneroot.marketplace.home.presentation.modals.CropOptHolderUi
 import enp.oneroot.marketplace.home.presentation.modals.MapMarkerUi
+import java.time.Instant
+import java.time.temporal.ChronoUnit
 
 data class Turmeric(
 	override val cropId: String,
@@ -20,6 +23,7 @@ data class Turmeric(
 	override val quantity: Int?,
 	override val cropReportedType: CropReportedType? = null,
 	override val cropCoordinates: Coordinates? = null,
+	override val createdAt: String?,
 
 	val bulbQuantity: Double? = null,
 	val fingerQuantity: Double? = null,
@@ -35,13 +39,14 @@ data class Turmeric(
 	override fun setDistance(distance: Double): Turmeric = copy(distance = distance)
 	
 	override fun setScore(): Turmeric {
-		val distanceScore = if (isReadyToHarvest && isVerified){
-			(100 - (distance / 100 * 100).toInt())
-		} else if (isReadyToHarvest && !isVerified){
-			((100 - distance) / 4).toInt()
-		} else {
-			0
+		val distanceScore = when(cropReportedType){
+			CropReportedType.MAYBE_READY -> 100 - (distance / 100 * 100).toInt()
+			CropReportedType.PAKKA_READY -> ((100 - distance) / 4).toInt()
+			CropReportedType.FARMER_SAID -> ((100 - distance) / 4).toInt()
+			null -> 0
 		}
+//		val distanceScore = (100 - (distance / 100 * 100).toInt())
+		Log.d("distanceScore", "${farmer.farmerName} || ${score} || ${distanceScore} || ${isReadyToHarvest} || ${isVerified}")
 		return copy(
 			score = ((if (distanceScore > 0) distanceScore else 0) + score)
 		)
@@ -51,12 +56,17 @@ data class Turmeric(
 		return CropOverviewUi(
 			name = extractName(),
 			isVerified = isVerified,
-			qty = getQty(),
+			qty = "${quantity ?: "--"} ${measure ?: ""}",
 			subHeading = subHeadingList(),
-			location = farmer.village,
+			location = "${farmer.village}, ${farmer.taluk}",
 			distance = "$distance km",
 			info = infoTags,
-			cropId = cropId
+			cropId = cropId,
+			isNew = isOlderThan7Days(createdAt!!),
+			cropReportedType = cropReportedType,
+			price = price,
+			image = images?.firstOrNull(),
+			isPremium = isPremium
 		)
 	}
 	
@@ -72,7 +82,7 @@ data class Turmeric(
 			latitude = farmer.coordinates.latitude,
 			longitude = farmer.coordinates.longitude,
 			distance = "$distance km",
-			qty = getQty(),
+			qty = "${quantity ?: "--"} ${measure ?: ""}",
 			cropId = cropId,
 			farmerId = farmer.farmerId
 		)
@@ -97,5 +107,13 @@ data class Turmeric(
 			totalQuantity > 10 -> { "${totalQuantity / 10} Tonne" }
 			else -> { "-- Tonne" }
 		}
+	}
+
+
+	fun isOlderThan7Days(createdAt: String): Boolean {
+		val parsedInstant = Instant.parse(createdAt) // Parses ISO-8601 format
+		val now = Instant.now()
+		val daysDiff = ChronoUnit.DAYS.between(parsedInstant, now)
+		return daysDiff > 7
 	}
 }

@@ -17,9 +17,9 @@ data class TurmericDto(
     override val quantity: Int? = null,
     override val cropCoordinates: CoordinatesDto?,
     override val cropReportedType: String?,
+    override val createdAt: String?,
 
     val bulbQuantity: Double? = null,
-    val createdAt: String? = null,
     val fingerQuantity: Double? = null,
     val generalHarvestCycleInDays: Int? = null,
     val images: List<String>? = null,
