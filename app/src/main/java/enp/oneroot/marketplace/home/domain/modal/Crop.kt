@@ -21,7 +21,8 @@ sealed class Crop{
 	abstract val cropReportedType: CropReportedType?
 	abstract val cropCoordinates: Coordinates?
 	abstract val createdAt: String?
-
+	abstract val profileImage: String?
+	abstract val userPlan: String?
 	abstract fun setDistance(distance: Double): Crop
 	abstract fun setScore(): Crop
 }

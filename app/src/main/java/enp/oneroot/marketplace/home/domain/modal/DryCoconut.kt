@@ -2,7 +2,6 @@ package enp.oneroot.marketplace.home.domain.modal
 
 import android.content.Context
 import android.util.Log
-import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.presentation.mapper.CropTransformer
 import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
 import enp.oneroot.marketplace.home.presentation.modals.CropOptHolderUi
@@ -11,31 +10,33 @@ import java.time.Instant
 import java.time.temporal.ChronoUnit
 
 data class DryCoconut(
-	override val cropId: String,
-	override val isReadyToHarvest: Boolean = false,
-	override val variety: String? = null,
-	override val farmer: Farmer,
-	override val distance: Double = 0.0,
-	override val score: Int = 0,
-	override val isVerified: Boolean = false,
-	override val isPremium: Boolean?,
-	override val measure: String?,
-	override val price: String?,
-	override val quantity: Int?,
-	override val cropReportedType: CropReportedType? = null,
-	override val cropCoordinates: Coordinates? = null,
-	override val createdAt: String?,
+    override val cropId: String,
+    override val isReadyToHarvest: Boolean = false,
+    override val variety: String? = null,
+    override val farmer: Farmer,
+    override val distance: Double = 0.0,
+    override val score: Int = 0,
+    override val isVerified: Boolean = false,
+    override val isPremium: Boolean?,
+    override val measure: String?,
+    override val price: String?,
+    override val quantity: Int?,
+    override val cropReportedType: CropReportedType? = null,
+    override val cropCoordinates: Coordinates? = null,
+    override val createdAt: String?,
+    override val profileImage: String?,
+    override val userPlan: String?,
 
-	val generalHarvestCycleInDays: Int? = null,
-	val images: List<String> = emptyList<String>(),
-	val isHarvested: Boolean = false,
-	val isOnTree: Boolean = false,
-	val isWithHusk: Boolean = false,
-	val isWithSemiHusk: Boolean = false,
-	val numberOfNutsAvailable: Int? = null,
-	val numberOfTrees: Int? = null,
-	val readyToHarvestDate: String? = "",
-	val infoTags: List<String>? = emptyList<String>(),
+    val generalHarvestCycleInDays: Int? = null,
+    val images: List<String> = emptyList(),
+    val isHarvested: Boolean = false,
+    val isOnTree: Boolean = false,
+    val isWithHusk: Boolean = false,
+    val isWithSemiHusk: Boolean = false,
+    val numberOfNutsAvailable: Int? = null,
+    val numberOfTrees: Int? = null,
+    val readyToHarvestDate: String? = "",
+    val infoTags: List<String>? = emptyList(),
 ): Crop(), CropTransformer{
 	override fun setDistance(distance: Double): DryCoconut = copy(distance = distance)
 	
@@ -47,7 +48,7 @@ data class DryCoconut(
 			null -> 0
 		}
 //		val distanceScore = (100 - (distance / 100 * 100).toInt())
-		Log.d("distanceScore", "${farmer.farmerName} || ${score} || ${distanceScore} || ${isReadyToHarvest} || ${isVerified}")
+		Log.d("distanceScore", "${farmer.farmerName} || $score || $distanceScore || $isReadyToHarvest || $isVerified")
 		return copy(
 			score = ((if (distanceScore > 0) distanceScore else 0) + score)
 		)
@@ -66,7 +67,7 @@ data class DryCoconut(
 			isNew = isOlderThan7Days(createdAt!!),
 			cropReportedType = cropReportedType,
 			price = price,
-			image = images?.firstOrNull(),
+			image = images.firstOrNull(),
 			isPremium = isPremium
 		)
 	}

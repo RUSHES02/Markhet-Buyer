@@ -10,31 +10,33 @@ import java.time.Instant
 import java.time.temporal.ChronoUnit
 
 data class Turmeric(
-	override val cropId: String,
-	override val isReadyToHarvest: Boolean = false,
-	override val variety: String? = null,
-	override val farmer: Farmer,
-	override val distance: Double = 0.0,
-	override val score: Int = 0,
-	override val isVerified: Boolean = false,
-	override val isPremium: Boolean?,
-	override val measure: String?,
-	override val price: String?,
-	override val quantity: Int?,
-	override val cropReportedType: CropReportedType? = null,
-	override val cropCoordinates: Coordinates? = null,
-	override val createdAt: String?,
+    override val cropId: String,
+    override val isReadyToHarvest: Boolean = false,
+    override val variety: String? = null,
+    override val farmer: Farmer,
+    override val distance: Double = 0.0,
+    override val score: Int = 0,
+    override val isVerified: Boolean = false,
+    override val isPremium: Boolean?,
+    override val measure: String?,
+    override val price: String?,
+    override val quantity: Int?,
+    override val cropReportedType: CropReportedType? = null,
+    override val cropCoordinates: Coordinates? = null,
+    override val createdAt: String?,
+    override val profileImage: String?,
+    override val userPlan: String?,
 
-	val bulbQuantity: Double? = null,
-	val fingerQuantity: Double? = null,
-	val totalQuantity: Double? = null,
-	val images: List<String>? = null,
-	val polishType: String? = null,
-	val turmericType: String? = null,
-	val region: String? = null,
-	val generalHarvestCycleInDays: Int? = null,
-	val readyToHarvestDate: String? = null,
-	val infoTags: List<String>? = emptyList<String>(),
+    val bulbQuantity: Double? = null,
+    val fingerQuantity: Double? = null,
+    val totalQuantity: Double? = null,
+    val images: List<String>? = null,
+    val polishType: String? = null,
+    val turmericType: String? = null,
+    val region: String? = null,
+    val generalHarvestCycleInDays: Int? = null,
+    val readyToHarvestDate: String? = null,
+    val infoTags: List<String>? = emptyList(),
 ): Crop(), CropTransformer{
 	override fun setDistance(distance: Double): Turmeric = copy(distance = distance)
 	
@@ -46,7 +48,7 @@ data class Turmeric(
 			null -> 0
 		}
 //		val distanceScore = (100 - (distance / 100 * 100).toInt())
-		Log.d("distanceScore", "${farmer.farmerName} || ${score} || ${distanceScore} || ${isReadyToHarvest} || ${isVerified}")
+		Log.d("distanceScore", "${farmer.farmerName} || $score || $distanceScore || $isReadyToHarvest || $isVerified")
 		return copy(
 			score = ((if (distanceScore > 0) distanceScore else 0) + score)
 		)
@@ -103,7 +105,7 @@ data class Turmeric(
 		return when {
 			(totalQuantity == null || totalQuantity == 0.0) -> { "-- Tonne" }
 			(totalQuantity < 0.0) -> { "${totalQuantity * 100} Kg" }
-			totalQuantity in 0.0..10.0 -> { "${totalQuantity} Quintal" }
+			totalQuantity in 0.0..10.0 -> { "$totalQuantity Quintal" }
 			totalQuantity > 10 -> { "${totalQuantity / 10} Tonne" }
 			else -> { "-- Tonne" }
 		}

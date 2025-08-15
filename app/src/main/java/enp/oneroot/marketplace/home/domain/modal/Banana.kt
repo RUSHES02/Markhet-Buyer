@@ -2,7 +2,6 @@ package enp.oneroot.marketplace.home.domain.modal
 
 import android.content.Context
 import android.util.Log
-import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.presentation.mapper.CropTransformer
 import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
 import enp.oneroot.marketplace.home.presentation.modals.CropOptHolderUi
@@ -22,31 +21,33 @@ import java.time.temporal.ChronoUnit
  * It inherits the `Crop` class and implements the `CropTransformer` interface.
  */
 data class Banana(
-	override val cropId: String,
-	override val isReadyToHarvest: Boolean = false,
-	override val variety: String? = null,
-	override val farmer: Farmer,
-	override val distance: Double = 0.0,
-	override val score: Int = 0,
-	override val isVerified: Boolean = false,
-	override val isPremium: Boolean?,
-	override val measure: String?,
-	override val price: String?,
-	override val quantity: Int?,
-	override val cropReportedType: CropReportedType? = null,
-	override val cropCoordinates: Coordinates? = null,
-	override val createdAt: String?,
+    override val cropId: String,
+    override val isReadyToHarvest: Boolean = false,
+    override val variety: String? = null,
+    override val farmer: Farmer,
+    override val distance: Double = 0.0,
+    override val score: Int = 0,
+    override val isVerified: Boolean = false,
+    override val isPremium: Boolean?,
+    override val measure: String?,
+    override val price: String?,
+    override val quantity: Int?,
+    override val cropReportedType: CropReportedType? = null,
+    override val cropCoordinates: Coordinates? = null,
+    override val createdAt: String?,
+    override val profileImage: String?,
+    override val userPlan: String?,
 
-	val images: List<String>? = emptyList<String>(),
-	val cutCount: Int? = null,
-	val cutType: String? = null,
-	val generalHarvestCycleInDays: Int? = null,
-	val numberOfTrees: Int? = null,
-	val numberOfTreesRTH: Int? = null,
-	val readyToHarvestDate: String? = null,
-	val tarShape: String? = null,
-	val tarWeight: Double? = null,
-	val infoTags: List<String>? = emptyList<String>(),
+    val images: List<String>? = emptyList(),
+    val cutCount: Int? = null,
+    val cutType: String? = null,
+    val generalHarvestCycleInDays: Int? = null,
+    val numberOfTrees: Int? = null,
+    val numberOfTreesRTH: Int? = null,
+    val readyToHarvestDate: String? = null,
+    val tarShape: String? = null,
+    val tarWeight: Double? = null,
+    val infoTags: List<String>? = emptyList(),
 ):Crop(), CropTransformer{
 	
 	/**
@@ -76,7 +77,7 @@ data class Banana(
 			null -> 0
 		}
 //		val distanceScore = (100 - (distance / 100 * 100).toInt())
-		Log.d("distanceScore", "${farmer.farmerName} || ${score} || ${distanceScore} || ${isReadyToHarvest} || ${isVerified}")
+		Log.d("distanceScore", "${farmer.farmerName} || $score || $distanceScore || $isReadyToHarvest || $isVerified")
 		return copy(
 			score = ((if (distanceScore > 0) distanceScore else 0) + score)
 		)

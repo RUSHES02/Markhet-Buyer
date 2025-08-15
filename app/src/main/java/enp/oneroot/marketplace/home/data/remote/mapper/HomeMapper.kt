@@ -49,7 +49,9 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 		},
         hasSpots = hasSpots,
         isImageVarified = isImageVarified,
-		createdAt = createdAt
+		createdAt = createdAt,
+		profileImage = farm.user?.profileImage,
+		userPlan = farm.user?.userPlan
     )
 }
 
@@ -82,7 +84,9 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 
 			else -> null
 		},
-		createdAt = createdAt
+		createdAt = createdAt,
+		profileImage = farm.user?.profileImage,
+		userPlan = farm.user?.userPlan
 	)
 }
 
@@ -115,7 +119,9 @@ fun BananaDto.toBanana(): Banana {
 
 			else -> null
 		},
-		createdAt = createdAt
+		createdAt = createdAt,
+		profileImage = farm.user?.profileImage,
+		userPlan = farm.user?.userPlan
 	)
 }
 
@@ -164,26 +170,14 @@ fun TurmericDto.toTurmeric(): Turmeric {
 
 			else -> null
 		},
-		createdAt = createdAt
+		createdAt = createdAt,
+		profileImage = farm.user?.profileImage,
+		userPlan = farm.user?.userPlan
 	)
 }
 
 fun FarmDto.toFarmer(): Farmer{
-	return Farmer(
-		farmId = id,
-		coordinates = coordinates.toCoordinates(),
-		village = village ?: "",
-		taluk = taluk ?: "",
-		district = district ?: "",
-		pincode = user?.pincode ?: "",
-		isFarmVerified = isVerified == true,
-		farmerId = user?.id ?: "",
-		isFarmerVerified = user?.isVerified == true,
-		language = user?.language,
-		farmerName = user?.name ?: "",
-		preferredPaymentModes = user?.preferredPaymentModes ?: emptyList<String>(),
-		knownLanguages = user?.knownLanguages ?: emptyList<String>(),
-	)
+	return Farmer(farmId = id, coordinates = coordinates.toCoordinates(), village = village ?: "", taluk = taluk ?: "", district = district ?: "", pincode = user?.pincode ?: "", isFarmVerified = isVerified == true, farmerId = user?.id ?: "", isFarmerVerified = user?.isVerified == true, language = user?.language, farmerName = user?.name ?: "", preferredPaymentModes = user?.preferredPaymentModes ?: emptyList(), knownLanguages = user?.knownLanguages ?: emptyList())
 }
 
 fun CoordinatesDto.toCoordinates(): Coordinates{

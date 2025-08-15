@@ -2,20 +2,24 @@ package enp.oneroot.marketplace.home.presentation
 
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,25 +28,32 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.analytics.Analytics
 import enp.oneroot.marketplace.analytics.CallAnalytics
-import enp.oneroot.marketplace.analytics.ReservationAnalytics
 import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.ButtonType
-import enp.oneroot.marketplace.core.presentation.components.CropOverview
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.core.presentation.components.Tag
 import enp.oneroot.marketplace.home.domain.modal.Banana
 import enp.oneroot.marketplace.home.domain.modal.Crop
+import enp.oneroot.marketplace.home.domain.modal.CropReportedType
 import enp.oneroot.marketplace.home.domain.modal.DryCoconut
 import enp.oneroot.marketplace.home.domain.modal.TenderCoconut
 import enp.oneroot.marketplace.home.domain.modal.Turmeric
@@ -51,9 +62,13 @@ import enp.oneroot.marketplace.home.presentation.components.CropDetailHolder
 import enp.oneroot.marketplace.home.presentation.components.CropDetailsLoading
 import enp.oneroot.marketplace.home.presentation.modals.CropDetail
 import enp.oneroot.marketplace.home.presentation.state.GetCropState
+import enp.oneroot.marketplace.ui.theme.accentColor1
 import enp.oneroot.marketplace.ui.theme.accentColor2
+import enp.oneroot.marketplace.ui.theme.farmerSaidColor
+import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary2
-import enp.oneroot.marketplace.ui.theme.greySecondary4
+import enp.oneroot.marketplace.ui.theme.greyTertiary2
+import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import org.koin.compose.koinInject
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -123,50 +138,95 @@ fun FarmPage(
 				) {
 					Column(
 						modifier = Modifier
+							.fillMaxWidth()
 							.padding(
 								vertical = 8.dp
 							),
-						verticalArrangement = Arrangement.spacedBy(8.dp)
+						verticalArrangement = Arrangement.spacedBy(8.dp),
+						 horizontalAlignment = Alignment.CenterHorizontally
 					) {
-						FlowRow(
-							modifier = Modifier
-								.fillMaxWidth(),
-							verticalArrangement = Arrangement.spacedBy(4.dp),
-							horizontalArrangement = Arrangement.spacedBy(4.dp)
+						AsyncImage(
+                            model = ImageRequest.Builder(LocalContext.current)
+                                .data(crop?.profileImage)
+                                .build(),
+                            placeholder = painterResource(R.drawable.ic_outline_me), // local drawable
+                            error = painterResource(R.drawable.ic_outline_me),
+                            modifier = Modifier
+                                .size(100.dp)
+                                .clip(CircleShape)
+                                .border(2.dp, greyTertiary2, CircleShape)
+                                .background(greyTertiary2),
+                            contentScale = ContentScale.Fit,
+                            contentDescription = ""
+                        )
+
+						Row(
+							modifier = Modifier,
+							horizontalArrangement = Arrangement.spacedBy(4.dp),
+							verticalAlignment = Alignment.CenterVertically
 						) {
-//							if (farmUi.readyToHarvest) {
-//								Text(
-//									text = stringResource(R.string.ready_to_harvest_on),
-//									style = MaterialTheme.typography.bodySmall,
-//									color = greySecondary4
-//								)
-//							}
-//							Row(
-//								horizontalArrangement = Arrangement.spacedBy(8.dp)
-//							) {
-//								if (farmUi.readyToHarvest) {
-//									Tag(
-//										text = stringResource(R.string.this_week)
-//									)
-//								}
-//								if (farmUi.distress) {
-//									Tag(
-//										bgColor = accentColor2,
-//										text = stringResource(R.string.ready_now)
-//									)
-//								}
-//							}
+							// Name of the farmer
+							Text(
+								text = farmUi.crop.name,
+								style = MaterialTheme.typography.titleMedium,
+								color = greySecondary2
+							)
+							if (farmUi.crop.isVerified) { // if the farmer is verified
+								Icon(
+									imageVector = ImageVector.vectorResource(id = R.drawable.ic_verify),
+									contentDescription = "Verified Farmer",
+									tint = greySecondary2
+								)
+							}
 						}
-						
+
+						Text(
+							text = farmUi.crop.qty,
+							style = MaterialTheme.typography.labelLarge,
+							color = greyPrimary3
+						)
+
+						when (farmUi.crop.cropReportedType) {
+							CropReportedType.MAYBE_READY -> {
+								Tag(
+									bgColor = accentColor1,
+									text = stringResource(R.string.may_be_ready)
+								)
+							}
+
+							CropReportedType.PAKKA_READY -> {
+								Tag(
+									bgColor = accentColor2,
+									text = stringResource(R.string.pakka_ready)
+								)
+							}
+
+							CropReportedType.FARMER_SAID -> {
+								Tag(
+									bgColor = farmerSaidColor,
+									text = stringResource(R.string.ready_now)
+								)
+							}
+
+							null -> {}
+						}
+
 						Row(
 							modifier = Modifier
-								.fillMaxWidth()
 								.height(IntrinsicSize.Min),
+							horizontalArrangement = Arrangement.spacedBy(4.dp),
+							verticalAlignment = Alignment.CenterVertically
 						) {
-							CropOverview(
-								modifier = Modifier
-									.weight(1f),
-								cropOverviewUi = farmUi.crop
+							Icon(
+								imageVector = ImageVector.vectorResource(id = R.drawable.ic_location),
+								contentDescription = "Location",
+								tint = secondaryColor1
+							)
+							// village text
+							Text(
+								text = farmUi.crop.location,
+								style = MaterialTheme.typography.titleMedium,
+								color = greySecondary2
 							)
 						}
 					}
@@ -195,28 +255,7 @@ fun FarmPage(
 									cropType = cropType
 								)
 							},
-							buttonType = ButtonType.SECONDARY,
-							modifier = Modifier
-								.weight(1f)
-						)
-						
-						CustomButton(
-							text = stringResource(R.string.reserve_farm),
-							icon = R.drawable.ic_reserve,
-							onClick = {
-								goToReservation()
-								val cropType = when(crop){
-									is TenderCoconut -> CropTypes.TENDER_COCONUT
-									is DryCoconut -> CropTypes.DRY_COCONUT
-									is Turmeric -> CropTypes.TURMERIC
-									is Banana -> CropTypes.BANANA
-									else -> CropTypes.TENDER_COCONUT
-								}
-								analytics.reservation.trackReservation(
-									action = ReservationAnalytics.ReservationAction.INITIATED,
-									crop = cropType
-								)
-							},
+							buttonType = ButtonType.PRIMARY,
 							modifier = Modifier
 								.weight(1f)
 						)
