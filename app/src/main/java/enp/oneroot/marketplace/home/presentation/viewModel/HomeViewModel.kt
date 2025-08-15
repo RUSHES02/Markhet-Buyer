@@ -72,7 +72,7 @@ class HomeViewModel (
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
 	var coordinates = MutableStateFlow(Coordinates())
-	val cropType = cropTypeManager.getCropType()
+	var cropType = cropTypeManager.getCropType()
 	private val _buyerFlow = MutableStateFlow(Buyer())
 	val buyerFlow = _buyerFlow.asStateFlow()
 	var initialize = MutableStateFlow(true)
@@ -561,9 +561,13 @@ class HomeViewModel (
 		}
 	}
 
-	fun switchCrop(cropType: CropTypes) {
+	fun switchCrop(crop: CropTypes) {
 		viewModelScope.launch(Dispatchers.IO) {
-			cropTypeManager.saveCropType(cropType)
+			cropTypeManager.saveCropType(crop)
+			paginator.reset()
+			_cropsState.update { GetCropListState() }
+			_filterCrops.update { GetCropListState() }
+			getCrops()
 		}
 	}
 }
