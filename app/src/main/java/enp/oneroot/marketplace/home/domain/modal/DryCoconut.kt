@@ -15,6 +15,13 @@ data class DryCoconut(
 	override val distance: Double = 0.0,
 	override val score: Int = 0,
 	override val isVerified: Boolean = false,
+	override val isPremium: Boolean?,
+	override val measure: String?,
+	override val price: String?,
+	override val quantity: Int?,
+	override val cropReportedType: CropReportedType? = null,
+	override val cropCoordinates: Coordinates? = null,
+
 	val generalHarvestCycleInDays: Int? = null,
 	val images: List<String> = emptyList<String>(),
 	val isHarvested: Boolean = false,

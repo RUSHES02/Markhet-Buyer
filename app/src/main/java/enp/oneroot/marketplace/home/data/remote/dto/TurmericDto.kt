@@ -11,6 +11,13 @@ data class TurmericDto(
     override val isReadyToHarvest: Boolean? = false,
     override val score: Int? = 0,
     override val meta: List<MetaTagsDto> = emptyList(),
+    override val isPremium: Boolean? = false,
+    override val measure: String? = null,
+    override val price: String? = null,
+    override val quantity: Int? = null,
+    override val cropCoordinates: CoordinatesDto?,
+    override val cropReportedType: String?,
+
     val bulbQuantity: Double? = null,
     val createdAt: String? = null,
     val fingerQuantity: Double? = null,

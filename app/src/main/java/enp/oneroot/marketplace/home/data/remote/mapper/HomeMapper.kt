@@ -8,6 +8,7 @@ import enp.oneroot.marketplace.home.data.remote.dto.TenderCoconutDto
 import enp.oneroot.marketplace.home.data.remote.dto.TurmericDto
 import enp.oneroot.marketplace.home.domain.modal.Banana
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
+import enp.oneroot.marketplace.home.domain.modal.CropReportedType
 import enp.oneroot.marketplace.home.domain.modal.DryCoconut
 import enp.oneroot.marketplace.home.domain.modal.Farmer
 import enp.oneroot.marketplace.home.domain.modal.TenderCoconut
@@ -17,24 +18,38 @@ import enp.oneroot.marketplace.home.domain.modal.Turmeric
 
 fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 	return TenderCoconut(
-		cropId = id,
-		ageOfTree = ageOfTree,
-		chutePercentage = chutePercentage,
-		generalHarvestCycleInDays = generalHarvestCycleInDays,
-		heightOfTree = heightOfTree,
-		images = images,
-		isReadyToHarvest = isReadyToHarvest == true,
-		isVerified = this@toTenderCoconut.isVerified == true,
-		lastHarvestDate = lastHarvestDate,
-		nextHarvestDate = nextHarvestDate,
-		numberOfNuts = numberOfNuts,
-		numberOfTrees = numberOfTrees,
-		nutsFromLastHarvest = nutsFromLastHarvest,
-		score = score ?: 0,
-		variety = tenderCoconutVariety,
-		farmer = farm.toFarmer(),
-		infoTags = meta.map { it.value }
-	)
+        cropId = id,
+        ageOfTree = ageOfTree,
+        chutePercentage = chutePercentage,
+        generalHarvestCycleInDays = generalHarvestCycleInDays,
+        heightOfTree = heightOfTree,
+        images = images,
+        isReadyToHarvest = isReadyToHarvest == true,
+        isVerified = this@toTenderCoconut.isVerified == true,
+        lastHarvestDate = lastHarvestDate,
+        nextHarvestDate = nextHarvestDate,
+        numberOfNuts = numberOfNuts,
+        numberOfTrees = numberOfTrees,
+        nutsFromLastHarvest = nutsFromLastHarvest,
+        score = score ?: 0,
+        variety = tenderCoconutVariety,
+        farmer = farm.toFarmer(),
+        infoTags = meta.map { it.value },
+        isPremium = isPremium == true,
+        measure = measure,
+        price = price,
+        quantity = quantity,
+        cropCoordinates = cropCoordinates?.toCoordinates(),
+        cropReportedType = when (cropReportedType?.lowercase()) {
+			"farmer_reported" -> CropReportedType.FARMER_SAID
+			"maybe_ready" -> CropReportedType.MAYBE_READY
+			"pakka_ready" -> CropReportedType.PAKKA_READY
+
+			else -> null
+		},
+        hasSpots = hasSpots,
+        isImageVarified = isImageVarified,
+    )
 }
 
 fun DryCoconutDto.toDryCoconut(): DryCoconut {
@@ -53,7 +68,19 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 		numberOfNutsAvailable = numberOfNutsAvailable,
 		numberOfTrees = 0,
 		readyToHarvestDate = readyToHarvestDate,
-		infoTags = meta.map { it.value }
+		infoTags = meta.map { it.value },
+		isPremium = isPremium == true,
+		measure = measure,
+		price = price,
+		quantity = quantity,
+		cropCoordinates = cropCoordinates?.toCoordinates(),
+		cropReportedType = when (cropReportedType?.lowercase()) {
+			"farmer_reported" -> CropReportedType.FARMER_SAID
+			"maybe_ready" -> CropReportedType.MAYBE_READY
+			"pakka_ready" -> CropReportedType.PAKKA_READY
+
+			else -> null
+		},
 	)
 }
 
@@ -73,7 +100,19 @@ fun BananaDto.toBanana(): Banana {
 		readyToHarvestDate = readyToHarvestDate,
 		tarShape = tarShape,
 		tarWeight = tarWeight,
-		infoTags = meta.map { it.value }
+		infoTags = meta.map { it.value },
+		isPremium = isPremium == true,
+		measure = measure,
+		price = price,
+		quantity = quantity,
+		cropCoordinates = cropCoordinates?.toCoordinates(),
+		cropReportedType = when (cropReportedType?.lowercase()) {
+			"farmer_reported" -> CropReportedType.FARMER_SAID
+			"maybe_ready" -> CropReportedType.MAYBE_READY
+			"pakka_ready" -> CropReportedType.PAKKA_READY
+
+			else -> null
+		},
 	)
 }
 
@@ -109,7 +148,19 @@ fun TurmericDto.toTurmeric(): Turmeric {
 		isVerified = isVerified == true,
 		generalHarvestCycleInDays = generalHarvestCycleInDays,
 		readyToHarvestDate = readyToHarvestDate,
-		infoTags = meta.map { it.value }
+		infoTags = meta.map { it.value },
+		isPremium = isPremium == true,
+		measure = measure,
+		price = price,
+		quantity = quantity,
+		cropCoordinates = cropCoordinates?.toCoordinates(),
+		cropReportedType = when (cropReportedType?.lowercase()) {
+			"farmer_reported" -> CropReportedType.FARMER_SAID
+			"maybe_ready" -> CropReportedType.MAYBE_READY
+			"pakka_ready" -> CropReportedType.PAKKA_READY
+
+			else -> null
+		},
 	)
 }
 

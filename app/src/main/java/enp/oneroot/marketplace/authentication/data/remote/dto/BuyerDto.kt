@@ -18,8 +18,8 @@ data class BuyerDto(
     val taluk: String,
     val village: String,
 
-    val latitude: Double,
-    val longitude: Double,
+    val latitude: Double? = null,
+    val longitude: Double? = null,
     val profileImage: String? = null,
     val score: Int = 0,
     val userPlan: String? = null,

@@ -11,6 +11,13 @@ data class TenderCoconutDto(
     override val isReadyToHarvest: Boolean? = false,
     override val score: Int? = 0,
     override val meta: List<MetaTagsDto> = emptyList(),
+    override val isPremium: Boolean? = false,
+    override val measure: String? = null,
+    override val price: String? = null,
+    override val quantity: Int? = null,
+    override val cropCoordinates: CoordinatesDto?,
+    override val cropReportedType: String?,
+
     val ageOfTree: Int? = null,
     val chutePercentage: Int? = null,
     val createdAt: String? = null,
@@ -26,4 +33,8 @@ data class TenderCoconutDto(
     val nutsFromLastHarvest: Int? = null,
     val tenderCoconutVariety: String? = null,
     val updatedAt: String? = null,
+
+    val cropName: String,
+    val hasSpots: Boolean? = null,
+    val isImageVarified: Boolean,
 ): CropDto()

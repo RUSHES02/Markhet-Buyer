@@ -14,7 +14,12 @@ sealed class Crop{
 	abstract val score: Int
 	abstract val distance: Double
 	abstract val isVerified: Boolean
-	
+	abstract val isPremium: Boolean?
+	abstract val measure: String?
+	abstract val price: String?
+	abstract  val quantity: Int?
+	abstract val cropReportedType: CropReportedType?
+	abstract val cropCoordinates: Coordinates?
 	abstract fun setDistance(distance: Double): Crop
 	abstract fun setScore(): Crop
 }

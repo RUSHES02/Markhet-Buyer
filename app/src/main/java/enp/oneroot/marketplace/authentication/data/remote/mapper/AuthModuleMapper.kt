@@ -11,6 +11,7 @@ import enp.oneroot.marketplace.authentication.domain.modal.Auth
 import enp.oneroot.marketplace.authentication.domain.modal.RefreshToken
 import enp.oneroot.marketplace.authentication.domain.modal.SendOtp
 import enp.oneroot.marketplace.core.domain.modal.Buyer
+import enp.oneroot.marketplace.core.domain.modal.UserPlan
 import enp.oneroot.marketplace.core.presentation.utils.getCropType
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import io.ktor.client.request.forms.formData
@@ -43,18 +44,25 @@ fun AuthenticateDto.toAuth(): Auth {
 fun BuyerDto?.toBuyer(): Buyer {
 	this?.let {
 		return Buyer(
-			id = it.id,
-			name = it.name,
-			identity = identity,
-			mobileNumber = it.mobileNumber,
-			district = it.district,
-			taluk = it.taluk,
-			village = it.village,
-			isVerified = it.isVerified,
-			language = it.language,
-			pincode = it.pincode,
-			crops = cropNames.map { getCropType(it) }
-		)
+            id = it.id,
+            name = it.name,
+            identity = identity,
+            mobileNumber = it.mobileNumber,
+            district = it.district,
+            taluk = it.taluk,
+            village = it.village,
+            isVerified = it.isVerified,
+            language = it.language,
+            pincode = it.pincode,
+            crops = cropNames.map { getCropType(it) },
+            userPlan = when (userPlan?.lowercase()) {
+                "free" -> UserPlan.FREE
+                "premium" -> UserPlan.PREMIUM
+                else -> UserPlan.FREE
+            },
+            profileImage = it.profileImage,
+            score = score,
+        )
 	}
 	return Buyer()
 }

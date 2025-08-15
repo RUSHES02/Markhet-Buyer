@@ -11,7 +11,7 @@ import enp.oneroot.marketplace.priceControl.data.local.entity.PriceEntity
 
 @Database(
 	entities = [BuyerEntity::class, PriceEntity:: class],
-	version = 1
+	version = 3
 )
 @TypeConverters(Converters::class)
 abstract class AppDatabase: RoomDatabase() {

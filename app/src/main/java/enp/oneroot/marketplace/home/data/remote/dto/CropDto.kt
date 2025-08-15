@@ -9,4 +9,10 @@ sealed class CropDto {
 	abstract val isReadyToHarvest: Boolean?
 	abstract val score: Int?
 	abstract val meta: List<MetaTagsDto?>
+	abstract val isPremium: Boolean?
+	abstract val measure: String?
+	abstract val price: String?
+	abstract  val quantity: Int?
+	abstract val cropCoordinates: CoordinatesDto?
+	abstract val cropReportedType: String?
 }

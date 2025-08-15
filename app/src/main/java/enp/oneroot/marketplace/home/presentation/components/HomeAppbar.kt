@@ -94,7 +94,7 @@ fun HomeAppbar(
 					.background(secondaryColor2Trans2)
 					.padding(4.dp),
 				verticalAlignment = Alignment.CenterVertically,
-				horizontalArrangement = Arrangement.spacedBy(8.dp)
+				horizontalArrangement = Arrangement.spacedBy(4.dp)
 			){
 				CircularCropTile(
                     cropType = cropType,
@@ -102,7 +102,6 @@ fun HomeAppbar(
 					modifier = Modifier
 						.size(40.dp)
                 )
-
 				Icon(
 					imageVector = ImageVector.vectorResource(id = R.drawable.ic_switch),
 					tint = secondaryColor1,
@@ -189,6 +188,6 @@ private fun HomeAppbarPreview() {
 		toFilterPage = { },
 		modifier = Modifier,
 		filterState = TenderCoconutFilterState(),
-		cropType = CropTypes.TURMERIC,
+		cropType = CropTypes.TENDER_COCONUT,
 	)
 }
