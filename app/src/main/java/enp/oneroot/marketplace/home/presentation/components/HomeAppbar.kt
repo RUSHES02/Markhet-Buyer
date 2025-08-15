@@ -1,6 +1,7 @@
 package enp.oneroot.marketplace.home.presentation.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,6 +14,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -26,6 +31,7 @@ import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.UserPlan
 import enp.oneroot.marketplace.core.presentation.components.CircularCropTile
+import enp.oneroot.marketplace.home.presentation.SwitchCropDialog
 import enp.oneroot.marketplace.home.presentation.state.FiltersState
 import enp.oneroot.marketplace.home.presentation.state.TenderCoconutFilterState
 import enp.oneroot.marketplace.ui.theme.colorGolden
@@ -61,6 +67,22 @@ fun HomeAppbar(
 	filterState: FiltersState,
 	userPlan: UserPlan = UserPlan.FREE
 ) {
+	var switchCropDialog by remember {
+		mutableStateOf(false)
+	}
+	if (switchCropDialog){
+		SwitchCropDialog(
+			onDismiss = {
+				switchCropDialog = false
+			},
+			changeCrop = { cropType ->
+				changeCrop(cropType)
+				switchCropDialog = false
+			},
+			selectedCrop = cropType
+		)
+	}
+
 	Column(
 		modifier = modifier
 			.fillMaxWidth()
@@ -92,6 +114,9 @@ fun HomeAppbar(
 				modifier = Modifier
 					.clip(RoundedCornerShape(80f))
 					.background(secondaryColor2Trans2)
+					.clickable{
+						switchCropDialog = true
+					}
 					.padding(4.dp),
 				verticalAlignment = Alignment.CenterVertically,
 				horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -100,7 +125,10 @@ fun HomeAppbar(
                     cropType = cropType,
 					color = primaryColor3,
 					modifier = Modifier
-						.size(40.dp)
+						.size(40.dp),
+					onClick = {
+						switchCropDialog = true
+					}
                 )
 				Icon(
 					imageVector = ImageVector.vectorResource(id = R.drawable.ic_switch),

@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.home.presentation
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -20,7 +19,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -43,7 +41,7 @@ import enp.oneroot.marketplace.ui.theme.surfaceColor
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun CropChangeDialog(
+fun SwitchCropDialog(
     onDismiss: () -> Unit,
     changeCrop: (CropTypes) -> Unit,
     selectedCrop: CropTypes
@@ -151,7 +149,7 @@ fun CropChangeDialog(
 @Preview
 @Composable
 private fun CropChangeDialogPreview(){
-    CropChangeDialog (
+    SwitchCropDialog (
         onDismiss = {},
         changeCrop = {},
         selectedCrop = CropTypes.TENDER_COCONUT

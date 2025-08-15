@@ -13,7 +13,7 @@ data class BananaDto(
     override val meta: List<MetaTagsDto> = emptyList(),
     override val isPremium: Boolean? = false,
     override val measure: String? = null,
-    override val price: String? = null,
+    override val price: Int? = null,
     override val quantity: Int? = null,
     override val cropCoordinates: CoordinatesDto?,
     override val cropReportedType: String?,

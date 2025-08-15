@@ -61,7 +61,7 @@ import java.util.Locale
  */
 class HomeViewModel (
 	private val homeRepository: HomeRepository,
-	cropTypeManager: CropTypeManager,
+	val cropTypeManager: CropTypeManager,
 	private val lastSessionManager: LastSessionManager,
 	private val priceRepository: PriceRepository,
 	private val coordinateManager: BuyerCoordinateManager,
@@ -558,6 +558,12 @@ class HomeViewModel (
 						)
 					}
 				}
+		}
+	}
+
+	fun switchCrop(cropType: CropTypes) {
+		viewModelScope.launch(Dispatchers.IO) {
+			cropTypeManager.saveCropType(cropType)
 		}
 	}
 }

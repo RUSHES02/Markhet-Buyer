@@ -11,7 +11,7 @@ sealed class CropDto {
 	abstract val meta: List<MetaTagsDto?>
 	abstract val isPremium: Boolean?
 	abstract val measure: String?
-	abstract val price: String?
+	abstract val price: Int?
 	abstract  val quantity: Int?
 	abstract val cropCoordinates: CoordinatesDto?
 	abstract val cropReportedType: String?

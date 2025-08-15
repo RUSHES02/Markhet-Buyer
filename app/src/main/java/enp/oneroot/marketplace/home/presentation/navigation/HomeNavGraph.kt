@@ -75,6 +75,7 @@ fun NavGraphBuilder.homeNavGraph(
 				checkFirstSession = homeViewModel::isFirstSession,
 				isFirstSession = isFirstSession,
 				changeCrop = { cropType ->
+					homeViewModel.switchCrop(cropType)
 			 	},
 				setCurrentCoordinates = { coordinates ->
 					homeViewModel.setCurrentLocation(coordinates)
