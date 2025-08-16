@@ -16,6 +16,7 @@ data class BuyerEntity (
 	@PrimaryKey
 	val id: String,
 	val crops: List<String>,
+	val cropList: List<String>,
 	val state: String,
 	val district: String,
 	val isVerified: Boolean,
