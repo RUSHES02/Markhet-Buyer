@@ -26,7 +26,6 @@ fun CropDetailsScreen(
     getCropById: (String) -> Unit,
     cropState: GetCropState<Crop>,
     navController: NavController,
-    buyerPrice: Double = 0.0,
     callState: CreateCallState,
     createCall: (String, String) -> Unit,
     clearCallState: () -> Unit
@@ -69,7 +68,6 @@ private fun CropDetailsScreenPreview() {
 		getCropById = { },
 		cropState = GetCropState<Crop>(),
 		navController = rememberNavController(),
-		buyerPrice = 5.30,
 		callState = CreateCallState(),
 		createCall = { a, b -> },
 		clearCallState = {  },

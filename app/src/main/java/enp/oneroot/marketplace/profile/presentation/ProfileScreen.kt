@@ -71,7 +71,7 @@ import org.koin.compose.koinInject
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
-	toBookings: () -> Unit,
+//	toBookings: () -> Unit,
 	cropType: CropTypes,
 	updateLanguage: (String) -> Unit = {},
 	languageState: UpdateDetailState,
@@ -246,12 +246,12 @@ fun ProfileScreen(
 							toPriceScreen()
 						}
 					)
-					ProfileOptions(
-						name = stringResource(R.string.your_bookings),
-						onClick = {
-							toBookings()
-						}
-					)
+//					ProfileOptions(
+//						name = stringResource(R.string.your_bookings),
+//						onClick = {
+//							toBookings()
+//						}
+//					)
 					ProfileOptions(
 						name = stringResource(R.string.logout),
 						onClick = {
@@ -305,7 +305,6 @@ fun restartActivity(context: Context) {
 @Composable
 private fun ProfileScreenPreview() {
 	ProfileScreen(
-        toBookings = {},
         updateLanguage = { },
         languageState = UpdateDetailState(),
         buyerDetails = Buyer(

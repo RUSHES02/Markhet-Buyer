@@ -23,8 +23,12 @@ fun NavGraphBuilder.bottomNavGraph(
 		Text(text = "Call Log")
 	}
 	
-	composable<BookingsNavGraph> {
-		Text(text = "Bookings")
+//	composable<BookingsNavGraph> {
+//		Text(text = "Bookings")
+//	}
+
+	composable<RatesNavGraph> {
+		Text(text = "Rates")
 	}
 	
 	composable<ProfileNavGraph> {
@@ -37,6 +41,9 @@ object HomeNavGraph
 
 @Serializable
 object CallNavGraph
+
+@Serializable
+object RatesNavGraph
 
 @Serializable
 object BookingsNavGraph

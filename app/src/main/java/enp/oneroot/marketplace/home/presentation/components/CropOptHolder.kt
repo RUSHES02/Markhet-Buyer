@@ -191,7 +191,7 @@ fun CropOptHolder(
 				verticalAlignment = Alignment.CenterVertically
 			) {
 
-				if (cropOptHolderUi.crop.image != null) {
+//				if (cropOptHolderUi.crop.image != null) {
 					Box(
 						modifier = Modifier
 							.weight(0.4f)
@@ -221,7 +221,7 @@ fun CropOptHolder(
 								.padding(2.dp)
 						)
 					}
-				}
+//				}
 
 				// basic info of the crop
 				CropOverview(

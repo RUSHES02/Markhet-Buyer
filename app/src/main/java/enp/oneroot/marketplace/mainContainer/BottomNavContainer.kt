@@ -18,6 +18,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -32,25 +33,17 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import enp.oneroot.marketplace.R
-import enp.oneroot.marketplace.bookings.presentation.navigation.bookingsNavGraph
 import enp.oneroot.marketplace.calls.presentation.navigation.callNavGraph
+import enp.oneroot.marketplace.core.data.fcm.NotificationRoutes
 import enp.oneroot.marketplace.home.presentation.navigation.homeNavGraph
 import enp.oneroot.marketplace.mainContainer.presentation.navigation.BottomNavScreens
 import enp.oneroot.marketplace.mainContainer.presentation.navigation.HomeNavGraph
+import enp.oneroot.marketplace.marketPrices.presentation.navigation.ratesNavGraph
 import enp.oneroot.marketplace.profile.presentation.navigation.profileNavGraph
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
-import androidx.compose.runtime.setValue
-import enp.oneroot.marketplace.bookings.presentation.navigation.BookingsListScreen
-import enp.oneroot.marketplace.calls.presentation.navigation.CallLog
-import enp.oneroot.marketplace.core.data.fcm.NotificationRoutes
-import enp.oneroot.marketplace.home.presentation.navigation.PriceScreen
-import enp.oneroot.marketplace.mainContainer.presentation.navigation.BookingsNavGraph
-import enp.oneroot.marketplace.mainContainer.presentation.navigation.CallNavGraph
-import enp.oneroot.marketplace.mainContainer.presentation.navigation.ProfileNavGraph
-import enp.oneroot.marketplace.profile.presentation.navigation.ProfileScreen
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
@@ -65,7 +58,8 @@ fun BottomNavContainer(
 		return when (name){
 			"Home" -> context.getString(R.string.home)
 			"Calls" -> context.getString(R.string.calls)
-			"Bookings" -> context.getString(R.string.bookings)
+//			"Bookings" -> context.getString(R.string.bookings)
+			"Rates" -> context.getString(R.string.rates)
 			"Me" -> context.getString(R.string.me)
 			else -> ""
 		}
@@ -74,7 +68,8 @@ fun BottomNavContainer(
 	val bottomNavScreenList = listOf(
 		BottomNavScreens.Home,
 		BottomNavScreens.Calls,
-		BottomNavScreens.Bookings,
+//		BottomNavScreens.Bookings,
+		BottomNavScreens.Rates,
 		BottomNavScreens.Profile
 	)
 	val navController = rememberNavController()
@@ -147,6 +142,13 @@ fun BottomNavContainer(
 			LaunchedEffect(navController) {
 				when (notificationRoute) {
 					NotificationRoutes.HOME -> {
+//						navController.navigate(bottomNavScreenList[0].route) {
+//							popUpTo(navController.graph.findStartDestination().id) {
+//								saveState = true
+//							}
+//							launchSingleTop = true
+//							restoreState = true
+//						}
 					}
 					NotificationRoutes.CALLS -> {
 						navController.navigate(bottomNavScreenList[1].route) {
@@ -158,7 +160,7 @@ fun BottomNavContainer(
 						}
 					}
 
-					NotificationRoutes.BOOKINGS -> {
+					NotificationRoutes.PRICE -> {
 						navController.navigate(bottomNavScreenList[2].route) {
 							popUpTo(navController.graph.findStartDestination().id) {
 								saveState = true
@@ -166,6 +168,10 @@ fun BottomNavContainer(
 							launchSingleTop = true
 							restoreState = true
 						}
+					}
+
+					NotificationRoutes.BOOKINGS -> {
+
 					}
 					NotificationRoutes.PROFILE -> {
 						navController.navigate(bottomNavScreenList[3].route) {
@@ -176,8 +182,6 @@ fun BottomNavContainer(
 							restoreState = true
 						}
 					}
-					NotificationRoutes.PRICE -> {
-					}
 					null -> {}
 				}
 			}
@@ -187,7 +191,7 @@ fun BottomNavContainer(
 				navController = navController,
 				startDestination = HomeNavGraph
 			) {
-				Log.d("BottomNavGraph", "DeepLink: ${cropId}")
+				Log.d("BottomNavGraph", "DeepLink: $cropId")
 				homeNavGraph(
 					navController = navController,
 					cropId = cropId,
@@ -202,16 +206,27 @@ fun BottomNavContainer(
 					notificationRoute = notificationRoute
 				)
 			
-				bookingsNavGraph(
+//				bookingsNavGraph(
+//					navController = navController,
+//					notificationRoute = notificationRoute,
+//					showBottomBar = {
+//						navBarVisible = it
+//					}
+//				)
+
+				ratesNavGraph(
 					navController = navController,
-					notificationRoute = notificationRoute
+					notificationRoute = notificationRoute,
+					showBottomBar = {
+						navBarVisible = it
+					}
 				)
 				
 				profileNavGraph(
 					navController = navController,
 					parentNavHost = parentNavHost,
 					notificationRoute = notificationRoute,
-					toBookings = {
+					toPriceScreen = {
 						navController.navigate(bottomNavScreenList[2].route) {
 							popUpTo(navController.graph.findStartDestination().id) {
 								saveState = true

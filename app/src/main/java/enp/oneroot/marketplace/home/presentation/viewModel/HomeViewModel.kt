@@ -63,10 +63,8 @@ class HomeViewModel (
 	private val homeRepository: HomeRepository,
 	val cropTypeManager: CropTypeManager,
 	private val lastSessionManager: LastSessionManager,
-	private val priceRepository: PriceRepository,
 	private val coordinateManager: BuyerCoordinateManager,
 	private val callsRepository: CallsRepository,
-	private val marketPriceRepository: MarketPriceRepository,
 ): ViewModel() {
 	
 	private val _events = Channel<ErrorEvent>()
@@ -101,85 +99,6 @@ class HomeViewModel (
 		}
 	}
 
-	private val _getDailyPrice = MutableStateFlow(GetDailyPriceState())
-	val getDailyPrice = _getDailyPrice.asStateFlow()
-	fun getDailyPrice(){
-		viewModelScope.launch(Dispatchers.IO){
-			_getDailyPrice.update { it.copy(loading = true) }
-			priceRepository
-				.getDailyPrice()
-				.onSuccess { priceList ->
-					_getDailyPrice.update {
-						it.copy(
-							priceList = priceList,
-							loading = false,
-							success = true
-						)
-					}
-				}
-				.onError {
-					_getDailyPrice.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
-					}
-					_events.send(ErrorEvent.Error(it))
-				}
-		}
-	}
-
-	private val _updatePrice = MutableStateFlow(UpdateDetailState())
-	val updatePrice = _updatePrice.asStateFlow()
-	fun updatePrice(price: Double, variety: String){
-		viewModelScope.launch(Dispatchers.IO)  {
-			_updatePrice.update { it.copy(loading = true, success = false) }
-			val storedPrice = priceRepository.getPriceByVariety(variety)
-			if (storedPrice == null){
-				priceRepository
-					.createDailyPrice(getCropName(cropType), variety, price)
-					.onSuccess {
-						getDailyPrice()
-						_updatePrice.update {
-							it.copy(
-								success = true,
-								loading = false
-							)
-						}
-					}
-					.onError {
-						_updatePrice.update {
-							it.copy(
-								loading = false,
-								success = false
-							)
-						}
-						_events.send(ErrorEvent.Error(it))
-					}
-			} else {
-				priceRepository
-					.updatePrice(storedPrice.id, price)
-					.onSuccess {
-						_updatePrice.update {
-							it.copy(
-								success = true,
-								loading = false
-							)
-						}
-					}
-					.onError {
-						_updatePrice.update {
-							it.copy(
-								loading = false,
-								success = false
-							)
-						}
-						_events.send(ErrorEvent.Error(it))
-					}
-			}
-		}
-	}
-	
 	private val _filtersState = MutableStateFlow<FiltersState>(TenderCoconutFilterState())
 	val filtersState = _filtersState.asStateFlow()
 	
@@ -204,7 +123,6 @@ class HomeViewModel (
 		.onStart {
 			getBuyerDetails()
 			getCrops()
-			getDailyPrice()
 			isFirstSession()
 			setFilterCropType()
 		}
@@ -525,34 +443,6 @@ class HomeViewModel (
 				.onError {
 					_callState.update {
 						it.copy(
-							loading = false,
-							success = false
-						)
-					}
-				}
-		}
-	}
-
-	private val _marketPriceState = MutableStateFlow(MarketPriceState())
-	val marketPriceState = _marketPriceState.asStateFlow()
-	fun loadMarketPrice() {
-		viewModelScope.launch(Dispatchers.IO) {
-			_marketPriceState.update { it.copy(loading = true) }
-			marketPriceRepository
-				.fetchMarkets(cropType)
-				.onSuccess { marketList ->
-					_marketPriceState.update { state ->
-						state.copy(
-							loading = false,
-							success = true,
-							marketList = marketList
-						)
-					}
-					Log.d("HomeVm", "Market Price: ${_marketPriceState.value}")
-				}
-				.onError {
-					_marketPriceState.update { state ->
-						state.copy(
 							loading = false,
 							success = false
 						)

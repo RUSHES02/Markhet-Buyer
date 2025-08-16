@@ -37,7 +37,7 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
         infoTags = meta.map { it.value },
         isPremium = isPremium == true,
         measure = measure,
-        price = "$price",
+        price = price?.toString() ?: null,
         quantity = quantity,
         cropCoordinates = cropCoordinates?.toCoordinates(),
         cropReportedType = when (cropReportedType?.lowercase()) {

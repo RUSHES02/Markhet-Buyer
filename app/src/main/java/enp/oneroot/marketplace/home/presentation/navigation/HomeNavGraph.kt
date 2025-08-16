@@ -21,7 +21,6 @@ import enp.oneroot.marketplace.home.presentation.FiltersScreen
 import enp.oneroot.marketplace.home.presentation.HomeScreen
 import enp.oneroot.marketplace.home.presentation.viewModel.HomeViewModel
 import enp.oneroot.marketplace.mainContainer.presentation.navigation.HomeNavGraph
-import enp.oneroot.marketplace.marketPrices.presentation.MarketPriceScreen
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -48,7 +47,7 @@ fun NavGraphBuilder.homeNavGraph(
 			val cropsState = homeViewModel.cropState.collectAsState().value
 			val filtersState = homeViewModel.filtersState.collectAsState().value
 			val cropState = homeViewModel.getCropState.collectAsState().value
-			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
+//			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
 			val callState = homeViewModel.callState.collectAsState().value
 			val coordinates = homeViewModel.coordinates.value
 			
@@ -61,10 +60,10 @@ fun NavGraphBuilder.homeNavGraph(
 						navController.navigate(CropDetails(cropId = it))
 						homeViewModel.initialize.value = false
 					}
-					notificationRoute?.let {
-						if (it == NotificationRoutes.PRICE) navController.navigate(PriceScreen)
-						homeViewModel.initialize.value = false
-					}
+//					notificationRoute?.let {
+//						if (it == NotificationRoutes.PRICE) navController.navigate(PriceScreen)
+//						homeViewModel.initialize.value = false
+//					}
 				}
 			}
 			HomeScreen(
@@ -72,7 +71,6 @@ fun NavGraphBuilder.homeNavGraph(
 					.padding(),
 				cropType = homeViewModel.cropType,
 				buyer = buyerDetails,
-				checkFirstSession = homeViewModel::isFirstSession,
 				isFirstSession = isFirstSession,
 				changeCrop = { cropType ->
 					homeViewModel.switchCrop(cropType)
@@ -105,16 +103,16 @@ fun NavGraphBuilder.homeNavGraph(
 				onCropClick = { cropId ->
 					navController.navigate(CropDetails(cropId = cropId))
 				},
-				goToReservation = { cropId ->
-					navController
-						.navigate(
-							CreateReservationScreen(
-								cropId = cropId,
-								initialPrice = buyerPrice.priceList
-									.firstOrNull { it.cropVariety == cropState.crop?.variety }?.price ?: 0.0
-							)
-						)
-				},
+//				goToReservation = { cropId ->
+//					navController
+//						.navigate(
+//							CreateReservationScreen(
+//								cropId = cropId,
+//								initialPrice = buyerPrice.priceList
+//									.firstOrNull { it.cropVariety == cropState.crop?.variety }?.price ?: 0.0
+//							)
+//						)
+//				},
 				callState = callState,
 				createCall = { toId, cropId ->
 					homeViewModel.initiateCall(
@@ -125,31 +123,6 @@ fun NavGraphBuilder.homeNavGraph(
 				clearCallState = homeViewModel::clearCallState,
 				coordinates = coordinates,
 			)
-		}
-
-		composable<PriceScreen> { entry ->
-			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
-			val dailyPriceState = homeViewModel.getDailyPrice.collectAsState().value
-			val updateDetailState = homeViewModel.updatePrice.collectAsState().value
-			val marketPriceState = homeViewModel.marketPriceState.collectAsState().value
-			val buyerDetails = homeViewModel.buyerFlow.value
-			LaunchedEffect(Unit) {
-				showBottomBar(false)
-				homeViewModel.loadMarketPrice()
-			}
-			MarketPriceScreen(
-                marketPriceState = marketPriceState,
-                onBackClick = {
-					navController.popBackStack()
-				},
-                cropType = homeViewModel.cropType,
-				updatePrice = { variety, price ->
-					homeViewModel.updatePrice(price = price, variety = variety)
-				},
-				updatedPriceState = updateDetailState,
-                dailyPriceState = dailyPriceState,
-                buyerId = buyerDetails.id
-            )
 		}
 
 		// Navigation route for the filters screen.
@@ -182,7 +155,7 @@ fun NavGraphBuilder.homeNavGraph(
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
 			// State variables for the farm details screen.
 			val cropState = homeViewModel.getCropState.collectAsState().value
-			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
+//			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
 			val callState = homeViewModel.callState.collectAsState().value
 			// fetch the arguments of the navigation route.
 			val args = entry.toRoute<CropDetails>()
@@ -205,8 +178,8 @@ fun NavGraphBuilder.homeNavGraph(
 					)
 				},
 				clearCallState = homeViewModel::clearCallState,
-				buyerPrice = buyerPrice.priceList
-					.firstOrNull { it.cropVariety == cropState.crop?.variety }?.price ?: 0.0
+//				buyerPrice = buyerPrice.priceList
+//					.firstOrNull { it.cropVariety == cropState.crop?.variety }?.price ?: 0.0
 			)
 		}
 		
@@ -260,6 +233,3 @@ data class CreateReservationScreen(
 	val cropId: String,
 	val initialPrice: Double
 )
-
-@Serializable
-object PriceScreen

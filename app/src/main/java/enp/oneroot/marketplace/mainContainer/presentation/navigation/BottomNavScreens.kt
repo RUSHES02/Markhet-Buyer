@@ -25,15 +25,23 @@ sealed class BottomNavScreens<T>(
 		selectedIcon = R.drawable.ic_filled_call,
 		route = CallNavGraph
 	)
-	
+
 	@Serializable
-	data object Bookings: BottomNavScreens<BookingsNavGraph>(
-		name = "Bookings",
-		unselectedIcon = R.drawable.ic_outline_booking,
-		selectedIcon = R.drawable.ic_filled_booking,
-		route = BookingsNavGraph
+	data object Rates: BottomNavScreens<RatesNavGraph>(
+		name = "Rates",
+		unselectedIcon = R.drawable.ic_rates,
+		selectedIcon = R.drawable.ic_rates,
+		route = RatesNavGraph
 	)
 	
+//	@Serializable
+//	data object Bookings: BottomNavScreens<BookingsNavGraph>(
+//		name = "Bookings",
+//		unselectedIcon = R.drawable.ic_outline_booking,
+//		selectedIcon = R.drawable.ic_filled_booking,
+//		route = BookingsNavGraph
+//	)
+//
 	@Serializable
 	data object Profile: BottomNavScreens<ProfileNavGraph>(
 		name = "Me",

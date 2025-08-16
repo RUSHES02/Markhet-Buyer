@@ -16,7 +16,8 @@ import kotlinx.serialization.Serializable
 
 fun NavGraphBuilder.bookingsNavGraph(
 	navController: NavHostController,
-	notificationRoute: NotificationRoutes? = null
+	notificationRoute: NotificationRoutes? = null,
+	showBottomBar: (Boolean) -> Unit
 ){
 	navigation<BookingsNavGraph>(
 		startDestination = BookingsListScreen

@@ -109,7 +109,6 @@ fun HomeScreen(
 	modifier: Modifier = Modifier,
 	buyer: Buyer?,
 	cropType: CropTypes,
-	checkFirstSession: () -> Unit,
 	changeCrop: (CropTypes) -> Unit,
 	isFirstSession: Boolean,
 	setCurrentCoordinates: (Coordinates) -> Unit,
@@ -124,7 +123,6 @@ fun HomeScreen(
 	getCropById: (String) -> Unit,
 	selectedCropState: GetCropState<Crop>,
 	onCropClick: (String) -> Unit,
-	goToReservation: (String) -> Unit,
 	callState: CreateCallState,
 	createCall: (String, String) -> Unit,
 	clearCallState: () -> Unit,
@@ -605,30 +603,4 @@ private fun isLocationClose(loc1: LatLng, loc2: LatLng, tolerance: Double = 0.00
 @Preview
 @Composable
 private fun HomeScreenPreview() {
-	HomeScreen(
-        getFarms = {},
-        modifier = TODO(),
-        isFirstSession = TODO(),
-        cropType = TODO(),
-        setHarvestedFilter = { },
-        setVerifiedFilter = { },
-        filtersState = TODO(),
-        applyFilters = { },
-        toFilterPage = { },
-        cropsState = TODO(),
-        filteredCropsState = TODO(),
-        getCropById = TODO(),
-        selectedCropState = TODO(),
-        onCropClick = { },
-        goToReservation = TODO(),
-        checkFirstSession = TODO(),
-        callState = TODO(),
-        createCall = TODO(),
-        clearCallState = TODO(),
-        buyer = TODO(),
-        coordinates = Coordinates(),
-        setCurrentCoordinates = TODO(),
-        deeplinkCropId = TODO(),
-        changeCrop = { },
-    )
 }
