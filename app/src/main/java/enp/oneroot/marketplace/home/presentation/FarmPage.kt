@@ -4,12 +4,14 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -40,6 +42,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import enp.oneroot.marketplace.R
@@ -64,6 +67,7 @@ import enp.oneroot.marketplace.home.presentation.modals.CropDetail
 import enp.oneroot.marketplace.home.presentation.state.GetCropState
 import enp.oneroot.marketplace.ui.theme.accentColor1
 import enp.oneroot.marketplace.ui.theme.accentColor2
+import enp.oneroot.marketplace.ui.theme.colorTransparent
 import enp.oneroot.marketplace.ui.theme.farmerSaidColor
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary2
@@ -78,7 +82,6 @@ fun FarmPage(
 	id: String,
 	getCropById: (String) -> Unit,
 	cropState: GetCropState<Crop>,
-	goToReservation: () -> Unit,
 	callState: CreateCallState,
 	createCall: (String, String) -> Unit,
 	clearCallState: () -> Unit
@@ -87,7 +90,7 @@ fun FarmPage(
 	val analytics: Analytics = koinInject()
 
 	var crop by remember(cropState) {
-		mutableStateOf<Crop?>(cropState.crop)
+		mutableStateOf(cropState.crop)
 	}
 	LaunchedEffect(Unit) {
 		getCropById(id)
@@ -110,8 +113,8 @@ fun FarmPage(
 		if (callState.success) {
 			serviceNumber = callState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
-				data = Uri.parse("tel:$serviceNumber")
-			}
+                data = Uri.parse("tel:$serviceNumber")
+            }
 			context.startActivity(dialIntent)
 			clearCallState()
 		}
@@ -152,10 +155,10 @@ fun FarmPage(
                             placeholder = painterResource(R.drawable.ic_outline_me), // local drawable
                             error = painterResource(R.drawable.ic_outline_me),
                             modifier = Modifier
-                                .size(100.dp)
-                                .clip(CircleShape)
-                                .border(2.dp, greyTertiary2, CircleShape)
-                                .background(greyTertiary2),
+								.size(100.dp)
+								.clip(CircleShape)
+								.border(2.dp, greyTertiary2, CircleShape)
+								.background(greyTertiary2),
                             contentScale = ContentScale.Fit,
                             contentDescription = ""
                         )
@@ -262,7 +265,62 @@ fun FarmPage(
 					}
 					
 					HorizontalDivider()
-					
+					var selectedImage by remember { mutableStateOf<String?>(null) }
+
+					if (crop?.images?.isNotEmpty() == true) {
+						Text(
+							text = stringResource(R.string.photos),
+							lineHeight = 24.sp,
+							fontSize = 16.sp,
+							color = greySecondary2
+						)
+						Row(
+							modifier = Modifier
+								.fillMaxWidth(),
+							horizontalArrangement = Arrangement.spacedBy(2.dp)
+						) {
+							crop?.images?.forEach { image ->
+								AsyncImage(
+									model = ImageRequest.Builder(LocalContext.current)
+										.data(image)
+										.build(),
+									placeholder = painterResource(R.drawable.ic_outline_me), // local drawable
+									error = painterResource(R.drawable.ic_outline_me),
+									modifier = Modifier
+										.height(130.dp)
+										.aspectRatio(1.5f)
+										.clickable { selectedImage = image },
+									contentScale = ContentScale.Fit,
+									contentDescription = ""
+								)
+							}
+							if (selectedImage != null) {
+								Dialog(onDismissRequest = { selectedImage = null }) {
+									Box(
+										modifier = Modifier
+											.fillMaxSize()
+											.background(colorTransparent)
+											.clickable { selectedImage = null }
+									) {
+										AsyncImage(
+											model = selectedImage,
+											contentDescription = null,
+											contentScale = ContentScale.Fit,
+											modifier = Modifier
+												.fillMaxSize()
+												.align(Alignment.Center)
+										)
+									}
+								}
+							}
+						}
+					}
+					Text(
+						text = stringResource(R.string.about_farm),
+						lineHeight = 24.sp,
+						fontSize = 16.sp,
+						color = greySecondary2
+					)
 					Column {
 						Text(
 							text = stringResource(R.string.about_farm),
@@ -529,9 +587,8 @@ fun FarmPagePreview() {
 	FarmPage(
 		id = "",
 		getCropById = { },
-		cropState = GetCropState<Crop>(),
+		cropState = GetCropState(),
 		modifier = Modifier,
-		goToReservation = { },
 		callState = CreateCallState(),
 		createCall = { a, b -> },
 		clearCallState = {  },

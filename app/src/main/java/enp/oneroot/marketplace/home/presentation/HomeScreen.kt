@@ -521,10 +521,7 @@ fun HomeScreen(
 										getCropById(id)
 									},
 									cropState = selectedCropState,
-									goToReservation = {
-										goToReservation(selectedCropId)
-									},
-									callState = callState,
+                                    callState = callState,
 									createCall = { toId, cropId ->
 										createCall(toId, cropId)
 									},

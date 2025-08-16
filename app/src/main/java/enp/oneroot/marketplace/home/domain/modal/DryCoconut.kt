@@ -26,9 +26,9 @@ data class DryCoconut(
     override val createdAt: String?,
     override val profileImage: String?,
     override val userPlan: String?,
+	override val images: List<String> = emptyList(),
 
-    val generalHarvestCycleInDays: Int? = null,
-    val images: List<String> = emptyList(),
+	val generalHarvestCycleInDays: Int? = null,
     val isHarvested: Boolean = false,
     val isOnTree: Boolean = false,
     val isWithHusk: Boolean = false,

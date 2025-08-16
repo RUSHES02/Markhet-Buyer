@@ -26,6 +26,7 @@ data class TenderCoconut(
     override val createdAt: String?,
     override val profileImage: String?,
     override val userPlan: String?,
+    override val images: List<String> = emptyList(),
 
     val hasSpots: Boolean? = null,
     val isImageVarified: Boolean? = null,
@@ -33,7 +34,6 @@ data class TenderCoconut(
     val chutePercentage: Int? = null,
     val generalHarvestCycleInDays: Int? = null,
     val heightOfTree: Int? = null,
-    val images: List<String>? = emptyList(),
     val lastHarvestDate: String? = null,
     val nextHarvestDate: String? = null,
     val numberOfNuts: Int? = null,

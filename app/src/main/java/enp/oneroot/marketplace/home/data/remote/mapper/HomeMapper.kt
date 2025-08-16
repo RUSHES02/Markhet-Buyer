@@ -23,7 +23,7 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
         chutePercentage = chutePercentage,
         generalHarvestCycleInDays = generalHarvestCycleInDays,
         heightOfTree = heightOfTree,
-        images = images,
+        images = images ?: emptyList(),
         isReadyToHarvest = isReadyToHarvest == true,
         isVerified = this@toTenderCoconut.isVerified == true,
         lastHarvestDate = lastHarvestDate,
@@ -51,7 +51,8 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
         isImageVarified = isImageVarified,
 		createdAt = createdAt,
 		profileImage = farm.user?.profileImage,
-		userPlan = farm.user?.userPlan
+		userPlan = farm.user?.userPlan,
+
     )
 }
 
@@ -62,7 +63,7 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 		farmer = farm.toFarmer(),
 		score = score ?: 0,
 		generalHarvestCycleInDays = generalHarvestCycleInDays,
-		images = images,
+		images = images ?: emptyList(),
 		isHarvested = isHarvested == true,
 		isOnTree = isOnTree == true,
 		isVerified = isVerified == true,
@@ -121,7 +122,8 @@ fun BananaDto.toBanana(): Banana {
 		},
 		createdAt = createdAt,
 		profileImage = farm.user?.profileImage,
-		userPlan = farm.user?.userPlan
+		userPlan = farm.user?.userPlan,
+		images = images ?: emptyList()
 	)
 }
 
@@ -150,7 +152,7 @@ fun TurmericDto.toTurmeric(): Turmeric {
 		bulbQuantity = bulbQuantity,
 		fingerQuantity = fingerQuantity,
 		totalQuantity = totalQuantity,
-		images = images,
+		images = images?: emptyList(),
 		polishType = getPolishType(),
 		turmericType = getTurmericType(),
 		region = region,

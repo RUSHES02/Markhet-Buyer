@@ -37,8 +37,8 @@ data class Banana(
     override val createdAt: String?,
     override val profileImage: String?,
     override val userPlan: String?,
+    override val images: List<String> = emptyList(),
 
-    val images: List<String>? = emptyList(),
     val cutCount: Int? = null,
     val cutType: String? = null,
     val generalHarvestCycleInDays: Int? = null,

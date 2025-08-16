@@ -18,6 +18,7 @@ data class BananaDto(
     override val cropCoordinates: CoordinatesDto?,
     override val cropReportedType: String?,
     override val createdAt: String?,
+    override val images: List<String>? = emptyList(),
 
     val bananaVariety: String? = null,
     val cutCount: Int? = null,

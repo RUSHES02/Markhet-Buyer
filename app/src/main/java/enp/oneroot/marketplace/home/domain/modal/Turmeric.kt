@@ -26,11 +26,11 @@ data class Turmeric(
     override val createdAt: String?,
     override val profileImage: String?,
     override val userPlan: String?,
+	override val images: List<String> = emptyList(),
 
-    val bulbQuantity: Double? = null,
+	val bulbQuantity: Double? = null,
     val fingerQuantity: Double? = null,
     val totalQuantity: Double? = null,
-    val images: List<String>? = null,
     val polishType: String? = null,
     val turmericType: String? = null,
     val region: String? = null,
