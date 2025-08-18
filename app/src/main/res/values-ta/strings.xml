@@ -152,4 +152,15 @@
     <string name="pakka_ready">பக்கா ரெடி</string>
     <string name="may_be_ready">தயார் இருக்கலாம்</string>
     <string name="mandi_prices">மண்டி விலை</string>
+    <string name="enter_otp">OTP ஐ உள்ளிடவும்</string>
+    <string name="states">மாநிலங்கள்</string>
+    <string name="district">மாவட்டம்</string>
+    <string name="taluk">தாலுகா</string>
+    <string name="page_of_2">பக்கம் %1$d of 2</string>
+    <string name="select_your_image_source">உங்கள் படத்தின் மூலத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="paid_plan">கட்டண திட்டம்</string>
+    <string name="switch_crop_selection">பயிர் தேர்வை மாற்றவா?</string>
+    <string name="select_the_crop_that_you_want_to_buy">நீங்கள் வாங்க விரும்பும் பயிரைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="photos">புகைப்படங்கள்</string>
+    <string name="rates">விலைகள்</string>
 </resources>

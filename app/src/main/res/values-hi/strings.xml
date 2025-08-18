@@ -152,4 +152,15 @@
     <string name="pakka_ready">पक्का तैयार</string>
     <string name="may_be_ready">शायद तैयार हो</string>
     <string name="mandi_prices">मंडी मूल्य</string>
+    <string name="enter_otp">ओटीपी दर्ज करें</string>
+    <string name="states">राज्य</string>
+    <string name="district">जिला</string>
+    <string name="taluk">तालुका</string>
+    <string name="page_of_2">पृष्ठ %1$d का 2</string>
+    <string name="select_your_image_source">अपना इमेज स्रोत चुनें</string>
+    <string name="paid_plan">भुगतान योजना</string>
+    <string name="switch_crop_selection">फसल चयन बदलें?</string>
+    <string name="select_the_crop_that_you_want_to_buy">वह फसल चुनें जिसे आप खरीदना चाहते हैं</string>
+    <string name="photos">फ़ोटो</string>
+    <string name="rates">दरें</string>
 </resources>
