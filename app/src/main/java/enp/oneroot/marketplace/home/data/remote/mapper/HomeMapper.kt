@@ -37,7 +37,7 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
         infoTags = meta.map { it.value },
         isPremium = isPremium == true,
         measure = measure,
-        price = price?.toString() ?: null,
+        price = price,
         quantity = quantity,
         cropCoordinates = cropCoordinates?.toCoordinates(),
         cropReportedType = when (cropReportedType?.lowercase()) {
@@ -75,7 +75,7 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 		infoTags = meta.map { it.value },
 		isPremium = isPremium == true,
 		measure = measure,
-		price = "$price",
+		price = price,
 		quantity = quantity,
 		cropCoordinates = cropCoordinates?.toCoordinates(),
 		cropReportedType = when (cropReportedType?.lowercase()) {
@@ -110,7 +110,7 @@ fun BananaDto.toBanana(): Banana {
 		infoTags = meta.map { it.value },
 		isPremium = isPremium == true,
 		measure = measure,
-		price = "$price",
+		price = price,
 		quantity = quantity,
 		cropCoordinates = cropCoordinates?.toCoordinates(),
 		cropReportedType = when (cropReportedType?.lowercase()) {
@@ -162,7 +162,7 @@ fun TurmericDto.toTurmeric(): Turmeric {
 		infoTags = meta.map { it.value },
 		isPremium = isPremium == true,
 		measure = measure,
-		price = "$price",
+		price = price,
 		quantity = quantity,
 		cropCoordinates = cropCoordinates?.toCoordinates(),
 		cropReportedType = when (cropReportedType?.lowercase()) {

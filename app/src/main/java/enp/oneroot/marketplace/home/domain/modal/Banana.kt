@@ -30,7 +30,7 @@ data class Banana(
     override val isVerified: Boolean = false,
     override val isPremium: Boolean?,
     override val measure: String?,
-    override val price: String?,
+    override val price: Int?,
     override val quantity: Int?,
     override val cropReportedType: CropReportedType? = null,
     override val cropCoordinates: Coordinates? = null,
@@ -99,7 +99,7 @@ data class Banana(
 			cropId = cropId,
 			isNew = isOlderThan7Days(createdAt!!),
 			cropReportedType = cropReportedType,
-			price = price,
+			price = price.toString(),
 			image = images?.firstOrNull(),
 			isPremium = isPremium
 		)

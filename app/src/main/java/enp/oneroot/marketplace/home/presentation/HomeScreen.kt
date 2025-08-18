@@ -390,7 +390,7 @@ fun HomeScreen(
 				.fillMaxSize()
 				.background(secondaryColor2),
 			scaffoldState = scaffoldState,
-			sheetPeekHeight = screenHeight * 0.15f,
+			sheetPeekHeight = screenHeight * 0.12f,
 			sheetContainerColor = surfaceColor,
 			topBar = {
 				Log.d("HomeScreen", "Filters: $filtersState")
@@ -422,7 +422,7 @@ fun HomeScreen(
 				Box(
 					modifier = Modifier
 						.fillMaxWidth()
-						.fillMaxHeight(0.9f)
+						.fillMaxHeight(0.75f)
 						.clip(RoundedCornerShape(20f)),
 					contentAlignment = Alignment.TopEnd
 				) {

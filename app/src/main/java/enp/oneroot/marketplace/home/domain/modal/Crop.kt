@@ -16,7 +16,7 @@ sealed class Crop{
 	abstract val isVerified: Boolean
 	abstract val isPremium: Boolean?
 	abstract val measure: String?
-	abstract val price: String?
+	abstract val price: Int?
 	abstract  val quantity: Int?
 	abstract val cropReportedType: CropReportedType?
 	abstract val cropCoordinates: Coordinates?
