@@ -5,6 +5,7 @@ import com.amplitude.android.Amplitude
 import com.amplitude.android.Configuration
 import com.amplitude.core.ServerZone
 import com.clevertap.android.sdk.CleverTapAPI
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.BuildConfig
 import enp.oneroot.marketplace.core.data.local.BuyerCoordinateManager
 import enp.oneroot.marketplace.core.data.local.CropTypeManager
@@ -17,8 +18,6 @@ import enp.oneroot.marketplace.core.data.networking.HttpClientFactory
 import enp.oneroot.marketplace.core.data.repository.CoreRepositoryImpl
 import enp.oneroot.marketplace.core.domain.CoreRepository
 import enp.oneroot.marketplace.core.presentation.utils.NetworkMonitor
-import com.mixpanel.android.mpmetrics.MixpanelAPI
-import enp.oneroot.marketplace.core.data.local.migration.MIGRATION_1_2
 import io.ktor.client.engine.cio.CIO
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.singleOf
@@ -47,7 +46,8 @@ val appModule = module {
 			AppDatabase::class.java,
 			"app_database"
 		)
-			.addMigrations(MIGRATION_1_2)
+			.fallbackToDestructiveMigration(true)
+//			.addMigrations(MIGRATION_1_2)
 		.build()
 	}
 	single<BuyerDao> { get<AppDatabase>().buyerDao }

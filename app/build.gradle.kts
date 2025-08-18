@@ -8,6 +8,7 @@ plugins {
 	alias(libs.plugins.kotlin.serialization)
 	alias(libs.plugins.google.gms.google.services)
 	id("kotlin-kapt")
+	alias(libs.plugins.androidx.room)
 	alias(libs.plugins.google.firebase.crashlytics)
 }
 
@@ -53,8 +54,18 @@ android {
 
 		manifestPlaceholders["clevertap_acc_id"] = properties.getProperty("DEBUG_CT_ACC_ID")
 		manifestPlaceholders["clevertap_token"] = properties.getProperty("DEBUG_CT_TOKEN")
+//		javaCompileOptions {
+//			annotationProcessorOptions {
+//				arguments(mapOf("room.schemaLocation" to "$projectDir/schemas"))
+//			}
+//		}
 	}
-	
+
+	// Add this block
+	room {
+		schemaDirectory("$projectDir/schemas")
+	}
+
 	buildTypes {
 		debug {
 //			isMinifyEnabled = true
