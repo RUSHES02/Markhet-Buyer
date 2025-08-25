@@ -18,7 +18,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -33,6 +35,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -77,6 +81,9 @@ fun AuthQuesPage1(
     // State variable to track loading state and display loading indicator
 //    var loadingIndicator by remember { mutableStateOf(false) }
 
+    val focusRequester = remember { FocusRequester() }
+    val scrollState = rememberScrollState()
+
     // State variables to track user input and errors
     var name by remember { mutableStateOf("") }
     var errorName by remember { mutableStateOf("") }
@@ -106,6 +113,8 @@ fun AuthQuesPage1(
         if (districtListState.success) {
             districtList.clear()
             districtList.addAll(districtListState.data)
+            focusRequester.requestFocus()
+            scrollState.scrollTo(1)
         }
     }
     LaunchedEffect(districtListState.loading)  {
@@ -118,6 +127,7 @@ fun AuthQuesPage1(
         if (talukListState.success) {
             talukList.clear()
             talukList.addAll(talukListState.data)
+            scrollState.scrollTo(1)
         }
     }
     LaunchedEffect(talukListState.loading)  {
@@ -130,6 +140,7 @@ fun AuthQuesPage1(
         if (talukListState.success) {
             villageList.clear()
             villageList.addAll(villageListState.data)
+            scrollState.scrollTo(1)
         }
     }
     LaunchedEffect(villageListState.loading)  {
@@ -193,13 +204,13 @@ fun AuthQuesPage1(
         }
     }
 
-
     Box(
         modifier = modifier
             .fillMaxSize(),
     ) {
         Column(
-            modifier = Modifier,
+            modifier = Modifier
+                ,
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
@@ -296,7 +307,8 @@ fun AuthQuesPage1(
             //Name input field
             CustomTextField(
                 modifier = Modifier
-                    .fillMaxWidth(),
+                    .fillMaxWidth()
+                    .focusRequester(focusRequester),
                 value = name,
                 onValueChange = { name = it },
                 label = stringResource(R.string.name),
@@ -307,6 +319,9 @@ fun AuthQuesPage1(
             //Enable this field if the states list is filled
             if (stateListState.success) {
                 CustomDropDown(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focusRequester),
                     menuList = stateList,
                     onValueChange = {
                         state = it
@@ -321,7 +336,13 @@ fun AuthQuesPage1(
 
             //Enable this field if the states list is filled
             if (districtListState.success) {
+                LaunchedEffect(Unit) {
+                    focusRequester.requestFocus()
+                }
                 CustomDropDown(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focusRequester),
                     menuList = districtList,
                     onValueChange = {
                         district = it
@@ -336,7 +357,13 @@ fun AuthQuesPage1(
 
             //Enable this field if the states list is filled
             if (talukListState.success) {
+                LaunchedEffect(Unit) {
+                    focusRequester.requestFocus()
+                }
                 CustomDropDown(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focusRequester),
                     menuList = talukList,
                     onValueChange = {
                         taluk = it
@@ -351,6 +378,9 @@ fun AuthQuesPage1(
 
             if (villageListState.success) {
                 CustomDropDown(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focusRequester),
                     menuList = villageList,
                     onValueChange = {
                         village = it

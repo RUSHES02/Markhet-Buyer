@@ -81,9 +81,9 @@ fun MarketPriceScreen(
 		Box{
 			Column(
 				modifier = Modifier
+					.fillMaxSize()
 					.background(surfaceColor)
 					.padding(innerPadding)
-					.fillMaxSize()
 					.padding(16.dp),
 				verticalArrangement = Arrangement.spacedBy(16.dp),
 				horizontalAlignment = Alignment.CenterHorizontally

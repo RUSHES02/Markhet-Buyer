@@ -20,7 +20,6 @@ val secondaryColor2Trans2 = Color(0x80C0EBA6)
 val primaryColor1 = Color(0xFFFFFAFA)
 val primaryColor2 = Color(0xFFEAE5E5)
 val primaryColor3 = Color(0xFFFFFFFF)
-
 val pendingColor = Color(0x80FFA687)
 val cancelledColor = Color(0xB4C41F2D)
 val bookedColor = Color(0x809FE197)

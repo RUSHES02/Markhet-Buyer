@@ -57,6 +57,7 @@ import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.authentication.presentation.state.AuthenticationState
 import enp.oneroot.marketplace.authentication.presentation.state.SendOtpState
 import enp.oneroot.marketplace.core.presentation.components.CustomTextField
+import enp.oneroot.marketplace.core.presentation.components.ImeActions
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greySecondary1
@@ -146,6 +147,7 @@ fun MobileNumScreen(
 	LaunchedEffect(sendOtpState) {
 		if (sendOtpState.success){
 			timer = 10
+			focusRequester.requestFocus()
 		}
 	}
 
@@ -279,6 +281,7 @@ fun MobileNumScreen(
 							keyboardOptions = KeyboardOptions.Default.copy(
 								keyboardType = KeyboardType.Number
 							),
+							actions = ImeActions.NEXT
 						)
 
 						if (sendOtpState.success) {
