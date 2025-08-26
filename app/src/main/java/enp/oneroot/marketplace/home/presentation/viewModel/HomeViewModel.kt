@@ -459,6 +459,10 @@ class HomeViewModel (
 			_cropsState.update { GetCropListState() }
 			_filterCrops.update { GetCropListState() }
 			getCrops()
+			cropType.update {
+				cropTypeManager.getCropType()
+			}
+			Log.d("homeViewModel", "CropType: ${cropType.value}")
 		}
 	}
 }

@@ -1,6 +1,7 @@
 package enp.oneroot.marketplace.home.presentation.navigation
 
 import android.os.Build
+import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.LaunchedEffect
@@ -50,7 +51,7 @@ fun NavGraphBuilder.homeNavGraph(
 //			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
 			val callState = homeViewModel.callState.collectAsState().value
 			val coordinates = homeViewModel.coordinates.value
-			
+
 			LaunchedEffect(Unit) {
 				// enable the bottom bar for this screen
 				showBottomBar(true)

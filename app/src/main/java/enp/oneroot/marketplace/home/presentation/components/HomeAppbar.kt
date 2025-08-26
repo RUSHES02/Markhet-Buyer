@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.home.presentation.components
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -14,6 +15,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -70,6 +72,11 @@ fun HomeAppbar(
 	var crop by remember {
 		mutableStateOf(cropType)
 	}
+	LaunchedEffect(cropType) {
+		crop = cropType
+		Log.d("homeAppBar", "CropType: ${cropType}")
+	}
+
 	var showPriceDialog by remember {
 		mutableStateOf(false)
 	}

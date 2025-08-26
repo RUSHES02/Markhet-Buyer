@@ -155,7 +155,11 @@ fun HomeScreen(
 			.collect{ value ->
 			}
 	}
-	
+
+	LaunchedEffect(cropType) {
+		Log.d("homeAppBar", "CropType: ${cropType}")
+	}
+
 	val screenHeight = LocalConfiguration.current.screenHeightDp.dp
 	
 	var priceEditDialog by remember {
