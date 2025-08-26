@@ -69,7 +69,7 @@ fun NavGraphBuilder.homeNavGraph(
 			HomeScreen(
 				modifier = Modifier
 					.padding(),
-				cropType = homeViewModel.cropType,
+				cropType = homeViewModel.cropType.value,
 				buyer = buyerDetails,
 				isFirstSession = isFirstSession,
 				changeCrop = { cropType ->
@@ -134,7 +134,7 @@ fun NavGraphBuilder.homeNavGraph(
 			}
 			FiltersScreen(
 				navController = navController,
-				cropType = homeViewModel.cropType,
+				cropType = homeViewModel.cropType.value,
 				filtersState = filtersState,
 				setFilters = { harvest, verified, districts, taluks, varieties, polished, turmeric ->
 					homeViewModel.setFilters(

@@ -70,7 +70,8 @@ class HomeViewModel (
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
 	var coordinates = MutableStateFlow(Coordinates())
-	var cropType = cropTypeManager.getCropType()
+	var cropType = MutableStateFlow(cropTypeManager.getCropType())
+//	var cropType = cropTypeManager.getCropType()
 	private val _buyerFlow = MutableStateFlow(Buyer())
 	val buyerFlow = _buyerFlow.asStateFlow()
 	var initialize = MutableStateFlow(true)
@@ -103,7 +104,7 @@ class HomeViewModel (
 	val filtersState = _filtersState.asStateFlow()
 	
 	private fun setFilterCropType(){
-		when (cropType){
+		when (cropType.value){
 			CropTypes.TENDER_COCONUT -> {
 				_filtersState.value = TenderCoconutFilterState()
 			}
@@ -358,7 +359,7 @@ class HomeViewModel (
 			_callState.update { it.copy(loading = true) }
 			getServiceNum(
 				toId = toId,
-				cropType = cropType,
+				cropType = cropType.value,
 				cropId = cropId,
 			)
 		}

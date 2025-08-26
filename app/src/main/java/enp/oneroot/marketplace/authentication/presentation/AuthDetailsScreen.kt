@@ -131,8 +131,7 @@ fun AuthDetailsScreen(
 			.windowInsetsPadding(WindowInsets.safeContent),
 	) {
 		Column(
-			modifier = Modifier
-				.verticalScroll(rememberScrollState()),
+			modifier = Modifier,
 			horizontalAlignment = Alignment.CenterHorizontally,
 			verticalArrangement = Arrangement.spacedBy(16.dp)
 		) {

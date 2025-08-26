@@ -93,6 +93,7 @@ fun SignUpRequest.toMultipartFormData(): List<PartData> {
 		append("mobileNumber", "+91$mobileNumber")
 		append("identity", identity)
 		append("language", language)
+//		append("cropNames", cropNames)
 		cropNames.forEach { crop ->
 			append("cropNames", crop)
 		}

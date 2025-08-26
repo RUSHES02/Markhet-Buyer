@@ -55,6 +55,7 @@ import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.greyTertiary2
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
+import kotlinx.coroutines.coroutineScope
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -114,7 +115,7 @@ fun AuthQuesPage1(
             districtList.clear()
             districtList.addAll(districtListState.data)
             focusRequester.requestFocus()
-            scrollState.scrollTo(1)
+            scrollState.animateScrollTo(scrollState.maxValue)
         }
     }
     LaunchedEffect(districtListState.loading)  {
@@ -127,7 +128,7 @@ fun AuthQuesPage1(
         if (talukListState.success) {
             talukList.clear()
             talukList.addAll(talukListState.data)
-            scrollState.scrollTo(1)
+            scrollState.animateScrollTo(scrollState.maxValue)
         }
     }
     LaunchedEffect(talukListState.loading)  {
@@ -140,7 +141,7 @@ fun AuthQuesPage1(
         if (talukListState.success) {
             villageList.clear()
             villageList.addAll(villageListState.data)
-            scrollState.scrollTo(1)
+            scrollState.animateScrollTo(scrollState.maxValue)
         }
     }
     LaunchedEffect(villageListState.loading)  {
@@ -210,7 +211,7 @@ fun AuthQuesPage1(
     ) {
         Column(
             modifier = Modifier
-                ,
+                .verticalScroll(scrollState),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {

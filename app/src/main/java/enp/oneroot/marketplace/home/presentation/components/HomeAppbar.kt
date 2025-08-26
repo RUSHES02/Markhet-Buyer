@@ -67,6 +67,12 @@ fun HomeAppbar(
 	filterState: FiltersState,
 	userPlan: UserPlan = UserPlan.FREE
 ) {
+	var crop by remember {
+		mutableStateOf(cropType)
+	}
+	var showPriceDialog by remember {
+		mutableStateOf(false)
+	}
 	var switchCropDialog by remember {
 		mutableStateOf(false)
 	}
@@ -122,7 +128,7 @@ fun HomeAppbar(
 				horizontalArrangement = Arrangement.spacedBy(4.dp)
 			){
 				CircularCropTile(
-                    cropType = cropType,
+                    cropType = crop,
 					color = primaryColor3,
 					modifier = Modifier
 						.size(40.dp),
