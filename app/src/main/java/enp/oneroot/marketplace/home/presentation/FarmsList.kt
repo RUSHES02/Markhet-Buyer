@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.analytics.Analytics
 import enp.oneroot.marketplace.analytics.FarmAnalytics
+import enp.oneroot.marketplace.core.domain.modal.UserPlan
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.domain.modal.toCropHolderUi
@@ -52,13 +53,14 @@ import org.koin.compose.koinInject
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FarmsList(
-	loadNextCrops: () -> Unit,
-	sheetState: SheetState,
-	filteredCropsState: GetCropListState<Crop>,
-	loading: Boolean,
-	currentLocation: Coordinates,
-	onFarmClick: (String) -> Unit,
-	createCall: (String, String) -> Unit,
+    loadNextCrops: () -> Unit,
+    sheetState: SheetState,
+    filteredCropsState: GetCropListState<Crop>,
+    loading: Boolean,
+    currentLocation: Coordinates,
+    onFarmClick: (String) -> Unit,
+    createCall: (String, String) -> Unit,
+    userPlan: UserPlan = UserPlan.FREE,
 ) {
 	val analytics: Analytics = koinInject()
 	val lazyListState = rememberLazyListState()
@@ -105,6 +107,7 @@ fun FarmsList(
 				}
 				Log.d(TAG, "FarmScore: ${crops.value[i].score} || ${crops.value[i].farmer.farmerName} ||  ${crops.value[i].isReadyToHarvest} || ${crops.value[i].isVerified}")
 				CropOptHolder(
+					userPlan = userPlan,
 					cropOptHolderUi = crop,
 					modifier = Modifier
 						.fillMaxWidth(),

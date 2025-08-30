@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.core.domain.modal.UserPlan
 import enp.oneroot.marketplace.core.presentation.components.CropOverview
 import enp.oneroot.marketplace.core.presentation.components.Tag
 import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
@@ -74,7 +75,9 @@ fun CropOptHolder(
 	cropOptHolderUi: CropOptHolderUi,
 	onClick: (String) -> Unit,
 	createCall: (String, String) -> Unit,
+	userPlan: UserPlan = UserPlan.FREE,
 ) {
+	val isLocked = (userPlan == UserPlan.PREMIUM && cropOptHolderUi.crop.isPremium ?: false)
 	Column(
 		modifier = Modifier
 			.fillMaxWidth(),
@@ -89,7 +92,7 @@ fun CropOptHolder(
 		) {
 			if (cropOptHolderUi.crop.isNew) {
 				Image(
-					imageVector = ImageVector.vectorResource(id = R.drawable.tag_new),
+					painter = painterResource(R.drawable.tag_new),
 					contentDescription = "New",
 					contentScale = ContentScale.Fit,
 					modifier = Modifier
@@ -163,7 +166,7 @@ fun CropOptHolder(
 				Spacer(modifier = Modifier.weight(1f))
 
 				if (cropOptHolderUi.crop.isPremium != null) {
-					if (cropOptHolderUi.crop.isPremium) {
+					if (isLocked) {
 						Image(
 							painter = painterResource(R.drawable.ic_locked),
 							contentDescription = "Locked",
@@ -295,7 +298,7 @@ private fun FarmOptHolderPreview() {
             ),
             farmerId = "TODO()"
         ),
-        onClick = { TODO() },
-        createCall = { a, b -> }
+        onClick = {  },
+        createCall = { a, b -> },
     )
 }

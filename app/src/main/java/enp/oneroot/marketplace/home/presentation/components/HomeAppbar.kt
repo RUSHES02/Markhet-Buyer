@@ -67,18 +67,15 @@ fun HomeAppbar(
 	onVerifiedFilter: (Boolean) -> Unit,
 	toFilterPage: () -> Unit,
 	filterState: FiltersState,
-	userPlan: UserPlan = UserPlan.FREE
+	userPlan: UserPlan = UserPlan.FREE,
+	proPlanDialog: () -> Unit
 ) {
 	var crop by remember {
 		mutableStateOf(cropType)
 	}
 	LaunchedEffect(cropType) {
 		crop = cropType
-		Log.d("homeAppBar", "CropType: ${cropType}")
-	}
-
-	var showPriceDialog by remember {
-		mutableStateOf(false)
+		Log.d("homeAppBar", "CropType: $cropType")
 	}
 	var switchCropDialog by remember {
 		mutableStateOf(false)
@@ -114,7 +111,11 @@ fun HomeAppbar(
 		) {
 			when (userPlan) {
                 UserPlan.FREE -> {
-					FreePlanIndicator()
+					FreePlanIndicator(
+						onClick = {
+							proPlanDialog()
+						}
+					)
 				}
                 UserPlan.PREMIUM -> {
 					PaidIndicator()
@@ -127,7 +128,7 @@ fun HomeAppbar(
 				modifier = Modifier
 					.clip(RoundedCornerShape(80f))
 					.background(secondaryColor2Trans2)
-					.clickable{
+					.clickable {
 						switchCropDialog = true
 					}
 					.padding(4.dp),
@@ -158,29 +159,32 @@ fun HomeAppbar(
 
 @Preview
 @Composable
-fun FreePlanIndicator() {
+fun FreePlanIndicator(
+	onClick: () -> Unit = {}
+) {
 	// Indicator to show the user is on the free plan
 	Column(
 		modifier = Modifier
 			.clip(RoundedCornerShape(20f))
 			.background(infoColor)
-			.padding(
-				vertical = 4.dp,
-				horizontal = 8.dp
-			),
-		horizontalAlignment = Alignment.CenterHorizontally
-	) {
-		Text(
-			text = stringResource(R.string.you_re_on),
-			color = greySecondary3,
-			style = MaterialTheme.typography.labelSmall
-		)
-		Text(
-			text = stringResource(R.string.free_plan),
-			color = greySecondary2,
-			style = MaterialTheme.typography.titleLarge
-		)
-	}
+			.clickable{ onClick() }
+				.padding(
+					vertical = 4.dp,
+					horizontal = 8.dp
+				),
+				horizontalAlignment = Alignment.CenterHorizontally
+			) {
+				Text(
+					text = stringResource(R.string.you_re_on),
+					color = greySecondary3,
+					style = MaterialTheme.typography.labelSmall
+				)
+				Text(
+					text = stringResource(R.string.free_plan),
+					color = greySecondary2,
+					style = MaterialTheme.typography.titleLarge
+				)
+			}
 }
 
 @Preview
@@ -230,5 +234,7 @@ private fun HomeAppbarPreview() {
 		modifier = Modifier,
 		filterState = TenderCoconutFilterState(),
 		cropType = CropTypes.TENDER_COCONUT,
+		userPlan = UserPlan.PREMIUM,
+		proPlanDialog = { }
 	)
 }

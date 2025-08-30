@@ -84,6 +84,7 @@ import enp.oneroot.marketplace.analytics.CallAnalytics
 import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.Buyer
+import enp.oneroot.marketplace.core.domain.modal.UserPlan
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.home.domain.modal.Crop
@@ -163,6 +164,9 @@ fun HomeScreen(
 	val screenHeight = LocalConfiguration.current.screenHeightDp.dp
 	
 	var priceEditDialog by remember {
+		mutableStateOf(false)
+	}
+	var proPlanDialog by remember {
 		mutableStateOf(false)
 	}
 	
@@ -419,7 +423,11 @@ fun HomeScreen(
 						toFilterPage()
 					},
 					filterState = filtersState,
-					cropType = cropType
+					cropType = cropType,
+					userPlan = buyer?.userPlan ?: UserPlan.FREE,
+					proPlanDialog = {
+						proPlanDialog = true
+					}
 				)
 			},
 			sheetContent = {
@@ -514,6 +522,7 @@ fun HomeScreen(
 											cropType = cropType
 										)
 									},
+									userPlan = buyer?.userPlan ?: UserPlan.FREE,
 								)
 							} else {
 								FarmPage(
