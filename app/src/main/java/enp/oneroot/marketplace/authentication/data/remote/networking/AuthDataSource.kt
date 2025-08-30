@@ -3,7 +3,6 @@ package enp.oneroot.marketplace.authentication.data.remote.networking
 import enp.oneroot.marketplace.authentication.data.remote.dto.AuthenticateDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.GetCoordinatesDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.LocationListDto
-import enp.oneroot.marketplace.authentication.data.remote.dto.PinCodeResponseDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.PincodeDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.RefreshTokenDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.SendOtpDto
@@ -19,7 +18,6 @@ import enp.oneroot.marketplace.authentication.data.remote.request.SendOtpRequest
 import enp.oneroot.marketplace.authentication.data.remote.request.SignUpRequest
 import enp.oneroot.marketplace.authentication.data.remote.request.UpdateFcmRequest
 import enp.oneroot.marketplace.authentication.domain.modal.Auth
-import enp.oneroot.marketplace.authentication.domain.modal.PincodeInfoList
 import enp.oneroot.marketplace.authentication.domain.modal.RefreshToken
 import enp.oneroot.marketplace.authentication.domain.modal.SendOtp
 import enp.oneroot.marketplace.core.data.networking.constructUrl
