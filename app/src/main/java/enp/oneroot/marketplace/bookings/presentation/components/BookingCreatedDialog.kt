@@ -60,7 +60,7 @@ fun BookingCreatedDialog(
 			Image(
 				modifier = Modifier
 					.width(220.dp),
-				painter = painterResource(R.drawable.img_booking_created),
+				painter = painterResource(R.drawable.img_farmer),
 				contentDescription = "No Farms",
 				contentScale = ContentScale.Crop
 			)

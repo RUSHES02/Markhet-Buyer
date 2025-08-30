@@ -163,4 +163,7 @@
     <string name="select_the_crop_that_you_want_to_buy">Select the crop that you want to buy</string>
     <string name="photos">Photos</string>
     <string name="rates">Rates</string>
+    <string name="pro_plan_subheading">Call us to unlock its full benefits</string>
+    <string name="pro_plan_heading">You have found a Pro Plan !</string>
+    <string name="let_s_talk">Let\'s Talk</string>
 </resources>
