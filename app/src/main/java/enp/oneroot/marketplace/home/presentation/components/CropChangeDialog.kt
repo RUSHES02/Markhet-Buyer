@@ -1,4 +1,4 @@
-package enp.oneroot.marketplace.home.presentation
+package enp.oneroot.marketplace.home.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,7 +34,6 @@ import enp.oneroot.marketplace.authentication.presentation.components.CropTile
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.ButtonType
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
-import enp.oneroot.marketplace.core.presentation.utils.getCropName
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.surfaceColor
@@ -50,7 +49,9 @@ fun SwitchCropDialog(
         CropTypes.TENDER_COCONUT,
         CropTypes.DRY_COCONUT,
         CropTypes.TURMERIC,
-        CropTypes.BANANA
+        CropTypes.BANANA,
+        CropTypes.MAIZE,
+        CropTypes.SUNFLOWER
     )
 
     var selectedIndex by remember { mutableIntStateOf(cropList.indexOf(selectedCrop)) }
@@ -115,7 +116,7 @@ fun SwitchCropDialog(
                             selectedIndex = i
                         },
                         selected = i == selectedIndex,
-                        name = getCropName(crop),
+                        cropType = crop,
                     )
                 }
             }

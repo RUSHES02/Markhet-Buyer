@@ -29,6 +29,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -86,6 +90,17 @@ fun CropOptHolder(
 	userPlan: UserPlan = UserPlan.FREE,
 ) {
 	val isLocked = (userPlan == UserPlan.PREMIUM && cropOptHolderUi.crop.isPremium ?: false)
+	var proPlanDialog by remember {
+		mutableStateOf(false)
+	}
+	if (proPlanDialog){
+		ProPlanDialog(
+			onDismiss = {
+				proPlanDialog = false
+			},
+		)
+	}
+
 	val cropOverviewUi = cropOptHolderUi.crop
 	Column(
 		modifier = Modifier
@@ -97,7 +112,11 @@ fun CropOptHolder(
 				.clip(RoundedCornerShape(20f))
 				.background(primaryColor3)
 				.clickable {
-					onClick(cropOverviewUi.cropId)
+					if (isLocked) {
+						proPlanDialog = true
+					} else {
+						onClick(cropOverviewUi.cropId)
+					}
 				}
 				.border(
 					width = 1.dp,
@@ -275,7 +294,7 @@ fun CropOptHolder(
 							)
 
 							Text(
-								text = "₹ ${cropOptHolderUi.crop.price}",
+								text = cropOptHolderUi.crop.price,
 								style = MaterialTheme.typography.bodySmall,
 								color = greyPrimary2,
 								modifier = Modifier

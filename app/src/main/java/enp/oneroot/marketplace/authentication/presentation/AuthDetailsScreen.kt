@@ -43,6 +43,7 @@ import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.authentication.domain.modal.PincodeInfo
 import enp.oneroot.marketplace.authentication.presentation.state.AuthenticationState
 import enp.oneroot.marketplace.authentication.presentation.state.LocationListState
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greySecondary1
@@ -84,7 +85,7 @@ import java.util.Date
 @Composable
 fun AuthDetailsScreen(
 	saveQ1Details: (String, String, String, String, String, File?) -> Unit,
-	onRegister: (List<String>) -> Unit,
+	onRegister: (List<CropTypes>) -> Unit,
 	onSuccess: () -> Unit,
 	authState: AuthenticationState,
 	getStates: () -> Unit,

@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.authentication.presentation.components
 
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -25,6 +26,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import enp.oneroot.marketplace.core.domain.CropTypes
+import enp.oneroot.marketplace.core.presentation.utils.getCropName
 import enp.oneroot.marketplace.core.presentation.utils.getCropType
 import enp.oneroot.marketplace.core.presentation.utils.getCropsPic
 import enp.oneroot.marketplace.ui.theme.greySecondary1
@@ -51,17 +54,19 @@ import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
  *
  * @param onClick Callback function invoked when the crop is clicked.
  * @param selected Boolean indicating whether the crop is currently selected.
- * @param name String representing the crop's name.
+ * @param cropType String representing the crop's name.
  */
 @Composable
 fun CropTile(
 	onClick: (Boolean) -> Unit,
 	selected: Boolean = false,
-	name: String
+	cropType: CropTypes
 ) {
+
 	var isSelected by remember(selected) {
 		mutableStateOf(selected)
 	}
+	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	// Column layout for displaying the crop image and name
 	Column(
 		horizontalAlignment = Alignment.CenterHorizontally,
@@ -101,14 +106,14 @@ fun CropTile(
 				modifier = Modifier
 					.fillMaxSize(),
 				// get the crop image resource based on the crop name
-				painter = painterResource(id = getCropsPic(getCropType(name))),
+				painter = painterResource(id = getCropsPic(cropType)),
 				contentScale = ContentScale.Crop,
-				contentDescription = name
+				contentDescription = cropType.toString()
 			)
 		}
 		// Text displaying the crop name
 		Text(
-			text = name,
+			text = getCropName(cropType, lngTag),
 			// Apply text color based on selection state
 			color = if (isSelected) {
 				secondaryColor1
@@ -125,6 +130,6 @@ private fun CropTilePreview() {
 	CropTile(
 		onClick = {  },
 		selected = true,
-		name = "dry coconut"
+		cropType = CropTypes.DRY_COCONUT
 	)
 }

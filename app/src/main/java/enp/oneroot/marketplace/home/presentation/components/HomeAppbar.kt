@@ -33,7 +33,6 @@ import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.UserPlan
 import enp.oneroot.marketplace.core.presentation.components.CircularCropTile
-import enp.oneroot.marketplace.home.presentation.SwitchCropDialog
 import enp.oneroot.marketplace.home.presentation.state.FiltersState
 import enp.oneroot.marketplace.home.presentation.state.TenderCoconutFilterState
 import enp.oneroot.marketplace.ui.theme.colorGolden
@@ -68,7 +67,6 @@ fun HomeAppbar(
 	toFilterPage: () -> Unit,
 	filterState: FiltersState,
 	userPlan: UserPlan = UserPlan.FREE,
-	proPlanDialog: () -> Unit
 ) {
 	var crop by remember {
 		mutableStateOf(cropType)
@@ -80,6 +78,18 @@ fun HomeAppbar(
 	var switchCropDialog by remember {
 		mutableStateOf(false)
 	}
+
+	var proPlanDialog by remember {
+		mutableStateOf(false)
+	}
+	if (proPlanDialog){
+		ProPlanDialog(
+            onDismiss = {
+				proPlanDialog = false
+			},
+        )
+	}
+
 	if (switchCropDialog){
 		SwitchCropDialog(
 			onDismiss = {
@@ -113,7 +123,7 @@ fun HomeAppbar(
                 UserPlan.FREE -> {
 					FreePlanIndicator(
 						onClick = {
-							proPlanDialog()
+							proPlanDialog = true
 						}
 					)
 				}
@@ -167,11 +177,11 @@ fun FreePlanIndicator(
 		modifier = Modifier
 			.clip(RoundedCornerShape(20f))
 			.background(infoColor)
-			.clickable{ onClick() }
-				.padding(
-					vertical = 4.dp,
-					horizontal = 8.dp
-				),
+			.clickable { onClick() }
+			.padding(
+				vertical = 4.dp,
+				horizontal = 8.dp
+			),
 				horizontalAlignment = Alignment.CenterHorizontally
 			) {
 				Text(
@@ -235,6 +245,5 @@ private fun HomeAppbarPreview() {
 		filterState = TenderCoconutFilterState(),
 		cropType = CropTypes.TENDER_COCONUT,
 		userPlan = UserPlan.PREMIUM,
-		proPlanDialog = { }
 	)
 }

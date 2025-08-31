@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.authentication.presentation.modal
 
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import java.io.File
 
@@ -20,7 +21,7 @@ data class OnBoardingUser(
 	val mobileNumber: String = "",
 	val name: String = "",
 	val otp: String = "",
-	val crops: List<String> = emptyList<String>(),
+	val crops: List<CropTypes> = emptyList(),
 	val coordinates: Coordinates = Coordinates(),
 	val profileImage: File? = null,
 )

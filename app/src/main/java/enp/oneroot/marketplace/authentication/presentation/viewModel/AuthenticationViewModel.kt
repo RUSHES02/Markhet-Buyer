@@ -17,10 +17,12 @@ import enp.oneroot.marketplace.authentication.presentation.state.SendOtpState
 import enp.oneroot.marketplace.core.data.local.BuyerCoordinateManager
 import enp.oneroot.marketplace.core.data.local.CropTypeManager
 import enp.oneroot.marketplace.core.data.local.TokenManager
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.util.ErrorEvent
 import enp.oneroot.marketplace.core.domain.util.onError
 import enp.oneroot.marketplace.core.domain.util.onSuccess
 import enp.oneroot.marketplace.core.presentation.utils.ChatHelper
+import enp.oneroot.marketplace.core.presentation.utils.getCropName
 import enp.oneroot.marketplace.priceControl.domain.PriceRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -377,7 +379,7 @@ class AuthenticationViewModel(
 	}
 
 	fun saveQ2Details(
-		cropList: List<String>
+		cropList: List<CropTypes>
 	){
 		// Update the onboarding user state with the new details
 		_onBoardingUserState.update {
@@ -572,7 +574,7 @@ class AuthenticationViewModel(
 						district = onBoardingUser.district,
 						taluk = onBoardingUser.taluk,
 						pincode = onBoardingUser.pincode,
-						crops = onBoardingUser.crops,
+						crops = onBoardingUser.crops.map { it -> getCropName(it) },
 						coordinates = _onBoardingUserState.value.user.coordinates,
 						state = onBoardingUser.state,
 						profileImage = null

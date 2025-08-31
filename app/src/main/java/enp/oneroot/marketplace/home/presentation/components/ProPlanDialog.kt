@@ -1,5 +1,7 @@
 package enp.oneroot.marketplace.home.presentation.components
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -23,17 +25,18 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import enp.oneroot.marketplace.BuildConfig
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.ui.theme.greySecondary3
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2
 import enp.oneroot.marketplace.ui.theme.surfaceColor
+import androidx.core.net.toUri
 
 @Composable
-fun PremiumPlanDialog(
+fun ProPlanDialog(
     onDismiss: () -> Unit,
-    callUs: () -> Unit,
 ) {
 
     Dialog(
@@ -83,7 +86,9 @@ fun PremiumPlanDialog(
                     .fillMaxWidth(),
                 text = stringResource(R.string.let_s_talk),
                 onClick = {
-                    callUs()
+                    val dialIntent = Intent(Intent.ACTION_DIAL).apply {
+                        data = "tel:${BuildConfig.CUS_SER}".toUri()
+                    }
                 }
             )
         }
@@ -93,8 +98,7 @@ fun PremiumPlanDialog(
 @Preview
 @Composable
 fun PremiumPlanDialogPreview() {
-    PremiumPlanDialog(
+    ProPlanDialog(
         onDismiss = {},
-        callUs = {}
     )
 }

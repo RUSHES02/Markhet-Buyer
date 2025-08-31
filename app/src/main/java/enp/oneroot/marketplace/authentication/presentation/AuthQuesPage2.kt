@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -22,27 +21,28 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.authentication.presentation.components.CropTile
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.core.presentation.components.CustomTextField
 
 @Composable
 fun AuthQuesPage2(
     modifier: Modifier = Modifier,
-    onSubmit: (List<String>) -> Unit,
+    onSubmit: (List<CropTypes>) -> Unit,
 ){
 
     //List of supported crops
     val cropList = listOf(
-        "Tender Coconut",
-        "Turmeric",
-        "Banana",
-        "Dry Coconut",
-        "Maze",
-        "Sunflower",
+        CropTypes.TENDER_COCONUT,
+        CropTypes.DRY_COCONUT,
+        CropTypes.BANANA,
+        CropTypes.TURMERIC,
+        CropTypes.MAIZE,
+        CropTypes.SUNFLOWER
     )
     //State variable to track selected crop
     var selectedCrops = remember {
-        mutableStateListOf<String>()
+        mutableStateListOf<CropTypes>()
     }
     var buttonDisabled by remember(selectedCrops) {
         mutableStateOf(selectedCrops.isEmpty())
@@ -95,7 +95,7 @@ fun AuthQuesPage2(
                             Log.d("selectedCrops", "$buttonDisabled || ${selectedCrops.isEmpty()}")
                         },
                         selected = selectedCrops.contains(crop),
-                        name = crop,
+                        cropType = crop,
                     )
                 }
             }
