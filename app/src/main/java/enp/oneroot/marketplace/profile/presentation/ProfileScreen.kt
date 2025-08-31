@@ -7,6 +7,7 @@ import android.net.Uri
 import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,6 +21,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -45,6 +47,10 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import coil3.compose.rememberAsyncImagePainter
+import coil3.request.CachePolicy
+import coil3.request.ImageRequest
 import enp.oneroot.marketplace.BuildConfig
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.analytics.Analytics
@@ -63,6 +69,7 @@ import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary1
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.greySecondary4
+import enp.oneroot.marketplace.ui.theme.greyTertiary2
 import enp.oneroot.marketplace.ui.theme.primaryColor3
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
@@ -175,17 +182,19 @@ fun ProfileScreen(
 					horizontalAlignment = Alignment.CenterHorizontally,
 					verticalArrangement = Arrangement.spacedBy(4.dp)
 				) {
-					Image(
+
+					AsyncImage(
+						model = buyerDetails?.profileImage,
+						contentDescription = null,
 						modifier = Modifier
 							.size(80.dp)
-							.clip(RoundedCornerShape(20f))
-							.background(primaryColor3)
-							.fillMaxSize(),
-						painter = painterResource(R.drawable.img_user),
-						contentDescription = "",
-						contentScale = ContentScale.Crop
+							.clip(CircleShape)
+							.border(2.dp, greyTertiary2, CircleShape)
+							.background(greyTertiary2),
+						placeholder = painterResource(R.drawable.img_user), // local drawable
+						error = painterResource(R.drawable.img_user), // optional error image
 					)
-					
+
 					Text(
 						text = buyerDetails?.name ?: "",
 						style = MaterialTheme.typography.labelLarge,
