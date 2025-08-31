@@ -19,12 +19,12 @@ data class BananaDto(
     override val cropReportedType: String?,
     override val createdAt: String?,
     override val images: List<String>? = emptyList(),
+    override val isVerified: Boolean? = false,
 
     val bananaVariety: String? = null,
     val cutCount: Int? = null,
     val cutType: String? = null,
     val generalHarvestCycleInDays: Int? = null,
-    val isVerified: Boolean? = null,
     val numberOfTrees: Int? = null,
     val numberOfTreesRTH: Int? = null,
     val readyToHarvestDate: String? = null,

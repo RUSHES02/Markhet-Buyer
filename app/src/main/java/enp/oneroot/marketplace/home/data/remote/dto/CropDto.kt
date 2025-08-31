@@ -6,9 +6,10 @@ import kotlinx.serialization.Serializable
 sealed class CropDto {
 	abstract val farm: FarmDto?
 	abstract val id: String
+	abstract val isVerified: Boolean?
 	abstract val isReadyToHarvest: Boolean?
 	abstract val score: Int?
-	abstract val meta: List<MetaTagsDto?>
+	abstract val meta: List<MetaTagsDto>
 	abstract val isPremium: Boolean?
 	abstract val measure: String?
 	abstract val price: Int?

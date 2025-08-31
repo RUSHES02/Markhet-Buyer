@@ -14,4 +14,7 @@ data class Farmer(
 	val farmerName: String = "",
 	val preferredPaymentModes: List<String> = emptyList<String>(),
 	val knownLanguages: List<String> = emptyList<String>(),
+
+	val profileImage: String? = null,
+	val userPlan: String? = null,
 )

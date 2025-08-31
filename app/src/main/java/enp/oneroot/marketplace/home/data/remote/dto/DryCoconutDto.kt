@@ -19,11 +19,11 @@ data class DryCoconutDto(
     override val cropReportedType: String?,
     override val createdAt: String?,
     override val images: List<String>? = emptyList(),
+    override val isVerified: Boolean? = false,
 
     val generalHarvestCycleInDays: Int? = null,
     val isHarvested: Boolean? = false,
     val isOnTree: Boolean? = null,
-    val isVerified: Boolean? = null,
     val isWithHusk: Boolean? = null,
     val isWithSemiHusk: Boolean? = null,
     val numberOfNutsAvailable: Int? = null,

@@ -24,9 +24,8 @@ data class TenderCoconut(
     override val cropReportedType: CropReportedType? = null,
     override val cropCoordinates: Coordinates? = null,
     override val createdAt: String?,
-    override val profileImage: String?,
-    override val userPlan: String?,
     override val images: List<String> = emptyList(),
+    override val infoTags: List<String> = emptyList(),
 
     val hasSpots: Boolean? = null,
     val isImageVarified: Boolean? = null,
@@ -39,7 +38,6 @@ data class TenderCoconut(
     val numberOfNuts: Int? = null,
     val numberOfTrees: Int? = null,
     val nutsFromLastHarvest: Int? = null,
-    val infoTags: List<String>? = emptyList(),
 ): Crop(), CropTransformer {
 	override fun setDistance(distance: Double): TenderCoconut = copy(distance = distance)
 	
@@ -62,7 +60,7 @@ data class TenderCoconut(
 		return CropOverviewUi(
             name = extractName(),
             isVerified = isVerified,
-            qty = "${quantity ?: "--"} ${measure ?: ""}",
+            qty = "${quantity ?: ""} ${measure ?: ""}",
             subHeading = subHeadingList(variety),
             location = "${farmer.village}, ${farmer.taluk}",
             distance = "$distance km",
@@ -87,7 +85,7 @@ data class TenderCoconut(
 		return MapMarkerUi(
 			latitude = farmer.coordinates.latitude,
 			longitude = farmer.coordinates.longitude,
-			distance = "${quantity?: "--"} ${measure?: ""}",
+			distance = "${quantity?: ""} ${measure?: ""}",
 			cropId = cropId,
 			farmerId = farmer.farmerId
 		)

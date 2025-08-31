@@ -24,9 +24,8 @@ data class DryCoconut(
     override val cropReportedType: CropReportedType? = null,
     override val cropCoordinates: Coordinates? = null,
     override val createdAt: String?,
-    override val profileImage: String?,
-    override val userPlan: String?,
 	override val images: List<String> = emptyList(),
+	override val infoTags: List<String> = emptyList(),
 
 	val generalHarvestCycleInDays: Int? = null,
     val isHarvested: Boolean = false,
@@ -36,7 +35,6 @@ data class DryCoconut(
     val numberOfNutsAvailable: Int? = null,
     val numberOfTrees: Int? = null,
     val readyToHarvestDate: String? = "",
-    val infoTags: List<String>? = emptyList(),
 ): Crop(), CropTransformer{
 	override fun setDistance(distance: Double): DryCoconut = copy(distance = distance)
 	
@@ -58,7 +56,7 @@ data class DryCoconut(
 		return CropOverviewUi(
 			name = extractName(),
 			isVerified = isVerified,
-			qty = "${quantity ?: "--"} ${measure ?: ""}",
+			qty = "${quantity ?: ""} ${measure ?: ""}",
 			subHeading = subHeadingList(),
 			location = "${farmer.village}, ${farmer.taluk}",
 			distance = "$distance km",
@@ -94,7 +92,7 @@ data class DryCoconut(
 			latitude = farmer.coordinates.latitude,
 			longitude = farmer.coordinates.longitude,
 			distance = "$distance km",
-			qty = "${quantity ?: "--"} ${measure ?: ""}",
+			qty = "${quantity ?: ""} ${measure ?: ""}",
 			cropId = cropId,
 			farmerId = farmer.farmerId
 		)

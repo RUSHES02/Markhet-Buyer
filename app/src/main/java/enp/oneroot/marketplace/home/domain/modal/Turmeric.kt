@@ -24,9 +24,8 @@ data class Turmeric(
     override val cropReportedType: CropReportedType? = null,
     override val cropCoordinates: Coordinates? = null,
     override val createdAt: String?,
-    override val profileImage: String?,
-    override val userPlan: String?,
 	override val images: List<String> = emptyList(),
+	override val infoTags: List<String> = emptyList(),
 
 	val bulbQuantity: Double? = null,
     val fingerQuantity: Double? = null,
@@ -36,7 +35,6 @@ data class Turmeric(
     val region: String? = null,
     val generalHarvestCycleInDays: Int? = null,
     val readyToHarvestDate: String? = null,
-    val infoTags: List<String>? = emptyList(),
 ): Crop(), CropTransformer{
 	override fun setDistance(distance: Double): Turmeric = copy(distance = distance)
 	
@@ -58,7 +56,7 @@ data class Turmeric(
 		return CropOverviewUi(
 			name = extractName(),
 			isVerified = isVerified,
-			qty = "${quantity ?: "--"} ${measure ?: ""}",
+			qty = "${quantity ?: ""} ${measure ?: ""}",
 			subHeading = subHeadingList(),
 			location = "${farmer.village}, ${farmer.taluk}",
 			distance = "$distance km",
@@ -84,7 +82,7 @@ data class Turmeric(
 			latitude = farmer.coordinates.latitude,
 			longitude = farmer.coordinates.longitude,
 			distance = "$distance km",
-			qty = "${quantity ?: "--"} ${measure ?: ""}",
+			qty = "${quantity ?: ""} ${measure ?: ""}",
 			cropId = cropId,
 			farmerId = farmer.farmerId
 		)

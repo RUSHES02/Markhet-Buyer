@@ -8,6 +8,9 @@ import enp.oneroot.marketplace.calls.presentation.modals.CallHolderUi
 import enp.oneroot.marketplace.home.domain.modal.Banana
 import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.domain.modal.DryCoconut
+import enp.oneroot.marketplace.home.domain.modal.Maze
+import enp.oneroot.marketplace.home.domain.modal.OtherCrop
+import enp.oneroot.marketplace.home.domain.modal.Sunflower
 import enp.oneroot.marketplace.home.domain.modal.TenderCoconut
 import enp.oneroot.marketplace.home.domain.modal.Turmeric
 import java.text.SimpleDateFormat
@@ -20,38 +23,41 @@ fun Call<Crop>.toCallHolderUi(context: Context): CallHolderUi {
 	fun extractName(): String {
 		return farmer.name?.split(" ")[0] ?: "--"
 	}
-	fun getQty(): String {
-		return when(crop){
-			is Banana -> {
-				if (crop.numberOfTreesRTH != null) "${crop.numberOfTreesRTH} " + context.getString(R.string.plants)
-				else "--"
-			}
-			is DryCoconut -> {
-				if (crop.isHarvested) "${crop.numberOfNutsAvailable} "+ context.getString(R.string.nuts)
-				else if (crop.numberOfTrees != null) "${crop.numberOfTrees} " + context.getString(R.string.trees)
-				else "--"
-			}
-			is TenderCoconut -> {
-				if (crop.numberOfTrees != null) {
-					"${crop.numberOfTrees} " + context.getString(R.string.trees)
-				} else if (crop.numberOfNuts != null) {
-					"${crop.numberOfNuts} " + context.getString(R.string.nuts)
-				} else {
-					"----"
-				}
-			}
-			is Turmeric -> {
-				when {
-					crop.totalQuantity == null -> "----"
-					(crop.totalQuantity < 0.0) -> "${crop.totalQuantity * 100} Kg"
-					crop.totalQuantity in 0.0..10.0 -> "${crop.totalQuantity * 100} Quintal"
-					crop.totalQuantity > 10 -> "${crop.totalQuantity / 10} Tonne"
-					else -> "--"
-				}
-			}
-			null -> "--"
-		}
-	}
+//	fun getQty(): String {
+//		return when(crop){
+//			is Banana -> {
+//				if (crop.numberOfTreesRTH != null) "${crop.numberOfTreesRTH} " + context.getString(R.string.plants)
+//				else "--"
+//			}
+//			is DryCoconut -> {
+//				if (crop.isHarvested) "${crop.numberOfNutsAvailable} "+ context.getString(R.string.nuts)
+//				else if (crop.numberOfTrees != null) "${crop.numberOfTrees} " + context.getString(R.string.trees)
+//				else "--"
+//			}
+//			is TenderCoconut -> {
+//				if (crop.numberOfTrees != null) {
+//					"${crop.numberOfTrees} " + context.getString(R.string.trees)
+//				} else if (crop.numberOfNuts != null) {
+//					"${crop.numberOfNuts} " + context.getString(R.string.nuts)
+//				} else {
+//					"----"
+//				}
+//			}
+//			is Turmeric -> {
+//				when {
+//					crop.totalQuantity == null -> "----"
+//					(crop.totalQuantity < 0.0) -> "${crop.totalQuantity * 100} Kg"
+//					crop.totalQuantity in 0.0..10.0 -> "${crop.totalQuantity * 100} Quintal"
+//					crop.totalQuantity > 10 -> "${crop.totalQuantity / 10} Tonne"
+//					else -> "--"
+//				}
+//			}
+//			null -> "--"
+//            is Maze -> TODO()
+//            is OtherCrop -> TODO()
+//            is Sunflower -> TODO()
+//        }
+//	}
 	fun getVillage(): String {
 		return farmer.village
 	}
@@ -84,7 +90,7 @@ fun Call<Crop>.toCallHolderUi(context: Context): CallHolderUi {
 	}
 	return CallHolderUi(
 		name = extractName(),
-		qty = getQty(),
+		qty = "${crop?.quantity ?: ""} ${crop?.measure ?: ""}",
 		village = getVillage(),
 		distance = "$distance km",
 		callType = callType,

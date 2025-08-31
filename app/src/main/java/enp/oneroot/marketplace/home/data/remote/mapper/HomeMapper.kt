@@ -4,6 +4,9 @@ import enp.oneroot.marketplace.home.data.remote.dto.BananaDto
 import enp.oneroot.marketplace.home.data.remote.dto.CoordinatesDto
 import enp.oneroot.marketplace.home.data.remote.dto.DryCoconutDto
 import enp.oneroot.marketplace.home.data.remote.dto.FarmDto
+import enp.oneroot.marketplace.home.data.remote.dto.MazeDto
+import enp.oneroot.marketplace.home.data.remote.dto.OtherCropDto
+import enp.oneroot.marketplace.home.data.remote.dto.SunflowerDto
 import enp.oneroot.marketplace.home.data.remote.dto.TenderCoconutDto
 import enp.oneroot.marketplace.home.data.remote.dto.TurmericDto
 import enp.oneroot.marketplace.home.domain.modal.Banana
@@ -11,6 +14,9 @@ import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.home.domain.modal.CropReportedType
 import enp.oneroot.marketplace.home.domain.modal.DryCoconut
 import enp.oneroot.marketplace.home.domain.modal.Farmer
+import enp.oneroot.marketplace.home.domain.modal.Maze
+import enp.oneroot.marketplace.home.domain.modal.OtherCrop
+import enp.oneroot.marketplace.home.domain.modal.Sunflower
 import enp.oneroot.marketplace.home.domain.modal.TenderCoconut
 import enp.oneroot.marketplace.home.domain.modal.Turmeric
 
@@ -50,9 +56,6 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
         hasSpots = hasSpots,
         isImageVarified = isImageVarified,
 		createdAt = createdAt,
-		profileImage = farm.user?.profileImage,
-		userPlan = farm.user?.userPlan,
-
     )
 }
 
@@ -86,8 +89,6 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 			else -> null
 		},
 		createdAt = createdAt,
-		profileImage = farm.user?.profileImage,
-		userPlan = farm.user?.userPlan
 	)
 }
 
@@ -121,8 +122,6 @@ fun BananaDto.toBanana(): Banana {
 			else -> null
 		},
 		createdAt = createdAt,
-		profileImage = farm.user?.profileImage,
-		userPlan = farm.user?.userPlan,
 		images = images ?: emptyList()
 	)
 }
@@ -173,8 +172,84 @@ fun TurmericDto.toTurmeric(): Turmeric {
 			else -> null
 		},
 		createdAt = createdAt,
-		profileImage = farm.user?.profileImage,
-		userPlan = farm.user?.userPlan
+	)
+}
+
+fun MazeDto.toMaze(): Maze {
+	return Maze(
+        cropId = id,
+        isReadyToHarvest = isReadyToHarvest == true,
+        variety = mazeVariety,
+        farmer = farm.toFarmer(),
+        score = score ?: 0,
+        isPremium = isPremium == true,
+        measure = measure,
+        price = price,
+        quantity = quantity,
+        cropCoordinates = cropCoordinates?.toCoordinates(),
+        cropReportedType = when (cropReportedType?.lowercase()) {
+            "farmer_reported" -> CropReportedType.FARMER_SAID
+            "maybe_ready" -> CropReportedType.MAYBE_READY
+            "pakka_ready" -> CropReportedType.PAKKA_READY
+
+            else -> null
+        },
+        createdAt = createdAt,
+        isVerified = isVerified == true,
+        images = images ?: emptyList(),
+        infoTags = meta.map { it.value },
+    )
+}
+
+fun SunflowerDto.toSunflower(): Sunflower {
+	return Sunflower(
+		cropId = id,
+		isReadyToHarvest = isReadyToHarvest == true,
+		variety = sunflowerVariety,
+		farmer = farm.toFarmer(),
+		score = score ?: 0,
+		isPremium = isPremium == true,
+		measure = measure,
+		price = price,
+		quantity = quantity,
+		cropCoordinates = cropCoordinates?.toCoordinates(),
+		cropReportedType = when (cropReportedType?.lowercase()) {
+			"farmer_reported" -> CropReportedType.FARMER_SAID
+			"maybe_ready" -> CropReportedType.MAYBE_READY
+			"pakka_ready" -> CropReportedType.PAKKA_READY
+
+			else -> null
+		},
+		createdAt = createdAt,
+		isVerified = isVerified == true,
+		images = images ?: emptyList(),
+		infoTags = meta.map { it.value },
+	)
+}
+
+fun OtherCropDto.toOtherCrop(): OtherCrop {
+	return OtherCrop(
+		cropId = id,
+		isReadyToHarvest = isReadyToHarvest == true,
+		variety = null,
+		farmer = farm.toFarmer(),
+		score = score ?: 0,
+		isPremium = isPremium == true,
+		measure = measure,
+		price = price,
+		quantity = quantity,
+		cropCoordinates = cropCoordinates?.toCoordinates(),
+		cropReportedType = when (cropReportedType?.lowercase()) {
+			"farmer_reported" -> CropReportedType.FARMER_SAID
+			"maybe_ready" -> CropReportedType.MAYBE_READY
+			"pakka_ready" -> CropReportedType.PAKKA_READY
+
+			else -> null
+		},
+		createdAt = createdAt,
+		isVerified = isVerified == true,
+		images = images ?: emptyList(),
+		infoTags = meta.map { it.value },
 	)
 }
 

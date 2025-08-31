@@ -8,6 +8,9 @@ import enp.oneroot.marketplace.calls.domain.modal.Caller
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.home.data.remote.dto.BananaDto
 import enp.oneroot.marketplace.home.data.remote.dto.DryCoconutDto
+import enp.oneroot.marketplace.home.data.remote.dto.MazeDto
+import enp.oneroot.marketplace.home.data.remote.dto.OtherCropDto
+import enp.oneroot.marketplace.home.data.remote.dto.SunflowerDto
 import enp.oneroot.marketplace.home.data.remote.dto.TenderCoconutDto
 import enp.oneroot.marketplace.home.data.remote.dto.TurmericDto
 import enp.oneroot.marketplace.home.data.remote.mapper.toBanana
@@ -33,8 +36,10 @@ fun CallDto.toCall(): Call<out Crop> {
 			is DryCoconutDto -> CropTypes.DRY_COCONUT
 			is TenderCoconutDto -> CropTypes.TENDER_COCONUT
 			is TurmericDto -> CropTypes.TURMERIC
-			null -> CropTypes.TENDER_COCONUT
-		}
+            is MazeDto -> CropTypes.MAIZE
+            is SunflowerDto -> CropTypes.SUNFLOWER
+			else -> CropTypes.OTHER
+        }
 	}
 	
 	fun getBuyer(): Caller {

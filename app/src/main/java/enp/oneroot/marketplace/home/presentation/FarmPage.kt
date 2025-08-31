@@ -150,7 +150,7 @@ fun FarmPage(
 					) {
 						AsyncImage(
                             model = ImageRequest.Builder(LocalContext.current)
-                                .data(crop?.profileImage)
+                                .data(crop?.farmer?.profileImage)
                                 .build(),
                             placeholder = painterResource(R.drawable.ic_outline_me), // local drawable
                             error = painterResource(R.drawable.ic_outline_me),

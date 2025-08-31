@@ -438,67 +438,77 @@ fun HomeScreen(
 						.clip(RoundedCornerShape(20f)),
 					contentAlignment = Alignment.TopEnd
 				) {
-					Column {
-						Row(
-							modifier = Modifier
-								.height(IntrinsicSize.Max)
-								.fillMaxWidth()
-								.padding(horizontal = 16.dp)
-								// navigate to filter page
-								.clickable {
-									toFilterPage()
-								},
-							verticalAlignment = Alignment.CenterVertically,
-							horizontalArrangement = Arrangement.spacedBy(8.dp)
-						) {
+					Column(
+						verticalArrangement = Arrangement.spacedBy(8.dp),
+					) {
+						if (bottomSheetType == BottomSheetType.FARM_LIST) {
 							Row(
 								modifier = Modifier
+									.height(IntrinsicSize.Max)
+									.fillMaxWidth()
+									.padding(horizontal = 16.dp)
+									// navigate to filter page
 									.clickable {
 										toFilterPage()
 									},
 								verticalAlignment = Alignment.CenterVertically,
-								horizontalArrangement = Arrangement.spacedBy(4.dp)
+								horizontalArrangement = Arrangement.spacedBy(8.dp)
 							) {
-								Icon(
-									imageVector = ImageVector.vectorResource(R.drawable.ic_filter),
-									contentDescription = "Filter",
-									tint = greyPrimary2
-								)
+								when (cropType) {
+									CropTypes.DRY_COCONUT, CropTypes.TENDER_COCONUT, CropTypes.BANANA -> {
+										Row(
+											modifier = Modifier
+												.clickable {
+													toFilterPage()
+												},
+											verticalAlignment = Alignment.CenterVertically,
+											horizontalArrangement = Arrangement.spacedBy(4.dp)
+										) {
+											Icon(
+												imageVector = ImageVector.vectorResource(R.drawable.ic_filter),
+												contentDescription = "Filter",
+												tint = greyPrimary2
+											)
 
-								Text(
-									text = stringResource(R.string.filter_by),
-									color = greyPrimary2,
-									style = MaterialTheme.typography.titleSmall
-								)
-							}
+											Text(
+												text = stringResource(R.string.filter_by),
+												color = greyPrimary2,
+												style = MaterialTheme.typography.titleSmall
+											)
+										}
+									}
+									else -> {
 
-							// few frequently used filters
-							Row(
-								modifier = Modifier
-									.weight(1f)
-									.horizontalScroll(rememberScrollState()),
-								horizontalArrangement = Arrangement.spacedBy(8.dp),
-							) {
-								// harvest filter tag
-								FilterTag(
-									filterTag = cnfReadyFilter,
-									onClick = { applied ->
-										setHarvestedFilter(applied)
-										applyFilters()
-									},
-								)
+									}
+								}
 
-								// verified farmer filter tag
-								FilterTag(
-									filterTag = mayBeReadyFilter,
-									onClick = { applied ->
-										setVerifiedFilter(applied)
-										applyFilters()
-									},
-								)
+								// few frequently used filters
+								Row(
+									modifier = Modifier
+										.weight(1f)
+										.horizontalScroll(rememberScrollState()),
+									horizontalArrangement = Arrangement.spacedBy(8.dp),
+								) {
+									// harvest filter tag
+									FilterTag(
+										filterTag = cnfReadyFilter,
+										onClick = { applied ->
+											setHarvestedFilter(applied)
+											applyFilters()
+										},
+									)
+
+									// verified farmer filter tag
+									FilterTag(
+										filterTag = mayBeReadyFilter,
+										onClick = { applied ->
+											setVerifiedFilter(applied)
+											applyFilters()
+										},
+									)
+								}
 							}
 						}
-
 
 						if (cropsState != null) {
 							if (bottomSheetType == BottomSheetType.FARM_LIST) {
@@ -575,7 +585,7 @@ fun HomeScreen(
 				Row(
 					modifier = Modifier
 						.fillMaxWidth()
-						.offset(y = (bottomSheetHeight - 170.dp))
+						.offset(y = (bottomSheetHeight - 130.dp))
 						.padding(horizontal = 16.dp),
 					horizontalArrangement = Arrangement.End,
 					verticalAlignment = Alignment.Bottom

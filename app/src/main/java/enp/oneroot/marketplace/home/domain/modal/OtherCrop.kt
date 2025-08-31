@@ -1,0 +1,96 @@
+package enp.oneroot.marketplace.home.domain.modal
+
+import android.content.Context
+import android.util.Log
+import enp.oneroot.marketplace.core.presentation.mapper.CropTransformer
+import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
+import enp.oneroot.marketplace.home.presentation.modals.CropOptHolderUi
+import enp.oneroot.marketplace.home.presentation.modals.MapMarkerUi
+import java.time.Instant
+import java.time.temporal.ChronoUnit
+
+data class OtherCrop(
+    override val cropId: String,
+    override val farmer: Farmer,
+    override val variety: String?,
+    override val isReadyToHarvest: Boolean,
+    override val score: Int,
+    override val distance: Double = 0.0,
+    override val isVerified: Boolean,
+    override val isPremium: Boolean?,
+    override val measure: String?,
+    override val price: Int?,
+    override val quantity: Int?,
+    override val cropReportedType: CropReportedType?,
+    override val cropCoordinates: Coordinates?,
+    override val createdAt: String?,
+    override val images: List<String>,
+    override val infoTags: List<String>
+): Crop(), CropTransformer{
+    override fun setDistance(distance: Double): OtherCrop = copy(distance = distance)
+
+    override fun setScore(): OtherCrop {
+        val distanceScore = when(cropReportedType){
+            CropReportedType.MAYBE_READY -> 100 - (distance / 100 * 100).toInt()
+            CropReportedType.PAKKA_READY -> ((100 - distance) / 4).toInt()
+            CropReportedType.FARMER_SAID -> ((100 - distance) / 4).toInt()
+            null -> 0
+        }
+//		val distanceScore = (100 - (distance / 100 * 100).toInt())
+        Log.d("distanceScore", "${farmer.farmerName} || $score || $distanceScore || $isReadyToHarvest || $isVerified")
+        return copy(
+            score = ((if (distanceScore > 0) distanceScore else 0) + score)
+        )
+    }
+
+    override fun toCropOverviewUi(context: Context): CropOverviewUi {
+        return CropOverviewUi(
+            name = extractName(),
+            isVerified = isVerified,
+            qty = "${quantity ?: ""} ${measure ?: ""}",
+            subHeading = subHeadingList(variety),
+            location = "${farmer.village}, ${farmer.taluk}",
+            distance = "$distance km",
+            cropId = cropId,
+            isNew = isOlderThan7Days(createdAt!!),
+            cropReportedType = cropReportedType,
+            price = price.toString(),
+            images = images,
+            isPremium = isPremium
+        )
+    }
+
+    override fun toCropHolderUi(context: Context): CropOptHolderUi {
+        return CropOptHolderUi(
+            crop = toCropOverviewUi(context),
+            farmerId = farmer.farmerId
+        )
+    }
+
+    override fun toMapMarkerUi(context: Context): MapMarkerUi {
+        return MapMarkerUi(
+            latitude = farmer.coordinates.latitude,
+            longitude = farmer.coordinates.longitude,
+            distance = "$distance km",
+            qty = "${quantity ?: ""} ${measure ?: ""}",
+            cropId = cropId,
+            farmerId = farmer.farmerId
+        )
+    }
+
+    private fun extractName(): String {
+        return farmer.farmerName.split(" ")[0]
+    }
+
+    private fun subHeadingList(variety: String?): List<String> {
+        val subHeadingList = mutableListOf<String>()
+        variety?.let { subHeadingList.add(it) }
+        return subHeadingList
+    }
+    fun isOlderThan7Days(createdAt: String): Boolean {
+        val parsedInstant = Instant.parse(createdAt) // Parses ISO-8601 format
+        val now = Instant.now()
+        val daysDiff = ChronoUnit.DAYS.between(parsedInstant, now)
+        return daysDiff > 7
+    }
+}

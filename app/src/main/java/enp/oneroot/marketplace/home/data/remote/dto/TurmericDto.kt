@@ -19,6 +19,7 @@ data class TurmericDto(
     override val cropReportedType: String?,
     override val createdAt: String?,
     override val images: List<String>? = emptyList(),
+    override val isVerified: Boolean? = false,
 
     val bulbQuantity: Double? = null,
     val fingerQuantity: Double? = null,
@@ -31,7 +32,6 @@ data class TurmericDto(
     val isRegular: Boolean? = null,
     val isSinglePolished: Boolean? = null,
     val isUnpolished: Boolean? = null,
-    val isVerified: Boolean? = false,
     val isHarvested: Boolean? = false,
     val readyToHarvestDate: String? = null,
     val region: String? = null,
