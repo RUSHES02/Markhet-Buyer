@@ -78,6 +78,7 @@ fun FiltersScreen(
 		CropTypes.DRY_COCONUT -> DryCoconutFilters.districtMap[lngTag]
 		CropTypes.TURMERIC -> TurmericFilters.districtMap[lngTag]
 		CropTypes.BANANA -> BananaFilters.districtMap[lngTag]
+		else -> emptyList()
 	}!!.map {
 		FilterTagUi(name = it, category = FilterCategory.DISTRICT, isSelected = false)
 	}.toMutableList().apply {
@@ -87,6 +88,7 @@ fun FiltersScreen(
 				CropTypes.DRY_COCONUT -> DryCoconutFilters.talukMap[lngTag]
 				CropTypes.TURMERIC -> TurmericFilters.talukMap[lngTag]
 				CropTypes.BANANA -> BananaFilters.talukMap[lngTag]
+				else -> emptyList()
 			}!!.map {
 				FilterTagUi(name = it, category = FilterCategory.TALUK, isSelected = false)
 			}
@@ -98,6 +100,7 @@ fun FiltersScreen(
 		CropTypes.DRY_COCONUT -> DryCoconutFilters.varietyMap[lngTag]
 		CropTypes.TURMERIC -> TurmericFilters.varietyMap[lngTag]
 		CropTypes.BANANA -> BananaFilters.varietyMap[lngTag]
+		else -> emptyList()
 	}!!.map {
 		FilterTagUi(name = it, category = FilterCategory.VARIETY, isSelected = false)
 	}.toMutableList()

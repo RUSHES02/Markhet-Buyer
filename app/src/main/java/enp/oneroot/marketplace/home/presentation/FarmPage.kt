@@ -1,7 +1,6 @@
 package enp.oneroot.marketplace.home.presentation
 
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -43,6 +42,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.core.net.toUri
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import enp.oneroot.marketplace.R
@@ -84,10 +84,10 @@ fun FarmPage(
 	cropState: GetCropState<Crop>,
 	callState: CreateCallState,
 	createCall: (String, String) -> Unit,
-	clearCallState: () -> Unit
+	clearCallState: () -> Unit,
+	analytics: Analytics = koinInject()
 ) {
 	val context = LocalContext.current
-	val analytics: Analytics = koinInject()
 
 	var crop by remember(cropState) {
 		mutableStateOf(cropState.crop)
@@ -113,7 +113,7 @@ fun FarmPage(
 		if (callState.success) {
 			serviceNumber = callState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
-                data = Uri.parse("tel:$serviceNumber")
+                data = "tel:$serviceNumber".toUri()
             }
 			context.startActivity(dialIntent)
 			clearCallState()
@@ -317,12 +317,7 @@ fun FarmPage(
 							}
 						}
 					}
-					Text(
-						text = stringResource(R.string.about_farm),
-						lineHeight = 24.sp,
-						fontSize = 16.sp,
-						color = greySecondary2
-					)
+
 					Column {
 						Text(
 							text = stringResource(R.string.about_farm),

@@ -79,7 +79,17 @@ fun PriceChangeDialog(
 		CropTypes.BANANA -> {
 			BananaFilters.varietyMap[lngTag]
 		}
-	}
+
+        CropTypes.SUNFLOWER -> {
+			emptyList()
+		}
+        CropTypes.MAIZE -> {
+			emptyList()
+		}
+        CropTypes.OTHER -> {
+			emptyList()
+		}
+    }
 	val originalPriceMap = remember(priceObjectList) {
 		priceObjectList.associateBy({ it.cropVariety }, { it.price })
 	}
@@ -201,6 +211,9 @@ fun PriceChangeDialog(
 							CropTypes.DRY_COCONUT -> DryCoconutFilters.varietyMap
 							CropTypes.TURMERIC -> TurmericFilters.varietyMap
 							CropTypes.BANANA -> BananaFilters.varietyMap
+							CropTypes.SUNFLOWER -> emptyMap()
+							CropTypes.MAIZE -> emptyMap()
+							CropTypes.OTHER -> emptyMap()
 						}
 						updatePrice(getEnglishTranslation(map, price.cropVariety), price.price)
 						analytics.profile.trackDailyPriceChange(

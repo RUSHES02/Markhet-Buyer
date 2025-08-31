@@ -30,6 +30,7 @@ import enp.oneroot.marketplace.home.presentation.state.FiltersState
 import enp.oneroot.marketplace.home.presentation.state.GetCropListState
 import enp.oneroot.marketplace.home.presentation.state.GetCropState
 import enp.oneroot.marketplace.home.presentation.state.GetDailyPriceState
+import enp.oneroot.marketplace.home.presentation.state.OthersFilterState
 import enp.oneroot.marketplace.home.presentation.state.TenderCoconutFilterState
 import enp.oneroot.marketplace.home.presentation.state.TurmericFilterState
 import enp.oneroot.marketplace.marketPrices.domain.MarketPriceRepository
@@ -116,6 +117,9 @@ class HomeViewModel (
 			}
 			CropTypes.BANANA -> {
 				_filtersState.value = BananaFilterState()
+			}
+			else -> {
+				_filtersState.value = OthersFilterState()
 			}
 		}
 	}
