@@ -349,7 +349,7 @@ fun CropOptHolder(
 						)
 					}
 					Text(
-						text = cropOptHolderUi.crop.distance,
+						text = "${cropOptHolderUi.crop.distance} ${stringResource(R.string.km_away)}",
 						style = MaterialTheme.typography.labelSmall,
 						color = greyPrimary2,
 						overflow = TextOverflow.Ellipsis,
