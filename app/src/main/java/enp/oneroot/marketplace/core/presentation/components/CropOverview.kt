@@ -66,22 +66,24 @@ fun CropOverview(
 			}
 		}
 
-		Row {
-			// quantity of the crop that the farmer has. The unit varies with crop type
-			Row(
-				modifier = Modifier
-					.height(IntrinsicSize.Min),
-				verticalAlignment = Alignment.CenterVertically,
-				horizontalArrangement = Arrangement.spacedBy(4.dp)
-			) {
-				Text(
-					text = cropOverviewUi.qty,
-					style = MaterialTheme.typography.labelLarge,
-					color = greyPrimary3,
-					lineHeight = 24.sp,
-					overflow = TextOverflow.Ellipsis,
-					maxLines = 1
-				)
+		if (cropOverviewUi.qty != null) {
+			Row {
+				// quantity of the crop that the farmer has. The unit varies with crop type
+				Row(
+					modifier = Modifier
+						.height(IntrinsicSize.Min),
+					verticalAlignment = Alignment.CenterVertically,
+					horizontalArrangement = Arrangement.spacedBy(4.dp)
+				) {
+					Text(
+						text = cropOverviewUi.qty,
+						style = MaterialTheme.typography.labelLarge.copy(fontSize = 24.sp),
+						color = greyPrimary3,
+						lineHeight = 24.sp,
+						overflow = TextOverflow.Ellipsis,
+						maxLines = 1
+					)
+				}
 			}
 		}
 		FlowRow  (
@@ -166,7 +168,7 @@ fun CropOverview(
 	}
 }
 
-@Preview
+@Preview(showBackground = true)
 @Composable
 private fun CropOverviewPreview() {
 	CropOverview(

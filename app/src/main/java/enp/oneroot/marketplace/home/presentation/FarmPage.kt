@@ -183,11 +183,13 @@ fun FarmPage(
 							}
 						}
 
-						Text(
-							text = farmUi.crop.qty,
-							style = MaterialTheme.typography.labelLarge,
-							color = greyPrimary3
-						)
+						if (farmUi.crop.qty != null) {
+							Text(
+								text = farmUi.crop.qty,
+								style = MaterialTheme.typography.labelLarge,
+								color = greyPrimary3
+							)
+						}
 
 						when (farmUi.crop.cropReportedType) {
 							CropReportedType.MAYBE_READY -> {

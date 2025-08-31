@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.FlowRowOverflow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,12 +19,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,11 +41,11 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.domain.modal.UserPlan
-import enp.oneroot.marketplace.core.presentation.components.CropOverview
 import enp.oneroot.marketplace.core.presentation.components.Tag
 import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
 import enp.oneroot.marketplace.home.domain.modal.CropReportedType
@@ -49,8 +54,11 @@ import enp.oneroot.marketplace.ui.theme.accentColor1
 import enp.oneroot.marketplace.ui.theme.accentColor2
 import enp.oneroot.marketplace.ui.theme.farmerSaidColor
 import enp.oneroot.marketplace.ui.theme.greyPrimary2
+import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary2
+import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.primaryColor1
+import enp.oneroot.marketplace.ui.theme.primaryColor3
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
@@ -78,48 +86,18 @@ fun CropOptHolder(
 	userPlan: UserPlan = UserPlan.FREE,
 ) {
 	val isLocked = (userPlan == UserPlan.PREMIUM && cropOptHolderUi.crop.isPremium ?: false)
+	val cropOverviewUi = cropOptHolderUi.crop
 	Column(
 		modifier = Modifier
 			.fillMaxWidth(),
 		verticalArrangement = Arrangement.spacedBy(4.dp)
 	) {
-		Row(
-			modifier = Modifier
-				.fillMaxWidth()
-				.height(IntrinsicSize.Min),
-			horizontalArrangement = Arrangement.SpaceBetween,
-			verticalAlignment = Alignment.CenterVertically
-		) {
-			if (cropOptHolderUi.crop.isNew) {
-				Image(
-					painter = painterResource(R.drawable.tag_new),
-					contentDescription = "New",
-					contentScale = ContentScale.Fit,
-					modifier = Modifier
-						.padding(8.dp)
-				)
-			}
-
-			Spacer(modifier = Modifier.weight(1f))
-			
-			if (cropOptHolderUi.crop.price != null) {
-				Text(
-					text = "₹ ${cropOptHolderUi.crop.price}",
-					style = MaterialTheme.typography.bodySmall,
-					color = greyPrimary2,
-					modifier = Modifier
-						.clip(RoundedCornerShape(20f))
-						.background(secondaryColor2Trans2)
-						.padding(4.dp)
-				)
-			}
-		}
 		Column(
 			modifier = modifier
 				.clip(RoundedCornerShape(20f))
-				.background(primaryColor1)
+				.background(primaryColor3)
 				.clickable {
-					onClick(cropOptHolderUi.crop.cropId)
+					onClick(cropOverviewUi.cropId)
 				}
 				.border(
 					width = 1.dp,
@@ -138,7 +116,7 @@ fun CropOptHolder(
 				modifier = Modifier
 					.height(IntrinsicSize.Min)
 			) {
-				when (cropOptHolderUi.crop.cropReportedType) {
+				when (cropOverviewUi.cropReportedType) {
 					CropReportedType.MAYBE_READY -> {
 						Tag(
 							bgColor = accentColor1,
@@ -165,25 +143,14 @@ fun CropOptHolder(
 
 				Spacer(modifier = Modifier.weight(1f))
 
-				if (cropOptHolderUi.crop.isPremium != null) {
-					if (isLocked) {
-						Image(
-							painter = painterResource(R.drawable.ic_locked),
-							contentDescription = "Locked",
-							contentScale = ContentScale.Fit,
-							modifier = Modifier
-								.padding(8.dp)
-								.size(20.dp)
-						)
-					}else {
-						Image(
-							painter = painterResource(R.drawable.ic_unlocked),
-							contentDescription = "Locked",
-							contentScale = ContentScale.Fit,
-							modifier = Modifier
-								.size(20.dp)
-						)
-					}
+				if (cropOverviewUi.isNew) {
+					Image(
+						painter = painterResource(R.drawable.tag_new),
+						contentDescription = "New",
+						contentScale = ContentScale.Fit,
+						modifier = Modifier
+							.padding(8.dp)
+					)
 				}
 			}
 
@@ -195,54 +162,208 @@ fun CropOptHolder(
 				verticalAlignment = Alignment.CenterVertically
 			) {
 
-//				if (cropOptHolderUi.crop.image != null) {
-					Box(
-						modifier = Modifier
-							.weight(0.4f)
-							.aspectRatio(0.8f)
-					) {
-						AsyncImage(
-							model = ImageRequest.Builder(LocalContext.current)
-								.data(cropOptHolderUi.crop.image)
-								.build(),
-							contentDescription = null,
-							placeholder = painterResource(R.drawable.ic_no_crop), // local drawable
-							error = painterResource(R.drawable.ic_no_crop), // optional error image
-							contentScale = ContentScale.Crop,
-							modifier = modifier
-								.align(Alignment.Center)
-								.fillMaxHeight()
-						)
-
-						// distance text
+				// basic info of the crop
+				Column (
+					modifier = Modifier
+						.weight(1f),
+					verticalArrangement = Arrangement.spacedBy(4.dp)
+				){
+					if (cropOverviewUi.qty != null) {
 						Text(
-							text = cropOptHolderUi.crop.distance,
-							style = MaterialTheme.typography.titleMedium,
-							color = greySecondary2,
+							text = cropOverviewUi.qty,
+							style = MaterialTheme.typography.labelLarge.copy(fontSize = 24.sp),
+							color = greyPrimary3,
+							lineHeight = 24.sp,
 							overflow = TextOverflow.Ellipsis,
-							maxLines = 1,
-							modifier = Modifier
-								.fillMaxWidth()
-								.align(Alignment.BottomEnd)
-								.background(accentColor1)
-								.padding(2.dp)
+							maxLines = 1
 						)
 					}
-//				}
 
-				// basic info of the crop
-				CropOverview(
-					modifier = Modifier
-						.weight(1f)
-						.fillMaxHeight(),
-					cropOverviewUi = cropOptHolderUi.crop
-				)
+					FlowRow  (
+						modifier = Modifier
+							.height(IntrinsicSize.Min),
+						horizontalArrangement = Arrangement.spacedBy(4.dp),
+						verticalArrangement = Arrangement.spacedBy(4.dp),
+						overflow = FlowRowOverflow.Clip
+					) {
+						// if the sub-heading is not empty display the list. The content varies with crop type
+						cropOverviewUi.subHeading.forEachIndexed { i, subHeading ->
+							Row(
+								modifier = Modifier
+									.height(IntrinsicSize.Min),
+								verticalAlignment = Alignment.CenterVertically,
+								horizontalArrangement = Arrangement.spacedBy(4.dp)
+							) {
+								Text(
+									text = subHeading,
+									style = MaterialTheme.typography.titleMedium,
+									color = greyPrimary3
+								)
+								// display the divider after each sub-heading except the last one
+								if (i != cropOverviewUi.subHeading.lastIndex) {
+									VerticalDivider(
+										thickness = 2.dp,
+										color = greyPrimary3,
+									)
+								}
+							}
+						}
+					}
+
+					Row(
+						horizontalArrangement = Arrangement.spacedBy(4.dp),
+						verticalAlignment = Alignment.CenterVertically
+					) {
+						cropOverviewUi.images.forEach { image ->
+							AsyncImage(
+								model = ImageRequest.Builder(LocalContext.current)
+									.data(image)
+									.build(),
+								contentDescription = null,
+								placeholder = painterResource(R.drawable.ic_no_crop), // local drawable
+								error = painterResource(R.drawable.ic_no_crop), // optional error image
+								contentScale = ContentScale.Crop,
+								modifier = modifier
+									.height(40.dp)
+									.aspectRatio(1f)
+							)
+						}
+					}
+
+					// list of extra info tags
+					FlowRow(
+						modifier = Modifier
+							.padding(vertical = 2.dp)
+							.height(IntrinsicSize.Min),
+						verticalArrangement = Arrangement.spacedBy(2.dp),
+						horizontalArrangement = Arrangement.spacedBy(4.dp)
+					) {
+						cropOverviewUi.info?.forEachIndexed { i, info ->
+							Row(
+								modifier = Modifier
+									.height(IntrinsicSize.Min),
+								verticalAlignment = Alignment.CenterVertically,
+								horizontalArrangement = Arrangement.spacedBy(4.dp)
+							) {
+								Text(
+									text = info,
+									style = MaterialTheme.typography.bodySmall,
+									color = greySecondary4
+								)
+								if (i != cropOverviewUi.subHeading.lastIndex) {
+									VerticalDivider(color = greySecondary2)
+								}
+							}
+						}
+					}
+
+					if (cropOptHolderUi.crop.price != null) {
+						Row(
+							horizontalArrangement = Arrangement.spacedBy(4.dp),
+							verticalAlignment = Alignment.CenterVertically
+						) {
+							Text(
+								text = stringResource(R.string.expected_price),
+								style = MaterialTheme.typography.labelSmall,
+								color = greySecondary4
+							)
+
+							Text(
+								text = "₹",
+								style = MaterialTheme.typography.labelMedium,
+								color = greyPrimary3
+							)
+
+							Text(
+								text = "₹ ${cropOptHolderUi.crop.price}",
+								style = MaterialTheme.typography.bodySmall,
+								color = greyPrimary2,
+								modifier = Modifier
+									.clip(RoundedCornerShape(20f))
+									.background(secondaryColor2Trans2)
+									.padding(4.dp)
+							)
+						}
+					}
+				}
 
 				Column(
 					modifier = Modifier
 						.fillMaxHeight(),
-					verticalArrangement = Arrangement.Center,
-					horizontalAlignment = Alignment.End
+					verticalArrangement = Arrangement.Top,
+					horizontalAlignment = Alignment.CenterHorizontally
+				) {
+					Box(
+						modifier = Modifier
+							.wrapContentSize()
+							.clip(CircleShape)
+							.background(primaryColor1)
+							.padding(4.dp)
+					){
+						Image(
+							painter = if (isLocked) { painterResource(R.drawable.ic_locked) } else { painterResource(R.drawable.ic_unlocked) },
+							contentDescription = "Locked",
+							contentScale = ContentScale.Fit,
+							modifier = Modifier
+								.size(20.dp)
+						)
+					}
+				}
+			}
+
+			HorizontalDivider(
+				thickness = 1.dp,
+				color = secondaryColor2Trans2
+			)
+
+			Row (
+				modifier = Modifier
+					.fillMaxWidth()
+					.height(IntrinsicSize.Min),
+				horizontalArrangement = Arrangement.SpaceBetween,
+				verticalAlignment = Alignment.CenterVertically
+			) {
+				Column(
+					modifier = Modifier
+						.weight(1f),
+					verticalArrangement = Arrangement.spacedBy(4.dp)
+				) {
+					Row(
+						modifier = Modifier
+							.height(IntrinsicSize.Min),
+						horizontalArrangement = Arrangement.spacedBy(4.dp),
+						verticalAlignment = Alignment.CenterVertically
+					) {
+						Icon(
+							imageVector = ImageVector.vectorResource(id = R.drawable.ic_location),
+							contentDescription = "Location",
+							tint = secondaryColor1
+						)
+						// village text
+						Text(
+							text = cropOverviewUi.location,
+							style = MaterialTheme.typography.titleMedium,
+							color = greySecondary2,
+							overflow = TextOverflow.Ellipsis,
+							maxLines = 1
+						)
+					}
+					Text(
+						text = cropOptHolderUi.crop.distance,
+						style = MaterialTheme.typography.labelSmall,
+						color = greyPrimary2,
+						overflow = TextOverflow.Ellipsis,
+						maxLines = 1,
+						modifier = Modifier
+							.fillMaxWidth()
+					)
+				}
+
+				Column(
+					modifier = Modifier
+						.fillMaxHeight(),
+					horizontalAlignment = Alignment.End,
+					verticalArrangement = Arrangement.Center
 				) {
 					// call button
 					IconButton(
@@ -294,7 +415,11 @@ private fun FarmOptHolderPreview() {
                 isPremium = true,
                 cropReportedType = CropReportedType.MAYBE_READY,
                 price = "30-35",
-                image = "TODO()",
+                images = listOf(
+					"https://www.google.com/",
+					"https://www.google.com/",
+					"https://www.google.com/",
+				),
             ),
             farmerId = "TODO()"
         ),
@@ -302,3 +427,61 @@ private fun FarmOptHolderPreview() {
         createCall = { a, b -> },
     )
 }
+
+//Box(
+//modifier = Modifier
+//.weight(0.4f)
+//.aspectRatio(0.8f)
+//) {
+//	AsyncImage(
+//		model = ImageRequest.Builder(LocalContext.current)
+//			.data(cropOptHolderUi.crop.image)
+//			.build(),
+//		contentDescription = null,
+//		placeholder = painterResource(R.drawable.ic_no_crop), // local drawable
+//		error = painterResource(R.drawable.ic_no_crop), // optional error image
+//		contentScale = ContentScale.Crop,
+//		modifier = modifier
+//			.align(Alignment.Center)
+//			.fillMaxHeight()
+//	)
+//
+//	// distance text
+//	Text(
+//		text = cropOptHolderUi.crop.distance,
+//		style = MaterialTheme.typography.titleMedium,
+//		color = greySecondary2,
+//		overflow = TextOverflow.Ellipsis,
+//		maxLines = 1,
+//		modifier = Modifier
+//			.fillMaxWidth()
+//			.align(Alignment.BottomEnd)
+//			.background(accentColor1)
+//			.padding(2.dp)
+//	)
+//}
+
+//
+//Row(
+//modifier = Modifier
+//.fillMaxWidth()
+//.height(IntrinsicSize.Min),
+//horizontalArrangement = Arrangement.SpaceBetween,
+//verticalAlignment = Alignment.CenterVertically
+//) {
+//
+//
+//	Spacer(modifier = Modifier.weight(1f))
+//
+//	if (cropOptHolderUi.crop.price != null) {
+//		Text(
+//			text = "₹ ${cropOptHolderUi.crop.price}",
+//			style = MaterialTheme.typography.bodySmall,
+//			color = greyPrimary2,
+//			modifier = Modifier
+//				.clip(RoundedCornerShape(20f))
+//				.background(secondaryColor2Trans2)
+//				.padding(4.dp)
+//		)
+//	}
+//}

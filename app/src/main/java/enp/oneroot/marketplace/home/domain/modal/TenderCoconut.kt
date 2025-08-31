@@ -71,7 +71,7 @@ data class TenderCoconut(
             isNew = isOlderThan7Days(createdAt!!),
             cropReportedType = cropReportedType,
             price = price?.toString(),
-            image = images?.firstOrNull(),
+            images = images,
 			isPremium = isPremium
         )
 	}

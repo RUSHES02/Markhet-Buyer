@@ -166,4 +166,5 @@
     <string name="pro_plan_subheading">Call us to unlock its full benefits</string>
     <string name="pro_plan_heading">You have found a Pro Plan !</string>
     <string name="let_s_talk">Let\'s Talk</string>
+    <string name="expected_price">Expected Price:</string>
 </resources>

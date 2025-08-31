@@ -21,7 +21,7 @@ import enp.oneroot.marketplace.home.domain.modal.CropReportedType
 data class CropOverviewUi(
     val name: String,
     val isVerified: Boolean = false,
-    val qty: String,
+    val qty: String? = null,
     val subHeading: List<String> = emptyList<String>(),
     val location: String = "",
     val distance: String = "",
@@ -32,5 +32,5 @@ data class CropOverviewUi(
     val isPremium: Boolean? = null,
     val cropReportedType: CropReportedType? = null,
     val price : String? = null,
-    val image: String? = null
+    val images: List<String> = emptyList()
 )
