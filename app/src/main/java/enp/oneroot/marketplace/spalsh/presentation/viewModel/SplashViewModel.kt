@@ -2,8 +2,10 @@ package enp.oneroot.marketplace.spalsh.presentation.viewModel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.domain.util.onError
 import enp.oneroot.marketplace.core.domain.util.onSuccess
+import enp.oneroot.marketplace.home.domain.HomeRepository
 import enp.oneroot.marketplace.spalsh.domain.SplashRepository
 import enp.oneroot.marketplace.spalsh.presentation.state.VerifyTokenState
 import kotlinx.coroutines.Dispatchers
@@ -14,6 +16,7 @@ import kotlinx.coroutines.launch
 
 class SplashViewModel(
 	private val splashRepository: SplashRepository,
+	private val homeRepository: HomeRepository,
 ): ViewModel() {
 	
 	private val _verifyTokenState = MutableStateFlow(VerifyTokenState())
@@ -29,6 +32,12 @@ class SplashViewModel(
 							loading = false,
 							success = true
 						)
+					}
+
+
+					homeRepository.getBuyerDetails().collect { buyer ->
+						val userId = buyer.id
+						userId?.let { splashRepository.userActivity(userId) }
 					}
 				}
 				.onError {error ->

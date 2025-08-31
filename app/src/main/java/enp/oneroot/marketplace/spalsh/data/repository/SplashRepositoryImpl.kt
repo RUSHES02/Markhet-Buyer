@@ -31,4 +31,9 @@ class SplashRepositoryImpl(
 		priceDao.deleteAllPrice()
 		buyerDao.deleteBuyer()
 	}
+
+	override suspend fun userActivity(userId: String): Result<Unit, NetworkError> {
+		val response = splashDataSource.userActivity(userId)
+		return response
+	}
 }
