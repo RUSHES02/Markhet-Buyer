@@ -43,16 +43,10 @@ import enp.oneroot.marketplace.ui.theme.surfaceColor
 fun SwitchCropDialog(
     onDismiss: () -> Unit,
     changeCrop: (CropTypes) -> Unit,
-    selectedCrop: CropTypes
+    selectedCrop: CropTypes,
+    cropList: List<CropTypes>,
+    toManageCrops: () -> Unit
 ) {
-    val cropList = listOf(
-        CropTypes.TENDER_COCONUT,
-        CropTypes.DRY_COCONUT,
-        CropTypes.TURMERIC,
-        CropTypes.BANANA,
-        CropTypes.MAIZE,
-        CropTypes.SUNFLOWER
-    )
 
     var selectedIndex by remember { mutableIntStateOf(cropList.indexOf(selectedCrop)) }
 
@@ -119,6 +113,14 @@ fun SwitchCropDialog(
                         cropType = crop,
                     )
                 }
+
+//                HelperTabs(
+//                    icon = R.drawable.ic_add,
+//                    label = stringResource(R.string.add_new),
+//                    onClick = {
+//                        toManageCrops()
+//                    },
+//                )
             }
 
             Row(
@@ -153,6 +155,15 @@ private fun CropChangeDialogPreview(){
     SwitchCropDialog (
         onDismiss = {},
         changeCrop = {},
-        selectedCrop = CropTypes.TENDER_COCONUT
+        selectedCrop = CropTypes.TENDER_COCONUT,
+        cropList = listOf(
+            CropTypes.TENDER_COCONUT,
+            CropTypes.DRY_COCONUT,
+            CropTypes.TURMERIC,
+            CropTypes.BANANA,
+            CropTypes.MAIZE,
+            CropTypes.SUNFLOWER
+        ),
+        toManageCrops = {}
     )
 }

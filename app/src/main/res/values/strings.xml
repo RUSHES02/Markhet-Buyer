@@ -167,4 +167,8 @@
     <string name="pro_plan_heading">You have found a Pro Plan !</string>
     <string name="let_s_talk">Let\'s Talk</string>
     <string name="expected_price">Expected Price:</string>
+    <string name="add_new">Add New</string>
+    <string name="your_crops">Your Crops</string>
+    <string name="add_more_crops">Add more crops</string>
+    <string name="crops_you_re_growing">Crops you\'re growing</string>
 </resources>

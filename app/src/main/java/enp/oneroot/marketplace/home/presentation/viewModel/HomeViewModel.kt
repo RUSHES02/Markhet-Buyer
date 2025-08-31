@@ -469,4 +469,10 @@ class HomeViewModel (
 			Log.d("homeViewModel", "CropType: ${cropType.value}")
 		}
 	}
+
+	fun addCrop(cropType: CropTypes){
+		viewModelScope.launch {
+
+		}
+	}
 }

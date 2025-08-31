@@ -122,6 +122,7 @@ fun HomeScreen(
 	applyFilters: () -> Unit,
 	filtersState: FiltersState,
 	toFilterPage: () -> Unit,
+	toManageCrops: () -> Unit,
 	getCropById: (String) -> Unit,
 	selectedCropState: GetCropState<Crop>,
 	onCropClick: (String) -> Unit,
@@ -423,6 +424,10 @@ fun HomeScreen(
 					filterState = filtersState,
 					cropType = cropType,
 					userPlan = buyer?.userPlan ?: UserPlan.FREE,
+					cropList = buyer?.crops?: emptyList(),
+					toManageCrops = {
+
+					}
 				)
 			},
 			sheetContent = {

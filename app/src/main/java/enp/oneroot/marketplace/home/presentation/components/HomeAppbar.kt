@@ -61,12 +61,14 @@ fun HomeAppbar(
 	modifier: Modifier = Modifier,
 	changeCrop: (CropTypes) -> Unit,
 	cropType: CropTypes,
+	cropList: List<CropTypes>,
 	priceChange: () -> Unit,
 	onHarvestFilter: (Boolean) -> Unit,
 	onVerifiedFilter: (Boolean) -> Unit,
 	toFilterPage: () -> Unit,
 	filterState: FiltersState,
 	userPlan: UserPlan = UserPlan.FREE,
+	toManageCrops: () -> Unit
 ) {
 	var crop by remember {
 		mutableStateOf(cropType)
@@ -99,7 +101,11 @@ fun HomeAppbar(
 				changeCrop(cropType)
 				switchCropDialog = false
 			},
-			selectedCrop = cropType
+			selectedCrop = cropType,
+			cropList = cropList,
+			toManageCrops = {
+				toManageCrops()
+			}
 		)
 	}
 
@@ -245,5 +251,9 @@ private fun HomeAppbarPreview() {
 		filterState = TenderCoconutFilterState(),
 		cropType = CropTypes.TENDER_COCONUT,
 		userPlan = UserPlan.PREMIUM,
+		cropList = listOf(
+			CropTypes.TENDER_COCONUT,
+		),
+		toManageCrops = {}
 	)
 }

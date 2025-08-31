@@ -20,6 +20,7 @@ import enp.oneroot.marketplace.core.presentation.navigation.sharedViewModel
 import enp.oneroot.marketplace.home.presentation.CropDetailsScreen
 import enp.oneroot.marketplace.home.presentation.FiltersScreen
 import enp.oneroot.marketplace.home.presentation.HomeScreen
+import enp.oneroot.marketplace.home.presentation.ManageCropsScreen
 import enp.oneroot.marketplace.home.presentation.viewModel.HomeViewModel
 import enp.oneroot.marketplace.mainContainer.presentation.navigation.HomeNavGraph
 import kotlinx.serialization.SerialName
@@ -123,6 +124,7 @@ fun NavGraphBuilder.homeNavGraph(
 				},
 				clearCallState = homeViewModel::clearCallState,
 				coordinates = coordinates,
+				toManageCrops = {}
 			)
 		}
 
@@ -183,6 +185,29 @@ fun NavGraphBuilder.homeNavGraph(
 //					.firstOrNull { it.cropVariety == cropState.crop?.variety }?.price ?: 0.0
 			)
 		}
+
+//		composable<ManageCrops>{ entry ->
+//			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
+//			val farmerDetails = homeViewModel.buyerFlow.collectAsState().value
+//			val savedCropListState = homeViewModel.buyerFlow.collectAsState().value.crops
+//			val createCropState = homeViewModel.createCropState.collectAsState().value
+//			val deleteCropState = homeViewModel.deleteCropState.collectAsState().value
+//			LaunchedEffect(Unit) {
+//				showBottomBar(false)
+//			}
+//			ManageCropsScreen(
+//				savedCropList = savedCropListState,
+//				onDelete = { cropType ->
+//					homeViewModel.deleteCrop(cropType, cropId)
+//				},
+//				addCrop = { newCrop ->
+//					homeViewModel.addCrop(newCrop)
+//				},
+//				navController = navController,
+//				createCropState = createCropState,
+//				deleteCropState = deleteCropState,
+//			)
+//		}
 		
 		composable<CreateReservationScreen> {
 			val createReservationViewModel: CreateBookingViewModel = it.sharedViewModel<CreateBookingViewModel>(navController)
@@ -234,3 +259,6 @@ data class CreateReservationScreen(
 	val cropId: String,
 	val initialPrice: Double
 )
+
+@Serializable
+object ManageCrops
