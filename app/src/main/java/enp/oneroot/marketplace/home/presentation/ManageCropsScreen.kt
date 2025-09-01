@@ -59,7 +59,6 @@ fun ManageCropsScreen(
 	addCrop: (CropTypes) -> Unit,
 	navController: NavController,
 	createCropState: CropState,
-	deleteCropState: CropState,
 ) {
 	val mixPanel: MixpanelAPI = koinInject()
 	val cleverTap: CleverTapAPI = koinInject()
@@ -70,9 +69,6 @@ fun ManageCropsScreen(
 	LaunchedEffect(Unit) {
 		mixPanel.track("CropManagementPage")
 		cleverTap.pushEvent("CropManagementPage")
-	}
-	LaunchedEffect(deleteCropState.loading) {
-		loadingIndicator = deleteCropState.loading
 	}
 	LaunchedEffect(createCropState.loading) {
 		loadingIndicator = createCropState.loading

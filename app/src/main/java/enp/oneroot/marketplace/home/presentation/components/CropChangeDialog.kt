@@ -114,13 +114,13 @@ fun SwitchCropDialog(
                     )
                 }
 
-//                HelperTabs(
-//                    icon = R.drawable.ic_add,
-//                    label = stringResource(R.string.add_new),
-//                    onClick = {
-//                        toManageCrops()
-//                    },
-//                )
+                HelperTabs(
+                    icon = R.drawable.ic_add,
+                    label = stringResource(R.string.add_new),
+                    onClick = {
+                        toManageCrops()
+                    },
+                )
             }
 
             Row(

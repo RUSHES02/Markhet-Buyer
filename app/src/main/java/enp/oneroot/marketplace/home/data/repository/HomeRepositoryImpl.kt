@@ -8,6 +8,7 @@ import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.domain.util.NetworkError
 import enp.oneroot.marketplace.core.domain.util.Result
 import enp.oneroot.marketplace.core.domain.util.map
+import enp.oneroot.marketplace.core.domain.util.onError
 import enp.oneroot.marketplace.core.domain.util.onSuccess
 import enp.oneroot.marketplace.core.presentation.utils.getCropName
 import enp.oneroot.marketplace.home.data.remote.dto.BananaDto
@@ -109,12 +110,7 @@ class HomeRepositoryImpl(
 	 *         This likely indicates a data integrity issue or an unexpected state in the data source.
 	 *         The exception is re-thrown to propagate the error to the caller.
 	 */
-	override suspend fun getBuyerDetails(userId: String): Flow<Buyer> {
-		val buyerResult = homeDataSource.getBuyer(userId)
-		buyerResult.onSuccess { buyer ->
-			buyerDao.updateBuyer(buyer.toBuyerEntity())
-		}
-
+	override suspend fun getBuyerDetails(): Flow<Buyer> {
 		return buyerDao.getBuyerDetails().map { entity ->
 			try {
 				entity.toBuyer()
@@ -123,7 +119,15 @@ class HomeRepositoryImpl(
 			}
 		}
 	}
-	
+
+	override suspend fun updateBuyer(userId: String): Result<Buyer, NetworkError> {
+		val buyerResult = homeDataSource.getBuyer(userId)
+		buyerResult.onSuccess {
+			buyerDao.updateBuyer(it.toBuyerEntity())
+		}
+		return buyerResult
+	}
+
 	/**
 	 * Retrieves a specific crop by its ID.
 	 *
@@ -159,5 +163,18 @@ class HomeRepositoryImpl(
                 }
 			}
 		return response
+	}
+
+	override suspend fun updateCrops(crops: List<String>, userId: String): Result<Unit, NetworkError> {
+		val response = homeDataSource.updateCrop(crops, userId)
+		return when (response){
+            is Result.Error -> {
+				Result.Error(NetworkError.UnknownError)
+			}
+            is Result.Success -> {
+				buyerDao.updateBuyer(response.data.toBuyerEntity())
+				Result.Success(Unit)
+			}
+        }
 	}
 }

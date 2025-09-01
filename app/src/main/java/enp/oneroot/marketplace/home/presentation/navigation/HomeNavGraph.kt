@@ -124,7 +124,9 @@ fun NavGraphBuilder.homeNavGraph(
 				},
 				clearCallState = homeViewModel::clearCallState,
 				coordinates = coordinates,
-				toManageCrops = {}
+				toManageCrops = {
+					navController.navigate(ManageCrops)
+				}
 			)
 		}
 
@@ -186,28 +188,25 @@ fun NavGraphBuilder.homeNavGraph(
 			)
 		}
 
-//		composable<ManageCrops>{ entry ->
-//			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
-//			val farmerDetails = homeViewModel.buyerFlow.collectAsState().value
-//			val savedCropListState = homeViewModel.buyerFlow.collectAsState().value.crops
-//			val createCropState = homeViewModel.createCropState.collectAsState().value
-//			val deleteCropState = homeViewModel.deleteCropState.collectAsState().value
-//			LaunchedEffect(Unit) {
-//				showBottomBar(false)
-//			}
-//			ManageCropsScreen(
-//				savedCropList = savedCropListState,
-//				onDelete = { cropType ->
-//					homeViewModel.deleteCrop(cropType, cropId)
-//				},
-//				addCrop = { newCrop ->
-//					homeViewModel.addCrop(newCrop)
-//				},
-//				navController = navController,
-//				createCropState = createCropState,
-//				deleteCropState = deleteCropState,
-//			)
-//		}
+		composable<ManageCrops>{ entry ->
+			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
+			val savedCropListState = homeViewModel.buyerFlow.collectAsState().value.crops
+			val createCropState = homeViewModel.updateCropState.collectAsState().value
+			LaunchedEffect(Unit) {
+				showBottomBar(false)
+			}
+			ManageCropsScreen(
+				savedCropList = savedCropListState,
+				onDelete = { cropType ->
+					homeViewModel.deleteCrop(cropType)
+				},
+				addCrop = { newCrop ->
+					homeViewModel.addCrop(newCrop)
+				},
+				navController = navController,
+				createCropState = createCropState,
+			)
+		}
 		
 		composable<CreateReservationScreen> {
 			val createReservationViewModel: CreateBookingViewModel = it.sharedViewModel<CreateBookingViewModel>(navController)

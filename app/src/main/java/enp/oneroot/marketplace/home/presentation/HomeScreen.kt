@@ -426,7 +426,7 @@ fun HomeScreen(
 					userPlan = buyer?.userPlan ?: UserPlan.FREE,
 					cropList = buyer?.crops?: emptyList(),
 					toManageCrops = {
-
+						toManageCrops()
 					}
 				)
 			},

@@ -16,6 +16,7 @@ import enp.oneroot.marketplace.core.domain.util.onError
 import enp.oneroot.marketplace.core.domain.util.onSuccess
 import enp.oneroot.marketplace.core.presentation.utils.DistanceCalculator
 import enp.oneroot.marketplace.core.presentation.utils.DistanceCalculator.roundToTwoDecimalPlaces
+import enp.oneroot.marketplace.core.presentation.utils.NetworkMonitor
 import enp.oneroot.marketplace.core.presentation.utils.getCropName
 import enp.oneroot.marketplace.home.data.repository.GetCropsPaginator
 import enp.oneroot.marketplace.home.domain.HomeRepository
@@ -25,6 +26,7 @@ import enp.oneroot.marketplace.home.domain.modal.CropReportedType
 import enp.oneroot.marketplace.home.domain.modal.Turmeric
 import enp.oneroot.marketplace.home.presentation.modals.FilterTagUi
 import enp.oneroot.marketplace.home.presentation.state.BananaFilterState
+import enp.oneroot.marketplace.home.presentation.state.CropState
 import enp.oneroot.marketplace.home.presentation.state.DryCoconutFilterState
 import enp.oneroot.marketplace.home.presentation.state.FiltersState
 import enp.oneroot.marketplace.home.presentation.state.GetCropListState
@@ -66,6 +68,7 @@ class HomeViewModel (
 	private val lastSessionManager: LastSessionManager,
 	private val coordinateManager: BuyerCoordinateManager,
 	private val callsRepository: CallsRepository,
+	private val networkMonitor: NetworkMonitor
 ): ViewModel() {
 	
 	private val _events = Channel<ErrorEvent>()
@@ -78,8 +81,15 @@ class HomeViewModel (
 	var initialize = MutableStateFlow(true)
 	fun getBuyerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {
+			val isConnected = networkMonitor.isConnected.value
+
 			homeRepository.getBuyerDetails().collect { buyer ->
 				_buyerFlow.value = buyer
+				if (!isConnected) {
+					buyer.let {
+						homeRepository.updateBuyer(buyer.id)
+					}
+				}
 			}
 		}
 	}
@@ -470,9 +480,75 @@ class HomeViewModel (
 		}
 	}
 
+	private val _updateCropState = MutableStateFlow(CropState())
+	val updateCropState = _updateCropState.asStateFlow()
 	fun addCrop(cropType: CropTypes){
 		viewModelScope.launch {
+			_cropsState.update { it.copy(loading = true) }
+			var crops = buyerFlow.value.crops
+			crops = crops + cropType
+			val userId = buyerFlow.value.id
+//			_buyerFlow.update {
+//				it.copy(
+//					crops = crops
+//				)
+//			}
 
+			homeRepository.updateCrops(
+				crops = crops.map { getCropName(it) },
+				userId = userId
+			)
+				.onSuccess {
+					_cropsState.update {
+						it.copy(
+							loading = false,
+							success = true
+						)
+					}
+				}
+				.onError {
+					_cropsState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
+		}
+	}
+
+	fun deleteCrop(cropType: CropTypes){
+		viewModelScope.launch {
+			_cropsState.update { it.copy(loading = true) }
+			var crops = buyerFlow.value.crops
+			crops = crops - cropType
+			val userId = buyerFlow.value.id
+//			_buyerFlow.update {
+//				it.copy(
+//					crops = crops
+//				)
+//			}
+
+			homeRepository.updateCrops(
+				crops = crops.map { getCropName(it) },
+				userId = userId
+			)
+				.onSuccess {
+					_cropsState.update {
+						it.copy(
+							loading = false,
+							success = true
+						)
+					}
+				}
+				.onError {
+					_cropsState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
 		}
 	}
 }

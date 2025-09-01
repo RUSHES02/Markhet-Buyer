@@ -6,7 +6,7 @@ import enp.oneroot.marketplace.core.domain.CropTypes
  * A data class entity that represents a Buyer. This is the user class of the application
  */
 data class Buyer(
-	val id: String? = "",
+	val id: String = "",
 	val isVerified: Boolean = false,
 	val identity: String = "BUYER",
 	val language: String? = "",
