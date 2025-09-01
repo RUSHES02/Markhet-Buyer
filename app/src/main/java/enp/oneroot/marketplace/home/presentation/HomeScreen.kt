@@ -135,7 +135,7 @@ fun HomeScreen(
 	val context = LocalContext.current
 	val analytics: Analytics = koinInject()
 	val sheetState = rememberStandardBottomSheetState(
-		initialValue = SheetValue.Expanded,
+		initialValue = SheetValue.PartiallyExpanded,
 		skipHiddenState = false,
 		confirmValueChange = { newState ->
 			newState != SheetValue.Hidden
@@ -455,7 +455,7 @@ fun HomeScreen(
 								horizontalArrangement = Arrangement.spacedBy(8.dp)
 							) {
 								when (cropType) {
-									CropTypes.DRY_COCONUT, CropTypes.TENDER_COCONUT, CropTypes.BANANA -> {
+									CropTypes.DRY_COCONUT, CropTypes.TENDER_COCONUT, CropTypes.BANANA, CropTypes.TURMERIC -> {
 										Row(
 											modifier = Modifier
 												.clickable {

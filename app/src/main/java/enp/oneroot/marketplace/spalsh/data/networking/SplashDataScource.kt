@@ -6,6 +6,7 @@ import enp.oneroot.marketplace.core.domain.util.NetworkError
 import enp.oneroot.marketplace.core.domain.util.Result
 import io.ktor.client.HttpClient
 import io.ktor.client.request.parameter
+import io.ktor.client.request.patch
 import io.ktor.client.request.post
 
 class SplashDataSource(
@@ -21,7 +22,7 @@ class SplashDataSource(
 
 	suspend fun userActivity(userId: String): Result<Unit, NetworkError> {
 		return safeCall {
-			httpClient.post(
+			httpClient.patch(
 				urlString = constructUrl("/users/${userId}/last-active")
 			)
 		}

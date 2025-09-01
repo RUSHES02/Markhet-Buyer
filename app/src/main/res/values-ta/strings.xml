@@ -163,4 +163,12 @@
     <string name="select_the_crop_that_you_want_to_buy">நீங்கள் வாங்க விரும்பும் பயிரைத் தேர்ந்தெடுக்கவும்</string>
     <string name="photos">புகைப்படங்கள்</string>
     <string name="rates">விலைகள்</string>
+    <string name="pro_plan_subheading">அதன் முழு நன்மைகளைப் பெற எங்களை அழைக்கவும்</string>
+    <string name="pro_plan_heading">நீங்கள் ஒரு ப்ரோ திட்டத்தை கண்டுபிடித்துள்ளீர்கள்!</string>
+    <string name="let_s_talk">பேசுவோம்</string>
+    <string name="expected_price">எதிர்பார்க்கப்படும் விலை:</string>
+    <string name="add_new">புதியதைச் சேர்</string>
+    <string name="your_crops">உங்கள் பயிர்கள்</string>
+    <string name="add_more_crops">மேலும் பயிர்களைச் சேர்</string>
+    <string name="crops_you_re_growing">நீங்கள் வளர்த்து வரும் பயிர்கள்</string>
 </resources>

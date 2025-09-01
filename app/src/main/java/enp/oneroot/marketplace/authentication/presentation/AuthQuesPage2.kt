@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -64,21 +66,22 @@ fun AuthQuesPage2(
             .fillMaxSize(),
     ) {
         Column(
-            modifier = Modifier,
+            modifier = Modifier
+                .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            CustomTextField(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                label = "",
-                placeholder = "Search Crop",
-                value = searchText,
-                onValueChange = {
-                    searchText = it
-                },
-                leadingIcon = R.drawable.ic_search,
-            )
+//            CustomTextField(
+//                modifier = Modifier
+//                    .fillMaxWidth(),
+//                label = "",
+//                placeholder = "Search Crop",
+//                value = searchText,
+//                onValueChange = {
+//                    searchText = it
+//                },
+//                leadingIcon = R.drawable.ic_search,
+//            )
             // Crop selection tiles
             FlowRow(
                 modifier = Modifier

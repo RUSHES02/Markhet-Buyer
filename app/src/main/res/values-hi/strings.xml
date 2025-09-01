@@ -163,4 +163,12 @@
     <string name="select_the_crop_that_you_want_to_buy">वह फसल चुनें जिसे आप खरीदना चाहते हैं</string>
     <string name="photos">फ़ोटो</string>
     <string name="rates">दरें</string>
+    <string name="pro_plan_subheading">इसकी पूरी सुविधाएँ अनलॉक करने के लिए हमें कॉल करें</string>
+    <string name="pro_plan_heading">आपको प्रो प्लान मिला है!</string>
+    <string name="let_s_talk">आइए बात करें</string>
+    <string name="expected_price">अपेक्षित मूल्य:</string>
+    <string name="add_new">नया जोड़ें</string>
+    <string name="your_crops">आपकी फसलें</string>
+    <string name="add_more_crops">और फसलें जोड़ें</string>
+    <string name="crops_you_re_growing">आप जो फसलें उगा रहे हैं</string>
 </resources>

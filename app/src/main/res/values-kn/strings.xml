@@ -163,4 +163,12 @@
     <string name="select_the_crop_that_you_want_to_buy">ನೀವು ಖರೀದಿಸಲು ಬಯಸುವ ಬೆಳೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="photos">ಫೋಟೋಗಳು</string>
     <string name="rates">ದರಗಳು</string>
+    <string name="pro_plan_subheading">ಇದರ ಸಂಪೂರ್ಣ ಪ್ರಯೋಜನಗಳನ್ನು ಪಡೆಯಲು ನಮಗೆ ಕರೆ ಮಾಡಿ</string>
+    <string name="pro_plan_heading">ನೀವು ಪ್ರೊ ಯೋಜನೆಯನ್ನು ಕಂಡುಹಿಡಿದಿದ್ದೀರಿ!</string>
+    <string name="let_s_talk">ಮಾತನಾಡೋಣ</string>
+    <string name="expected_price">ನಿರೀಕ್ಷಿತ ಬೆಲೆ:</string>
+    <string name="add_new">ಹೊಸದು ಸೇರಿಸಿ</string>
+    <string name="your_crops">ನಿಮ್ಮ ಬೆಳೆಗಳು</string>
+    <string name="add_more_crops">ಇನ್ನಷ್ಟು ಬೆಳೆಗಳನ್ನು ಸೇರಿಸಿ</string>
+    <string name="crops_you_re_growing">ನೀವು ಬೆಳೆಸುತ್ತಿರುವ ಬೆಳೆಗಳು</string>
 </resources>

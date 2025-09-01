@@ -64,7 +64,7 @@ data class Turmeric(
 			cropId = cropId,
 			isNew = isOlderThan7Days(createdAt!!),
 			cropReportedType = cropReportedType,
-			price = price.toString(),
+			price = price,
 			images = images,
 			isPremium = isPremium
 		)
@@ -82,7 +82,7 @@ data class Turmeric(
 			latitude = farmer.coordinates.latitude,
 			longitude = farmer.coordinates.longitude,
 			distance = "$distance km",
-			qty = "${quantity ?: ""} ${measure ?: ""}",
+			qty = "${quantity ?: "--"} ${measure ?: ""}",
 			cropId = cropId,
 			farmerId = farmer.farmerId
 		)

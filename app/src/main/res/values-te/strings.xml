@@ -163,4 +163,12 @@
     <string name="select_the_crop_that_you_want_to_buy">మీరు కొనాలనుకుంటున్న పంటను ఎంచుకోండి</string>
     <string name="photos">ఫోటోలు</string>
     <string name="rates">రేట్లు</string>
+    <string name="pro_plan_subheading">దాని పూర్తి ప్రయోజనాలను పొందడానికి మాకు కాల్ చేయండి</string>
+    <string name="pro_plan_heading">మీకు ప్రో ప్లాన్ దొరికింది!</string>
+    <string name="let_s_talk">మాట్లాడుకుందాం</string>
+    <string name="expected_price">అంచనా ధర:</string>
+    <string name="add_new">కొత్తదాన్ని జోడించండి</string>
+    <string name="your_crops">మీ పంటలు</string>
+    <string name="add_more_crops">ఇంకా పంటలు జోడించండి</string>
+    <string name="crops_you_re_growing">మీరు పెంచుతున్న పంటలు</string>
 </resources>

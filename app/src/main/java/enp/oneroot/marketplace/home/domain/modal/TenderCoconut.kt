@@ -68,7 +68,7 @@ data class TenderCoconut(
             cropId = cropId,
             isNew = isOlderThan7Days(createdAt!!),
             cropReportedType = cropReportedType,
-            price = price?.toString(),
+            price = price,
             images = images,
 			isPremium = isPremium
         )
@@ -85,7 +85,7 @@ data class TenderCoconut(
 		return MapMarkerUi(
 			latitude = farmer.coordinates.latitude,
 			longitude = farmer.coordinates.longitude,
-			distance = "${quantity?: ""} ${measure?: ""}",
+			distance = "${quantity?: "--"} ${measure?: ""}",
 			cropId = cropId,
 			farmerId = farmer.farmerId
 		)

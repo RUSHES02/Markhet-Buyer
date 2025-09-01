@@ -54,7 +54,7 @@ data class OtherCrop(
             cropId = cropId,
             isNew = isOlderThan7Days(createdAt!!),
             cropReportedType = cropReportedType,
-            price = price.toString(),
+            price = price,
             images = images,
             isPremium = isPremium
         )

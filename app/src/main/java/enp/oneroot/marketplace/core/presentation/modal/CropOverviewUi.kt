@@ -31,6 +31,6 @@ data class CropOverviewUi(
     val isNew: Boolean = false,
     val isPremium: Boolean? = null,
     val cropReportedType: CropReportedType? = null,
-    val price : String? = null,
+    val price : Int? = null,
     val images: List<String> = emptyList()
 )

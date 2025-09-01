@@ -33,6 +33,7 @@ import enp.oneroot.marketplace.marketPrices.presentation.mapper.toMarketUi
 import enp.oneroot.marketplace.marketPrices.presentation.state.MarketPriceState
 import enp.oneroot.marketplace.priceControl.presentation.components.PriceChangeDialog
 import enp.oneroot.marketplace.profile.presentation.state.UpdateDetailState
+import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans2
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 import org.koin.compose.koinInject
 
@@ -72,18 +73,18 @@ fun MarketPriceScreen(
 		topBar = {
 			CustomAppBar(
 				title = stringResource(R.string.market_price),
-				onBackClick = {
-					onBackClick()
-				}
 			)
 		}
 	) { innerPadding ->
-		Box{
+		Box(
+			modifier = Modifier
+				.background(secondaryColor2Trans2)
+				.padding(innerPadding)
+		){
 			Column(
 				modifier = Modifier
 					.fillMaxSize()
-					.background(surfaceColor)
-					.padding(innerPadding)
+//					.background(surfaceColor)
 					.padding(16.dp),
 				verticalArrangement = Arrangement.spacedBy(16.dp),
 				horizontalAlignment = Alignment.CenterHorizontally
@@ -106,9 +107,6 @@ fun MarketPriceScreen(
 						verticalArrangement = Arrangement.spacedBy(16.dp),
 						horizontalAlignment = Alignment.CenterHorizontally
 					) {
-						item{
-
-						}
 						items(marketList.size) {
 							MarketHolder(
 								cropType = cropType,

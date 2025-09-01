@@ -294,7 +294,7 @@ fun CropOptHolder(
 							)
 
 							Text(
-								text = cropOptHolderUi.crop.price,
+								text = cropOptHolderUi.crop.price.toString(),
 								style = MaterialTheme.typography.bodySmall,
 								color = greyPrimary2,
 								modifier = Modifier
@@ -433,7 +433,7 @@ private fun FarmOptHolderPreview() {
                 isNew = true,
                 isPremium = true,
                 cropReportedType = CropReportedType.MAYBE_READY,
-                price = "30-35",
+                price = 30,
                 images = listOf(
 					"https://www.google.com/",
 					"https://www.google.com/",
