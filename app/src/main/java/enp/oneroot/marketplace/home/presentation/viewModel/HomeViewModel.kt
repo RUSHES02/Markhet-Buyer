@@ -31,14 +31,9 @@ import enp.oneroot.marketplace.home.presentation.state.DryCoconutFilterState
 import enp.oneroot.marketplace.home.presentation.state.FiltersState
 import enp.oneroot.marketplace.home.presentation.state.GetCropListState
 import enp.oneroot.marketplace.home.presentation.state.GetCropState
-import enp.oneroot.marketplace.home.presentation.state.GetDailyPriceState
 import enp.oneroot.marketplace.home.presentation.state.OthersFilterState
 import enp.oneroot.marketplace.home.presentation.state.TenderCoconutFilterState
 import enp.oneroot.marketplace.home.presentation.state.TurmericFilterState
-import enp.oneroot.marketplace.marketPrices.domain.MarketPriceRepository
-import enp.oneroot.marketplace.marketPrices.presentation.state.MarketPriceState
-import enp.oneroot.marketplace.priceControl.domain.PriceRepository
-import enp.oneroot.marketplace.profile.presentation.state.UpdateDetailState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -259,6 +254,8 @@ class HomeViewModel (
 					(selectedTaluks.isEmpty() || selectedTaluks.contains(crop.farmer.taluk))
 				val maybeReadyFilter = !filters.mayBeReady.isSelected || (crop.cropReportedType == CropReportedType.MAYBE_READY)
 				val pakkaReadyFilter = !filters.cnfReady.isSelected || (crop.cropReportedType == CropReportedType.PAKKA_READY)
+//				val cropReportedTypeFilter = filters.cropReportedType == null || crop.cropReportedType == filters.cropReportedType
+				val farmerReportedFilter = !filters.farmerReported.isSelected || (crop.cropReportedType == CropReportedType.FARMER_REPORTED)
 				val varietyFilter = (selectedVarieties.isEmpty() || selectedVarieties.contains(crop.variety))
 				
 				when (filters){
@@ -268,10 +265,10 @@ class HomeViewModel (
 					
 						val polishFilter = (selectedPolish.isEmpty() || selectedPolish.contains((crop as Turmeric).polishType))
 						val turmericTypeFilter = (selectedTurmericType.isEmpty() || selectedTurmericType.contains((crop as Turmeric).turmericType))
-						locationFilter && maybeReadyFilter && pakkaReadyFilter && varietyFilter && polishFilter && turmericTypeFilter
+						locationFilter && maybeReadyFilter && pakkaReadyFilter && farmerReportedFilter && varietyFilter && polishFilter && turmericTypeFilter
 					}
 					else ->{
-						locationFilter && maybeReadyFilter && pakkaReadyFilter && varietyFilter
+						locationFilter && maybeReadyFilter && pakkaReadyFilter && farmerReportedFilter && varietyFilter
 					}
 				}
 			}
@@ -285,48 +282,53 @@ class HomeViewModel (
 	}
 	
 	fun setFilters(
-		harvest: Boolean? = null,
-		verified: Boolean? = null,
+		cnfReady: Boolean? = null,
+		mayBeReady: Boolean? = null,
+		farmerReported: Boolean? = null,
 		districts: List<FilterTagUi>? = null,
 		taluks: List<FilterTagUi>? = null,
 		varieties: List<FilterTagUi>? = null,
 		polishType: List<FilterTagUi>? = null,
-		turmericType: List<FilterTagUi>? = null
+		turmericType: List<FilterTagUi>? = null,
 	){
 		_filtersState.update { currentFiltersState ->
 			when (currentFiltersState) {
 				is TenderCoconutFilterState -> currentFiltersState.copy(
-					cnfReady = currentFiltersState.cnfReady.copy(isSelected = harvest ?: currentFiltersState.cnfReady.isSelected),
-					mayBeReady = verified?.let { currentFiltersState.mayBeReady.copy(isSelected = it) } ?: currentFiltersState.mayBeReady,
+					cnfReady = currentFiltersState.cnfReady.copy(isSelected = cnfReady ?: currentFiltersState.cnfReady.isSelected),
+					mayBeReady = mayBeReady?.let { currentFiltersState.mayBeReady.copy(isSelected = it) } ?: currentFiltersState.mayBeReady,
+					farmerReported = farmerReported?.let { currentFiltersState.farmerReported.copy(isSelected = it) } ?: currentFiltersState.farmerReported,
 					districts = districts ?: currentFiltersState.districts,
 					taluks = taluks ?: currentFiltersState.taluks,
-					varieties = varieties ?: currentFiltersState.varieties
+					varieties = varieties ?: currentFiltersState.varieties,
 				)
 				
 				is DryCoconutFilterState -> currentFiltersState.copy(
-					cnfReady = currentFiltersState.cnfReady.copy(isSelected = harvest ?: currentFiltersState.cnfReady.isSelected),
-					mayBeReady = verified?.let { currentFiltersState.mayBeReady.copy(isSelected = it) } ?: currentFiltersState.mayBeReady,
+					cnfReady = currentFiltersState.cnfReady.copy(isSelected = cnfReady ?: currentFiltersState.cnfReady.isSelected),
+					mayBeReady = mayBeReady?.let { currentFiltersState.mayBeReady.copy(isSelected = it) } ?: currentFiltersState.mayBeReady,
+					farmerReported = farmerReported?.let { currentFiltersState.farmerReported.copy(isSelected = it) } ?: currentFiltersState.farmerReported,
 					districts = districts ?: currentFiltersState.districts,
 					taluks = taluks ?: currentFiltersState.taluks,
-					varieties = varieties ?: currentFiltersState.varieties
+					varieties = varieties ?: currentFiltersState.varieties,
 				)
 				
 				is TurmericFilterState -> currentFiltersState.copy(
-					cnfReady = currentFiltersState.cnfReady.copy(isSelected = harvest ?: currentFiltersState.cnfReady.isSelected),
-					mayBeReady = verified?.let { currentFiltersState.mayBeReady.copy(isSelected = it) } ?: currentFiltersState.mayBeReady,
+					cnfReady = currentFiltersState.cnfReady.copy(isSelected = cnfReady ?: currentFiltersState.cnfReady.isSelected),
+					mayBeReady = mayBeReady?.let { currentFiltersState.mayBeReady.copy(isSelected = it) } ?: currentFiltersState.mayBeReady,
+					farmerReported = farmerReported?.let { currentFiltersState.farmerReported.copy(isSelected = it) } ?: currentFiltersState.farmerReported,
 					districts = districts ?: currentFiltersState.districts,
 					taluks = taluks ?: currentFiltersState.taluks,
 					varieties = varieties ?: currentFiltersState.varieties,
 					polished = polishType ?: currentFiltersState.polished,
-					type = turmericType ?: currentFiltersState.type
+					type = turmericType ?: currentFiltersState.type,
 				)
 				
 				is BananaFilterState -> currentFiltersState.copy(
-					cnfReady = currentFiltersState.cnfReady.copy(isSelected = harvest ?: currentFiltersState.cnfReady.isSelected),
-					mayBeReady = verified?.let { currentFiltersState.mayBeReady.copy(isSelected = it) } ?: currentFiltersState.mayBeReady,
+					cnfReady = currentFiltersState.cnfReady.copy(isSelected = cnfReady ?: currentFiltersState.cnfReady.isSelected),
+					mayBeReady = mayBeReady?.let { currentFiltersState.mayBeReady.copy(isSelected = it) } ?: currentFiltersState.mayBeReady,
+					farmerReported = farmerReported?.let { currentFiltersState.farmerReported.copy(isSelected = it) } ?: currentFiltersState.farmerReported,
 					districts = districts ?: currentFiltersState.districts,
 					taluks = taluks ?: currentFiltersState.taluks,
-					varieties = varieties ?: currentFiltersState.varieties
+					varieties = varieties ?: currentFiltersState.varieties,
 				)
 				
 				else -> currentFiltersState

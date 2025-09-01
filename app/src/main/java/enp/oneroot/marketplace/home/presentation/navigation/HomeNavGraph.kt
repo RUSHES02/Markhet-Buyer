@@ -1,7 +1,6 @@
 package enp.oneroot.marketplace.home.presentation.navigation
 
 import android.os.Build
-import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.LaunchedEffect
@@ -82,14 +81,19 @@ fun NavGraphBuilder.homeNavGraph(
 				},
 				getFarms = homeViewModel::getCrops,
 				cropsState = cropsState,
-				setHarvestedFilter = { selected ->
+				setMaybeReadyFilter = { selected ->
 					homeViewModel.setFilters(
-						harvest = selected,
+						mayBeReady = selected
 					)
 				},
-				setVerifiedFilter = { selected ->
+				setCnfReadyFilter = { selected ->
 					homeViewModel.setFilters(
-						verified = selected
+						cnfReady = selected,
+					)
+				},
+				setFarmerReportedFilter = { selected ->
+					homeViewModel.setFilters(
+						farmerReported = selected
 					)
 				},
 				applyFilters = homeViewModel::applyFilters,
@@ -141,15 +145,16 @@ fun NavGraphBuilder.homeNavGraph(
 				navController = navController,
 				cropType = homeViewModel.cropType.value,
 				filtersState = filtersState,
-				setFilters = { harvest, verified, districts, taluks, varieties, polished, turmeric ->
+				setFilters = { cnfReady, pakkaReady,farmerReported, districts, taluks, varieties, polished, turmeric ->
 					homeViewModel.setFilters(
-						harvest = harvest,
-						verified = verified,
+						cnfReady = cnfReady,
+						mayBeReady = pakkaReady,
+						farmerReported = farmerReported,
 						districts = districts,
 						taluks = taluks,
 						varieties = varieties,
 						polishType = polished,
-						turmericType = turmeric
+						turmericType = turmeric,
 					)
 				},
 			)

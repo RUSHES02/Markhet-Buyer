@@ -171,4 +171,6 @@
     <string name="your_crops">Your Crops</string>
     <string name="add_more_crops">Add more crops</string>
     <string name="crops_you_re_growing">Crops you\'re growing</string>
+    <string name="farmer_reported">Farmer Reported</string>
+    <string name="crop_reported_type">Crop Reported Type</string>
 </resources>

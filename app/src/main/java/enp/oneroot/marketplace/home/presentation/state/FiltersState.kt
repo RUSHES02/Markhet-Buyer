@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.home.presentation.state
 
+import enp.oneroot.marketplace.home.domain.modal.CropReportedType
 import enp.oneroot.marketplace.home.domain.modal.FilterCategory
 import enp.oneroot.marketplace.home.presentation.modals.FilterTagUi
 
@@ -23,14 +24,21 @@ import enp.oneroot.marketplace.home.presentation.modals.FilterTagUi
 abstract class FiltersState(
 	open val cnfReady: FilterTagUi = FilterTagUi(
 		name = "Pakka Ready",
-		category = FilterCategory.HARVEST,
+		category = FilterCategory.PAKKA_READY,
 		isSelected = false
 	),
 	open val mayBeReady: FilterTagUi = FilterTagUi(
 		name = "May be ready",
-		category = FilterCategory.VERIFIED,
+		category = FilterCategory.MAYBE_READY,
 		isSelected = false
 	),
+	open val farmerReported: FilterTagUi = FilterTagUi(
+        name = "Farmer Reported",
+        category = FilterCategory.FARMER_REPORTED,
+        isSelected = false,
+    ),
+
+	open val cropReportedType: CropReportedType? = CropReportedType.MAYBE_READY,
 	open val districts: List<FilterTagUi> = emptyList<FilterTagUi>(),
 	open val taluks: List<FilterTagUi> = emptyList<FilterTagUi>(),
 	open val varieties: List<FilterTagUi> = emptyList<FilterTagUi>()

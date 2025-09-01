@@ -206,7 +206,7 @@ fun FarmPage(
 								)
 							}
 
-							CropReportedType.FARMER_SAID -> {
+							CropReportedType.FARMER_REPORTED -> {
 								Tag(
 									bgColor = farmerSaidColor,
 									text = stringResource(R.string.ready_now)

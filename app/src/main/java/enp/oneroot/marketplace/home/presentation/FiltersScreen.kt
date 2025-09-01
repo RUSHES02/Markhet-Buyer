@@ -34,6 +34,7 @@ import enp.oneroot.marketplace.home.domain.BananaFilters
 import enp.oneroot.marketplace.home.domain.DryCoconutFilters
 import enp.oneroot.marketplace.home.domain.TenderCocFilters
 import enp.oneroot.marketplace.home.domain.TurmericFilters
+import enp.oneroot.marketplace.home.domain.modal.CropReportedType
 import enp.oneroot.marketplace.home.domain.modal.FilterCategory
 import enp.oneroot.marketplace.home.presentation.components.FilterTag
 import enp.oneroot.marketplace.home.presentation.modals.FilterTagUi
@@ -50,13 +51,14 @@ fun FiltersScreen(
 	navController: NavController,
 	cropType: CropTypes,
 	setFilters: (
-		harvest: Boolean?,
-		verified: Boolean?,
+		cnfReady: Boolean?,
+		pakkaReady: Boolean?,
+		farmerReported: Boolean?,
 		districts: List<FilterTagUi>?,
 		taluks: List<FilterTagUi>?,
 		varieties: List<FilterTagUi>?,
 		polishType: List<FilterTagUi>?,
-		turmericType: List<FilterTagUi>?
+		turmericType: List<FilterTagUi>?,
 	) -> Unit,
 	filtersState: FiltersState
 ) {
@@ -70,9 +72,10 @@ fun FiltersScreen(
 	cnfReadyFilter = if (cropType == CropTypes.DRY_COCONUT) cnfReadyFilter.copy(name = stringResource(R.string.harvested))
 		else cnfReadyFilter.copy(name = stringResource(R.string.pakka_ready))
 	var mayBeReadyFilter = filtersState.mayBeReady.copy(name = stringResource(R.string.may_be_ready))
+	var farmerReportedFilter = filtersState.farmerReported.copy(name = stringResource(R.string.farmer_reported))
 	val polishedFilterList = (filtersState as? TurmericFilterState)?.polished?.toMutableList() ?: mutableListOf()
 	val typeFilterList = (filtersState as? TurmericFilterState)?.type?.toMutableList() ?: mutableListOf()
-	
+	val cropReportedType: CropReportedType? = filtersState.cropReportedType
 	val locationList = when (cropType) {
 		CropTypes.TENDER_COCONUT -> TenderCocFilters.districtMap[lngTag]
 		CropTypes.DRY_COCONUT -> DryCoconutFilters.districtMap[lngTag]
@@ -182,24 +185,43 @@ fun FiltersScreen(
 			}
 			
 			CategoryFilter(
-				category = stringResource(R.string.is_farm_verified),
+				category = stringResource(R.string.crop_reported_type),
 				list = mutableListOf(mayBeReadyFilter),
-				selectedList = mutableListOf(mayBeReadyFilter),
+				selectedList = mutableListOf(mayBeReadyFilter, cnfReadyFilter, farmerReportedFilter),
 				onAddFilter = { tag, selected ->
-					mayBeReadyFilter = mayBeReadyFilter.copy(isSelected = selected)
+					if (selected){
+						when(tag.category){
+                            FilterCategory.PAKKA_READY -> {
+								mayBeReadyFilter = mayBeReadyFilter.copy(isSelected = true)
+								cnfReadyFilter = cnfReadyFilter.copy(isSelected = false)
+								farmerReportedFilter = farmerReportedFilter.copy(isSelected = false)
+							}
+                            FilterCategory.MAYBE_READY -> {
+								mayBeReadyFilter = mayBeReadyFilter.copy(isSelected = true)
+								cnfReadyFilter = cnfReadyFilter.copy(isSelected = false)
+								farmerReportedFilter = farmerReportedFilter.copy(isSelected = false)
+							}
+                            FilterCategory.FARMER_REPORTED -> {
+								mayBeReadyFilter = mayBeReadyFilter.copy(isSelected = false)
+								cnfReadyFilter = cnfReadyFilter.copy(isSelected = false)
+								farmerReportedFilter = farmerReportedFilter.copy(isSelected = true)
+							}
+                            else -> {}
+                        }
+					}
 				}
 			)
 			
-			CategoryFilter(
-				category = if (cropType != CropTypes.DRY_COCONUT) stringResource(R.string.is_crop_ready_to_harvest)
-					else stringResource(R.string.is_harvested),
-				list = mutableListOf(cnfReadyFilter),
-				selectedList = mutableListOf(cnfReadyFilter),
-				onAddFilter = { tag, selected ->
-					cnfReadyFilter = cnfReadyFilter.copy(isSelected = selected)
-				}
-			)
-			
+//			CategoryFilter(
+//				category = if (cropType != CropTypes.DRY_COCONUT) stringResource(R.string.is_crop_ready_to_harvest)
+//					else stringResource(R.string.is_harvested),
+//				list = mutableListOf(cnfReadyFilter),
+//				selectedList = mutableListOf(cnfReadyFilter),
+//				onAddFilter = { tag, selected ->
+//					cnfReadyFilter = cnfReadyFilter.copy(isSelected = selected)
+//				}
+//			)
+//
 			Spacer(modifier = Modifier.weight(1f))
 			
 			CustomButton(
@@ -210,11 +232,12 @@ fun FiltersScreen(
 					setFilters(
 						cnfReadyFilter.isSelected,
 						mayBeReadyFilter.isSelected,
+						farmerReportedFilter.isSelected,
 						districtList,
 						talukList,
 						varietyFilterList,
 						polishedFilterList,
-						typeFilterList
+						typeFilterList,
 					)
 					navController.popBackStack()
 				}
@@ -273,6 +296,6 @@ private fun FiltersScreenPreview() {
 		cropType = CropTypes.TURMERIC,
 		filtersState = TenderCoconutFilterState(),
 		navController = rememberNavController(),
-		setFilters = { a, b, c, d, e, f, g -> },
+		setFilters = { a, b, c, d, e, f, g, h -> },
 	)
 }

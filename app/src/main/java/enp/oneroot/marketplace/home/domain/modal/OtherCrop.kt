@@ -33,7 +33,7 @@ data class OtherCrop(
         val distanceScore = when(cropReportedType){
             CropReportedType.MAYBE_READY -> 100 - (distance / 100 * 100).toInt()
             CropReportedType.PAKKA_READY -> ((100 - distance) / 4).toInt()
-            CropReportedType.FARMER_SAID -> ((100 - distance) / 4).toInt()
+            CropReportedType.FARMER_REPORTED -> ((100 - distance) / 4).toInt()
             null -> 0
         }
 //		val distanceScore = (100 - (distance / 100 * 100).toInt())

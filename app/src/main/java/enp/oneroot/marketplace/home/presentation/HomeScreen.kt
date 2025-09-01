@@ -90,7 +90,6 @@ import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.presentation.components.FilterTag
 import enp.oneroot.marketplace.home.presentation.components.HomeAppbar
-import enp.oneroot.marketplace.home.presentation.components.ProPlanDialog
 import enp.oneroot.marketplace.home.presentation.state.BottomSheetType
 import enp.oneroot.marketplace.home.presentation.state.FiltersState
 import enp.oneroot.marketplace.home.presentation.state.GetCropListState
@@ -117,8 +116,9 @@ fun HomeScreen(
 	getFarms: () -> Unit,
 	cropsState: GetCropListState<Crop>,
 	filteredCropsState: GetCropListState<Crop>,
-	setHarvestedFilter: (Boolean) -> Unit,
-	setVerifiedFilter: (Boolean) -> Unit,
+	setMaybeReadyFilter: (Boolean) -> Unit,
+	setCnfReadyFilter: (Boolean) -> Unit,
+	setFarmerReportedFilter: (Boolean) -> Unit,
 	applyFilters: () -> Unit,
 	filtersState: FiltersState,
 	toFilterPage: () -> Unit,
@@ -391,6 +391,13 @@ fun HomeScreen(
 		mayBeReadyFilter = filtersState.mayBeReady
 		mayBeReadyFilter = mayBeReadyFilter.copy(name = context.getString(R.string.may_be_ready))
 	}
+
+	var farmerReportedFilter by remember { mutableStateOf(filtersState.farmerReported) }
+	LaunchedEffect(filtersState.farmerReported) {
+		farmerReportedFilter = filtersState.farmerReported
+		farmerReportedFilter = farmerReportedFilter.copy(name = context.getString(R.string.farmer_reported))
+	}
+
 	Box {
 		BottomSheetScaffold(
 			modifier = Modifier
@@ -411,11 +418,11 @@ fun HomeScreen(
 						priceEditDialog = true
 					},
 					onHarvestFilter = { selected ->
-						setHarvestedFilter(selected)
+						setMaybeReadyFilter(selected)
 						applyFilters()
 					},
 					onVerifiedFilter = { selected ->
-						setVerifiedFilter(selected)
+						setCnfReadyFilter(selected)
 						applyFilters()
 					},
 					toFilterPage = {
@@ -493,7 +500,7 @@ fun HomeScreen(
 									FilterTag(
 										filterTag = cnfReadyFilter,
 										onClick = { applied ->
-											setHarvestedFilter(applied)
+											setCnfReadyFilter(applied)
 											applyFilters()
 										},
 									)
@@ -502,7 +509,15 @@ fun HomeScreen(
 									FilterTag(
 										filterTag = mayBeReadyFilter,
 										onClick = { applied ->
-											setVerifiedFilter(applied)
+											setMaybeReadyFilter(applied)
+											applyFilters()
+										},
+									)
+
+									FilterTag(
+										filterTag = farmerReportedFilter,
+										onClick = { applied ->
+											setFarmerReportedFilter(applied)
 											applyFilters()
 										},
 									)

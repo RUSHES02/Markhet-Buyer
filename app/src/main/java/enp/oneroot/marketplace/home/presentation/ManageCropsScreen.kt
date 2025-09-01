@@ -62,7 +62,15 @@ fun ManageCropsScreen(
 ) {
 	val mixPanel: MixpanelAPI = koinInject()
 	val cleverTap: CleverTapAPI = koinInject()
-	val cropsNotAdded = CropTypes.entries.filterNot { it in savedCropList }
+	val cropList = listOf(
+		CropTypes.TENDER_COCONUT,
+		CropTypes.DRY_COCONUT,
+		CropTypes.BANANA,
+		CropTypes.TURMERIC,
+		CropTypes.MAIZE,
+		CropTypes.SUNFLOWER,
+	)
+	val cropsNotAdded = cropList.filterNot { it in savedCropList }
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
@@ -89,7 +97,7 @@ fun ManageCropsScreen(
 					.fillMaxSize()
 					.background(surfaceColor)
 					.padding(innerPadding)
-//					.padding(16.dp)
+					.padding(16.dp)
 					.verticalScroll(rememberScrollState()),
 				horizontalAlignment = Alignment.CenterHorizontally,
 				verticalArrangement = Arrangement.spacedBy(16.dp)
