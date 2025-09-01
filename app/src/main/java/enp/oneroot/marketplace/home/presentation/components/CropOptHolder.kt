@@ -242,7 +242,7 @@ fun CropOptHolder(
 								placeholder = painterResource(R.drawable.ic_no_crop), // local drawable
 								error = painterResource(R.drawable.ic_no_crop), // optional error image
 								contentScale = ContentScale.Crop,
-								modifier = modifier
+								modifier = Modifier
 									.height(40.dp)
 									.aspectRatio(1f)
 							)

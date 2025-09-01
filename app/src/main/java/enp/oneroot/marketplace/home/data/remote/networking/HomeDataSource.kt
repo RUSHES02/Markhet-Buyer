@@ -1,8 +1,11 @@
 package enp.oneroot.marketplace.home.data.remote.networking
 
+import enp.oneroot.marketplace.authentication.data.remote.dto.BuyerDto
+import enp.oneroot.marketplace.authentication.data.remote.mapper.toBuyer
 import enp.oneroot.marketplace.core.data.networking.constructUrl
 import enp.oneroot.marketplace.core.data.networking.cropJson
 import enp.oneroot.marketplace.core.data.networking.safeCall
+import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.domain.util.NetworkError
 import enp.oneroot.marketplace.core.domain.util.Result
 import enp.oneroot.marketplace.core.domain.util.map
@@ -46,6 +49,18 @@ class HomeDataSource(
 			}
 		}.map {
 			cropJson.decodeFromString(GetCropDto.serializer(), it)
+		}
+	}
+
+	suspend fun getBuyer(userId: String): Result<Buyer, NetworkError> {
+		return safeCall<BuyerDto> {
+			httpClient.get(
+				urlString = constructUrl("/users/$userId")
+			){
+
+			}
+		}.map {
+			it.toBuyer()
 		}
 	}
 }

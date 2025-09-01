@@ -11,6 +11,6 @@ import kotlinx.coroutines.flow.Flow
  */
 interface HomeRepository {
 	suspend fun getCropList(page: Int, limit: Int): Result<List<Crop>, NetworkError>
-	suspend fun getBuyerDetails(): Flow<Buyer>
+	suspend fun getBuyerDetails(userId: String): Flow<Buyer>
 	suspend fun getCropById(id: String): Result<Crop, NetworkError>
 }

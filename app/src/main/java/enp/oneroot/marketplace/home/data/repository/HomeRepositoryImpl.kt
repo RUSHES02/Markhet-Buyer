@@ -3,10 +3,12 @@ package enp.oneroot.marketplace.home.data.repository
 import enp.oneroot.marketplace.core.data.local.CropTypeManager
 import enp.oneroot.marketplace.core.data.local.dao.BuyerDao
 import enp.oneroot.marketplace.core.data.local.mapper.toBuyer
+import enp.oneroot.marketplace.core.data.local.mapper.toBuyerEntity
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.domain.util.NetworkError
 import enp.oneroot.marketplace.core.domain.util.Result
 import enp.oneroot.marketplace.core.domain.util.map
+import enp.oneroot.marketplace.core.domain.util.onSuccess
 import enp.oneroot.marketplace.core.presentation.utils.getCropName
 import enp.oneroot.marketplace.home.data.remote.dto.BananaDto
 import enp.oneroot.marketplace.home.data.remote.dto.DryCoconutDto
@@ -107,7 +109,12 @@ class HomeRepositoryImpl(
 	 *         This likely indicates a data integrity issue or an unexpected state in the data source.
 	 *         The exception is re-thrown to propagate the error to the caller.
 	 */
-	override suspend fun getBuyerDetails(): Flow<Buyer> {
+	override suspend fun getBuyerDetails(userId: String): Flow<Buyer> {
+		val buyerResult = homeDataSource.getBuyer(userId)
+		buyerResult.onSuccess { buyer ->
+			buyerDao.updateBuyer(buyer.toBuyerEntity())
+		}
+
 		return buyerDao.getBuyerDetails().map { entity ->
 			try {
 				entity.toBuyer()
