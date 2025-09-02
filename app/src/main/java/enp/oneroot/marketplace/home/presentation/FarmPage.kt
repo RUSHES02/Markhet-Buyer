@@ -471,7 +471,7 @@ private fun DryCoconutDetails(dryCoconut: DryCoconut){
 
 @Composable
 private fun TurmericDetails(turmeric: Turmeric){
-	fun getQty(qty: Double): String {
+	fun getQty(qty: Float): String {
 		return when {
 			(qty < 0.0) -> { "${qty * 100} Kg" }
 			qty in 0.0..10.0 -> { "${qty * 100} Quintal" }
