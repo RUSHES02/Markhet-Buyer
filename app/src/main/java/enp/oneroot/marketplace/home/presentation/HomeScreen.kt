@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -135,7 +136,7 @@ fun HomeScreen(
 	val context = LocalContext.current
 	val analytics: Analytics = koinInject()
 	val sheetState = rememberStandardBottomSheetState(
-		initialValue = SheetValue.PartiallyExpanded,
+		initialValue = SheetValue.Expanded,
 		skipHiddenState = false,
 		confirmValueChange = { newState ->
 			newState != SheetValue.Hidden
@@ -569,9 +570,40 @@ fun HomeScreen(
 				}
 			},
 			sheetDragHandle = {
-				BottomSheetDefaults.DragHandle(
-					color = secondaryColor2,
-				)
+				Column(
+					modifier = Modifier
+						.fillMaxWidth(),
+					horizontalAlignment = Alignment.CenterHorizontally,
+//					verticalArrangement = Arrangement.spacedBy(4.dp)
+				) {
+					Row(
+						modifier = Modifier
+							.fillMaxWidth()
+							.padding(2.dp),
+						horizontalArrangement = Arrangement.spacedBy(
+							2.dp,
+							alignment = Alignment.CenterHorizontally
+						),
+						verticalAlignment = Alignment.CenterVertically
+					) {
+						Text(
+							text = "Scroll up",
+							style = MaterialTheme.typography.titleSmall,
+							color = greyPrimary2
+						)
+						Icon(
+							modifier = Modifier
+								.size(15.dp),
+							imageVector = ImageVector.vectorResource(R.drawable.ic_arrow_up),
+							contentDescription = "",
+							tint = greyPrimary2
+						)
+					}
+
+					BottomSheetDefaults.DragHandle(
+						color = secondaryColor2,
+					)
+				}
 			},
 		) { innerPadding ->
 			Box(
