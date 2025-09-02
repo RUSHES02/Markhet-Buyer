@@ -14,6 +14,7 @@ data class Sunflower(
     override val farmer: Farmer,
     override val variety: String?,
     override val isReadyToHarvest: Boolean,
+    override val nextHarvestDate: String? = null,
     override val score: Int,
     override val distance: Double = 0.0,
     override val isVerified: Boolean,

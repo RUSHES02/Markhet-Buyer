@@ -14,6 +14,7 @@ data class OtherCrop(
     override val farmer: Farmer,
     override val variety: String?,
     override val isReadyToHarvest: Boolean,
+    override val nextHarvestDate: String? = null,
     override val score: Int,
     override val distance: Double = 0.0,
     override val isVerified: Boolean,
@@ -25,7 +26,7 @@ data class OtherCrop(
     override val cropCoordinates: Coordinates?,
     override val createdAt: String?,
     override val images: List<String>,
-    override val infoTags: List<String>
+    override val infoTags: List<String> = emptyList()
 ): Crop(), CropTransformer{
     override fun setDistance(distance: Double): OtherCrop = copy(distance = distance)
 

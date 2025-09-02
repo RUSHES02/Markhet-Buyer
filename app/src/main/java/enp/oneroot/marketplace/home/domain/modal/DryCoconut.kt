@@ -12,6 +12,7 @@ import java.time.temporal.ChronoUnit
 data class DryCoconut(
     override val cropId: String,
     override val isReadyToHarvest: Boolean = false,
+	override val nextHarvestDate: String? = null,
     override val variety: String? = null,
     override val farmer: Farmer,
     override val distance: Double = 0.0,

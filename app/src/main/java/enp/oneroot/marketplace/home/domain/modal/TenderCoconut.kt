@@ -12,6 +12,7 @@ import java.time.temporal.ChronoUnit
 data class TenderCoconut(
     override val cropId: String,
     override val isReadyToHarvest: Boolean = false,
+    override val nextHarvestDate: String? = null,
     override val variety: String? = null,
     override val farmer: Farmer,
     override val distance: Double = 0.0,
@@ -29,12 +30,11 @@ data class TenderCoconut(
 
     val hasSpots: Boolean? = null,
     val isImageVarified: Boolean? = null,
-    val ageOfTree: Int? = null,
-    val chutePercentage: Int? = null,
+    val ageOfTree: Float? = null,
+    val chutePercentage: Float? = null,
     val generalHarvestCycleInDays: Int? = null,
-    val heightOfTree: Int? = null,
+    val heightOfTree: Float? = null,
     val lastHarvestDate: String? = null,
-    val nextHarvestDate: String? = null,
     val numberOfNuts: Int? = null,
     val numberOfTrees: Int? = null,
     val nutsFromLastHarvest: Int? = null,

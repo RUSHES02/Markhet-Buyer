@@ -4,10 +4,11 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 sealed class CropDto {
-	abstract val farm: FarmDto?
+	abstract val farm: FarmDto
 	abstract val id: String
 	abstract val isVerified: Boolean?
 	abstract val isReadyToHarvest: Boolean?
+	abstract val nextHarvestDate: String?
 	abstract val score: Int?
 	abstract val meta: List<MetaTagsDto>
 	abstract val isPremium: Boolean?
@@ -15,7 +16,10 @@ sealed class CropDto {
 	abstract val price: Int?
 	abstract  val quantity: Int?
 	abstract val cropCoordinates: CoordinatesDto?
-	abstract val cropReportedType: String?
+	abstract val cropStatus: String?
 	abstract val createdAt: String?
 	abstract val images: List<String>?
+	abstract val cropName: String
+	abstract val otherVarietySelected: Boolean?
+	abstract val otherVarietyName: String?
 }

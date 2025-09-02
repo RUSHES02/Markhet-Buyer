@@ -11,13 +11,14 @@ sealed class Crop{
 	abstract val farmer: Farmer
 	abstract val variety: String?
 	abstract val isReadyToHarvest: Boolean
+	abstract val nextHarvestDate: String?
 	abstract val score: Int
 	abstract val distance: Double
 	abstract val isVerified: Boolean
 	abstract val isPremium: Boolean?
 	abstract val measure: String?
 	abstract val price: Int?
-	abstract  val quantity: Int?
+	abstract val quantity: Int?
 	abstract val cropReportedType: CropReportedType?
 	abstract val cropCoordinates: Coordinates?
 	abstract val createdAt: String?

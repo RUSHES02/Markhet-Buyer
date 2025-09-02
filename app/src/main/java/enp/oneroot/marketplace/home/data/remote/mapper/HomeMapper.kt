@@ -38,7 +38,7 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
         numberOfTrees = numberOfTrees,
         nutsFromLastHarvest = nutsFromLastHarvest,
         score = score ?: 0,
-        variety = tenderCoconutVariety,
+        variety = tenderCoconutVariety ?: if (otherVarietySelected == true) otherVarietyName else null,
         farmer = farm.toFarmer(),
         infoTags = meta.map { it.value },
         isPremium = isPremium == true,
@@ -46,7 +46,7 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
         price = price,
         quantity = quantity,
         cropCoordinates = cropCoordinates?.toCoordinates(),
-        cropReportedType = when (cropReportedType?.lowercase()) {
+        cropReportedType = when (cropStatus?.lowercase()) {
 			"farmer_reported" -> CropReportedType.FARMER_REPORTED
 			"maybe_ready" -> CropReportedType.MAYBE_READY
 			"pakka_ready" -> CropReportedType.PAKKA_READY
@@ -65,6 +65,7 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 		isReadyToHarvest = isHarvested == true,
 		farmer = farm.toFarmer(),
 		score = score ?: 0,
+		variety = dryCoconutVariety ?: if (otherVarietySelected == true) otherVarietyName else null,
 		generalHarvestCycleInDays = generalHarvestCycleInDays,
 		images = images ?: emptyList(),
 		isHarvested = isHarvested == true,
@@ -74,14 +75,14 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 		isWithSemiHusk = isWithSemiHusk == true,
 		numberOfNutsAvailable = numberOfNutsAvailable,
 		numberOfTrees = 0,
-		readyToHarvestDate = readyToHarvestDate,
+		nextHarvestDate = nextHarvestDate,
 		infoTags = meta.map { it.value },
 		isPremium = isPremium == true,
 		measure = measure,
 		price = price,
 		quantity = quantity,
 		cropCoordinates = cropCoordinates?.toCoordinates(),
-		cropReportedType = when (cropReportedType?.lowercase()) {
+		cropReportedType = when (cropStatus?.lowercase()) {
 			"farmer_reported" -> CropReportedType.FARMER_REPORTED
 			"maybe_ready" -> CropReportedType.MAYBE_READY
 			"pakka_ready" -> CropReportedType.PAKKA_READY
@@ -96,7 +97,7 @@ fun BananaDto.toBanana(): Banana {
 	return Banana(
 		cropId = id,
 		isReadyToHarvest = isReadyToHarvest == true,
-		variety = bananaVariety,
+		variety = bananaVariety ?: if (otherVarietySelected == true) otherVarietyName else null,
 		farmer = farm.toFarmer(),
 		score = score ?: 0,
 		cutCount = cutCount,
@@ -105,7 +106,6 @@ fun BananaDto.toBanana(): Banana {
 		isVerified = isVerified == true,
 		numberOfTrees = numberOfTrees,
 		numberOfTreesRTH = numberOfTreesRTH,
-		readyToHarvestDate = readyToHarvestDate,
 		tarShape = tarShape,
 		tarWeight = tarWeight,
 		infoTags = meta.map { it.value },
@@ -114,7 +114,7 @@ fun BananaDto.toBanana(): Banana {
 		price = price,
 		quantity = quantity,
 		cropCoordinates = cropCoordinates?.toCoordinates(),
-		cropReportedType = when (cropReportedType?.lowercase()) {
+		cropReportedType = when (cropStatus?.lowercase()) {
 			"farmer_reported" -> CropReportedType.FARMER_REPORTED
 			"maybe_ready" -> CropReportedType.MAYBE_READY
 			"pakka_ready" -> CropReportedType.PAKKA_READY
@@ -145,7 +145,7 @@ fun TurmericDto.toTurmeric(): Turmeric {
 	return Turmeric(
 		cropId = id,
 		farmer = farm.toFarmer(),
-		variety = turmericVariety,
+		variety = turmericVariety ?: if (otherVarietySelected == true) otherVarietyName else null,
 		isReadyToHarvest = isHarvested == true,
 		score = score ?: 0,
 		bulbQuantity = bulbQuantity,
@@ -157,14 +157,13 @@ fun TurmericDto.toTurmeric(): Turmeric {
 		region = region,
 		isVerified = isVerified == true,
 		generalHarvestCycleInDays = generalHarvestCycleInDays,
-		readyToHarvestDate = readyToHarvestDate,
 		infoTags = meta.map { it.value },
 		isPremium = isPremium == true,
 		measure = measure,
 		price = price,
 		quantity = quantity,
 		cropCoordinates = cropCoordinates?.toCoordinates(),
-		cropReportedType = when (cropReportedType?.lowercase()) {
+		cropReportedType = when (cropStatus?.lowercase()) {
 			"farmer_reported" -> CropReportedType.FARMER_REPORTED
 			"maybe_ready" -> CropReportedType.MAYBE_READY
 			"pakka_ready" -> CropReportedType.PAKKA_READY
@@ -179,7 +178,7 @@ fun MazeDto.toMaze(): Maze {
 	return Maze(
         cropId = id,
         isReadyToHarvest = isReadyToHarvest == true,
-        variety = mazeVariety,
+        variety = maizeVariety ?: if (otherVarietySelected == true) otherVarietyName else null,
         farmer = farm.toFarmer(),
         score = score ?: 0,
         isPremium = isPremium == true,
@@ -187,7 +186,7 @@ fun MazeDto.toMaze(): Maze {
         price = price,
         quantity = quantity,
         cropCoordinates = cropCoordinates?.toCoordinates(),
-        cropReportedType = when (cropReportedType?.lowercase()) {
+        cropReportedType = when (cropStatus?.lowercase()) {
             "farmer_reported" -> CropReportedType.FARMER_REPORTED
             "maybe_ready" -> CropReportedType.MAYBE_READY
             "pakka_ready" -> CropReportedType.PAKKA_READY
@@ -205,7 +204,7 @@ fun SunflowerDto.toSunflower(): Sunflower {
 	return Sunflower(
 		cropId = id,
 		isReadyToHarvest = isReadyToHarvest == true,
-		variety = sunflowerVariety,
+		variety = sunflowerVariety ?: if (otherVarietySelected == true) otherVarietyName else null,
 		farmer = farm.toFarmer(),
 		score = score ?: 0,
 		isPremium = isPremium == true,
@@ -213,7 +212,7 @@ fun SunflowerDto.toSunflower(): Sunflower {
 		price = price,
 		quantity = quantity,
 		cropCoordinates = cropCoordinates?.toCoordinates(),
-		cropReportedType = when (cropReportedType?.lowercase()) {
+		cropReportedType = when (cropStatus?.lowercase()) {
 			"farmer_reported" -> CropReportedType.FARMER_REPORTED
 			"maybe_ready" -> CropReportedType.MAYBE_READY
 			"pakka_ready" -> CropReportedType.PAKKA_READY
@@ -239,7 +238,7 @@ fun OtherCropDto.toOtherCrop(): OtherCrop {
 		price = price,
 		quantity = quantity,
 		cropCoordinates = cropCoordinates?.toCoordinates(),
-		cropReportedType = when (cropReportedType?.lowercase()) {
+		cropReportedType = when (cropStatus?.lowercase()) {
 			"farmer_reported" -> CropReportedType.FARMER_REPORTED
 			"maybe_ready" -> CropReportedType.MAYBE_READY
 			"pakka_ready" -> CropReportedType.PAKKA_READY

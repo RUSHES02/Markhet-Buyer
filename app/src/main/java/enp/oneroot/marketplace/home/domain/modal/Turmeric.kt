@@ -12,6 +12,7 @@ import java.time.temporal.ChronoUnit
 data class Turmeric(
     override val cropId: String,
     override val isReadyToHarvest: Boolean = false,
+	override val nextHarvestDate: String? = null,
     override val variety: String? = null,
     override val farmer: Farmer,
     override val distance: Double = 0.0,
@@ -27,9 +28,9 @@ data class Turmeric(
 	override val images: List<String> = emptyList(),
 	override val infoTags: List<String> = emptyList(),
 
-	val bulbQuantity: Double? = null,
-    val fingerQuantity: Double? = null,
-    val totalQuantity: Double? = null,
+	val bulbQuantity: Float? = null,
+    val fingerQuantity: Float? = null,
+    val totalQuantity: Float? = null,
     val polishType: String? = null,
     val turmericType: String? = null,
     val region: String? = null,
@@ -101,7 +102,7 @@ data class Turmeric(
 	
 	private fun getQty(): String {
 		return when {
-			(totalQuantity == null || totalQuantity == 0.0) -> { "-- Tonne" }
+			(totalQuantity == null || totalQuantity == 0.0f) -> { "-- Tonne" }
 			(totalQuantity < 0.0) -> { "${totalQuantity * 100} Kg" }
 			totalQuantity in 0.0..10.0 -> { "$totalQuantity Quintal" }
 			totalQuantity > 10 -> { "${totalQuantity / 10} Tonne" }

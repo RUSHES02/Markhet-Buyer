@@ -23,6 +23,7 @@ import java.time.temporal.ChronoUnit
 data class Banana(
     override val cropId: String,
     override val isReadyToHarvest: Boolean = false,
+	override val nextHarvestDate: String? = null,
     override val variety: String? = null,
     override val farmer: Farmer,
     override val distance: Double = 0.0,
@@ -45,7 +46,7 @@ data class Banana(
     val numberOfTreesRTH: Int? = null,
     val readyToHarvestDate: String? = null,
     val tarShape: String? = null,
-    val tarWeight: Double? = null,
+    val tarWeight: Float? = null,
 ):Crop(), CropTransformer{
 	
 	/**
