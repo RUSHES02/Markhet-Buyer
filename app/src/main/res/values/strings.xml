@@ -164,7 +164,7 @@
     <string name="photos">Photos</string>
     <string name="rates">Rates</string>
     <string name="pro_plan_subheading">Call us to unlock its full benefits</string>
-    <string name="pro_plan_heading">You have found a Pro Plan !</string>
+    <string name="pro_plan_heading">Pro Plan Required</string>
     <string name="let_s_talk">Let\'s Talk</string>
     <string name="expected_price">Expected Price:</string>
     <string name="add_new">Add New</string>
@@ -173,4 +173,9 @@
     <string name="crops_you_re_growing">Crops you\'re growing</string>
     <string name="farmer_reported">Farmer Reported</string>
     <string name="crop_reported_type">Crop Reported Type</string>
+    <string name="pro_fea_1_head">Farmer Reported</string>
+    <string name="locked_farms">Locked Farms</string>
+    <string name="pro_fea_1_subhead">The farmer has reported that the crop is ready for harvest.</string>
+    <string name="pro_fea_2_subhead">Our company has verified that the crop is ready to harvest.</string>
+    <string name="pro_fea_3_subhead">Farms with many trees and top-quality crops reserved for Pro Plan users.</string>
 </resources>
