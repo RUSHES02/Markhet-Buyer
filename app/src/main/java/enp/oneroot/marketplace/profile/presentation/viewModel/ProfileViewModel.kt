@@ -13,6 +13,8 @@ import enp.oneroot.marketplace.core.domain.util.onError
 import enp.oneroot.marketplace.core.domain.util.onSuccess
 import enp.oneroot.marketplace.core.presentation.utils.ChatHelper
 import enp.oneroot.marketplace.core.presentation.utils.getCropName
+import enp.oneroot.marketplace.home.domain.HomeRepository
+import enp.oneroot.marketplace.home.presentation.state.CropState
 import enp.oneroot.marketplace.home.presentation.state.GetDailyPriceState
 import enp.oneroot.marketplace.marketPrices.domain.MarketPriceRepository
 import enp.oneroot.marketplace.marketPrices.presentation.state.MarketPriceState
@@ -32,6 +34,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class ProfileViewModel(
+	private val homeRepository: HomeRepository,
 	private val profileRepository: ProfileRepository,
 	private val tokenManager: TokenManager,
 	private val cropTypeManager: CropTypeManager,
@@ -60,6 +63,7 @@ class ProfileViewModel(
 			try {
 				val buyer = profileRepository.getBuyerDetails()
 				_buyerFlow.update { buyer }
+				Log.d("ProfileVm", "Buyer: $buyer")
 			} catch (e: Exception) {
 			}
 		}
@@ -181,47 +185,7 @@ class ProfileViewModel(
 			)
 		}
 	}
-	
-	private val _updateCropState = MutableStateFlow(UpdateDetailState())
-	val updateCropState = _updateCropState.asStateFlow()
-	fun updateCrop(crop: CropTypes){
-		if (cropType != crop) {
-			viewModelScope.launch(Dispatchers.IO)  {
-				_updateCropState.update { it.copy(loading = true) }
-				profileRepository
-					.updateCrop(getCropName(crop))
-					.onSuccess {
-						_updateCropState.update {
-							it.copy(
-								success = true,
-								loading = false
-							)
-						}
-						cropTypeManager.saveCropType(crop)
-						cropType = crop
-					}
-					.onError {
-						_updateCropState.update {
-							it.copy(
-								loading = false,
-								success = false
-							)
-						}
-						_events.send(ErrorEvent.Error(it))
-					}
-			}
-		}
-	}
-	
-	fun clearCropState(){
-		_updateCropState.update {
-			it.copy(
-				loading = false,
-				success = false,
-			)
-		}
-	}
-	
+
 	private val _logoutState = MutableStateFlow(LogoutState())
 	val logoutState = _logoutState.asStateFlow()
 	fun logout(context: Context) {
@@ -270,6 +234,78 @@ class ProfileViewModel(
 				.onError {
 					_marketPriceState.update { state ->
 						state.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
+		}
+	}
+
+	private val _updateCropState = MutableStateFlow(CropState())
+	val updateCropState = _updateCropState.asStateFlow()
+	fun addCrop(cropType: CropTypes){
+		viewModelScope.launch {
+			_updateCropState.update { it.copy(loading = true) }
+			var crops = buyerFlow.value.crops
+			crops = crops + cropType
+			val userId = buyerFlow.value.id
+//			_buyerFlow.update {
+//				it.copy(
+//					crops = crops
+//				)
+//			}
+
+			homeRepository.updateCrops(
+				crops = crops.map { getCropName(it) },
+				userId = userId
+			)
+				.onSuccess {
+					_updateCropState.update {
+						it.copy(
+							loading = false,
+							success = true
+						)
+					}
+				}
+				.onError {
+					_updateCropState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
+		}
+	}
+
+	fun deleteCrop(cropType: CropTypes){
+		viewModelScope.launch {
+			_updateCropState.update { it.copy(loading = true) }
+			var crops = buyerFlow.value.crops
+			crops = crops - cropType
+			val userId = buyerFlow.value.id
+//			_buyerFlow.update {
+//				it.copy(
+//					crops = crops
+//				)
+//			}
+
+			homeRepository.updateCrops(
+				crops = crops.map { getCropName(it) },
+				userId = userId
+			)
+				.onSuccess {
+					_updateCropState.update {
+						it.copy(
+							loading = false,
+							success = true
+						)
+					}
+				}
+				.onError {
+					_updateCropState.update {
+						it.copy(
 							loading = false,
 							success = false
 						)

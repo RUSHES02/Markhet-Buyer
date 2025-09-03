@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.util.Log
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -22,7 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -39,7 +37,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -48,9 +45,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import coil3.compose.rememberAsyncImagePainter
-import coil3.request.CachePolicy
-import coil3.request.ImageRequest
 import enp.oneroot.marketplace.BuildConfig
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.analytics.Analytics
@@ -70,7 +64,6 @@ import enp.oneroot.marketplace.ui.theme.greySecondary1
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.greyTertiary2
-import enp.oneroot.marketplace.ui.theme.primaryColor3
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 import org.koin.compose.koinInject
@@ -84,6 +77,7 @@ fun ProfileScreen(
 	languageState: UpdateDetailState,
 	clearLanguageState: () -> Unit,
 	toPriceScreen: () -> Unit,
+	toManageCrops: () -> Unit,
 	buyerDetails: Buyer?,
 	logout: () -> Unit,
 	logoutState: LogoutState,
@@ -244,9 +238,9 @@ fun ProfileScreen(
 						}
 					)
 					ProfileOptions(
-						name = "Change Crop",
+						name = stringResource(R.string.manage_crops),
 						onClick = {
-							cropEditDialog = true
+							toManageCrops()
 						}
 					)
 					ProfileOptions(
@@ -326,5 +320,6 @@ private fun ProfileScreenPreview() {
         cropType = CropTypes.TENDER_COCONUT,
         clearLanguageState = { },
         toPriceScreen = {},
+		toManageCrops = {},
     )
 }

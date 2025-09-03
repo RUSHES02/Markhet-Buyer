@@ -486,7 +486,7 @@ class HomeViewModel (
 	val updateCropState = _updateCropState.asStateFlow()
 	fun addCrop(cropType: CropTypes){
 		viewModelScope.launch {
-			_cropsState.update { it.copy(loading = true) }
+			_updateCropState.update { it.copy(loading = true) }
 			var crops = buyerFlow.value.crops
 			crops = crops + cropType
 			val userId = buyerFlow.value.id
@@ -501,7 +501,7 @@ class HomeViewModel (
 				userId = userId
 			)
 				.onSuccess {
-					_cropsState.update {
+					_updateCropState.update {
 						it.copy(
 							loading = false,
 							success = true
@@ -509,7 +509,7 @@ class HomeViewModel (
 					}
 				}
 				.onError {
-					_cropsState.update {
+					_updateCropState.update {
 						it.copy(
 							loading = false,
 							success = false
@@ -521,7 +521,7 @@ class HomeViewModel (
 
 	fun deleteCrop(cropType: CropTypes){
 		viewModelScope.launch {
-			_cropsState.update { it.copy(loading = true) }
+			_updateCropState.update { it.copy(loading = true) }
 			var crops = buyerFlow.value.crops
 			crops = crops - cropType
 			val userId = buyerFlow.value.id
@@ -536,7 +536,7 @@ class HomeViewModel (
 				userId = userId
 			)
 				.onSuccess {
-					_cropsState.update {
+					_updateCropState.update {
 						it.copy(
 							loading = false,
 							success = true
@@ -544,7 +544,7 @@ class HomeViewModel (
 					}
 				}
 				.onError {
-					_cropsState.update {
+					_updateCropState.update {
 						it.copy(
 							loading = false,
 							success = false
