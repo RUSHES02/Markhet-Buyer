@@ -164,11 +164,20 @@
     <string name="photos">फ़ोटो</string>
     <string name="rates">दरें</string>
     <string name="pro_plan_subheading">इसकी पूरी सुविधाएँ अनलॉक करने के लिए हमें कॉल करें</string>
-    <string name="pro_plan_heading">आपको प्रो प्लान मिला है!</string>
     <string name="let_s_talk">आइए बात करें</string>
     <string name="expected_price">अपेक्षित मूल्य:</string>
     <string name="add_new">नया जोड़ें</string>
     <string name="your_crops">आपकी फसलें</string>
     <string name="add_more_crops">और फसलें जोड़ें</string>
     <string name="crops_you_re_growing">आप जो फसलें उगा रहे हैं</string>
+    <string name="pro_plan_heading">प्रो योजना आवश्यक</string>
+    <string name="farmer_reported">किसान ने रिपोर्ट की</string>
+    <string name="crop_reported_type">फसल रिपोर्ट का प्रकार</string>
+    <string name="pro_fea_1_head">किसान ने रिपोर्ट की</string>
+    <string name="locked_farms">लॉक की गई फ़ार्म</string>
+    <string name="pro_fea_1_subhead">किसान ने रिपोर्ट की है कि फसल कटाई के लिए तैयार है।</string>
+    <string name="pro_fea_2_subhead">हमारी कंपनी ने सत्यापित किया है कि फसल कटाई के लिए तैयार है।</string>
+    <string name="pro_fea_3_subhead">कई पेड़ों और उच्च गुणवत्ता वाली फसलों वाले फ़ार्म केवल प्रो योजना उपयोगकर्ताओं के लिए सुरक्षित हैं।</string>
+    <string name="scroll_up">ऊपर स्क्रॉल करें</string>
+    <string name="scroll_down">नीचे स्क्रॉल करें</string>
 </resources>

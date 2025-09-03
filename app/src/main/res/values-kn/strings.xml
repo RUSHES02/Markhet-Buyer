@@ -164,11 +164,20 @@
     <string name="photos">ಫೋಟೋಗಳು</string>
     <string name="rates">ದರಗಳು</string>
     <string name="pro_plan_subheading">ಇದರ ಸಂಪೂರ್ಣ ಪ್ರಯೋಜನಗಳನ್ನು ಪಡೆಯಲು ನಮಗೆ ಕರೆ ಮಾಡಿ</string>
-    <string name="pro_plan_heading">ನೀವು ಪ್ರೊ ಯೋಜನೆಯನ್ನು ಕಂಡುಹಿಡಿದಿದ್ದೀರಿ!</string>
     <string name="let_s_talk">ಮಾತನಾಡೋಣ</string>
     <string name="expected_price">ನಿರೀಕ್ಷಿತ ಬೆಲೆ:</string>
     <string name="add_new">ಹೊಸದು ಸೇರಿಸಿ</string>
     <string name="your_crops">ನಿಮ್ಮ ಬೆಳೆಗಳು</string>
     <string name="add_more_crops">ಇನ್ನಷ್ಟು ಬೆಳೆಗಳನ್ನು ಸೇರಿಸಿ</string>
     <string name="crops_you_re_growing">ನೀವು ಬೆಳೆಸುತ್ತಿರುವ ಬೆಳೆಗಳು</string>
+    <string name="pro_plan_heading">ಪ್ರೋ ಯೋಜನೆ ಅಗತ್ಯ</string>
+    <string name="farmer_reported">ರೈತರು ವರದಿ ಮಾಡಿದ್ದಾರೆ</string>
+    <string name="crop_reported_type">ಬೆಳೆ ವರದಿ ಪ್ರಕಾರ</string>
+    <string name="pro_fea_1_head">ರೈತರು ವರದಿ ಮಾಡಿದ್ದಾರೆ</string>
+    <string name="locked_farms">ಲಾಕ್ ಮಾಡಿದ ತೋಟಗಳು</string>
+    <string name="pro_fea_1_subhead">ಬೆಳೆ ಕೊಯ್ಲಿಗೆ ಸಿದ್ಧವಾಗಿದೆ ಎಂದು ರೈತರು ವರದಿ ಮಾಡಿದ್ದಾರೆ.</string>
+    <string name="pro_fea_2_subhead">ಬೆಳೆ ಕೊಯ್ಲಿಗೆ ಸಿದ್ಧವಾಗಿದೆ ಎಂದು ನಮ್ಮ ಕಂಪನಿಯು ದೃಢಪಡಿಸಿದೆ.</string>
+    <string name="pro_fea_3_subhead">ಅನೆಕ ಮರಗಳು ಮತ್ತು ಉನ್ನತ ಗುಣಮಟ್ಟದ ಬೆಳೆಗಳಿರುವ ತೋಟಗಳು ಪ್ರೋ ಯೋಜನೆ ಬಳಕೆದಾರರಿಗೆ ಮೀಸಲಾಗಿವೆ.</string>
+    <string name="scroll_up">ಮೇಲಕ್ಕೆ ಸ್ಕ್ರೋಲ್ ಮಾಡಿ</string>
+    <string name="scroll_down">ಕೆಳಕ್ಕೆ ಸ್ಕ್ರೋಲ್ ಮಾಡಿ</string>
 </resources>

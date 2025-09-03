@@ -164,11 +164,20 @@
     <string name="photos">புகைப்படங்கள்</string>
     <string name="rates">விலைகள்</string>
     <string name="pro_plan_subheading">அதன் முழு நன்மைகளைப் பெற எங்களை அழைக்கவும்</string>
-    <string name="pro_plan_heading">நீங்கள் ஒரு ப்ரோ திட்டத்தை கண்டுபிடித்துள்ளீர்கள்!</string>
     <string name="let_s_talk">பேசுவோம்</string>
     <string name="expected_price">எதிர்பார்க்கப்படும் விலை:</string>
     <string name="add_new">புதியதைச் சேர்</string>
     <string name="your_crops">உங்கள் பயிர்கள்</string>
     <string name="add_more_crops">மேலும் பயிர்களைச் சேர்</string>
     <string name="crops_you_re_growing">நீங்கள் வளர்த்து வரும் பயிர்கள்</string>
+    <string name="pro_plan_heading">ப்ரோ திட்டம் தேவையானது</string>
+    <string name="farmer_reported">விவசாயி தெரிவித்தார்</string>
+    <string name="crop_reported_type">பயிர் அறிக்கை வகை</string>
+    <string name="pro_fea_1_head">விவசாயி தெரிவித்தார்</string>
+    <string name="locked_farms">பூட்டப்பட்ட பண்ணைகள்</string>
+    <string name="pro_fea_1_subhead">பயிர் அறுவடைக்கு தயாராக இருப்பதாக விவசாயி தெரிவித்தார்.</string>
+    <string name="pro_fea_2_subhead">பயிர் அறுவடைக்கு தயாராக இருப்பதை எங்கள் நிறுவனம் உறுதிப்படுத்தியுள்ளது.</string>
+    <string name="pro_fea_3_subhead">பல மரங்களும், உயர்தரமான பயிர்களும் கொண்ட பண்ணைகள் ப்ரோ திட்ட பயனர்களுக்காக மட்டுமே ஒதுக்கப்பட்டுள்ளன.</string>
+    <string name="scroll_up">மேலே ஸ்க்ரோல் செய்யவும்</string>
+    <string name="scroll_down">கீழே ஸ்க்ரோல் செய்யவும்</string>
 </resources>
