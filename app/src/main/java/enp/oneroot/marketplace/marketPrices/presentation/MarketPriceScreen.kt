@@ -44,7 +44,7 @@ fun MarketPriceScreen(
 	marketPriceState: MarketPriceState,
 	onBackClick: () -> Unit,
 	cropType: CropTypes,
-	updatePrice: (String, Double) -> Unit,
+	updatePrice: (String, Double, CropTypes) -> Unit,
 	updatedPriceState: UpdateDetailState,
 	dailyPriceState: GetDailyPriceState,
 	buyerId: String?,
@@ -66,7 +66,10 @@ fun MarketPriceScreen(
 	val marketList by remember(marketPriceState) {
 		mutableStateOf(marketPriceState.marketList)
 	}
-	
+
+	var selectedCropType by remember {
+		mutableStateOf(cropType)
+	}
 	LaunchedEffect(marketPriceState) {
 		isLoading = marketPriceState.loading
 	}
@@ -94,26 +97,25 @@ fun MarketPriceScreen(
 				horizontalAlignment = Alignment.CenterHorizontally
 			){
 
-
-
-				PriceChangeDialog(
-					updatePrice = { variety, price ->
-						updatePrice(variety, price)
-					},
-					priceState = updatedPriceState,
-					priceObjectList = dailyPriceState.priceList,
-					cropType = cropType,
-					buyerId = buyerId ?: ""
-				)
-
 				CropsTabLayout(
 					modifier = Modifier
 						.fillMaxWidth(),
 					cropList = cropList,
 					selectedCrop = cropType,
-					onClick = {
-						getMarketPrice(it)
+					onClick = { cropType ->
+						selectedCropType = cropType
+						getMarketPrice(cropType)
 					}
+				)
+
+				PriceChangeDialog(
+					updatePrice = { variety, price ->
+						updatePrice(variety, price, selectedCropType)
+					},
+					priceState = updatedPriceState,
+					priceObjectList = dailyPriceState.priceList,
+					cropType = selectedCropType,
+					buyerId = buyerId ?: ""
 				)
 
 				if (!marketList.isEmpty() && !marketPriceState.loading) {

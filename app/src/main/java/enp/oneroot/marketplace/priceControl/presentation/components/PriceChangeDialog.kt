@@ -58,7 +58,12 @@ fun PriceChangeDialog(
 	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	val analytics: Analytics = koinInject()
 	val context = LocalContext.current
-
+	var selectedCrop by remember {
+		mutableStateOf(cropType)
+	}
+	LaunchedEffect(cropType) {
+		selectedCrop = cropType
+	}
 	LaunchedEffect(priceState) {
 		if (priceState.success){
 			Toast.makeText(/* context = */ context, /* text = */
@@ -66,7 +71,7 @@ fun PriceChangeDialog(
 				Toast.LENGTH_SHORT).show()
 		}
 	}
-	val varietyList = when (cropType) {
+	val varietyList = when (selectedCrop) {
 		CropTypes.TENDER_COCONUT -> {
 			TenderCocFilters.varietyMap[lngTag]
 		}
@@ -96,11 +101,11 @@ fun PriceChangeDialog(
 	
 	var priceObjectList by remember { mutableStateOf(priceObjectList) }
 
-	LaunchedEffect(varietyList, cropType) {
+	LaunchedEffect(varietyList, selectedCrop) {
 		priceObjectList = varietyList!!
 			.map { variety ->
 				priceObjectList.find { it.cropVariety == variety }
-					?: Price(cropType = cropType, cropVariety = variety)
+					?: Price(cropType = selectedCrop, cropVariety = variety)
 			}
 			.sortedByDescending { it.price }
 	}
@@ -206,7 +211,7 @@ fun PriceChangeDialog(
 				priceObjectList.forEach { price ->
 					val originalPrice = originalPriceMap[price.cropVariety] ?: 0.0
 					if (price.price != originalPrice) {
-						val map = when(cropType){
+						val map = when(selectedCrop){
 							CropTypes.TENDER_COCONUT -> TenderCocFilters.varietyMap
 							CropTypes.DRY_COCONUT -> DryCoconutFilters.varietyMap
 							CropTypes.TURMERIC -> TurmericFilters.varietyMap

@@ -87,13 +87,13 @@ class RatesViewModel (
 
     private val _updatePrice = MutableStateFlow(UpdateDetailState())
     val updatePrice = _updatePrice.asStateFlow()
-    fun updatePrice(price: Double, variety: String){
+    fun updatePrice(price: Double, variety: String, selctedCropType: CropTypes){
         viewModelScope.launch(Dispatchers.IO)  {
             _updatePrice.update { it.copy(loading = true, success = false) }
             val storedPrice = priceRepository.getPriceByVariety(variety)
             if (storedPrice == null){
                 priceRepository
-                    .createDailyPrice(getCropName(cropType), variety, price)
+                    .createDailyPrice(getCropName(selctedCropType), variety, price)
                     .onSuccess {
                         getDailyPrice()
                         _updatePrice.update {

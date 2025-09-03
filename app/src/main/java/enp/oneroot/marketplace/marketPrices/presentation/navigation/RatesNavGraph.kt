@@ -38,8 +38,12 @@ fun NavGraphBuilder.ratesNavGraph(
                     navController.popBackStack()
                 },
                 cropType = ratesViewModel.cropType,
-                updatePrice = { variety, price ->
-                    ratesViewModel.updatePrice(price = price, variety = variety)
+                updatePrice = { variety, price, cropType ->
+                    ratesViewModel.updatePrice(
+                        price = price,
+                        variety = variety,
+                        selctedCropType = cropType
+                    )
                 },
                 updatedPriceState = updateDetailState,
                 dailyPriceState = dailyPriceState,
