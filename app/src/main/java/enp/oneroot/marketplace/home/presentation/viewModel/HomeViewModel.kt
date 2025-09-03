@@ -80,12 +80,12 @@ class HomeViewModel (
 
 			homeRepository.getBuyerDetails().collect { buyer ->
 				_buyerFlow.value = buyer
-				if (!isConnected) {
-					buyer.let {
-						homeRepository.updateBuyer(buyer.id)
-					}
-				}
 			}
+			Log.d("homeViewModel", "UpdateBuyer: 3")
+			homeRepository.updateBuyer(buyerFlow.value.id)
+//			homeRepository.getBuyerDetails().collect { buyer ->
+//				_buyerFlow.value = buyer
+//			}
 		}
 	}
 	

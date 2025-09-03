@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.home.data.repository
 
+import android.util.Log
 import enp.oneroot.marketplace.core.data.local.CropTypeManager
 import enp.oneroot.marketplace.core.data.local.dao.BuyerDao
 import enp.oneroot.marketplace.core.data.local.mapper.toBuyer
@@ -123,6 +124,7 @@ class HomeRepositoryImpl(
 	override suspend fun updateBuyer(userId: String): Result<Buyer, NetworkError> {
 		val buyerResult = homeDataSource.getBuyer(userId)
 		buyerResult.onSuccess {
+			Log.d("homeRepository", "UpdateBuyer: 1")
 			buyerDao.updateBuyer(it.toBuyerEntity())
 		}
 		return buyerResult

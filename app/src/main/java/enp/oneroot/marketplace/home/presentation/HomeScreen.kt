@@ -506,19 +506,19 @@ fun HomeScreen(
 										},
 									)
 
+									FilterTag(
+										filterTag = farmerReportedFilter,
+										onClick = { applied ->
+											setFarmerReportedFilter(applied)
+											applyFilters()
+										},
+									)
+
 									// verified farmer filter tag
 									FilterTag(
 										filterTag = mayBeReadyFilter,
 										onClick = { applied ->
 											setMaybeReadyFilter(applied)
-											applyFilters()
-										},
-									)
-
-									FilterTag(
-										filterTag = farmerReportedFilter,
-										onClick = { applied ->
-											setFarmerReportedFilter(applied)
 											applyFilters()
 										},
 									)
@@ -587,14 +587,22 @@ fun HomeScreen(
 						verticalAlignment = Alignment.CenterVertically
 					) {
 						Text(
-							text = "Scroll up",
+							text =
+								if (sheetState.hasPartiallyExpandedState)
+									stringResource(R.string.scroll_up)
+								else stringResource(R.string.scroll_down)
+							,
 							style = MaterialTheme.typography.titleSmall,
 							color = greyPrimary2
 						)
 						Icon(
 							modifier = Modifier
 								.size(15.dp),
-							imageVector = ImageVector.vectorResource(R.drawable.ic_arrow_up),
+							imageVector =
+								if (sheetState.hasPartiallyExpandedState)
+									ImageVector.vectorResource(R.drawable.ic_arrow_up)
+								else ImageVector.vectorResource(R.drawable.ic_arrow_down)
+							,
 							contentDescription = "",
 							tint = greyPrimary2
 						)

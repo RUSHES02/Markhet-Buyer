@@ -148,9 +148,9 @@
     <string name="market_price">Market Price</string>
     <string name="market_prices">Market Prices</string>
     <string name="price_updated_successfully">Price updated successfully</string>
-    <string name="may_be_this_week">May be this week</string>
+    <string name="may_be_this_week">Maybe this week</string>
     <string name="pakka_ready">Pakka Ready</string>
-    <string name="may_be_ready">May be ready</string>
+    <string name="may_be_ready">Maybe ready</string>
     <string name="mandi_prices">Mandi Prices</string>
     <string name="enter_otp">Enter OTP</string>
     <string name="states">States</string>
@@ -178,4 +178,6 @@
     <string name="pro_fea_1_subhead">The farmer has reported that the crop is ready for harvest.</string>
     <string name="pro_fea_2_subhead">Our company has verified that the crop is ready to harvest.</string>
     <string name="pro_fea_3_subhead">Farms with many trees and top-quality crops reserved for Pro Plan users.</string>
+    <string name="scroll_up">Scroll up</string>
+    <string name="scroll_down">Scroll Down</string>
 </resources>

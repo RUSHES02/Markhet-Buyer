@@ -58,14 +58,14 @@ class HomeDataSource(
 	}
 
 	suspend fun getBuyer(userId: String): Result<Buyer, NetworkError> {
-		return safeCall<BuyerDto> {
+		return safeCall<UpdateUserDto> {
 			httpClient.get(
 				urlString = constructUrl("/users/$userId")
 			){
 
 			}
 		}.map {
-			it.toBuyer()
+			it.data.toBuyer()
 		}
 	}
 
