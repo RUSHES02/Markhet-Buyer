@@ -153,7 +153,7 @@ class RatesViewModel (
                             marketList = marketList
                         )
                     }
-                    Log.d("HomeVm", "Market Price: ${_marketPriceState.value}")
+                    Log.d("MarketPriceVm", "prices: $marketList")
                 }
                 .onError {
                     _marketPriceState.update { state ->

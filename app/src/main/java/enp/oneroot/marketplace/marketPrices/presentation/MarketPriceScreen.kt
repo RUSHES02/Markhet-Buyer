@@ -108,28 +108,31 @@ fun MarketPriceScreen(
 					}
 				)
 
-				PriceChangeDialog(
-					updatePrice = { variety, price ->
-						updatePrice(variety, price, selectedCropType)
-					},
-					priceState = updatedPriceState,
-					priceObjectList = dailyPriceState.priceList,
-					cropType = selectedCropType,
-					buyerId = buyerId ?: ""
-				)
-
-				if (!marketList.isEmpty() && !marketPriceState.loading) {
+				if (!marketPriceState.loading) {
 					LazyColumn(
 						modifier = Modifier
 							.fillMaxWidth(),
 						verticalArrangement = Arrangement.spacedBy(16.dp),
 						horizontalAlignment = Alignment.CenterHorizontally
 					) {
-						items(marketList.size) {
-							MarketHolder(
-								cropType = cropType,
-								marketUi = marketList[it].toMarketUi(context),
+						item {
+							PriceChangeDialog(
+								updatePrice = { variety, price ->
+									updatePrice(variety, price, selectedCropType)
+								},
+								priceState = updatedPriceState,
+								priceObjectList = dailyPriceState.priceList,
+								cropType = selectedCropType,
+								buyerId = buyerId ?: ""
 							)
+						}
+						if (!marketList.isEmpty()) {
+							items(marketList.size) {
+								MarketHolder(
+									cropType = selectedCropType,
+									marketUi = marketList[it].toMarketUi(context),
+								)
+							}
 						}
 					}
 				}

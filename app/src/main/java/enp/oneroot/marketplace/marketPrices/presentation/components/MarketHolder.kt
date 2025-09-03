@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.marketPrices.presentation.components
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,6 +32,7 @@ fun MarketHolder(
 	marketUi: MarketUi,
 	cropType: CropTypes
 ) {
+	Log.d("MarketPriceRHolder", "prices: $marketUi")
 	Column (
 		modifier = modifier
 			.clip(RoundedCornerShape(20f))
@@ -79,6 +82,7 @@ private fun MarketPriceHolder(
 	modifier: Modifier = Modifier,
 	marketPriceUi: MarketPriceUi
 ){
+	Log.d("MarketPriceRow", "prices: $marketPriceUi")
 	Row(
 		modifier = modifier,
 		horizontalArrangement = Arrangement.SpaceBetween

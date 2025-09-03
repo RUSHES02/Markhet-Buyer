@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.marketPrices.data.repository
 
+import android.util.Log
 import enp.oneroot.marketplace.marketPrices.data.remote.networking.MarketPricesDataSource
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.util.NetworkError
@@ -16,7 +17,8 @@ class MarketPriceRepositoryImpl (
 			.fetchMarketPrices(
 				crop = getCropName(cropTypes)
 			)
-		
+
+		Log.d("MarketPriceRepo", "prices: $response")
 		return response
 	}
 }
