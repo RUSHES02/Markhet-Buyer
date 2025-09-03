@@ -404,7 +404,7 @@ fun HomeScreen(
 				.fillMaxSize()
 				.background(secondaryColor2),
 			scaffoldState = scaffoldState,
-			sheetPeekHeight = screenHeight * 0.12f,
+			sheetPeekHeight = screenHeight * 0.16f,
 			sheetContainerColor = surfaceColor,
 			topBar = {
 				Log.d("HomeScreen", "Filters: $filtersState")

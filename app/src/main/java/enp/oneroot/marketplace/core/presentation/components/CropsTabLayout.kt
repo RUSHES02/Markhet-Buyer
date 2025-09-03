@@ -1,6 +1,7 @@
 package enp.oneroot.marketplace.core.presentation.components
 
 import android.util.Log
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
@@ -55,6 +56,7 @@ fun CropsTabLayout(
 	}
 	val scrollState = rememberScrollState()
 	Log.d("cropList", cropList.toString())
+	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	Box(
 		modifier = Modifier
 		
@@ -87,7 +89,8 @@ fun CropsTabLayout(
 							selectedTab = crop
 							selectedIndex = i
 							onClick(crop)
-						}
+						},
+						lngTag = lngTag
 					)
 				}
 				
@@ -106,7 +109,8 @@ fun CropsTabLayout(
 private fun CropTab(
 	modifier: Modifier = Modifier,
 	tabUi: CropTabIUi,
-	onClick: (Boolean) -> Unit
+	onClick: (Boolean) -> Unit,
+	lngTag: String
 ) {
 	var isSelected by remember(tabUi.selected) {
 		mutableStateOf(tabUi.selected)
@@ -135,7 +139,7 @@ private fun CropTab(
 			}
 		)
 		Text(
-			text = getCropName(tabUi.cropType),
+			text = getCropName(tabUi.cropType,lngTag),
 			color = if (isSelected) secondaryColor1
 					else greySecondary1,
 			maxLines = 1,

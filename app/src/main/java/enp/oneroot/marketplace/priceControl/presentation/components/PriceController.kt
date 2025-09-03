@@ -52,7 +52,9 @@ fun PriceController(
 		CropTypes.TENDER_COCONUT to "nut",
 		CropTypes.DRY_COCONUT to "kg",
 		CropTypes.TURMERIC to "kg",
-		CropTypes.BANANA to "kg"
+		CropTypes.BANANA to "kg",
+		CropTypes.SUNFLOWER to "quintal",
+		CropTypes.MAIZE to "quintal",
 	)
 	
 	var price by remember { mutableStateOf(if (priceObject.price == 0.0) "" else priceObject.price.toString()) }

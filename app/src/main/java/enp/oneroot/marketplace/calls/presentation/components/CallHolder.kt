@@ -25,9 +25,11 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.authentication.presentation.components.CropTile
 import enp.oneroot.marketplace.calls.domain.modal.CallType
 import enp.oneroot.marketplace.calls.presentation.modals.CallHolderUi
 import enp.oneroot.marketplace.core.domain.CropTypes
+import enp.oneroot.marketplace.core.presentation.components.CircularCropTile
 import enp.oneroot.marketplace.ui.theme.dangerColor
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary2
@@ -50,20 +52,11 @@ fun CallHolder(
 		verticalAlignment = Alignment.CenterVertically,
 		horizontalArrangement = Arrangement.spacedBy(4.dp)
 	) {
-		Box(
-			modifier = Modifier
-				.clip(CircleShape)
-				.aspectRatio(1f)
-				.background(secondaryColor2Trans2)
-				.padding(6.dp),
-			contentAlignment = Alignment.Center
-		){
-			Text(
-				text = callHolderUi.name[0].toString(),
-				style = MaterialTheme.typography.headlineMedium,
-				color = secondaryColor1
-			)
-		}
+		CircularCropTile(
+            onClick = {  },
+            selected = true,
+            cropType = callHolderUi.cropType
+        )
 		
 		Column(
 			modifier = Modifier
