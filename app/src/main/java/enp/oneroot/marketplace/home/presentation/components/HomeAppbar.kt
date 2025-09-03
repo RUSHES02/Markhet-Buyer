@@ -183,7 +183,7 @@ fun FreePlanIndicator(
 		modifier = Modifier
 			.clip(RoundedCornerShape(20f))
 			.background(infoColor)
-			.clickable { onClick() }
+//			.clickable { onClick() }
 			.padding(
 				vertical = 4.dp,
 				horizontal = 8.dp

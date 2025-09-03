@@ -113,7 +113,7 @@ fun CropOptHolder(
 				.background(primaryColor3)
 				.clickable {
 					if (isLocked) {
-						proPlanDialog = true
+//						proPlanDialog = true
 					} else {
 						onClick(cropOverviewUi.cropId)
 					}
