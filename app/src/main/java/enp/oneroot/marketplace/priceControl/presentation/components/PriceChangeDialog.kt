@@ -35,6 +35,8 @@ import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.home.domain.BananaFilters
 import enp.oneroot.marketplace.home.domain.DryCoconutFilters
+import enp.oneroot.marketplace.home.domain.MaizeFilters
+import enp.oneroot.marketplace.home.domain.SunflowerFilters
 import enp.oneroot.marketplace.home.domain.TenderCocFilters
 import enp.oneroot.marketplace.home.domain.TurmericFilters
 import enp.oneroot.marketplace.home.presentation.utils.getEnglishTranslation
@@ -86,10 +88,10 @@ fun PriceChangeDialog(
 		}
 
         CropTypes.SUNFLOWER -> {
-			emptyList()
+			SunflowerFilters.varietyMap[lngTag]
 		}
         CropTypes.MAIZE -> {
-			emptyList()
+			MaizeFilters.varietyMap[lngTag]
 		}
         CropTypes.OTHER -> {
 			emptyList()
@@ -216,8 +218,8 @@ fun PriceChangeDialog(
 							CropTypes.DRY_COCONUT -> DryCoconutFilters.varietyMap
 							CropTypes.TURMERIC -> TurmericFilters.varietyMap
 							CropTypes.BANANA -> BananaFilters.varietyMap
-							CropTypes.SUNFLOWER -> emptyMap()
-							CropTypes.MAIZE -> emptyMap()
+							CropTypes.SUNFLOWER -> MaizeFilters.varietyMap
+							CropTypes.MAIZE -> SunflowerFilters.varietyMap
 							CropTypes.OTHER -> emptyMap()
 						}
 						updatePrice(getEnglishTranslation(map, price.cropVariety), price.price)

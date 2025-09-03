@@ -168,7 +168,8 @@ fun CropOptHolder(
 						contentDescription = "New",
 						contentScale = ContentScale.Fit,
 						modifier = Modifier
-							.padding(8.dp)
+							.padding(2.dp)
+							.size(40.dp)
 					)
 				}
 			}

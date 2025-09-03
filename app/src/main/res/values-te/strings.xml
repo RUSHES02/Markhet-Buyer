@@ -33,7 +33,7 @@
     <string name="today">ఈరోజు</string>
     <string name="you_re_on">మీరు ఉన్నది</string>
     <string name="free_plan">ఉచిత ప్లాన్</string>
-    <string name="filter_by">ద్వారా ఫిల్టర్ చేయండి</string>
+    <string name="filter_by">ఫిల్టర్</string>
     <string name="more">మరిన్ని</string>
     <string name="choose_date_heading">ఫార్మ్ బుక్ చేయడానికి తేదీని ఎంచుకోండి</string>
     <string name="cont">కొనసాగించండి</string>
@@ -180,4 +180,5 @@
     <string name="pro_fea_3_subhead">అనేక చెట్లు మరియు అధిక నాణ్యత గల పంటలతో కూడిన ఫార్మ్స్ ప్రో ప్లాన్ వినియోగదారుల కోసం మాత్రమే రిజర్వ్ చేయబడ్డాయి.</string>
     <string name="scroll_up">పైకి స్క్రోల్ చేయండి</string>
     <string name="scroll_down">కిందకు స్క్రోల్ చేయండి</string>
+    <string name="manage_crops">పంటలను నిర్వహించండి</string>
 </resources>

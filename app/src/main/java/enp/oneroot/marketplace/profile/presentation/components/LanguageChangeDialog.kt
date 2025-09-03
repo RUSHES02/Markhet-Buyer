@@ -55,7 +55,8 @@ fun LanguageChangeDialog(
 		Language("English", "en"),
 		Language("Hindi", "hi"),
 		Language("Tamil", "ta"),
-		Language("Kanada", "kn")
+		Language("Kanada", "kn"),
+		Language(name = "Telugu", code = "te")
 	)
 	val mixPanel: MixpanelAPI = koinInject()
 	

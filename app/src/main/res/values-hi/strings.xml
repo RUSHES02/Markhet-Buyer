@@ -33,7 +33,7 @@
     <string name="today">आज</string>
     <string name="you_re_on">आप सक्रिय हैं</string>
     <string name="free_plan">मुफ्त योजना</string>
-    <string name="filter_by">द्वारा फ़िल्टर करें</string>
+    <string name="filter_by">द्वािल्टर</string>
     <string name="more">अधिक</string>
     <string name="choose_date_heading">कृषि बुक करने के लिए एक तिथि चुनें</string>
     <string name="cont">जारी रखें</string>
@@ -180,4 +180,5 @@
     <string name="pro_fea_3_subhead">कई पेड़ों और उच्च गुणवत्ता वाली फसलों वाले फ़ार्म केवल प्रो योजना उपयोगकर्ताओं के लिए सुरक्षित हैं।</string>
     <string name="scroll_up">ऊपर स्क्रॉल करें</string>
     <string name="scroll_down">नीचे स्क्रॉल करें</string>
+    <string name="manage_crops">फसलों का प्रबंधन करें</string>
 </resources>

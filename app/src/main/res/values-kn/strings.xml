@@ -33,7 +33,7 @@
     <string name="today">ಇಂದು</string>
     <string name="you_re_on">ನೀವು ಚಾಲು ಮಾಡಿದ್ದೀರಿ</string>
     <string name="free_plan">ಉಚಿತ ಪ್ಲಾನ್ </string>
-    <string name="filter_by">ಫಿಲ್ಟರ್ ಮಾಡಿ </string>
+    <string name="filter_by">ಫಿಲ್ಟರ್</string>
     <string name="more">ಹೆಚ್ಚು</string>
     <string name="choose_date_heading">ತೋಟವನ್ನು ಬುಕ್ ಮಾಡಲು ವಿವರವನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="cont">ಮುಂದುವರಿಸಿ</string>
@@ -180,4 +180,5 @@
     <string name="pro_fea_3_subhead">ಅನೆಕ ಮರಗಳು ಮತ್ತು ಉನ್ನತ ಗುಣಮಟ್ಟದ ಬೆಳೆಗಳಿರುವ ತೋಟಗಳು ಪ್ರೋ ಯೋಜನೆ ಬಳಕೆದಾರರಿಗೆ ಮೀಸಲಾಗಿವೆ.</string>
     <string name="scroll_up">ಮೇಲಕ್ಕೆ ಸ್ಕ್ರೋಲ್ ಮಾಡಿ</string>
     <string name="scroll_down">ಕೆಳಕ್ಕೆ ಸ್ಕ್ರೋಲ್ ಮಾಡಿ</string>
+    <string name="manage_crops">ಬೆಳೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ</string>
 </resources>

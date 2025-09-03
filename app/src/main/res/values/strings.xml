@@ -33,7 +33,7 @@
     <string name="today">Today</string>
     <string name="you_re_on">You\'re on</string>
     <string name="free_plan">Free Plan</string>
-    <string name="filter_by">Filter by</string>
+    <string name="filter_by">Filter</string>
     <string name="more">More</string>
     <string name="choose_date_heading">Choose a date to Book farm</string>
     <string name="cont">Continue</string>
@@ -153,7 +153,7 @@
     <string name="may_be_ready">Maybe ready</string>
     <string name="mandi_prices">Mandi Prices</string>
     <string name="enter_otp">Enter OTP</string>
-    <string name="states">States</string>
+    <string name="states">State</string>
     <string name="district">District</string>
     <string name="taluk">Taluk</string>
     <string name="page_of_2">Page %1$d of 2</string>
