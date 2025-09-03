@@ -51,7 +51,8 @@ fun NavGraphBuilder.ratesNavGraph(
                 cropList = buyerDetails.crops,
                 getMarketPrice = {
                     ratesViewModel.loadMarketPrice(it)
-                }
+                },
+                clearPriceUpdateState = { ratesViewModel.clearPriceUpdateState() }
             )
         }
     }

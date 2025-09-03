@@ -55,7 +55,8 @@ fun PriceChangeDialog(
 	priceState: UpdateDetailState,
 	priceObjectList: List<Price>,
 	cropType: CropTypes,
-	buyerId: String
+	buyerId: String,
+	clearPriceUpdateState: ()-> Unit
 ) {
 	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	val analytics: Analytics = koinInject()
@@ -66,11 +67,13 @@ fun PriceChangeDialog(
 	LaunchedEffect(cropType) {
 		selectedCrop = cropType
 	}
-	LaunchedEffect(priceState) {
+	LaunchedEffect(priceState.success) {
 		if (priceState.success){
 			Toast.makeText(/* context = */ context, /* text = */
 				context.getString(R.string.price_updated_successfully), /* duration = */
 				Toast.LENGTH_SHORT).show()
+
+			clearPriceUpdateState()
 		}
 	}
 	val varietyList = when (selectedCrop) {
@@ -251,6 +254,7 @@ private fun PriceChangeDialogPreview() {
 		),
 //		focusRequester = FocusRequester(),
 		cropType = CropTypes.TENDER_COCONUT,
-		buyerId = ""
+		buyerId = "",
+		clearPriceUpdateState = {}
 	)
 }

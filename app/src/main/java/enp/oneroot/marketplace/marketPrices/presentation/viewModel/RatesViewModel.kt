@@ -59,7 +59,7 @@ class RatesViewModel (
             started = SharingStarted.WhileSubscribed(5000L),
             initialValue = GetDailyPriceState()
         )
-    fun getDailyPrice(){
+    fun getDailyPrice(selectedCropType: CropTypes? = null){
         viewModelScope.launch(Dispatchers.IO){
             _getDailyPrice.update { it.copy(loading = true) }
             priceRepository
@@ -137,6 +137,14 @@ class RatesViewModel (
     }
 
 
+    fun clearPriceUpdateState(){
+        _updatePrice.update {
+            it.copy(
+                success = false,
+                loading = false
+            )
+        }
+    }
     private val _marketPriceState = MutableStateFlow(MarketPriceState())
     val marketPriceState = _marketPriceState.asStateFlow()
     fun loadMarketPrice(selectedCrop: CropTypes? = null) {

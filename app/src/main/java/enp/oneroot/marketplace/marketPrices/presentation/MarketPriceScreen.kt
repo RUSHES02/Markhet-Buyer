@@ -50,6 +50,7 @@ fun MarketPriceScreen(
 	buyerId: String?,
 	cropList: List<CropTypes>,
 	getMarketPrice: (CropTypes) -> Unit,
+	clearPriceUpdateState: () -> Unit
 ) {
 //	val mixPanel: MixpanelAPI = koinInject()
 //	val cleverTap: CleverTapAPI = koinInject()
@@ -123,7 +124,10 @@ fun MarketPriceScreen(
 								priceState = updatedPriceState,
 								priceObjectList = dailyPriceState.priceList,
 								cropType = selectedCropType,
-								buyerId = buyerId ?: ""
+								buyerId = buyerId ?: "",
+								clearPriceUpdateState = {
+									clearPriceUpdateState()
+								}
 							)
 						}
 						if (!marketList.isEmpty()) {
