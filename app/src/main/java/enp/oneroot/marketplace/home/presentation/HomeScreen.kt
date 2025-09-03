@@ -147,12 +147,15 @@ fun HomeScreen(
 	)
 	var bottomSheetOffset by remember { mutableFloatStateOf(0f) }
 	val bottomSheetHeight = with(LocalDensity.current) { bottomSheetOffset.toDp() }
-	
+
+	var bottomSheetState by remember {
+        mutableFloatStateOf(bottomSheetOffset)
+	}
 	LaunchedEffect(scaffoldState.bottomSheetState) {
 		snapshotFlow { scaffoldState.bottomSheetState.requireOffset() }
 			.collect { offset ->
 				bottomSheetOffset = offset
-				
+				bottomSheetState = offset
 			}
 //		Log.d(TAG, "sheetOffset: ${scaffoldState.bottomSheetState.currentValue}")
 		snapshotFlow { scaffoldState.bottomSheetState }
@@ -166,14 +169,10 @@ fun HomeScreen(
 
 	val screenHeight = LocalConfiguration.current.screenHeightDp.dp
 	
-	var priceEditDialog by remember {
-		mutableStateOf(false)
-	}
-	
 	val permissionFineLocation = Manifest.permission.ACCESS_FINE_LOCATION
 	val permissionCoarseLocation = Manifest.permission.ACCESS_FINE_LOCATION
 	val permissionNotification = Manifest.permission.POST_NOTIFICATIONS
-	
+
 	var isFineLocationGranted by remember {
 		mutableStateOf(
 			ContextCompat.checkSelfPermission(context, permissionFineLocation) == PackageManager.PERMISSION_GRANTED
@@ -416,7 +415,7 @@ fun HomeScreen(
 						changeCrop(cropType)
 					},
 					priceChange = {
-						priceEditDialog = true
+
 					},
 					onHarvestFilter = { selected ->
 						setMaybeReadyFilter(selected)
@@ -588,9 +587,9 @@ fun HomeScreen(
 					) {
 						Text(
 							text =
-								if (sheetState.hasPartiallyExpandedState)
-									stringResource(R.string.scroll_up)
-								else stringResource(R.string.scroll_down)
+								if (scaffoldState.bottomSheetState.targetValue == SheetValue.Expanded)
+									stringResource(R.string.scroll_down)
+								else stringResource(R.string.scroll_up)
 							,
 							style = MaterialTheme.typography.titleSmall,
 							color = greyPrimary2
@@ -599,9 +598,9 @@ fun HomeScreen(
 							modifier = Modifier
 								.size(15.dp),
 							imageVector =
-								if (sheetState.hasPartiallyExpandedState)
-									ImageVector.vectorResource(R.drawable.ic_arrow_up)
-								else ImageVector.vectorResource(R.drawable.ic_arrow_down)
+								if (scaffoldState.bottomSheetState.targetValue == SheetValue.Expanded)
+									ImageVector.vectorResource(R.drawable.ic_arrow_down)
+								else ImageVector.vectorResource(R.drawable.ic_arrow_up)
 							,
 							contentDescription = "",
 							tint = greyPrimary2

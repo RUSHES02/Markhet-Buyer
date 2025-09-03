@@ -91,7 +91,7 @@ fun CustomMarker(
 							horizontal = 4.dp,
 							vertical = 8.dp
 						),
-					text = mapMarker.distance,
+					text = mapMarker.qty,
 					color = greyPrimary3,
 					style = MaterialTheme.typography.labelMedium,
 				)
@@ -102,7 +102,7 @@ fun CustomMarker(
 							horizontal = 4.dp,
 							vertical = 8.dp
 						),
-					text = mapMarker.qty,
+					text = mapMarker.distance,
 					color = greyPrimary3,
 					style = MaterialTheme.typography.labelMedium,
 				)
