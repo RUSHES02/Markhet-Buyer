@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.core.presentation.components
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
@@ -43,15 +44,17 @@ fun CropsTabLayout(
 	modifier: Modifier = Modifier,
 	cropList: List<CropTypes>,
 	onClick: (CropTypes) -> Unit,
+	selectedCrop: CropTypes
 ) {
 	
 	var selectedTab by remember {
-		mutableStateOf(cropList.firstOrNull())
+		mutableStateOf(selectedCrop)
 	}
 	var selectedIndex by remember {
 		mutableIntStateOf(0)
 	}
 	val scrollState = rememberScrollState()
+	Log.d("cropList", cropList.toString())
 	Box(
 		modifier = Modifier
 		
@@ -150,6 +153,7 @@ private fun BookingsTabLayoutPreview() {
 			CropTypes.DRY_COCONUT,
         ),
 		onClick = {},
+		selectedCrop = CropTypes.TENDER_COCONUT
 	)
 }
 

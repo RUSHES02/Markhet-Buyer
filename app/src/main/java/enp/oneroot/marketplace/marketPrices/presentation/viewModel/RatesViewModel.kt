@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import enp.oneroot.marketplace.core.data.local.CropTypeManager
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.domain.util.ErrorEvent
 import enp.oneroot.marketplace.core.domain.util.onError
@@ -18,8 +19,11 @@ import enp.oneroot.marketplace.profile.presentation.state.UpdateDetailState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -40,12 +44,21 @@ class RatesViewModel (
         viewModelScope.launch(Dispatchers.IO) {
             homeRepository.getBuyerDetails().collect { buyer ->
                 _buyerFlow.value = buyer
+                Log.d("ratesViewModel", "cropList: ${buyer.crops}")
             }
         }
     }
 
     private val _getDailyPrice = MutableStateFlow(GetDailyPriceState())
-    val getDailyPrice = _getDailyPrice.asStateFlow()
+    val getDailyPrice = _getDailyPrice
+        .onStart {
+            getBuyerDetails()
+        }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000L),
+            initialValue = GetDailyPriceState()
+        )
     fun getDailyPrice(){
         viewModelScope.launch(Dispatchers.IO){
             _getDailyPrice.update { it.copy(loading = true) }
@@ -126,11 +139,12 @@ class RatesViewModel (
 
     private val _marketPriceState = MutableStateFlow(MarketPriceState())
     val marketPriceState = _marketPriceState.asStateFlow()
-    fun loadMarketPrice() {
+    fun loadMarketPrice(selectedCrop: CropTypes? = null) {
+        cropType = cropTypeManager.getCropType()
         viewModelScope.launch(Dispatchers.IO) {
             _marketPriceState.update { it.copy(loading = true) }
             marketPriceRepository
-                .fetchMarkets(cropType)
+                .fetchMarkets(selectedCrop ?: cropType)
                 .onSuccess { marketList ->
                     _marketPriceState.update { state ->
                         state.copy(

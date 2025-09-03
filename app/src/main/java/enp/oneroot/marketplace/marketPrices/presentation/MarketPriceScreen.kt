@@ -25,8 +25,10 @@ import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.analytics.Analytics
 import enp.oneroot.marketplace.core.domain.CropTypes
+import enp.oneroot.marketplace.core.presentation.components.CropsTabLayout
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
+import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.presentation.state.GetDailyPriceState
 import enp.oneroot.marketplace.marketPrices.presentation.components.MarketHolder
 import enp.oneroot.marketplace.marketPrices.presentation.mapper.toMarketUi
@@ -45,7 +47,9 @@ fun MarketPriceScreen(
 	updatePrice: (String, Double) -> Unit,
 	updatedPriceState: UpdateDetailState,
 	dailyPriceState: GetDailyPriceState,
-	buyerId: String?
+	buyerId: String?,
+	cropList: List<CropTypes>,
+	getMarketPrice: (CropTypes) -> Unit,
 ) {
 //	val mixPanel: MixpanelAPI = koinInject()
 //	val cleverTap: CleverTapAPI = koinInject()
@@ -80,6 +84,7 @@ fun MarketPriceScreen(
 			modifier = Modifier
 				.background(surfaceColor)
 				.padding(innerPadding)
+				.padding(horizontal = 16.dp)
 		){
 			Column(
 				modifier = Modifier
@@ -88,6 +93,9 @@ fun MarketPriceScreen(
 				verticalArrangement = Arrangement.spacedBy(16.dp),
 				horizontalAlignment = Alignment.CenterHorizontally
 			){
+
+
+
 				PriceChangeDialog(
 					updatePrice = { variety, price ->
 						updatePrice(variety, price)
@@ -98,11 +106,20 @@ fun MarketPriceScreen(
 					buyerId = buyerId ?: ""
 				)
 
+				CropsTabLayout(
+					modifier = Modifier
+						.fillMaxWidth(),
+					cropList = cropList,
+					selectedCrop = cropType,
+					onClick = {
+						getMarketPrice(it)
+					}
+				)
+
 				if (!marketList.isEmpty() && !marketPriceState.loading) {
 					LazyColumn(
 						modifier = Modifier
-							.fillMaxWidth()
-							.padding(16.dp),
+							.fillMaxWidth(),
 						verticalArrangement = Arrangement.spacedBy(16.dp),
 						horizontalAlignment = Alignment.CenterHorizontally
 					) {

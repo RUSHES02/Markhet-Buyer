@@ -43,7 +43,11 @@ fun NavGraphBuilder.ratesNavGraph(
                 },
                 updatedPriceState = updateDetailState,
                 dailyPriceState = dailyPriceState,
-                buyerId = buyerDetails.id
+                buyerId = buyerDetails.id,
+                cropList = buyerDetails.crops,
+                getMarketPrice = {
+                    ratesViewModel.loadMarketPrice(it)
+                }
             )
         }
     }
