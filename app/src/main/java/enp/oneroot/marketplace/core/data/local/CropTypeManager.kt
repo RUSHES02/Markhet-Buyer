@@ -32,6 +32,8 @@ class CropTypeManager(
 			"DRY_COCONUT" -> CropTypes.DRY_COCONUT
 			"TURMERIC" -> CropTypes.TURMERIC
 			"BANANA" -> CropTypes.BANANA
+			"MAIZE" -> CropTypes.MAIZE
+			"SUNFLOWER" -> CropTypes.SUNFLOWER
 			else -> CropTypes.TENDER_COCONUT
 		}
 	}
