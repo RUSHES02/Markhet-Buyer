@@ -20,22 +20,25 @@ class DryCoconutFilters {
 			"en" to listOf("Chamarajanagar", "Mandya", "Hassan", "Tumkur", "Ramnagar"),
 			"hi" to listOf("समराजनगर", "मंडिया", "हासन", "तुमकुर", "रामनगर"),
 			"kn" to listOf("ಚಾಮರಾಜನಗರ", "ಮಂಡ್ಯ", "ಹಾಸನ", "ತುಮಕೂರು", "ರಾಮನಗರ"),
-			"ta" to listOf("சாமராஜநகர்", "மாண்டியா", "ஹாசன்", "தும்கூர்", "ராம்நகர்")
+			"ta" to listOf("சாமராஜநகர்", "மாண்டியா", "ஹாசன்", "தும்கூர்", "ராம்நகர்"),
+			"te" to listOf("చామరాజನಗರ", "మాండ్య", "హాసన్", "తుమకూరు", "రామనగర్")
 		)
-		
+
 		val talukMap = mapOf(
 			"en" to listOf("Talvandi"),
 			"hi" to listOf("तलवंडी"),
-			"kn" to listOf("ತಾಳವಾಡಿ "),
-			"ta" to listOf("தல்வாண்டி")
+			"kn" to listOf("ತಾಳವಾಡಿ"),
+			"ta" to listOf("தல்வாண்டி"),
+			"te" to listOf("తల్వాండి")
 		)
-		
+
 		val varietyMap = mapOf(
 			"en" to listOf("Naati"),
 			"hi" to listOf("नाटी"),
 			"kn" to listOf("ನಾಟಿ"),
-			"ta" to listOf("நாட்டி")
+			"ta" to listOf("நாட்டி"),
+			"te" to listOf("నాటి")
 		)
-		
+
 	}
 }

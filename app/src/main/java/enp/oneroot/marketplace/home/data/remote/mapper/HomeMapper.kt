@@ -47,10 +47,9 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
         quantity = quantity,
         cropCoordinates = cropCoordinates?.toCoordinates(),
         cropReportedType = when (cropStatus?.lowercase()) {
-			"farmer_reported" -> CropReportedType.FARMER_REPORTED
-			"maybe_ready" -> CropReportedType.MAYBE_READY
-			"pakka_ready" -> CropReportedType.PAKKA_READY
-
+			"farmer reported" -> CropReportedType.FARMER_REPORTED
+			"maybe ready" -> CropReportedType.MAYBE_READY
+			"pakka ready" -> CropReportedType.PAKKA_READY
 			else -> null
 		},
         hasSpots = hasSpots,
@@ -83,10 +82,9 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 		quantity = quantity,
 		cropCoordinates = cropCoordinates?.toCoordinates(),
 		cropReportedType = when (cropStatus?.lowercase()) {
-			"farmer_reported" -> CropReportedType.FARMER_REPORTED
-			"maybe_ready" -> CropReportedType.MAYBE_READY
-			"pakka_ready" -> CropReportedType.PAKKA_READY
-
+			"farmer reported" -> CropReportedType.FARMER_REPORTED
+			"maybe ready" -> CropReportedType.MAYBE_READY
+			"pakka ready" -> CropReportedType.PAKKA_READY
 			else -> null
 		},
 		createdAt = createdAt,
@@ -115,10 +113,9 @@ fun BananaDto.toBanana(): Banana {
 		quantity = quantity,
 		cropCoordinates = cropCoordinates?.toCoordinates(),
 		cropReportedType = when (cropStatus?.lowercase()) {
-			"farmer_reported" -> CropReportedType.FARMER_REPORTED
-			"maybe_ready" -> CropReportedType.MAYBE_READY
-			"pakka_ready" -> CropReportedType.PAKKA_READY
-
+			"farmer reported" -> CropReportedType.FARMER_REPORTED
+			"maybe ready" -> CropReportedType.MAYBE_READY
+			"pakka ready" -> CropReportedType.PAKKA_READY
 			else -> null
 		},
 		createdAt = createdAt,
@@ -164,10 +161,9 @@ fun TurmericDto.toTurmeric(): Turmeric {
 		quantity = quantity,
 		cropCoordinates = cropCoordinates?.toCoordinates(),
 		cropReportedType = when (cropStatus?.lowercase()) {
-			"farmer_reported" -> CropReportedType.FARMER_REPORTED
-			"maybe_ready" -> CropReportedType.MAYBE_READY
-			"pakka_ready" -> CropReportedType.PAKKA_READY
-
+			"farmer reported" -> CropReportedType.FARMER_REPORTED
+			"maybe ready" -> CropReportedType.MAYBE_READY
+			"pakka ready" -> CropReportedType.PAKKA_READY
 			else -> null
 		},
 		createdAt = createdAt,
@@ -187,10 +183,9 @@ fun MazeDto.toMaze(): Maze {
         quantity = quantity,
         cropCoordinates = cropCoordinates?.toCoordinates(),
         cropReportedType = when (cropStatus?.lowercase()) {
-            "farmer_reported" -> CropReportedType.FARMER_REPORTED
-            "maybe_ready" -> CropReportedType.MAYBE_READY
-            "pakka_ready" -> CropReportedType.PAKKA_READY
-
+			"farmer reported" -> CropReportedType.FARMER_REPORTED
+			"maybe ready" -> CropReportedType.MAYBE_READY
+			"pakka ready" -> CropReportedType.PAKKA_READY
             else -> null
         },
         createdAt = createdAt,
@@ -213,10 +208,9 @@ fun SunflowerDto.toSunflower(): Sunflower {
 		quantity = quantity,
 		cropCoordinates = cropCoordinates?.toCoordinates(),
 		cropReportedType = when (cropStatus?.lowercase()) {
-			"farmer_reported" -> CropReportedType.FARMER_REPORTED
-			"maybe_ready" -> CropReportedType.MAYBE_READY
-			"pakka_ready" -> CropReportedType.PAKKA_READY
-
+			"farmer reported" -> CropReportedType.FARMER_REPORTED
+			"maybe ready" -> CropReportedType.MAYBE_READY
+			"pakka ready" -> CropReportedType.PAKKA_READY
 			else -> null
 		},
 		createdAt = createdAt,
@@ -239,10 +233,9 @@ fun OtherCropDto.toOtherCrop(): OtherCrop {
 		quantity = quantity,
 		cropCoordinates = cropCoordinates?.toCoordinates(),
 		cropReportedType = when (cropStatus?.lowercase()) {
-			"farmer_reported" -> CropReportedType.FARMER_REPORTED
-			"maybe_ready" -> CropReportedType.MAYBE_READY
-			"pakka_ready" -> CropReportedType.PAKKA_READY
-
+			"farmer reported" -> CropReportedType.FARMER_REPORTED
+			"maybe ready" -> CropReportedType.MAYBE_READY
+			"pakka ready" -> CropReportedType.PAKKA_READY
 			else -> null
 		},
 		createdAt = createdAt,

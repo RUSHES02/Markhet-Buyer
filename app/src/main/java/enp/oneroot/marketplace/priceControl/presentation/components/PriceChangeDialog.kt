@@ -107,12 +107,12 @@ fun PriceChangeDialog(
 	var priceObjectList by remember { mutableStateOf(priceObjectList) }
 
 	LaunchedEffect(varietyList, selectedCrop) {
-		priceObjectList = varietyList!!
-			.map { variety ->
+		priceObjectList = varietyList
+			?.map { variety ->
 				priceObjectList.find { it.cropVariety == variety }
 					?: Price(cropType = selectedCrop, cropVariety = variety)
 			}
-			.sortedByDescending { it.price }
+			?.sortedByDescending { it.price } ?: emptyList()
 	}
 
 	var expandedList by remember { mutableStateOf(false) }
