@@ -73,6 +73,7 @@ import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.greyTertiary2
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
+import enp.oneroot.marketplace.ui.theme.secondaryColor2
 import org.koin.compose.koinInject
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -201,7 +202,7 @@ fun FarmPage(
 
 							CropReportedType.PAKKA_READY -> {
 								Tag(
-									bgColor = accentColor2,
+									bgColor = secondaryColor2,
 									text = stringResource(R.string.pakka_ready)
 								)
 							}

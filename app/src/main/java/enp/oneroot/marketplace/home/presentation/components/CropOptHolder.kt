@@ -138,14 +138,14 @@ fun CropOptHolder(
 				when (cropOverviewUi.cropReportedType) {
 					CropReportedType.MAYBE_READY -> {
 						Tag(
-							bgColor = secondaryColor2*,
+							bgColor = accentColor1,
 							text = stringResource(R.string.may_be_ready)
 						)
 					}
 
 					CropReportedType.PAKKA_READY -> {
 						Tag(
-							bgColor = accentColor2,
+							bgColor = secondaryColor2,
 							text = stringResource(R.string.pakka_ready)
 						)
 					}

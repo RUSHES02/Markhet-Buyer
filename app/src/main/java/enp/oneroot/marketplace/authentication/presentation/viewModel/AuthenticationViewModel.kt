@@ -437,7 +437,7 @@ class AuthenticationViewModel(
 					.onSuccess { auth ->
 						// if the check is done successfully, updates the states
 						//save the device id
-						Log.d("checkUser", "auth: $auth")
+						Log.d("checkUser", "vm success: $auth")
 						_onBoardingUserState.update {
 							it.copy(
 								user = it.user.copy(
@@ -463,7 +463,9 @@ class AuthenticationViewModel(
 							}
 						}
 					}
-					.onError {
+					.onError { error ->
+						Log.d("checkUser", "vm error: $error")
+//						_events.send(ErrorEvent.Error(error))
 						// If there's an error, reset data and indicate failure
 						_authenticationState.update {
 							it.copy(
@@ -471,8 +473,6 @@ class AuthenticationViewModel(
 								success = false
 							)
 						}
-						_events.send(ErrorEvent.Error(it))
-						Log.d("checkUser", "error: $it")
 					}
 			}
 		}

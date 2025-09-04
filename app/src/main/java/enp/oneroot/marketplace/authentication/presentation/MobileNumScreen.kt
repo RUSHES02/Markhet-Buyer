@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.PendingIntent
 import android.content.Context
 import android.util.Log
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -129,13 +130,21 @@ fun MobileNumScreen(
 	}
 	// if the user is logging in display the loading indicator
 	LaunchedEffect(authenticationState.loading) {
-		if (authenticationState.loading){
-			loadingIndicator = true
+		loadingIndicator = authenticationState.loading
+		Log.d("checkUser", "loading ${authenticationState.loading} || success ${authenticationState.success}")
+	}
+	LaunchedEffect(authenticationState) {
+		Log.d("checkUser", "success ${authenticationState.success}")
+		if (!authenticationState.success && !authenticationState.loading){
+			otp = ""
+			loadingIndicator = false
+			Log.d("checkUser", "success2 ${authenticationState.success}")
+			Toast.makeText(context, "Invalid OTP", Toast.LENGTH_SHORT).show()
 		}
 	}
 
 	//countdown timer for resend otp
-	var timer by rememberSaveable { mutableIntStateOf(10) }
+	var timer by rememberSaveable { mutableIntStateOf(60) }
 	//decrease the timer each second
 	LaunchedEffect (timer, sendOtpState.success){
 		if(timer > 0 && sendOtpState.success){
@@ -146,7 +155,7 @@ fun MobileNumScreen(
 	// reset the timer for 1 min if the otp is send successfully
 	LaunchedEffect(sendOtpState) {
 		if (sendOtpState.success){
-			timer = 10
+			timer = 60
 			focusRequester.requestFocus()
 		}
 	}
@@ -317,9 +326,9 @@ fun MobileNumScreen(
 											String.format(
 												Locale.getDefault(),
 												"%02d",
-												timer / 10
+												timer / 60
 											)
-										}:${String.format(Locale.getDefault(), "%02d", timer % 10)}",
+										}:${String.format(Locale.getDefault(), "%02d", timer % 60)}",
 										style = MaterialTheme.typography.titleSmall,
 										color = greyPrimary1
 									)

@@ -41,14 +41,14 @@ private val  cropTypeMap = mapOf(
 		"kn" to "ಎಳನೀರು",
 		"hi" to "नारियल पानी",
 		"ta" to "இளநீர்",
-		"te" to "తాజా కొబ్బరి"
+		"te" to "కొబ్బరి బోండాం"
 	),
 	CropTypes.DRY_COCONUT to mapOf(
 		"en" to "Dry Coconut",
 		"kn" to "ಒಣ ತೆಂಗಿನಕಾಯಿ",
 		"hi" to "सूखा नारियल",
 		"ta" to "உலர் தேங்காய்",
-		"te" to "ఎండిన కొబ్బరి"
+		"te" to "టెంకాయ"
 	),
 	CropTypes.TURMERIC to mapOf(
 		"en" to "Turmeric",
@@ -62,14 +62,14 @@ private val  cropTypeMap = mapOf(
 		"kn" to "ಬಾಳೆಹಣ್ಣು",
 		"hi" to "केला",
 		"ta" to "வாழைப்பழம்",
-		"te" to "అరటి పండు"
+		"te" to "అరటి"
 	),
 	CropTypes.SUNFLOWER to mapOf(
 		"en" to "Sunflower",
 		"kn" to "ಸೂರ್ಯಕಾಂತಿ",
 		"hi" to "सूरजमुखी",
 		"ta" to "சூரியகாந்தி",
-		"te" to "పద్మపుష్పం"
+		"te" to "పొద్దుతిరుగుడు"
 	),
 	CropTypes.MAIZE to mapOf(
 		"en" to "Maize",

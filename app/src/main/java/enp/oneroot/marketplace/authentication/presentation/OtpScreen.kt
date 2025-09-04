@@ -131,9 +131,7 @@ fun OtpScreen(
 	}
 	// if the user is logging in display the loading indicator
 	LaunchedEffect(authenticationState.loading) {
-		if (authenticationState.loading){
-			loadingIndicator = true
-		}
+			loadingIndicator = authenticationState.loading
 	}
 	// navigate to the correct screen after otp is verified successfully
 	LaunchedEffect(authenticationState) {

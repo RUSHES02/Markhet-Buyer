@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.authentication.data.repository
 
+import android.util.Log
 import enp.oneroot.marketplace.authentication.data.remote.networking.AuthDataSource
 import enp.oneroot.marketplace.authentication.data.remote.request.LoginRequest
 import enp.oneroot.marketplace.authentication.data.remote.request.MetaDataRequest
@@ -87,6 +88,7 @@ class AuthenticationRepositoryImpl(
 				deviceId = deviceId
 			)
 		)
+		Log.d("checkUser", "repo $response")
 		return response
 	}
 	
