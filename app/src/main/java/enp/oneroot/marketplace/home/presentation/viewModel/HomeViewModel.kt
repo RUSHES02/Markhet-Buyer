@@ -20,6 +20,8 @@ import enp.oneroot.marketplace.core.presentation.utils.NetworkMonitor
 import enp.oneroot.marketplace.core.presentation.utils.getCropName
 import enp.oneroot.marketplace.home.data.repository.GetCropsPaginator
 import enp.oneroot.marketplace.home.domain.HomeRepository
+import enp.oneroot.marketplace.home.domain.MaizeFilters
+import enp.oneroot.marketplace.home.domain.SunflowerFilters
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.domain.modal.CropReportedType
@@ -249,26 +251,32 @@ class HomeViewModel (
 			val selectedTaluks = _filtersState.value.taluks.filter { it.isSelected }.map { it.name }
 			val selectedVarieties = _filtersState.value.varieties.filter { it.isSelected }.map { it.name }
 			val filters = _filtersState.value
+
+			val selectedReportedTypes = buildList {
+				if (filters.mayBeReady.isSelected) add(CropReportedType.MAYBE_READY)
+				if (filters.cnfReady.isSelected) add(CropReportedType.PAKKA_READY)
+				if (filters.farmerReported.isSelected) add(CropReportedType.FARMER_REPORTED)
+			}
+
 			val filteredCrops = _cropsState.value.crops.filter { crop ->
 				val locationFilter = (selectedDistricts.isEmpty() || selectedDistricts.contains(crop.farmer.district)) &&
 					(selectedTaluks.isEmpty() || selectedTaluks.contains(crop.farmer.taluk))
-				val maybeReadyFilter = !filters.mayBeReady.isSelected || (crop.cropReportedType == CropReportedType.MAYBE_READY)
-				val pakkaReadyFilter = !filters.cnfReady.isSelected || (crop.cropReportedType == CropReportedType.PAKKA_READY)
-//				val cropReportedTypeFilter = filters.cropReportedType == null || crop.cropReportedType == filters.cropReportedType
-				val farmerReportedFilter = !filters.farmerReported.isSelected || (crop.cropReportedType == CropReportedType.FARMER_REPORTED)
+
+				val reportedTypeFilter = selectedReportedTypes.isEmpty() || selectedReportedTypes.contains(crop.cropReportedType)
+
 				val varietyFilter = (selectedVarieties.isEmpty() || selectedVarieties.contains(crop.variety))
-				
+
 				when (filters){
 					is TurmericFilterState -> {
 						val selectedPolish = (_filtersState.value as TurmericFilterState).polished.filter { it.isSelected }.map { it.name }
 						val selectedTurmericType = (_filtersState.value as TurmericFilterState).type.filter { it.isSelected }.map { it.name }
-					
+
 						val polishFilter = (selectedPolish.isEmpty() || selectedPolish.contains((crop as Turmeric).polishType))
 						val turmericTypeFilter = (selectedTurmericType.isEmpty() || selectedTurmericType.contains((crop as Turmeric).turmericType))
-						locationFilter && maybeReadyFilter && pakkaReadyFilter && farmerReportedFilter && varietyFilter && polishFilter && turmericTypeFilter
+						locationFilter && reportedTypeFilter && varietyFilter && polishFilter && turmericTypeFilter
 					}
 					else ->{
-						locationFilter && maybeReadyFilter && pakkaReadyFilter && farmerReportedFilter && varietyFilter
+						locationFilter && reportedTypeFilter && varietyFilter
 					}
 				}
 			}

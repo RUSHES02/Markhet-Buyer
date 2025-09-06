@@ -181,4 +181,9 @@
     <string name="scroll_up">పైకి స్క్రోల్ చేయండి</string>
     <string name="scroll_down">కిందకు స్క్రోల్ చేయండి</string>
     <string name="manage_crops">మీ పంటలు</string>
+    <string name="error_state">దయచేసి మీ రాష్ట్రాన్ని నమోదు చేయండి</string>
+    <string name="error_district">దయచేసి మీ జిల్లాను నమోదు చేయండి</string>
+    <string name="error_taluk">దయచేసి మీ తాలూకాను నమోదు చేయండి</string>
+    <string name="error_crops">కనీసం ఒక పంటను ఎంచుకోండి</string>
+    <string name="error_invalid_input">జాబితా నుండి విలువను ఎంచుకోండి</string>
 </resources>

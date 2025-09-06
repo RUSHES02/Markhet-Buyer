@@ -16,7 +16,7 @@ data class MazeDto(
     override val isPremium: Boolean? = false,
     override val measure: String? = null,
     override val price: Int? = null,
-    override val quantity: Int? = null,
+    override val quantity: Float? = null,
     override val cropCoordinates: CoordinatesDto? = null,
     override val cropStatus: String? = null,
     override val createdAt: String? = null,

@@ -9,7 +9,7 @@ import enp.oneroot.marketplace.home.presentation.modals.MapMarkerUi
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 
-data class Maze(
+data class Maize(
     override val cropId: String,
     override val farmer: Farmer,
     override val variety: String?,
@@ -21,16 +21,16 @@ data class Maze(
     override val isPremium: Boolean?,
     override val measure: String?,
     override val price: Int?,
-    override val quantity: Int?,
+    override val quantity: Float?,
     override val cropReportedType: CropReportedType?,
     override val cropCoordinates: Coordinates?,
     override val createdAt: String?,
     override val images: List<String>,
     override val infoTags: List<String> = emptyList(),
 ): Crop(), CropTransformer{
-    override fun setDistance(distance: Double): Maze = copy(distance = distance)
+    override fun setDistance(distance: Double): Maize = copy(distance = distance)
 
-    override fun setScore(): Maze {
+    override fun setScore(): Maize {
         val distanceScore = when(cropReportedType){
             CropReportedType.MAYBE_READY -> 100 - (distance / 100 * 100).toInt()
             CropReportedType.PAKKA_READY -> ((100 - distance) / 4).toInt()
@@ -48,7 +48,7 @@ data class Maze(
         return CropOverviewUi(
             name = extractName(),
             isVerified = isVerified,
-            qty = "${quantity ?: ""} ${measure ?: ""}",
+            qty = "${quantity?.toInt() ?: ""} ${measure ?: ""}",
             subHeading = subHeadingList(variety),
             location = "${farmer.village}, ${farmer.taluk}",
             distance = "$distance km",
@@ -73,7 +73,7 @@ data class Maze(
             latitude = farmer.coordinates.latitude,
             longitude = farmer.coordinates.longitude,
             distance = "$distance km",
-            qty = "${quantity ?: "--"} ${measure ?: ""}",
+            qty = "${quantity?.toInt() ?: "--"} ${measure ?: ""}",
             cropId = cropId,
             farmerId = farmer.farmerId
         )

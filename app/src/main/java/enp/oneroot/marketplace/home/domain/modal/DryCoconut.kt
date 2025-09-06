@@ -21,7 +21,7 @@ data class DryCoconut(
     override val isPremium: Boolean?,
     override val measure: String?,
     override val price: Int?,
-    override val quantity: Int?,
+    override val quantity: Float?,
     override val cropReportedType: CropReportedType? = null,
     override val cropCoordinates: Coordinates? = null,
     override val createdAt: String?,
@@ -57,7 +57,7 @@ data class DryCoconut(
 		return CropOverviewUi(
 			name = extractName(),
 			isVerified = isVerified,
-			qty = "${quantity ?: ""} ${measure ?: ""}",
+			qty = "${quantity?.toInt() ?: ""} ${measure ?: ""}",
 			subHeading = subHeadingList(),
 			location = "${farmer.village}, ${farmer.taluk}",
 			distance = "$distance km",
@@ -93,7 +93,7 @@ data class DryCoconut(
 			latitude = farmer.coordinates.latitude,
 			longitude = farmer.coordinates.longitude,
 			distance = "$distance km",
-			qty = "${quantity ?: "--"} ${measure ?: ""}",
+			qty = "${quantity?.toInt() ?: "--"} ${measure ?: ""}",
 			cropId = cropId,
 			farmerId = farmer.farmerId
 		)

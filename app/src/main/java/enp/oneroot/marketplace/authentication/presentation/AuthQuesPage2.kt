@@ -8,8 +8,12 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -19,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import enp.oneroot.marketplace.R
@@ -26,12 +31,15 @@ import enp.oneroot.marketplace.authentication.presentation.components.CropTile
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.core.presentation.components.CustomTextField
+import enp.oneroot.marketplace.ui.theme.dangerColor
 
 @Composable
 fun AuthQuesPage2(
     modifier: Modifier = Modifier,
     onSubmit: (List<CropTypes>) -> Unit,
 ){
+
+    val context = LocalContext.current
 
     //List of supported crops
     val cropList = listOf(
@@ -102,6 +110,17 @@ fun AuthQuesPage2(
                     )
                 }
             }
+            // error text
+            if (errorCrops.isNotEmpty()) {
+                Text(
+                    modifier = Modifier
+                        .wrapContentHeight()
+                        .padding(),
+                    text = errorCrops,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = dangerColor
+                )
+            }
 
             Spacer(modifier = Modifier.weight(1f))
             //Register button
@@ -110,8 +129,11 @@ fun AuthQuesPage2(
                     .fillMaxWidth(),
                 text = stringResource(R.string.submit),
                 onClick = {
-                   onSubmit(selectedCrops)
-                    Log.d("selectedCrops", buttonDisabled.toString())
+                    errorCrops = if (selectedCrops.isEmpty()) context.getString(R.string.error_crops) else ""
+                    if (errorCrops.isEmpty()) {
+                        onSubmit(selectedCrops)
+                        Log.d("selectedCrops", buttonDisabled.toString())
+                    }
                 },
             )
         }

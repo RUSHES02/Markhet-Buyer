@@ -181,4 +181,9 @@
     <string name="scroll_up">மேலே ஸ்க்ரோல் செய்யவும்</string>
     <string name="scroll_down">கீழே ஸ்க்ரோல் செய்யவும்</string>
     <string name="manage_crops">பயிர்களை நிர்வகிக்கவும்</string>
+    <string name="error_state">தயவுசெய்து உங்கள் மாநிலத்தை உள்ளிடவும்</string>
+    <string name="error_district">தயவுசெய்து உங்கள் மாவட்டத்தை உள்ளிடவும்</string>
+    <string name="error_taluk">தயவுசெய்து உங்கள் தாலுகாவை உள்ளிடவும்</string>
+    <string name="error_crops">குறைந்தது ஒரு பயிரையாவது தேர்ந்தெடுக்கவும்</string>
+    <string name="error_invalid_input">பட்டியலில் இருந்து மதிப்பைத் தேர்ந்தெடுக்கவும்</string>
 </resources>

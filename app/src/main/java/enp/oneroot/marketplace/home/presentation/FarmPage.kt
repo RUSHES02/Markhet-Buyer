@@ -210,7 +210,7 @@ fun FarmPage(
 							CropReportedType.FARMER_REPORTED -> {
 								Tag(
 									bgColor = farmerSaidColor,
-									text = stringResource(R.string.ready_now)
+									text = stringResource(R.string.farmer_reported)
 								)
 							}
 
@@ -390,14 +390,14 @@ fun FarmPage(
 @Composable
 private fun TenderCoconutDetails(tenderCoconut: TenderCoconut){
 	Column {
-		if (tenderCoconut.numberOfTrees != null) {
-			CropDetailHolder(
-				cropDetail = CropDetail(
-					label = "${tenderCoconut.numberOfTrees} " + stringResource(R.string.trees),
-					subHeading = stringResource(R.string.no_of_coconut_trees)
-				)
-			)
-		}
+//		if (tenderCoconut.numberOfTrees != null) {
+//			CropDetailHolder(
+//				cropDetail = CropDetail(
+//					label = "${tenderCoconut.numberOfTrees} " + stringResource(R.string.trees),
+//					subHeading = stringResource(R.string.no_of_coconut_trees)
+//				)
+//			)
+//		}
 		
 		if (!tenderCoconut.variety.isNullOrBlank()) {
 			CropDetailHolder(

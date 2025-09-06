@@ -21,7 +21,7 @@ data class TenderCoconut(
     override val isPremium: Boolean?,
     override val measure: String?,
     override val price: Int?,
-    override val quantity: Int?,
+    override val quantity: Float?,
     override val cropReportedType: CropReportedType? = null,
     override val cropCoordinates: Coordinates? = null,
     override val createdAt: String?,
@@ -60,7 +60,7 @@ data class TenderCoconut(
 		return CropOverviewUi(
             name = extractName(),
             isVerified = isVerified,
-            qty = "${quantity ?: ""} ${measure ?: ""}",
+            qty = "${quantity?.toInt() ?: ""} ${measure ?: ""}",
             subHeading = subHeadingList(variety),
             location = "${farmer.village}, ${farmer.taluk}",
             distance = "$distance km",
@@ -85,7 +85,7 @@ data class TenderCoconut(
 		return MapMarkerUi(
 			latitude = farmer.coordinates.latitude,
 			longitude = farmer.coordinates.longitude,
-			distance = "${quantity?: "--"} ${measure?: ""}",
+			distance = "${quantity?.toInt() ?: "--"} ${measure?: ""}",
 			cropId = cropId,
 			farmerId = farmer.farmerId
 		)

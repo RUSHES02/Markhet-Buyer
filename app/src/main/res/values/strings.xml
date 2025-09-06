@@ -181,4 +181,9 @@
     <string name="scroll_up">Scroll up</string>
     <string name="scroll_down">Scroll Down</string>
     <string name="manage_crops">Manage Crops</string>
+    <string name="error_state">Please enter your state</string>
+    <string name="error_district">Please enter your district</string>
+    <string name="error_taluk">Please enter your taluk</string>
+    <string name="error_crops">Please select at least one crop</string>
+    <string name="error_invalid_input">Choose value from the list</string>
 </resources>

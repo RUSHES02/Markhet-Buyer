@@ -133,13 +133,11 @@ fun MobileNumScreen(
 		loadingIndicator = authenticationState.loading
 		Log.d("checkUser", "loading ${authenticationState.loading} || success ${authenticationState.success}")
 	}
-	LaunchedEffect(authenticationState) {
-		Log.d("checkUser", "success ${authenticationState.success}")
-		if (!authenticationState.success && !authenticationState.loading){
+	LaunchedEffect(authenticationState.error) {
+		authenticationState.error?.let { errorMsg ->
 			otp = ""
 			loadingIndicator = false
-			Log.d("checkUser", "success2 ${authenticationState.success}")
-			Toast.makeText(context, "Invalid OTP", Toast.LENGTH_SHORT).show()
+			Toast.makeText(context, errorMsg, Toast.LENGTH_SHORT).show()
 		}
 	}
 

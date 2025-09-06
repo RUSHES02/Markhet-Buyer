@@ -1,18 +1,9 @@
 package enp.oneroot.marketplace.calls.presentation.mapper
 
 import android.content.Context
-import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.calls.domain.modal.Call
-import enp.oneroot.marketplace.calls.domain.modal.CallType
 import enp.oneroot.marketplace.calls.presentation.modals.CallHolderUi
-import enp.oneroot.marketplace.home.domain.modal.Banana
 import enp.oneroot.marketplace.home.domain.modal.Crop
-import enp.oneroot.marketplace.home.domain.modal.DryCoconut
-import enp.oneroot.marketplace.home.domain.modal.Maze
-import enp.oneroot.marketplace.home.domain.modal.OtherCrop
-import enp.oneroot.marketplace.home.domain.modal.Sunflower
-import enp.oneroot.marketplace.home.domain.modal.TenderCoconut
-import enp.oneroot.marketplace.home.domain.modal.Turmeric
 import java.text.SimpleDateFormat
 import java.time.LocalDate
 import java.time.ZonedDateTime

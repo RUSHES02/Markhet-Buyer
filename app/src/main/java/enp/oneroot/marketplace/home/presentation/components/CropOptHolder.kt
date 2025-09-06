@@ -153,7 +153,7 @@ fun CropOptHolder(
 					CropReportedType.FARMER_REPORTED -> {
 						Tag(
 							bgColor = farmerSaidColor,
-							text = stringResource(R.string.ready_now)
+							text = stringResource(R.string.farmer_reported)
 						)
 					}
 

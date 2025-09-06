@@ -21,7 +21,7 @@ data class Sunflower(
     override val isPremium: Boolean?,
     override val measure: String?,
     override val price: Int?,
-    override val quantity: Int?,
+    override val quantity: Float?,
     override val cropReportedType: CropReportedType?,
     override val cropCoordinates: Coordinates?,
     override val createdAt: String?,
@@ -48,7 +48,7 @@ data class Sunflower(
         return CropOverviewUi(
             name = extractName(),
             isVerified = isVerified,
-            qty = "${quantity ?: ""} ${measure ?: ""}",
+            qty = "${quantity?.toInt() ?: ""} ${measure ?: ""}",
             subHeading = subHeadingList(variety),
             location = "${farmer.village}, ${farmer.taluk}",
             distance = "$distance km",
@@ -73,7 +73,7 @@ data class Sunflower(
             latitude = farmer.coordinates.latitude,
             longitude = farmer.coordinates.longitude,
             distance = "$distance km",
-            qty = "${quantity ?: "--"} ${measure ?: ""}",
+            qty = "${quantity?.toInt() ?: "--"} ${measure ?: ""}",
             cropId = cropId,
             farmerId = farmer.farmerId
         )

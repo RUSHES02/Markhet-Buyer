@@ -14,7 +14,7 @@ import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.home.domain.modal.CropReportedType
 import enp.oneroot.marketplace.home.domain.modal.DryCoconut
 import enp.oneroot.marketplace.home.domain.modal.Farmer
-import enp.oneroot.marketplace.home.domain.modal.Maze
+import enp.oneroot.marketplace.home.domain.modal.Maize
 import enp.oneroot.marketplace.home.domain.modal.OtherCrop
 import enp.oneroot.marketplace.home.domain.modal.Sunflower
 import enp.oneroot.marketplace.home.domain.modal.TenderCoconut
@@ -170,8 +170,8 @@ fun TurmericDto.toTurmeric(): Turmeric {
 	)
 }
 
-fun MazeDto.toMaze(): Maze {
-	return Maze(
+fun MazeDto.toMaze(): Maize {
+	return Maize(
         cropId = id,
         isReadyToHarvest = isReadyToHarvest == true,
         variety = maizeVariety ?: if (otherVarietySelected == true) otherVarietyName else null,

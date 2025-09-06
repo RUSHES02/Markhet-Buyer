@@ -181,4 +181,9 @@
     <string name="scroll_up">ಮೇಲೆ ಸ್ಕ್ರೋಲ್ ಮಾಡಿ</string>
     <string name="scroll_down">ಕೆಳಗೆ ಸ್ಕ್ರೋಲ್ ಮಾಡಿ</string>
     <string name="manage_crops">ಬೆಳೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ</string>
+    <string name="error_state">ದಯವಿಟ್ಟು ನಿಮ್ಮ ರಾಜ್ಯವನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="error_district">ದಯವಿಟ್ಟು ನಿಮ್ಮ ಜಿಲ್ಲೆಯನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="error_taluk">ದಯವಿಟ್ಟು ನಿಮ್ಮ ತಾಲ್ಲೂಕನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="error_crops">ದಯವಿಟ್ಟು ಕನಿಷ್ಠ ಒಂದು ಬೆಳೆ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="error_invalid_input">ಪಟ್ಟಿಯಿಂದ ಮೌಲ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
 </resources>

@@ -91,6 +91,9 @@ class HomeRepositoryImpl(
 						is DryCoconutDto -> cropDto.toDryCoconut()
 						is TurmericDto -> cropDto.toTurmeric()
 						is BananaDto -> cropDto.toBanana()
+						is MazeDto -> cropDto.toMaze()
+						is OtherCropDto -> cropDto.toOtherCrop()
+						is SunflowerDto -> cropDto.toSunflower()
 						else -> null
 					}
 				}

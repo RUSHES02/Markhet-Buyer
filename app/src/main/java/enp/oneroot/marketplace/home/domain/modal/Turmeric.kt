@@ -21,7 +21,7 @@ data class Turmeric(
     override val isPremium: Boolean?,
     override val measure: String?,
     override val price: Int?,
-    override val quantity: Int?,
+    override val quantity: Float?,
     override val cropReportedType: CropReportedType? = null,
     override val cropCoordinates: Coordinates? = null,
     override val createdAt: String?,
