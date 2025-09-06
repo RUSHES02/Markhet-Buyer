@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.analytics.Analytics
 import enp.oneroot.marketplace.analytics.FarmAnalytics
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.UserPlan
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.home.domain.modal.Crop
@@ -58,7 +59,7 @@ fun FarmsList(
     filteredCropsState: GetCropListState<Crop>,
     loading: Boolean,
     currentLocation: Coordinates,
-    onFarmClick: (String) -> Unit,
+    onFarmClick: (String, CropTypes) -> Unit,
     createCall: (String, String) -> Unit,
     userPlan: UserPlan = UserPlan.FREE,
 ) {
@@ -111,8 +112,8 @@ fun FarmsList(
 					cropOptHolderUi = crop,
 					modifier = Modifier
 						.fillMaxWidth(),
-					onClick = { cropId ->
-						onFarmClick(cropId)
+					onClick = { cropId, cropType ->
+						onFarmClick(cropId, cropType)
 						analytics.farm.trackFarmDetails(
 							source = FarmAnalytics.FarmDetailSource.FARM_HOLDER,
 							cropName = crop.crop.name,

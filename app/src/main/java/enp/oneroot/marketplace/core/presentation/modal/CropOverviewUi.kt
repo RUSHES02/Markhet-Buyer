@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.core.presentation.modal
 
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.home.domain.modal.CropReportedType
 
 /**
@@ -27,6 +28,7 @@ data class CropOverviewUi(
     val distance: String = "",
     val info: List<String>? = emptyList<String>(),
     val cropId: String,
+    val cropType: CropTypes,
 
     val isNew: Boolean = false,
     val isPremium: Boolean? = null,

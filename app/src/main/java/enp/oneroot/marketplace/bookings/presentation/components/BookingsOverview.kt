@@ -15,6 +15,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.bookings.presentation.modals.BookingUi
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CropOverview
 import enp.oneroot.marketplace.core.presentation.components.Tag
 import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
@@ -63,7 +64,8 @@ fun BookingsOverview(
 				cropOverviewUi = crop ?: CropOverviewUi(
 					name = "",
 					qty = "",
-					cropId = ""
+					cropId = "",
+					cropType = CropTypes.TENDER_COCONUT
 				)
 			)
 		}

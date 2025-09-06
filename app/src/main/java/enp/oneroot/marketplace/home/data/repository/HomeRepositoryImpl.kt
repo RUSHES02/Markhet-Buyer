@@ -5,6 +5,7 @@ import enp.oneroot.marketplace.core.data.local.CropTypeManager
 import enp.oneroot.marketplace.core.data.local.dao.BuyerDao
 import enp.oneroot.marketplace.core.data.local.mapper.toBuyer
 import enp.oneroot.marketplace.core.data.local.mapper.toBuyerEntity
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.domain.util.NetworkError
 import enp.oneroot.marketplace.core.domain.util.Result
@@ -149,8 +150,7 @@ class HomeRepositoryImpl(
 	 *
 	 * @throws Exception if any unexpected errors occur during the process. The exception is wrapped inside the [NetworkError]
 	 */
-	override suspend fun getCropById(id: String): Result<Crop, NetworkError> {
-		val cropType = cropTypeManager.getCropType()
+	override suspend fun getCropById(id: String, cropType: CropTypes): Result<Crop, NetworkError> {
 		val response = homeDataSource
 			.getCropById(
 				crop = getCropName(cropType),

@@ -35,6 +35,8 @@ import androidx.navigation.compose.rememberNavController
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.calls.presentation.navigation.callNavGraph
 import enp.oneroot.marketplace.core.data.fcm.NotificationRoutes
+import enp.oneroot.marketplace.core.presentation.utils.getCropName
+import enp.oneroot.marketplace.core.presentation.utils.getCropType
 import enp.oneroot.marketplace.home.presentation.navigation.homeNavGraph
 import enp.oneroot.marketplace.mainContainer.presentation.navigation.BottomNavScreens
 import enp.oneroot.marketplace.mainContainer.presentation.navigation.HomeNavGraph
@@ -50,6 +52,7 @@ import enp.oneroot.marketplace.ui.theme.surfaceColor
 fun BottomNavContainer(
 	parentNavHost: NavHostController,
 	cropId: String? = null,
+	cropName: String? = null,
 	notificationRoute: NotificationRoutes? = null
 ){
 	val context = LocalContext.current
@@ -195,6 +198,7 @@ fun BottomNavContainer(
 				homeNavGraph(
 					navController = navController,
 					cropId = cropId,
+					cropType = if (cropName == null) null else getCropType(cropName),
 					notificationRoute = notificationRoute,
 					showBottomBar = {
 						navBarVisible = it

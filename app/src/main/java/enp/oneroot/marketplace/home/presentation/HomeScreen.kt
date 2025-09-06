@@ -124,14 +124,15 @@ fun HomeScreen(
 	filtersState: FiltersState,
 	toFilterPage: () -> Unit,
 	toManageCrops: () -> Unit,
-	getCropById: (String) -> Unit,
+	getCropById: (String, CropTypes) -> Unit,
 	selectedCropState: GetCropState<Crop>,
-	onCropClick: (String) -> Unit,
+	onCropClick: (String, CropTypes) -> Unit,
 	callState: CreateCallState,
 	createCall: (String, String) -> Unit,
 	clearCallState: () -> Unit,
 	coordinates: Coordinates,
-	deeplinkCropId: String? = null
+	deeplinkCropId: String? = null,
+	deepLinkCropType: CropTypes? = null
 ) {
 	val context = LocalContext.current
 	val analytics: Analytics = koinInject()
@@ -369,7 +370,7 @@ fun HomeScreen(
 	LaunchedEffect(deeplinkCropId) {
 		deeplinkCropId?.let {
 			Log.d("HomeScreen", "DeepLink: ${deeplinkCropId}")
-			onCropClick(deeplinkCropId)
+			onCropClick(deeplinkCropId, deepLinkCropType!!)
 		}
 	}
 
@@ -535,8 +536,8 @@ fun HomeScreen(
 										latitude = cameraPositionState.position.target.latitude,
 										longitude = cameraPositionState.position.target.longitude
 									),
-									onFarmClick = { cropId ->
-										onCropClick(cropId)
+									onFarmClick = { cropId, cropType ->
+										onCropClick(cropId, cropType)
 									},
 									loading = cropsState.isLoading,
 									createCall = { farmerId, cropId ->
@@ -553,8 +554,9 @@ fun HomeScreen(
 								FarmPage(
 									modifier = Modifier,
 									id = selectedCropId,
-									getCropById = { id ->
-										getCropById(id)
+									cropType = cropType,
+									getCropById = { id, cropType ->
+										getCropById(id, cropType)
 									},
 									cropState = selectedCropState,
                                     callState = callState,

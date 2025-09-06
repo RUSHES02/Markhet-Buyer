@@ -81,7 +81,8 @@ import org.koin.compose.koinInject
 fun FarmPage(
 	modifier: Modifier = Modifier,
 	id: String,
-	getCropById: (String) -> Unit,
+	cropType: CropTypes,
+	getCropById: (String, CropTypes) -> Unit,
 	cropState: GetCropState<Crop>,
 	callState: CreateCallState,
 	createCall: (String, String) -> Unit,
@@ -94,7 +95,7 @@ fun FarmPage(
 		mutableStateOf(cropState.crop)
 	}
 	LaunchedEffect(Unit) {
-		getCropById(id)
+		getCropById(id, cropType)
 	}
 	var isLoading by remember {
 		mutableStateOf(true)
@@ -584,7 +585,8 @@ private fun BananaDetails(banana: Banana){
 fun FarmPagePreview() {
 	FarmPage(
 		id = "",
-		getCropById = { },
+		cropType = CropTypes.TENDER_COCONUT,
+		getCropById = {a,b -> },
 		cropState = GetCropState(),
 		modifier = Modifier,
 		callState = CreateCallState(),

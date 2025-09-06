@@ -2,6 +2,7 @@ package enp.oneroot.marketplace.home.domain.modal
 
 import android.content.Context
 import android.util.Log
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.mapper.CropTransformer
 import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
 import enp.oneroot.marketplace.home.presentation.modals.CropOptHolderUi
@@ -67,7 +68,8 @@ data class DryCoconut(
 			cropReportedType = cropReportedType,
 			price = price,
 			images = images,
-			isPremium = isPremium
+			isPremium = isPremium,
+			cropType = CropTypes.DRY_COCONUT
 		)
 	}
 	

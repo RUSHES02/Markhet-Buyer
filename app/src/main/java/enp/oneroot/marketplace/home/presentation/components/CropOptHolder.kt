@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.UserPlan
 import enp.oneroot.marketplace.core.presentation.components.Tag
 import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
@@ -85,7 +86,7 @@ import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans2
 fun CropOptHolder(
 	modifier: Modifier = Modifier,
 	cropOptHolderUi: CropOptHolderUi,
-	onClick: (String) -> Unit,
+	onClick: (String, CropTypes) -> Unit,
 	createCall: (String, String) -> Unit,
 	userPlan: UserPlan = UserPlan.FREE,
 ) {
@@ -115,7 +116,7 @@ fun CropOptHolder(
 					if (isLocked) {
 //						proPlanDialog = true
 					} else {
-						onClick(cropOverviewUi.cropId)
+						onClick(cropOverviewUi.cropId, cropOverviewUi.cropType)
 					}
 				}
 				.border(
@@ -440,10 +441,11 @@ private fun FarmOptHolderPreview() {
 					"https://www.google.com/",
 					"https://www.google.com/",
 				),
+				cropType = CropTypes.TENDER_COCONUT
             ),
             farmerId = "TODO()"
         ),
-        onClick = {  },
+        onClick = {a, b ->  },
         createCall = { a, b -> },
     )
 }

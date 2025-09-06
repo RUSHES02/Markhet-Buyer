@@ -25,7 +25,7 @@ fun NavGraphBuilder.appNavGraph(
 		composable<MainContainer>(
 			deepLinks = listOf(
 				navDeepLink<MainContainer>(
-					basePath = "https://oneroot.farm/buyer/crop/{crop_id}",
+					basePath = "https://oneroot.farm/buyer/{crop_name}/{crop_id}",
 				),
 				navDeepLink<MainContainer>(
 					basePath = "https://oneroot.farm/buyer/{page}"
@@ -37,6 +37,7 @@ fun NavGraphBuilder.appNavGraph(
 			BottomNavContainer(
 				parentNavHost = navHostController,
 				cropId = args.cropId,
+				cropName = args.cropName,
 				notificationRoute = args.notificationRoute
 			)
 		}
@@ -51,6 +52,8 @@ object BottomNavGraph
 data class MainContainer(
 	@SerialName("crop_id")
 	val cropId: String? = null,
+	@SerialName("crop_name")
+	val cropName: String? = null,
 	@SerialName("page")
 	val notificationRoute: NotificationRoutes? = null,
 )

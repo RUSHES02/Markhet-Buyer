@@ -564,8 +564,8 @@ class AuthenticationViewModel(
 				getCoordinates("${onBoardingUser.village}, ${onBoardingUser.pincode}")
 				authenticationRepository
 					.signUpUser(
-//						deviceId = onBoardingUser.deviceId,
-						deviceId = "redmi_6Pro",
+						deviceId = onBoardingUser.deviceId,
+//						deviceId = "redmi_6Pro",
 						fcmToken = fcmToken,
 						mobileNumber = onBoardingUser.mobileNumber,
 						name = onBoardingUser.name,

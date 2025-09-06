@@ -14,6 +14,7 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.presentation.state.GetCropState
@@ -23,7 +24,8 @@ import enp.oneroot.marketplace.ui.theme.surfaceColor
 @Composable
 fun CropDetailsScreen(
     cropId: String,
-    getCropById: (String) -> Unit,
+	cropType: CropTypes,
+    getCropById: (String, cropType: CropTypes) -> Unit,
     cropState: GetCropState<Crop>,
     navController: NavController,
     callState: CreateCallState,
@@ -47,8 +49,9 @@ fun CropDetailsScreen(
 				.background(surfaceColor)
 				.padding(innerPadding),
 			id = cropId,
-			getCropById = { id ->
-				getCropById(id)
+			cropType = cropType,
+			getCropById = { id, cropType ->
+				getCropById(id, cropType)
 			},
 			cropState = cropState,
             callState = callState,
@@ -65,7 +68,8 @@ fun CropDetailsScreen(
 private fun CropDetailsScreenPreview() {
 	CropDetailsScreen(
 		cropId = "",
-		getCropById = { },
+		cropType = CropTypes.BANANA,
+		getCropById = {a, b -> },
 		cropState = GetCropState<Crop>(),
 		navController = rememberNavController(),
 		callState = CreateCallState(),

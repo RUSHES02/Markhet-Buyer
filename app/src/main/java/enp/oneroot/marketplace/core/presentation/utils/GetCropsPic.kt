@@ -52,7 +52,7 @@ private val  cropTypeMap = mapOf(
 	),
 	CropTypes.TURMERIC to mapOf(
 		"en" to "Turmeric",
-		"kn" to "ಅರಿಶಿನ",
+		"kn" to "ಅರಿಶಿಣ",
 		"hi" to "हल्दी",
 		"ta" to "மஞ்சள்",
 		"te" to "పసుపు"
@@ -159,7 +159,9 @@ private val  cropTypeMap = mapOf(
 
 fun getCropType(cropName: String): CropTypes {
 	return when (cropName.uppercase()) {
+		"TENDER_COCONUT" -> CropTypes.TENDER_COCONUT
 		"TENDER COCONUT" -> CropTypes.TENDER_COCONUT
+		"DRY_COCONUT" -> CropTypes.DRY_COCONUT
 		"DRY COCONUT" -> CropTypes.DRY_COCONUT
 		"TURMERIC" -> CropTypes.TURMERIC
 		"BANANA" -> CropTypes.BANANA

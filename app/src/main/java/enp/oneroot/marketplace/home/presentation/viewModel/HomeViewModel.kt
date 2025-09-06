@@ -20,8 +20,6 @@ import enp.oneroot.marketplace.core.presentation.utils.NetworkMonitor
 import enp.oneroot.marketplace.core.presentation.utils.getCropName
 import enp.oneroot.marketplace.home.data.repository.GetCropsPaginator
 import enp.oneroot.marketplace.home.domain.HomeRepository
-import enp.oneroot.marketplace.home.domain.MaizeFilters
-import enp.oneroot.marketplace.home.domain.SunflowerFilters
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.domain.modal.CropReportedType
@@ -347,29 +345,35 @@ class HomeViewModel (
 	
 	private val _getCropState = MutableStateFlow(GetCropState<Crop>())
 	val getCropState = _getCropState.asStateFlow()
-	fun getCropById(id: String){
+	fun getCropById(id: String, selctedCropType: CropTypes){
 		viewModelScope.launch(Dispatchers.IO){
-			_getCropState.update { it.copy( loading = true) }
-			homeRepository
-				.getCropById(id)
-				.onSuccess { crop ->
-					_getCropState.update {
-						it.copy(
-							loading = false,
-							success = true,
-							crop = crop
-						)
-					}
+			if (buyerFlow.value.crops.contains(selctedCropType)) {
+				cropTypeManager.saveCropType(selctedCropType)
+				cropType.update {
+					cropTypeManager.getCropType()
 				}
-				.onError {
-					_getCropState.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
+				_getCropState.update { it.copy(loading = true) }
+				homeRepository
+					.getCropById(id, selctedCropType)
+					.onSuccess { crop ->
+						_getCropState.update {
+							it.copy(
+								loading = false,
+								success = true,
+								crop = crop
+							)
+						}
 					}
-					_events.send(ErrorEvent.Error(it))
-				}
+					.onError {
+						_getCropState.update {
+							it.copy(
+								loading = false,
+								success = false
+							)
+						}
+						_events.send(ErrorEvent.Error(it))
+					}
+			}
 		}
 	}
 

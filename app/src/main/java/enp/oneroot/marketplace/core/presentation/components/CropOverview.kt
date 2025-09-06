@@ -23,6 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary2
@@ -182,6 +183,7 @@ private fun CropOverviewPreview() {
 			),
 			cropId = "",
 			distance = "0.3",
+			cropType = CropTypes.TENDER_COCONUT,
 			location = "Allahabad",
 			info = listOf(
 				"Info1",

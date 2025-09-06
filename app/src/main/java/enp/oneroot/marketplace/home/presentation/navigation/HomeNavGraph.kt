@@ -15,6 +15,7 @@ import androidx.navigation.toRoute
 import enp.oneroot.marketplace.bookings.presentation.CreateBookingScreen
 import enp.oneroot.marketplace.bookings.presentation.viewModel.CreateBookingViewModel
 import enp.oneroot.marketplace.core.data.fcm.NotificationRoutes
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.navigation.sharedViewModel
 import enp.oneroot.marketplace.home.presentation.CropDetailsScreen
 import enp.oneroot.marketplace.home.presentation.FiltersScreen
@@ -32,6 +33,7 @@ import kotlinx.serialization.Serializable
 fun NavGraphBuilder.homeNavGraph(
 	navController: NavHostController,
 	cropId: String? = null,
+	cropType: CropTypes? = null,
 	notificationRoute: NotificationRoutes? = null,
 	showBottomBar: (Boolean) -> Unit
 )  {
@@ -58,7 +60,7 @@ fun NavGraphBuilder.homeNavGraph(
 				// if the view model is initialized and a deep link is present, navigate to the farm details screen
 				if (homeViewModel.initialize.value) {
 					cropId?.let {
-						navController.navigate(CropDetails(cropId = it))
+						navController.navigate(CropDetails(cropId = it, cropType = cropType!!))
 						homeViewModel.initialize.value = false
 					}
 //					notificationRoute?.let {
@@ -102,12 +104,12 @@ fun NavGraphBuilder.homeNavGraph(
 					navController.navigate(FilterScreen)
 				},
 				filteredCropsState = filteredCropsState,
-				getCropById = { id ->
-					homeViewModel.getCropById(id)
+				getCropById = { id, cropType ->
+					homeViewModel.getCropById(id, cropType)
 				},
 				selectedCropState = cropState,
-				onCropClick = { cropId ->
-					navController.navigate(CropDetails(cropId = cropId))
+				onCropClick = { cropId, cropType ->
+					navController.navigate(CropDetails(cropId = cropId, cropType = cropType))
 				},
 //				goToReservation = { cropId ->
 //					navController
@@ -175,8 +177,9 @@ fun NavGraphBuilder.homeNavGraph(
 			}
 			CropDetailsScreen(
 				cropId = args.cropId,
-				getCropById = { id ->
-					homeViewModel.getCropById(id)
+				cropType = args.cropType,
+				getCropById = { id, cropType ->
+					homeViewModel.getCropById(id, cropType)
 				},
 				cropState = cropState,
 				navController = navController,
@@ -254,6 +257,7 @@ object FilterScreen
 data class CropDetails(
 //	@SerialName("crop_id")
 	val cropId: String,
+	val cropType: CropTypes,
 //	@SerialName("crop_name")
 //	val cropName: String? = null
 )

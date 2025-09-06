@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.bookings.domain.modal.BookingStatus
 import enp.oneroot.marketplace.bookings.presentation.modals.BookingUi
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
 import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.primaryColor1
@@ -127,7 +128,7 @@ private fun BookingHolderPreview() {
 				name = "TODO()",
 				qty = "TODO()",
 				cropId = "TODO()",
-				
+				cropType = CropTypes.TENDER_COCONUT
 				),
 			farmerId = "TODO()",
 		),
