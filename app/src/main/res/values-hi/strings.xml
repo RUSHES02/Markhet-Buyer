@@ -186,4 +186,9 @@
     <string name="error_taluk">कृपया अपना तालुक दर्ज करें</string>
     <string name="error_crops">कृपया कम से कम एक फसल चुनें</string>
     <string name="error_invalid_input">सूची से मान चुनें</string>
+    <string name="variety_of_maize">मकई की किस्म</string>
+    <string name="yes">हाँ</string>
+    <string name="no">नहीं</string>
+    <string name="will_he_dry_it_and_give">क्या वह इसे सुखाकर देगा</string>
+    <string name="variety_of_sunflower">सूरजमुखी की किस्म</string>
 </resources>

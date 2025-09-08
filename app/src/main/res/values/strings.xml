@@ -186,4 +186,9 @@
     <string name="error_taluk">Please enter your taluk</string>
     <string name="error_crops">Please select at least one crop</string>
     <string name="error_invalid_input">Choose value from the list</string>
+    <string name="variety_of_maize">Variety of Maize</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="will_he_dry_it_and_give">Will he dry it and give</string>
+    <string name="variety_of_sunflower">Variety of Sunflower</string>
 </resources>

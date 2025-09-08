@@ -90,7 +90,7 @@ fun CropOptHolder(
 	createCall: (String, String) -> Unit,
 	userPlan: UserPlan = UserPlan.FREE,
 ) {
-	val isLocked = (userPlan == UserPlan.PREMIUM && cropOptHolderUi.crop.isPremium ?: false)
+	val isLocked = (userPlan == UserPlan.FREE && (cropOptHolderUi.crop.isPremium ?: false))
 	var proPlanDialog by remember {
 		mutableStateOf(false)
 	}
@@ -114,7 +114,7 @@ fun CropOptHolder(
 				.background(primaryColor3)
 				.clickable {
 					if (isLocked) {
-//						proPlanDialog = true
+						proPlanDialog = true
 					} else {
 						onClick(cropOverviewUi.cropId, cropOverviewUi.cropType)
 					}
@@ -392,10 +392,14 @@ fun CropOptHolder(
 							.clip(CircleShape)
 							.background(secondaryColor2Trans1),
 						onClick = {
-							createCall(
-								cropOptHolderUi.farmerId,
-								cropOptHolderUi.crop.cropId
-							)
+							if (!isLocked) {
+								createCall(
+									cropOptHolderUi.farmerId,
+									cropOptHolderUi.crop.cropId
+								)
+							} else {
+								proPlanDialog = true
+							}
 						}
 					) {
 						Icon(

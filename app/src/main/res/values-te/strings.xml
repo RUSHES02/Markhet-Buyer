@@ -186,4 +186,9 @@
     <string name="error_taluk">దయచేసి మీ తాలూకును నమోదు చేయండి</string>
     <string name="error_crops">దయచేసి కనీసం ఒక పంటను ఎంచుకోండి</string>
     <string name="error_invalid_input">జాబితా నుండి విలువను ఎంచుకోండి</string>
+    <string name="variety_of_maize">మొక్కజొన్న వెరైటీ</string>
+    <string name="yes">అవును</string>
+    <string name="no">కాదు</string>
+    <string name="will_he_dry_it_and_give">ఆరబెట్టి ఇస్తారా??</string>
+    <string name="variety_of_sunflower">పొద్దు తిరుగుడు వెరైటీ</string>
 </resources>

@@ -54,7 +54,7 @@ data class Sunflower(
             location = "${farmer.village}, ${farmer.taluk}",
             distance = "$distance km",
             cropId = cropId,
-            isNew = isOlderThan7Days(createdAt!!),
+            isNew = !isOlderThan7Days(createdAt!!),
             cropReportedType = cropReportedType,
             price = price,
             images = images,

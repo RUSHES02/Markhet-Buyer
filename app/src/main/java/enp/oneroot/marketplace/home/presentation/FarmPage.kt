@@ -58,6 +58,8 @@ import enp.oneroot.marketplace.home.domain.modal.Banana
 import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.domain.modal.CropReportedType
 import enp.oneroot.marketplace.home.domain.modal.DryCoconut
+import enp.oneroot.marketplace.home.domain.modal.Maize
+import enp.oneroot.marketplace.home.domain.modal.Sunflower
 import enp.oneroot.marketplace.home.domain.modal.TenderCoconut
 import enp.oneroot.marketplace.home.domain.modal.Turmeric
 import enp.oneroot.marketplace.home.domain.modal.toCropHolderUi
@@ -345,6 +347,14 @@ fun FarmPage(
 								BananaDetails(banana = crop as Banana)
 							}
 							
+							is Maize -> {
+								MaizeDetails(maize = crop as Maize)
+							}
+
+							is Sunflower -> {
+								SunflowerDetails(sunflower = crop as Sunflower)
+							}
+
 							else -> {}
 						}
 					}
@@ -574,6 +584,43 @@ private fun BananaDetails(banana: Banana){
 				cropDetail = CropDetail(
 					label = "${banana.tarWeight} Kg",
 					subHeading = stringResource(R.string.tar_weight)
+				)
+			)
+		}
+	}
+}
+
+@Composable
+private fun MaizeDetails(maize: Maize){
+	Column {
+		if (!maize.variety.isNullOrBlank()) {
+			CropDetailHolder(
+				cropDetail = CropDetail(
+					label = maize.variety,
+					subHeading = stringResource(R.string.variety_of_maize)
+				)
+			)
+		}
+
+		if (maize.willYouDryIt != null) {
+			CropDetailHolder(
+				cropDetail = CropDetail(
+					label = if (maize.willYouDryIt) stringResource(R.string.yes) else stringResource(R.string.no),
+					subHeading = stringResource(R.string.will_he_dry_it_and_give)
+				)
+			)
+		}
+	}
+}
+
+@Composable
+private fun SunflowerDetails(sunflower: Sunflower){
+	Column {
+		if (!sunflower.variety.isNullOrBlank()) {
+			CropDetailHolder(
+				cropDetail = CropDetail(
+					label = sunflower.variety,
+					subHeading = stringResource(R.string.variety_of_sunflower)
 				)
 			)
 		}

@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.calls.presentation.components
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -52,6 +53,7 @@ fun CallHolder(
 		verticalAlignment = Alignment.CenterVertically,
 		horizontalArrangement = Arrangement.spacedBy(4.dp)
 	) {
+		Log.d("Call, Holder", "CallHolder: ${callHolderUi.cropType}")
 		CircularCropTile(
             onClick = {  },
             selected = true,
@@ -179,7 +181,7 @@ private fun CallHolderPreview() {
 			callType = CallType.MISSED,
 			timeStamp = "55:55:55",
 			cropId = "TODO()",
-			cropType = CropTypes.TENDER_COCONUT,
+			cropType = CropTypes.DRY_COCONUT,
 			farmerId = "TODO()",
 			date = null
 		),

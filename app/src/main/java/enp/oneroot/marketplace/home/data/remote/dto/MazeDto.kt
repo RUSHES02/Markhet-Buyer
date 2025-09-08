@@ -30,7 +30,7 @@ data class MazeDto(
     val generalHarvestCycleInDays: Int? = null,
     val lastHarvestDate: String? = null,
     val isImageVarified: Boolean? = false,
-    val willYouDryIt: Boolean? = false,
+    val willYouDryIt: Boolean? = null,
     val acresExpected: Int? = null,
     val updatedAt: String? = null,
 ): CropDto()

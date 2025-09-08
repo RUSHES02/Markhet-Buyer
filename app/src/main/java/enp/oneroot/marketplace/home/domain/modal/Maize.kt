@@ -28,6 +28,13 @@ data class Maize(
     override val createdAt: String?,
     override val images: List<String>,
     override val infoTags: List<String> = emptyList(),
+
+    val generalHarvestCycleInDays: Int? = null,
+    val lastHarvestDate: String? = null,
+    val isImageVarified: Boolean? = false,
+    val willYouDryIt: Boolean? = null,
+    val acresExpected: Int? = null,
+    val updatedAt: String? = null,
 ): Crop(), CropTransformer{
     override fun setDistance(distance: Double): Maize = copy(distance = distance)
 
@@ -54,7 +61,7 @@ data class Maize(
             location = "${farmer.village}, ${farmer.taluk}",
             distance = "$distance km",
             cropId = cropId,
-            isNew = isOlderThan7Days(createdAt!!),
+            isNew = !isOlderThan7Days(createdAt!!),
             cropReportedType = cropReportedType,
             price = price,
             images = images,

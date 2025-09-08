@@ -6,6 +6,7 @@ import enp.oneroot.marketplace.calls.domain.modal.Call
 import enp.oneroot.marketplace.calls.domain.modal.CallType
 import enp.oneroot.marketplace.calls.domain.modal.Caller
 import enp.oneroot.marketplace.core.domain.CropTypes
+import enp.oneroot.marketplace.core.presentation.utils.getCropType
 import enp.oneroot.marketplace.home.data.remote.dto.BananaDto
 import enp.oneroot.marketplace.home.data.remote.dto.DryCoconutDto
 import enp.oneroot.marketplace.home.data.remote.dto.MazeDto
@@ -55,7 +56,7 @@ fun CallDto.toCall(): Call<out Crop> {
 		farmer = getFarmer(),
 		buyer = getBuyer(),
 		cropId = crop?.id ?: "",
-		cropType = getCropType(),
+		cropType = getCropType(crop?.cropName ?: "Tender Coconut"),
 		farmCoords = crop?.farm?.coordinates?.toCoordinates() ?: Coordinates(),
 		answered = answered == true,
 		callId = uuid,

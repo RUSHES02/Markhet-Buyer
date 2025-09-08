@@ -186,4 +186,9 @@
     <string name="error_taluk">ನಿಮ್ಮ ತಾಲ್ಲೂಕನ್ನು ನಮೂದಿಸಿ</string>
     <string name="error_crops">ಕನಿಷ್ಠ ಒಂದು ಬೆಳೆ ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="error_invalid_input">ಪಟ್ಟಿಯಿಂದ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="variety_of_maize">ಮಕ್ಕಜೋಳದ ವೆರೈಟಿ</string>
+    <string name="yes">ಹೌದು</string>
+    <string name="no">ಇಲ್ಲ</string>
+    <string name="will_he_dry_it_and_give">ನೀವು ಒಣಗಿದ ಜೋಳವನ್ನು ಕೊಡುತ್ತೀರಾ?</string>
+    <string name="variety_of_sunflower">ಸೂರ್ಯಕಾಂತಿ ವೆರೈಟಿ</string>
 </resources>

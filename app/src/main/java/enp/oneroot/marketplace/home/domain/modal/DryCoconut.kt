@@ -64,7 +64,7 @@ data class DryCoconut(
 			distance = "$distance km",
 			info = infoTags,
 			cropId = cropId,
-			isNew = isOlderThan7Days(createdAt!!),
+			isNew = !isOlderThan7Days(createdAt!!),
 			cropReportedType = cropReportedType,
 			price = price,
 			images = images,
