@@ -251,33 +251,6 @@ fun CropOptHolder(
 						}
 					}
 
-					// list of extra info tags
-					FlowRow(
-						modifier = Modifier
-							.padding(vertical = 2.dp)
-							.height(IntrinsicSize.Min),
-						verticalArrangement = Arrangement.spacedBy(2.dp),
-						horizontalArrangement = Arrangement.spacedBy(4.dp)
-					) {
-						cropOverviewUi.info?.forEachIndexed { i, info ->
-							Row(
-								modifier = Modifier
-									.height(IntrinsicSize.Min),
-								verticalAlignment = Alignment.CenterVertically,
-								horizontalArrangement = Arrangement.spacedBy(4.dp)
-							) {
-								Text(
-									text = info,
-									style = MaterialTheme.typography.bodySmall,
-									color = greySecondary4
-								)
-								if (i != cropOverviewUi.subHeading.lastIndex) {
-									VerticalDivider(color = greySecondary2)
-								}
-							}
-						}
-					}
-
 					if (cropOptHolderUi.crop.price != null) {
 						Row(
 							horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -349,6 +322,26 @@ fun CropOptHolder(
 						.weight(1f),
 					verticalArrangement = Arrangement.spacedBy(4.dp)
 				) {
+					Row(
+						modifier = Modifier,
+						horizontalArrangement = Arrangement.spacedBy(4.dp),
+						verticalAlignment = Alignment.CenterVertically
+					) {
+						// Name of the farmer
+						Text(
+							text = cropOverviewUi.name,
+							style = MaterialTheme.typography.titleMedium,
+							color = greySecondary2
+						)
+						if (cropOverviewUi.isVerified) { // if the farmer is verified
+							Icon(
+								imageVector = ImageVector.vectorResource(id = R.drawable.ic_verify),
+								contentDescription = "Verified Farmer",
+								tint = secondaryColor2
+							)
+						}
+					}
+
 					Row(
 						modifier = Modifier
 							.height(IntrinsicSize.Min),

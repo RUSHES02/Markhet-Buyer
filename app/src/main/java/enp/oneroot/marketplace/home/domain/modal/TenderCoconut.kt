@@ -87,7 +87,8 @@ data class TenderCoconut(
 		return MapMarkerUi(
 			latitude = farmer.coordinates.latitude,
 			longitude = farmer.coordinates.longitude,
-			distance = "${quantity?.toInt() ?: "--"} ${measure?: ""}",
+            distance = "$distance km",
+            qty = "${quantity?.toInt() ?: "--"} ${measure ?: ""}",
 			cropId = cropId,
 			farmerId = farmer.farmerId
 		)

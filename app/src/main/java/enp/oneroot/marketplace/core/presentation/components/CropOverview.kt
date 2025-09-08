@@ -139,33 +139,6 @@ fun CropOverview(
 			)
 
 		}
-		
-		// list of extra info tags
-		FlowRow(
-			modifier = Modifier
-				.padding(vertical = 2.dp)
-				.height(IntrinsicSize.Min),
-			verticalArrangement = Arrangement.spacedBy(2.dp),
-			horizontalArrangement = Arrangement.spacedBy(4.dp)
-		) {
-			cropOverviewUi.info?.forEachIndexed { i, info ->
-				Row(
-					modifier = Modifier
-						.height(IntrinsicSize.Min),
-					verticalAlignment = Alignment.CenterVertically,
-					horizontalArrangement = Arrangement.spacedBy(4.dp)
-				) {
-					Text(
-						text = info,
-						style = MaterialTheme.typography.bodySmall,
-						color = greySecondary4
-					)
-					if (i != cropOverviewUi.subHeading.lastIndex) {
-						VerticalDivider(color = greySecondary2)
-					}
-				}
-			}
-		}
 	}
 }
 

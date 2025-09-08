@@ -445,6 +445,15 @@ private fun TenderCoconutDetails(tenderCoconut: TenderCoconut){
 				)
 			)
 		}
+
+		if (tenderCoconut.price != null){
+			CropDetailHolder(
+				cropDetail = CropDetail(
+					label = "₹${tenderCoconut.price}",
+					subHeading = stringResource(R.string.expected_price)
+				)
+			)
+		}
 	}
 }
 
@@ -475,6 +484,15 @@ private fun DryCoconutDetails(dryCoconut: DryCoconut){
 				cropDetail = CropDetail(
 					label = "${dryCoconut.numberOfNutsAvailable} " + stringResource(R.string.nuts),
 					subHeading = stringResource(R.string.nuts_from_last_harvest)
+				)
+			)
+		}
+
+		if (dryCoconut.price != null){
+			CropDetailHolder(
+				cropDetail = CropDetail(
+					label = "₹${dryCoconut.price}",
+					subHeading = stringResource(R.string.expected_price)
 				)
 			)
 		}
@@ -525,6 +543,15 @@ private fun TurmericDetails(turmeric: Turmeric){
 				cropDetail = CropDetail(
 					label = turmeric.polishType,
 					subHeading = stringResource(R.string.polish_type_of_turmeric)
+				)
+			)
+		}
+
+		if (turmeric.price != null){
+			CropDetailHolder(
+				cropDetail = CropDetail(
+					label = "₹${turmeric.price}",
+					subHeading = stringResource(R.string.expected_price)
 				)
 			)
 		}
@@ -587,6 +614,15 @@ private fun BananaDetails(banana: Banana){
 				)
 			)
 		}
+
+		if (banana.price != null){
+			CropDetailHolder(
+				cropDetail = CropDetail(
+					label = "₹${banana.price}",
+					subHeading = stringResource(R.string.expected_price)
+				)
+			)
+		}
 	}
 }
 
@@ -610,6 +646,15 @@ private fun MaizeDetails(maize: Maize){
 				)
 			)
 		}
+
+		if (maize.price != null){
+			CropDetailHolder(
+				cropDetail = CropDetail(
+					label = "₹${maize.price}",
+					subHeading = stringResource(R.string.expected_price)
+				)
+			)
+		}
 	}
 }
 
@@ -621,6 +666,15 @@ private fun SunflowerDetails(sunflower: Sunflower){
 				cropDetail = CropDetail(
 					label = sunflower.variety,
 					subHeading = stringResource(R.string.variety_of_sunflower)
+				)
+			)
+		}
+
+		if (sunflower.price != null){
+			CropDetailHolder(
+				cropDetail = CropDetail(
+					label = "₹${sunflower.price}",
+					subHeading = stringResource(R.string.expected_price)
 				)
 			)
 		}
