@@ -15,6 +15,11 @@ data class OthersFilterState(
         category = FilterCategory.PAKKA_READY,
         isSelected = false
     ),
+    override val farmerReported: FilterTagUi = FilterTagUi(
+        name = "Farmer Reported",
+        category = FilterCategory.FARMER_REPORTED,
+        isSelected = false,
+    ),
     override val cropReportedType: CropReportedType? = null,
     override val districts: List<FilterTagUi> = emptyList(),
     override val taluks: List<FilterTagUi> = emptyList(),

@@ -336,7 +336,14 @@ class HomeViewModel (
 					taluks = taluks ?: currentFiltersState.taluks,
 					varieties = varieties ?: currentFiltersState.varieties,
 				)
-				
+
+				is OthersFilterState -> currentFiltersState.copy(
+					cnfReady = currentFiltersState.cnfReady.copy(isSelected = cnfReady ?: currentFiltersState.cnfReady.isSelected),
+					mayBeReady = mayBeReady?.let { currentFiltersState.mayBeReady.copy(isSelected = it) } ?: currentFiltersState.mayBeReady,
+					farmerReported = farmerReported?.let { currentFiltersState.farmerReported.copy(isSelected = it) } ?: currentFiltersState.farmerReported,
+					districts = districts ?: currentFiltersState.districts,
+					taluks = taluks ?: currentFiltersState.taluks,
+				)
 				else -> currentFiltersState
 			}
 		}
