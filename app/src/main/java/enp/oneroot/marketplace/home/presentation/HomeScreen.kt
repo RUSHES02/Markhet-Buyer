@@ -381,8 +381,7 @@ fun HomeScreen(
 	LaunchedEffect(filtersState.cnfReady) {
 		cnfReadyFilter = filtersState.cnfReady
 		// Set the name of the filter based on the crop type. If dry coconut, set the name to "Harvested", else "Ready to Harvest"
-		cnfReadyFilter = if (cropType == CropTypes.DRY_COCONUT) cnfReadyFilter.copy(name = context.getString(R.string.harvested))
-		else cnfReadyFilter.copy(name = context.getString(R.string.pakka_ready))
+		cnfReadyFilter = cnfReadyFilter.copy(name = context.getString(R.string.pakka_ready))
 	}
 
 	// Remember the verified filter state

@@ -69,8 +69,7 @@ fun FiltersScreen(
 	val talukList = filtersState.taluks.toMutableList()
 	val varietyFilterList = filtersState.varieties.toMutableList()
 	var cnfReadyFilter = filtersState.cnfReady
-	cnfReadyFilter = if (cropType == CropTypes.DRY_COCONUT) cnfReadyFilter.copy(name = stringResource(R.string.harvested))
-		else cnfReadyFilter.copy(name = stringResource(R.string.pakka_ready))
+	cnfReadyFilter = cnfReadyFilter.copy(name = stringResource(R.string.pakka_ready))
 	var mayBeReadyFilter = filtersState.mayBeReady.copy(name = stringResource(R.string.may_be_ready))
 	var farmerReportedFilter = filtersState.farmerReported.copy(name = stringResource(R.string.farmer_reported))
 	val polishedFilterList = (filtersState as? TurmericFilterState)?.polished?.toMutableList() ?: mutableListOf()

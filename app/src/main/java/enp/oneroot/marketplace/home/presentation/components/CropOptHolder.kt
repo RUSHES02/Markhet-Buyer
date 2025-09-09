@@ -331,13 +331,13 @@ fun CropOptHolder(
 						Text(
 							text = cropOverviewUi.name,
 							style = MaterialTheme.typography.titleMedium,
-							color = greySecondary2
+							color = greyPrimary2
 						)
 						if (cropOverviewUi.isVerified) { // if the farmer is verified
 							Icon(
 								imageVector = ImageVector.vectorResource(id = R.drawable.ic_verify),
 								contentDescription = "Verified Farmer",
-								tint = secondaryColor2
+								tint = secondaryColor1
 							)
 						}
 					}

@@ -6,13 +6,13 @@ import enp.oneroot.marketplace.home.presentation.modals.FilterTagUi
 
 data class OthersFilterState(
     override val cnfReady: FilterTagUi = FilterTagUi(
-        name = "Ready to Harvest",
-        category = FilterCategory.MAYBE_READY,
-        isSelected = false
+        name = "Pakka Ready",
+        category = FilterCategory.PAKKA_READY,
+        isSelected = false,
     ),
     override val mayBeReady: FilterTagUi = FilterTagUi(
-        name = "Verified Farmer",
-        category = FilterCategory.PAKKA_READY,
+        name = "May be Ready",
+        category = FilterCategory.MAYBE_READY,
         isSelected = false
     ),
     override val farmerReported: FilterTagUi = FilterTagUi(

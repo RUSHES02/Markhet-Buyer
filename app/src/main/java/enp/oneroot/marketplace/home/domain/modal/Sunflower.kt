@@ -52,7 +52,7 @@ data class Sunflower(
             qty = "${quantity?.toInt() ?: ""} ${measure ?: ""}",
             subHeading = subHeadingList(variety),
             location = "${farmer.village}, ${farmer.taluk}",
-            distance = "$distance km",
+            distance = "$distance",
             cropId = cropId,
             isNew = !isOlderThan7Days(createdAt!!),
             cropReportedType = cropReportedType,

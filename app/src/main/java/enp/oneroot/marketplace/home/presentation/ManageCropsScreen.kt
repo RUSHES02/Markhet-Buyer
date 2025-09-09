@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.home.presentation
 
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -166,6 +167,7 @@ private fun SavedCropItem(
 	onDelete: (CropTypes) -> Unit,
 	modifier: Modifier = Modifier
 ){
+	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	Row (
 		modifier = modifier
 			.clip(RoundedCornerShape(20f))
@@ -181,7 +183,7 @@ private fun SavedCropItem(
 			cropType = cropType,
 		)
 		Text(
-			text = getCropName(cropType),
+			text = getCropName(cropType, lngTag),
 			modifier = Modifier.weight(1f),
 			style = MaterialTheme.typography.labelMedium,
 			color = greyPrimary3
@@ -210,6 +212,7 @@ private fun AddCropItem(
 	onAdd: (CropTypes) -> Unit,
 	modifier: Modifier = Modifier
 ){
+	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	Row (
 		modifier = modifier
 			.clip(RoundedCornerShape(20f))
@@ -225,7 +228,7 @@ private fun AddCropItem(
 			cropType = cropType,
 		)
 		Text(
-			text = getCropName(cropType),
+			text = getCropName(cropType, lngTag),
 			modifier = Modifier.weight(1f),
 			style = MaterialTheme.typography.labelMedium,
 			color = greyPrimary3

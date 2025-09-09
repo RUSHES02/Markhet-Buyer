@@ -27,12 +27,12 @@ import enp.oneroot.marketplace.home.presentation.modals.FilterTagUi
  */
 data class BananaFilterState(
 	override val cnfReady: FilterTagUi = FilterTagUi(
-		name = "Ready to Harvest",
+		name = "Pakka Ready",
 		category = FilterCategory.PAKKA_READY,
 		isSelected = false,
 	),
 	override val mayBeReady: FilterTagUi = FilterTagUi(
-		name = "Verified Farmer",
+		name = "May be Ready",
 		category = FilterCategory.MAYBE_READY,
 		isSelected = false
 	),

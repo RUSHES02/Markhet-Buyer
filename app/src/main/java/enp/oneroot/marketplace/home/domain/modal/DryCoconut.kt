@@ -61,7 +61,7 @@ data class DryCoconut(
 			qty = "${quantity?.toInt() ?: ""} ${measure ?: ""}",
 			subHeading = subHeadingList(),
 			location = "${farmer.village}, ${farmer.taluk}",
-			distance = "$distance km",
+			distance = "$distance",
 			info = infoTags,
 			cropId = cropId,
 			isNew = !isOlderThan7Days(createdAt!!),

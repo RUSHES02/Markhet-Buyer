@@ -20,22 +20,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.clevertap.android.sdk.CleverTapAPI
-import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.analytics.Analytics
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CropsTabLayout
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
-import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.presentation.state.GetDailyPriceState
 import enp.oneroot.marketplace.marketPrices.presentation.components.MarketHolder
 import enp.oneroot.marketplace.marketPrices.presentation.mapper.toMarketUi
 import enp.oneroot.marketplace.marketPrices.presentation.state.MarketPriceState
 import enp.oneroot.marketplace.priceControl.presentation.components.PriceChangeDialog
 import enp.oneroot.marketplace.profile.presentation.state.UpdateDetailState
-import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans2
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 import org.koin.compose.koinInject
 
