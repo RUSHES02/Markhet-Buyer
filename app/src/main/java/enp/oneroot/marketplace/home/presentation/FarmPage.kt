@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
@@ -68,7 +70,6 @@ import enp.oneroot.marketplace.home.presentation.components.CropDetailsLoading
 import enp.oneroot.marketplace.home.presentation.modals.CropDetail
 import enp.oneroot.marketplace.home.presentation.state.GetCropState
 import enp.oneroot.marketplace.ui.theme.accentColor1
-import enp.oneroot.marketplace.ui.theme.accentColor2
 import enp.oneroot.marketplace.ui.theme.colorTransparent
 import enp.oneroot.marketplace.ui.theme.farmerSaidColor
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
@@ -280,12 +281,12 @@ fun FarmPage(
 							fontSize = 16.sp,
 							color = greySecondary2
 						)
-						Row(
+						LazyRow(
 							modifier = Modifier
 								.fillMaxWidth(),
 							horizontalArrangement = Arrangement.spacedBy(2.dp)
 						) {
-							crop?.images?.forEach { image ->
+							items(crop?.images ?: emptyList()) { image ->
 								AsyncImage(
 									model = ImageRequest.Builder(LocalContext.current)
 										.data(image)
@@ -300,26 +301,43 @@ fun FarmPage(
 									contentDescription = ""
 								)
 							}
-							if (selectedImage != null) {
-								Dialog(onDismissRequest = { selectedImage = null }) {
-									Box(
+
+//							crop?.images?.forEach { image ->
+//								AsyncImage(
+//									model = ImageRequest.Builder(LocalContext.current)
+//										.data(image)
+//										.build(),
+//									placeholder = painterResource(R.drawable.ic_outline_me), // local drawable
+//									error = painterResource(R.drawable.ic_outline_me),
+//									modifier = Modifier
+//										.height(130.dp)
+//										.aspectRatio(1.5f)
+//										.clickable { selectedImage = image },
+//									contentScale = ContentScale.Fit,
+//									contentDescription = ""
+//								)
+//							}
+						}
+						if (selectedImage != null) {
+							Dialog(onDismissRequest = { selectedImage = null }) {
+								Box(
+									modifier = Modifier
+										.fillMaxSize()
+										.background(colorTransparent)
+										.clickable { selectedImage = null }
+								) {
+									AsyncImage(
+										model = selectedImage,
+										contentDescription = null,
+										contentScale = ContentScale.Fit,
 										modifier = Modifier
 											.fillMaxSize()
-											.background(colorTransparent)
-											.clickable { selectedImage = null }
-									) {
-										AsyncImage(
-											model = selectedImage,
-											contentDescription = null,
-											contentScale = ContentScale.Fit,
-											modifier = Modifier
-												.fillMaxSize()
-												.align(Alignment.Center)
-										)
-									}
+											.align(Alignment.Center)
+									)
 								}
 							}
 						}
+
 					}
 
 					Column {

@@ -22,4 +22,5 @@ sealed class CropDto {
 	abstract val cropName: String
 	abstract val otherVarietySelected: Boolean?
 	abstract val otherVarietyName: String?
+	abstract val isImageVarified: Boolean?
 }

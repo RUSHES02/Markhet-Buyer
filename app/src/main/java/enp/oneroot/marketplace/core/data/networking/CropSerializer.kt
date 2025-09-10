@@ -3,13 +3,12 @@ package enp.oneroot.marketplace.core.data.networking
 import enp.oneroot.marketplace.home.data.remote.dto.BananaDto
 import enp.oneroot.marketplace.home.data.remote.dto.CropDto
 import enp.oneroot.marketplace.home.data.remote.dto.DryCoconutDto
-import enp.oneroot.marketplace.home.data.remote.dto.MazeDto
+import enp.oneroot.marketplace.home.data.remote.dto.MaizeDto
 import enp.oneroot.marketplace.home.data.remote.dto.SunflowerDto
 import enp.oneroot.marketplace.home.data.remote.dto.TenderCoconutDto
 import enp.oneroot.marketplace.home.data.remote.dto.TurmericDto
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerializationException
-import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.buildClassSerialDescriptor
 import kotlinx.serialization.encoding.Decoder
@@ -92,7 +91,7 @@ object CropDtoSerializer : KSerializer<CropDto> {
 				decoder.json.decodeFromJsonElement(TurmericDto.serializer(), jsonElement)
 			}
 			"maizeVariety" in jsonElement -> {
-				decoder.json.decodeFromJsonElement(MazeDto.serializer(), jsonElement)
+				decoder.json.decodeFromJsonElement(MaizeDto.serializer(), jsonElement)
 			}
 			"sunflowerVariety" in jsonElement -> {
 				decoder.json.decodeFromJsonElement(SunflowerDto.serializer(), jsonElement)

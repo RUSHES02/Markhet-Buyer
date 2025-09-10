@@ -22,4 +22,5 @@ data class OtherCropDto(
     override val cropName: String,
     override val otherVarietySelected: Boolean? = null,
     override val otherVarietyName: String? = null,
+    override val isImageVarified: Boolean? = false,
 ): CropDto()

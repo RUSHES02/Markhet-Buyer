@@ -4,7 +4,7 @@ import enp.oneroot.marketplace.home.data.remote.dto.BananaDto
 import enp.oneroot.marketplace.home.data.remote.dto.CoordinatesDto
 import enp.oneroot.marketplace.home.data.remote.dto.DryCoconutDto
 import enp.oneroot.marketplace.home.data.remote.dto.FarmDto
-import enp.oneroot.marketplace.home.data.remote.dto.MazeDto
+import enp.oneroot.marketplace.home.data.remote.dto.MaizeDto
 import enp.oneroot.marketplace.home.data.remote.dto.OtherCropDto
 import enp.oneroot.marketplace.home.data.remote.dto.SunflowerDto
 import enp.oneroot.marketplace.home.data.remote.dto.TenderCoconutDto
@@ -53,7 +53,7 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 			else -> null
 		},
         hasSpots = hasSpots,
-        isImageVarified = isImageVarified,
+        isImageVarified = isImageVarified == true,
 		createdAt = createdAt,
     )
 }
@@ -67,6 +67,7 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 		variety = dryCoconutVariety ?: if (otherVarietySelected == true) otherVarietyName else null,
 		generalHarvestCycleInDays = generalHarvestCycleInDays,
 		images = images ?: emptyList(),
+		isImageVarified = isImageVarified == true,
 		isHarvested = isHarvested == true,
 		isOnTree = isOnTree == true,
 		isVerified = isVerified == true,
@@ -119,7 +120,8 @@ fun BananaDto.toBanana(): Banana {
 			else -> null
 		},
 		createdAt = createdAt,
-		images = images ?: emptyList()
+		images = images ?: emptyList(),
+		isImageVarified = isImageVarified == true,
 	)
 }
 
@@ -149,6 +151,7 @@ fun TurmericDto.toTurmeric(): Turmeric {
 		fingerQuantity = fingerQuantity,
 		totalQuantity = totalQuantity,
 		images = images?: emptyList(),
+		isImageVarified = isImageVarified == true,
 		polishType = getPolishType(),
 		turmericType = getTurmericType(),
 		region = region,
@@ -170,7 +173,7 @@ fun TurmericDto.toTurmeric(): Turmeric {
 	)
 }
 
-fun MazeDto.toMaze(): Maize {
+fun MaizeDto.toMaize(): Maize {
 	return Maize(
         cropId = id,
         isReadyToHarvest = isReadyToHarvest == true,
@@ -191,6 +194,7 @@ fun MazeDto.toMaze(): Maize {
         createdAt = createdAt,
         isVerified = isVerified == true,
         images = images ?: emptyList(),
+		isImageVarified = isImageVarified == true,
         infoTags = meta.map { it.value },
     )
 }
@@ -216,6 +220,7 @@ fun SunflowerDto.toSunflower(): Sunflower {
 		createdAt = createdAt,
 		isVerified = isVerified == true,
 		images = images ?: emptyList(),
+		isImageVarified = isImageVarified == true,
 		infoTags = meta.map { it.value },
 	)
 }
@@ -241,6 +246,7 @@ fun OtherCropDto.toOtherCrop(): OtherCrop {
 		createdAt = createdAt,
 		isVerified = isVerified == true,
 		images = images ?: emptyList(),
+		isImageVarified = isImageVarified == true,
 		infoTags = meta.map { it.value },
 	)
 }

@@ -10,19 +10,18 @@ import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.domain.util.NetworkError
 import enp.oneroot.marketplace.core.domain.util.Result
 import enp.oneroot.marketplace.core.domain.util.map
-import enp.oneroot.marketplace.core.domain.util.onError
 import enp.oneroot.marketplace.core.domain.util.onSuccess
 import enp.oneroot.marketplace.core.presentation.utils.getCropName
 import enp.oneroot.marketplace.home.data.remote.dto.BananaDto
 import enp.oneroot.marketplace.home.data.remote.dto.DryCoconutDto
-import enp.oneroot.marketplace.home.data.remote.dto.MazeDto
+import enp.oneroot.marketplace.home.data.remote.dto.MaizeDto
 import enp.oneroot.marketplace.home.data.remote.dto.OtherCropDto
 import enp.oneroot.marketplace.home.data.remote.dto.SunflowerDto
 import enp.oneroot.marketplace.home.data.remote.dto.TenderCoconutDto
 import enp.oneroot.marketplace.home.data.remote.dto.TurmericDto
 import enp.oneroot.marketplace.home.data.remote.mapper.toBanana
 import enp.oneroot.marketplace.home.data.remote.mapper.toDryCoconut
-import enp.oneroot.marketplace.home.data.remote.mapper.toMaze
+import enp.oneroot.marketplace.home.data.remote.mapper.toMaize
 import enp.oneroot.marketplace.home.data.remote.mapper.toOtherCrop
 import enp.oneroot.marketplace.home.data.remote.mapper.toSunflower
 import enp.oneroot.marketplace.home.data.remote.mapper.toTenderCoconut
@@ -92,7 +91,7 @@ class HomeRepositoryImpl(
 						is DryCoconutDto -> cropDto.toDryCoconut()
 						is TurmericDto -> cropDto.toTurmeric()
 						is BananaDto -> cropDto.toBanana()
-						is MazeDto -> cropDto.toMaze()
+						is MaizeDto -> cropDto.toMaize()
 						is OtherCropDto -> cropDto.toOtherCrop()
 						is SunflowerDto -> cropDto.toSunflower()
 						else -> null
@@ -162,7 +161,7 @@ class HomeRepositoryImpl(
 					is DryCoconutDto -> crop.data.toDryCoconut()
 					is TurmericDto -> crop.data.toTurmeric()
 					is BananaDto -> crop.data.toBanana()
-                    is MazeDto -> crop.data.toMaze()
+                    is MaizeDto -> crop.data.toMaize()
                     is OtherCropDto -> crop.data.toOtherCrop()
                     is SunflowerDto -> crop.data.toSunflower()
                 }

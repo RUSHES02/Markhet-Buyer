@@ -27,7 +27,8 @@ data class OtherCrop(
     override val cropCoordinates: Coordinates?,
     override val createdAt: String?,
     override val images: List<String>,
-    override val infoTags: List<String> = emptyList()
+    override val infoTags: List<String> = emptyList(),
+    override val isImageVarified: Boolean = false,
 ): Crop(), CropTransformer{
     override fun setDistance(distance: Double): OtherCrop = copy(distance = distance)
 

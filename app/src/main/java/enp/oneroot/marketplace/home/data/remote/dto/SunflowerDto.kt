@@ -24,11 +24,11 @@ data class SunflowerDto(
     override val cropName: String,
     override val otherVarietySelected: Boolean? = null,
     override val otherVarietyName: String? = null,
+    override val isImageVarified: Boolean? = false,
 
     // ===== Sunflower-specific fields =====
     val sunflowerVariety: String? = null,
     val lastHarvestDate: String? = null,
     val generalHarvestCycleInDays: Int? = null,
     val updatedAt: String? = null,
-    val isImageVarified: Boolean? = false,
 ): CropDto()

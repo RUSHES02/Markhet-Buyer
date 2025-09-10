@@ -28,9 +28,9 @@ data class TenderCoconut(
     override val createdAt: String?,
     override val images: List<String> = emptyList(),
     override val infoTags: List<String> = emptyList(),
+    override val isImageVarified: Boolean = false,
 
     val hasSpots: Boolean? = null,
-    val isImageVarified: Boolean? = null,
     val ageOfTree: Float? = null,
     val chutePercentage: Float? = null,
     val generalHarvestCycleInDays: Int? = null,
@@ -61,7 +61,7 @@ data class TenderCoconut(
 		return CropOverviewUi(
             name = extractName(),
             isVerified = isVerified,
-            qty = "${quantity?.toInt() ?: ""} ${measure ?: ""}",
+            qty = "${quantity?.toInt() ?: "--"} ${measure ?: ""}",
             subHeading = subHeadingList(variety),
             location = "${farmer.village}, ${farmer.taluk}",
             distance = "$distance",
@@ -70,6 +70,7 @@ data class TenderCoconut(
             isNew = !isOlderThan7Days(createdAt!!),
             cropReportedType = cropReportedType,
             price = price,
+//            images = if (isImageVarified) images else emptyList(),
             images = images,
 			isPremium = isPremium,
             cropType = CropTypes.TENDER_COCONUT

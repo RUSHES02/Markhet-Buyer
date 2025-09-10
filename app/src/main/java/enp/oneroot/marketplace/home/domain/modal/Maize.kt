@@ -28,10 +28,10 @@ data class Maize(
     override val createdAt: String?,
     override val images: List<String>,
     override val infoTags: List<String> = emptyList(),
+    override val isImageVarified: Boolean = false,
 
     val generalHarvestCycleInDays: Int? = null,
     val lastHarvestDate: String? = null,
-    val isImageVarified: Boolean? = false,
     val willYouDryIt: Boolean? = null,
     val acresExpected: Int? = null,
     val updatedAt: String? = null,
@@ -56,7 +56,7 @@ data class Maize(
         return CropOverviewUi(
             name = extractName(),
             isVerified = isVerified,
-            qty = "${quantity?.toInt() ?: ""} ${measure ?: ""}",
+            qty = "${quantity?.toInt() ?: "--"} ${measure ?: ""}",
             subHeading = subHeadingList(variety),
             location = "${farmer.village}, ${farmer.taluk}",
             distance = "$distance",
@@ -64,7 +64,7 @@ data class Maize(
             isNew = !isOlderThan7Days(createdAt!!),
             cropReportedType = cropReportedType,
             price = price,
-            images = images,
+            images = if (isImageVarified) images else emptyList(),
             isPremium = isPremium,
             cropType = CropTypes.MAIZE,
         )

@@ -24,6 +24,7 @@ data class TurmericDto(
     override val cropName: String,
     override val otherVarietySelected: Boolean? = null,
     override val otherVarietyName: String? = null,
+    override val isImageVarified: Boolean? = false,
 
     // ===== Turmeric-specific fields =====
     val region: String? = null,
@@ -41,6 +42,5 @@ data class TurmericDto(
     val fingerQuantity: Float? = null,
     val bulbQuantity: Float? = null,
     val isIPM: Boolean? = null,
-    val isImageVarified: Boolean? = false,
     val updatedAt: String? = null,
 ): CropDto()

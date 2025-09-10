@@ -28,6 +28,7 @@ data class DryCoconut(
     override val createdAt: String?,
 	override val images: List<String> = emptyList(),
 	override val infoTags: List<String> = emptyList(),
+	override val isImageVarified: Boolean = false,
 
 	val generalHarvestCycleInDays: Int? = null,
     val isHarvested: Boolean = false,
@@ -58,7 +59,7 @@ data class DryCoconut(
 		return CropOverviewUi(
 			name = extractName(),
 			isVerified = isVerified,
-			qty = "${quantity?.toInt() ?: ""} ${measure ?: ""}",
+			qty = "${quantity?.toInt() ?: "--"} ${measure ?: ""}",
 			subHeading = subHeadingList(),
 			location = "${farmer.village}, ${farmer.taluk}",
 			distance = "$distance",
@@ -67,7 +68,7 @@ data class DryCoconut(
 			isNew = !isOlderThan7Days(createdAt!!),
 			cropReportedType = cropReportedType,
 			price = price,
-			images = images,
+			images = if (isImageVarified) images else emptyList(),
 			isPremium = isPremium,
 			cropType = CropTypes.DRY_COCONUT
 		)

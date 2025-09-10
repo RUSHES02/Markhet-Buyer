@@ -24,6 +24,7 @@ data class TenderCoconutDto(
     override val cropName: String,
     override val otherVarietySelected: Boolean? = null,
     override val otherVarietyName: String? = null,
+    override val isImageVarified: Boolean? = false,
 
     // ===== Tender Coconut–specific fields =====
     val ageOfTree: Float? = null,
@@ -37,6 +38,5 @@ data class TenderCoconutDto(
     val nutsFromLastHarvest: Int? = null,
     val generalHarvestCycleInDays: Int? = null,
     val hasSpots: Boolean? = null,
-    val isImageVarified: Boolean? = false,
     val updatedAt: String? = null,
 ): CropDto()

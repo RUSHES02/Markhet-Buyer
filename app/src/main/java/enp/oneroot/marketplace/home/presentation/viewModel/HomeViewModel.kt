@@ -157,7 +157,7 @@ class HomeViewModel (
 			homeRepository.getCropList(nextPage, 10)
 		},
 		getNextKey = {
-			_cropsState.value.page + 1
+			_cropsState.value.page
 		},
 		onResult = { result ->
 			val buyerCoordinates = coordinateManager.getCoordinates()
@@ -177,21 +177,23 @@ class HomeViewModel (
 								.setScore()
 						}
 						.sortedByDescending { it.score }
+
 					_cropsState.update {
 						it.copy(
 							crops = (_cropsState.value.crops + newList)
 								.distinctBy { it.cropId },
-							page = _cropsState.value.page,
+							page = it.page + 1, // <--- IMPORTANT
 							endReached = items.isEmpty(),
 							isLoading = false,
 							success = true
 						)
 					}
+
 					_filterCrops.update {
 						it.copy(
 							crops = (_filterCrops.value.crops + newList)
 								.distinctBy { it.cropId },
-							page = _cropsState.value.page,
+							page = it.page + 1, // <--- mirror the increment
 							endReached = items.isEmpty(),
 							isLoading = false,
 							success = true

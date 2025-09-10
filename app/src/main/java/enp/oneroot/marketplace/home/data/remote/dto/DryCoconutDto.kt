@@ -24,6 +24,7 @@ data class DryCoconutDto(
     override val cropName: String,
     override val otherVarietySelected: Boolean? = null,
     override val otherVarietyName: String? = null,
+    override val isImageVarified: Boolean? = false,
 
     // ===== Dry Coconut–specific fields =====
     val isHarvested: Boolean? = null,
@@ -35,6 +36,5 @@ data class DryCoconutDto(
     val generalHarvestCycleInDays: Int? = null,
     val lastHarvestDate: String? = null,
     val isWithHusk: Boolean? = null,
-    val isImageVarified: Boolean? = false,
     val updatedAt: String? = null,
 ): CropDto()

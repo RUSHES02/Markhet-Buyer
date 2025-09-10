@@ -28,6 +28,7 @@ data class Turmeric(
     override val createdAt: String?,
 	override val images: List<String> = emptyList(),
 	override val infoTags: List<String> = emptyList(),
+	override val isImageVarified: Boolean = false,
 
 	val bulbQuantity: Float? = null,
     val fingerQuantity: Float? = null,
@@ -58,7 +59,7 @@ data class Turmeric(
 		return CropOverviewUi(
 			name = extractName(),
 			isVerified = isVerified,
-			qty = "${quantity ?: ""} ${measure ?: ""}",
+			qty = "${quantity ?: "--"} ${measure ?: ""}",
 			subHeading = subHeadingList(),
 			location = "${farmer.village}, ${farmer.taluk}",
 			distance = "$distance",
@@ -67,7 +68,7 @@ data class Turmeric(
 			isNew = !isOlderThan7Days(createdAt!!),
 			cropReportedType = cropReportedType,
 			price = price,
-			images = images,
+			images = if (isImageVarified) images else emptyList(),
 			isPremium = isPremium,
 			cropType = CropTypes.TURMERIC
 		)

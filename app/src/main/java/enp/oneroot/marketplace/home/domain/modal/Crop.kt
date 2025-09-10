@@ -23,6 +23,7 @@ sealed class Crop{
 	abstract val cropCoordinates: Coordinates?
 	abstract val createdAt: String?
 	abstract val images: List<String>
+	abstract val isImageVarified: Boolean
 	abstract val infoTags: List<String>
 	abstract fun setDistance(distance: Double): Crop
 	abstract fun setScore(): Crop

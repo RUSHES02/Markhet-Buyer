@@ -24,6 +24,7 @@ data class BananaDto(
     override val cropName: String,
     override val otherVarietySelected: Boolean? = null,
     override val otherVarietyName: String? = null,
+    override val isImageVarified: Boolean? = false,
 
     // ===== Banana-specific fields =====
     val bananaVariety: String? = null,
@@ -34,6 +35,5 @@ data class BananaDto(
     val generalHarvestCycleInDays: Int? = null,
     val cutCount: Int? = null,
     val cutType: String? = null,
-    val isImageVarified: Boolean? = false,
     val updatedAt: String? = null,
 ): CropDto()
