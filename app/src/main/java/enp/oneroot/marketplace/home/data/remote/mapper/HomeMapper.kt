@@ -196,6 +196,7 @@ fun MaizeDto.toMaize(): Maize {
         images = images ?: emptyList(),
 		isImageVarified = isImageVarified == true,
         infoTags = meta.map { it.value },
+		willYouDryIt = willYouDryIt,
     )
 }
 

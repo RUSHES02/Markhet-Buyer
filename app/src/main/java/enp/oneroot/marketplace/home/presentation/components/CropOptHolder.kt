@@ -53,6 +53,7 @@ import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.UserPlan
 import enp.oneroot.marketplace.core.presentation.components.Tag
 import enp.oneroot.marketplace.core.presentation.modal.CropOverviewUi
+import enp.oneroot.marketplace.core.presentation.utils.getPriceUnit
 import enp.oneroot.marketplace.home.domain.modal.CropReportedType
 import enp.oneroot.marketplace.home.presentation.modals.CropOptHolderUi
 import enp.oneroot.marketplace.ui.theme.accentColor1
@@ -101,6 +102,16 @@ fun CropOptHolder(
 			},
 		)
 	}
+
+	val unitMap = mapOf(
+		CropTypes.TENDER_COCONUT to "nut",
+		CropTypes.DRY_COCONUT to "kg",
+		CropTypes.TURMERIC to "kg",
+		CropTypes.BANANA to "kg",
+		CropTypes.MAIZE to "quintal",
+		CropTypes.SUNFLOWER to "quintal",
+		CropTypes.OTHER to "kg",
+	)
 
 	val cropOverviewUi = cropOptHolderUi.crop
 	Column(
@@ -270,6 +281,22 @@ fun CropOptHolder(
 
 							Text(
 								text = cropOptHolderUi.crop.price.toString(),
+								style = MaterialTheme.typography.bodySmall,
+								color = greyPrimary2,
+								modifier = Modifier
+									.clip(RoundedCornerShape(20f))
+									.background(secondaryColor2Trans2)
+									.padding(4.dp)
+							)
+
+							Text(
+								text = "/",
+								style = MaterialTheme.typography.labelMedium,
+								color = greyPrimary3
+							)
+
+							Text(
+								text = getPriceUnit(cropOptHolderUi.crop.cropType),
 								style = MaterialTheme.typography.bodySmall,
 								color = greyPrimary2,
 								modifier = Modifier

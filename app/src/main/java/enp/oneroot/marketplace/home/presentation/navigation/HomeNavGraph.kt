@@ -16,6 +16,8 @@ import enp.oneroot.marketplace.bookings.presentation.CreateBookingScreen
 import enp.oneroot.marketplace.bookings.presentation.viewModel.CreateBookingViewModel
 import enp.oneroot.marketplace.core.data.fcm.NotificationRoutes
 import enp.oneroot.marketplace.core.domain.CropTypes
+import enp.oneroot.marketplace.core.presentation.navigation.AuthenticationGraph
+import enp.oneroot.marketplace.core.presentation.navigation.SplashScreen
 import enp.oneroot.marketplace.core.presentation.navigation.sharedViewModel
 import enp.oneroot.marketplace.home.presentation.CropDetailsScreen
 import enp.oneroot.marketplace.home.presentation.FiltersScreen
@@ -171,6 +173,9 @@ fun NavGraphBuilder.homeNavGraph(
 			val callState = homeViewModel.callState.collectAsState().value
 			// fetch the arguments of the navigation route.
 			val args = entry.toRoute<CropDetails>()
+			navController.navigate(AuthenticationGraph) {
+				popUpTo(SplashScreen) { inclusive = true }
+			}
 			LaunchedEffect(Unit) {
 				// Disable the bottom bar for this screen
 				showBottomBar(false)

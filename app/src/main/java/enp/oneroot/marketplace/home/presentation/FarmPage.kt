@@ -4,6 +4,7 @@ import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,13 +12,14 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
@@ -56,6 +58,7 @@ import enp.oneroot.marketplace.core.presentation.components.ButtonType
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.core.presentation.components.Tag
+import enp.oneroot.marketplace.core.presentation.utils.getPriceUnit
 import enp.oneroot.marketplace.home.domain.modal.Banana
 import enp.oneroot.marketplace.home.domain.modal.Crop
 import enp.oneroot.marketplace.home.domain.modal.CropReportedType
@@ -272,7 +275,7 @@ fun FarmPage(
 					}
 					
 					HorizontalDivider()
-					var selectedImage by remember { mutableStateOf<String?>(null) }
+					var selectedImage by remember { mutableStateOf<Int>(-1) }
 
 					if (crop?.images?.isNotEmpty() == true) {
 						Text(
@@ -286,7 +289,7 @@ fun FarmPage(
 								.fillMaxWidth(),
 							horizontalArrangement = Arrangement.spacedBy(2.dp)
 						) {
-							items(crop?.images ?: emptyList()) { image ->
+							itemsIndexed(crop?.images ?: emptyList()) { i, image ->
 								AsyncImage(
 									model = ImageRequest.Builder(LocalContext.current)
 										.data(image)
@@ -295,8 +298,9 @@ fun FarmPage(
 									error = painterResource(R.drawable.ic_outline_me),
 									modifier = Modifier
 										.height(130.dp)
-										.aspectRatio(1.5f)
-										.clickable { selectedImage = image },
+										.aspectRatio(0.5f)
+//										.border(1.dp, secondaryColor2,)
+										.clickable { selectedImage = i },
 									contentScale = ContentScale.Fit,
 									contentDescription = ""
 								)
@@ -318,26 +322,55 @@ fun FarmPage(
 //								)
 //							}
 						}
-						if (selectedImage != null) {
-							Dialog(onDismissRequest = { selectedImage = null }) {
+						if (selectedImage >= 0) {
+							Dialog(onDismissRequest = { selectedImage = -1 }) {
 								Box(
 									modifier = Modifier
 										.fillMaxSize()
 										.background(colorTransparent)
-										.clickable { selectedImage = null }
+										.clickable { selectedImage = -1 }
 								) {
 									AsyncImage(
-										model = selectedImage,
+										model = crop?.images[selectedImage],
 										contentDescription = null,
 										contentScale = ContentScale.Fit,
 										modifier = Modifier
 											.fillMaxSize()
 											.align(Alignment.Center)
 									)
+
+									// Left touch area (previous)
+									Box(
+										modifier = Modifier
+											.fillMaxHeight()
+											.fillMaxWidth(0.4f) // 30% width on left
+											.align(Alignment.CenterStart)
+											.clickable(
+												indication = null, // no ripple
+												interactionSource = remember { MutableInteractionSource() }
+											) {
+												if (selectedImage > 0) selectedImage--
+											}
+									)
+
+									// Right touch area (next)
+									Box(
+										modifier = Modifier
+											.fillMaxHeight()
+											.fillMaxWidth(0.4f)
+											.align(Alignment.CenterEnd)
+											.clickable(
+												indication = null, // no ripple
+												interactionSource = remember { MutableInteractionSource() }
+											) {
+												if (selectedImage < (crop?.images?.lastIndex ?: 0)) {
+													selectedImage++
+												}
+											}
+									)
 								}
 							}
 						}
-
 					}
 
 					Column {
@@ -467,7 +500,7 @@ private fun TenderCoconutDetails(tenderCoconut: TenderCoconut){
 		if (tenderCoconut.price != null){
 			CropDetailHolder(
 				cropDetail = CropDetail(
-					label = "₹${tenderCoconut.price}",
+					label = "₹${tenderCoconut.price} / ${getPriceUnit(CropTypes.TENDER_COCONUT)}",
 					subHeading = stringResource(R.string.expected_price)
 				)
 			)
@@ -509,7 +542,7 @@ private fun DryCoconutDetails(dryCoconut: DryCoconut){
 		if (dryCoconut.price != null){
 			CropDetailHolder(
 				cropDetail = CropDetail(
-					label = "₹${dryCoconut.price}",
+					label = "₹${dryCoconut.price} / ${getPriceUnit(CropTypes.DRY_COCONUT)}",
 					subHeading = stringResource(R.string.expected_price)
 				)
 			)
@@ -568,7 +601,7 @@ private fun TurmericDetails(turmeric: Turmeric){
 		if (turmeric.price != null){
 			CropDetailHolder(
 				cropDetail = CropDetail(
-					label = "₹${turmeric.price}",
+					label = "₹${turmeric.price} / ${getPriceUnit(CropTypes.TURMERIC)}",
 					subHeading = stringResource(R.string.expected_price)
 				)
 			)
@@ -636,7 +669,7 @@ private fun BananaDetails(banana: Banana){
 		if (banana.price != null){
 			CropDetailHolder(
 				cropDetail = CropDetail(
-					label = "₹${banana.price}",
+					label = "₹${banana.price} / ${getPriceUnit(CropTypes.BANANA)}",
 					subHeading = stringResource(R.string.expected_price)
 				)
 			)
@@ -668,7 +701,7 @@ private fun MaizeDetails(maize: Maize){
 		if (maize.price != null){
 			CropDetailHolder(
 				cropDetail = CropDetail(
-					label = "₹${maize.price}",
+					label = "₹${maize.price} / ${getPriceUnit(CropTypes.MAIZE)}",
 					subHeading = stringResource(R.string.expected_price)
 				)
 			)
@@ -691,7 +724,7 @@ private fun SunflowerDetails(sunflower: Sunflower){
 		if (sunflower.price != null){
 			CropDetailHolder(
 				cropDetail = CropDetail(
-					label = "₹${sunflower.price}",
+					label = "₹${sunflower.price} / ${getPriceUnit(CropTypes.SUNFLOWER)}",
 					subHeading = stringResource(R.string.expected_price)
 				)
 			)

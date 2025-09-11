@@ -76,7 +76,9 @@ fun Call<Crop>.toCallHolderUi(context: Context): CallHolderUi {
 	}
 	fun duration(): String? {
 		return duration?.let {
-			"${it / 60}:${it % 60}"
+			val minutes = it / 60
+			val seconds = it % 60
+			String.format("%02d:%02d", minutes, seconds)
 		}
 	}
 	return CallHolderUi(

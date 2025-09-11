@@ -56,7 +56,7 @@ data class Sunflower(
             distance = "$distance",
             cropId = cropId,
             isNew = !isOlderThan7Days(createdAt!!),
-            cropReportedType = cropReportedType,
+            cropReportedType = if (isReadyToHarvest) cropReportedType else null,
             price = price,
             images = if (isImageVarified) images else emptyList(),
             isPremium = isPremium,
