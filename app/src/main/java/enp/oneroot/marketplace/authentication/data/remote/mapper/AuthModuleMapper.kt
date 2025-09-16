@@ -4,10 +4,12 @@ import android.util.Log
 import enp.oneroot.marketplace.authentication.data.remote.dto.AuthenticateDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.BuyerDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.GetCoordinatesDto
+import enp.oneroot.marketplace.authentication.data.remote.dto.LocationDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.RefreshTokenDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.SendOtpDto
 import enp.oneroot.marketplace.authentication.data.remote.request.SignUpRequest
 import enp.oneroot.marketplace.authentication.domain.modal.Auth
+import enp.oneroot.marketplace.authentication.domain.modal.Location
 import enp.oneroot.marketplace.authentication.domain.modal.RefreshToken
 import enp.oneroot.marketplace.authentication.domain.modal.SendOtp
 import enp.oneroot.marketplace.core.domain.modal.Buyer
@@ -79,6 +81,16 @@ fun RefreshTokenDto.toRefreshToken(): RefreshToken {
 		accessToken = accessToken,
 		refreshToken = refreshToken
 	)
+}
+
+fun LocationDto.toLocation(): Location {
+    return Location(
+        district = district,
+        pincode = pincode,
+        state = state,
+        taluk = taluk,
+        village = village
+    )
 }
 
 fun SignUpRequest.toMultipartFormData(): List<PartData> {

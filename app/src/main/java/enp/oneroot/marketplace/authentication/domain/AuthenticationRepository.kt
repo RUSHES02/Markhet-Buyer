@@ -1,6 +1,7 @@
 package enp.oneroot.marketplace.authentication.domain
 
 import enp.oneroot.marketplace.authentication.domain.modal.Auth
+import enp.oneroot.marketplace.authentication.domain.modal.Location
 import enp.oneroot.marketplace.authentication.domain.modal.PincodeInfoList
 import enp.oneroot.marketplace.authentication.domain.modal.SendOtp
 import enp.oneroot.marketplace.core.domain.modal.Buyer
@@ -49,13 +50,15 @@ interface AuthenticationRepository {
 	
 	suspend fun updateCoordinates(coordinates: Coordinates, id: String): Result<Unit, NetworkError>
 
-	suspend fun getStates(): Result<List<String>, NetworkError>
+    suspend fun getLocationByCords(coordinates: Coordinates): Result<Location, NetworkError>
 
-	suspend fun getDistricts(state: String): Result<List<String>, NetworkError>
-
-	suspend fun getTaluks(state: String, district: String): Result<List<String>, NetworkError>
-
-	suspend fun getVillages(state: String, district: String, taluk: String): Result<List<String>, NetworkError>
-
-	suspend fun getPincode(state: String, district: String, taluk: String, village: String): Result<String, NetworkError>
+//	suspend fun getStates(): Result<List<String>, NetworkError>
+//
+//	suspend fun getDistricts(state: String): Result<List<String>, NetworkError>
+//
+//	suspend fun getTaluks(state: String, district: String): Result<List<String>, NetworkError>
+//
+//	suspend fun getVillages(state: String, district: String, taluk: String): Result<List<String>, NetworkError>
+//
+//	suspend fun getPincode(state: String, district: String, taluk: String, village: String): Result<String, NetworkError>
 }

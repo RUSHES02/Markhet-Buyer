@@ -1,9 +1,18 @@
 package enp.oneroot.marketplace.authentication.presentation
 
+import android.Manifest
+import android.app.Activity
 import android.content.Context
+import android.content.IntentSender
+import android.content.pm.PackageManager
+import android.location.LocationManager
 import android.net.Uri
 import android.os.Environment
 import android.util.Log
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,9 +27,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContent
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,19 +45,32 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import com.google.accompanist.permissions.rememberMultiplePermissionsState
+import com.google.android.gms.common.api.ResolvableApiException
+import com.google.android.gms.location.LocationRequest
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.LocationSettingsRequest
+import com.google.android.gms.location.Priority
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.model.LatLng
 import enp.oneroot.marketplace.R
-import enp.oneroot.marketplace.authentication.domain.modal.PincodeInfo
 import enp.oneroot.marketplace.authentication.presentation.state.AuthenticationState
-import enp.oneroot.marketplace.authentication.presentation.state.LocationListState
+import enp.oneroot.marketplace.authentication.presentation.state.LocationState
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
+import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greySecondary1
 import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.greyTertiary1
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -81,23 +101,15 @@ import java.util.Date
  * @param villageList A list of `PincodeInfo` objects representing the villages
  *   retrieved for the entered pincode. Defaults to an empty list.
  */
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalPermissionsApi::class)
 @Composable
 fun AuthDetailsScreen(
-	saveQ1Details: (String, String, String, String, String, File?) -> Unit,
-	onRegister: (List<CropTypes>) -> Unit,
-	onSuccess: () -> Unit,
-	authState: AuthenticationState,
-	getStates: () -> Unit,
-	stateListState: LocationListState,
-	getDistricts: (String) -> Unit,
-	districtListState: LocationListState,
-	getTaluks: (String, String) -> Unit,
-	talukListState: LocationListState,
-	getVillages: (String, String, String) -> Unit,
-	villageListState: LocationListState,
-	getPincode: (String, String, String, String) -> Unit,
-	villageList: List<PincodeInfo> = emptyList(),
+    saveQ1Details: (String, String, String, String, String, File?) -> Unit,
+    onRegister: (List<CropTypes>) -> Unit,
+    onSuccess: () -> Unit,
+    authState: AuthenticationState,
+    locationState: LocationState,
+    getLocations: (cords: Coordinates) -> Unit,
 ) {
 	val context = LocalContext.current
 	// State variable to track loading state and display loading indicator
@@ -121,6 +133,52 @@ fun AuthDetailsScreen(
 	//page number counter
 	var pageCount by remember { mutableIntStateOf(1) }
 
+    val fusedLocationClient = remember { LocationServices.getFusedLocationProviderClient(context) }
+
+    // Permissions state
+    val permissions = rememberMultiplePermissionsState(
+        listOf(
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        )
+    )
+
+    LaunchedEffect(permissions.allPermissionsGranted) {
+        if (permissions.allPermissionsGranted) {
+            try {
+                // ✅ Double-check before calling
+                if (ActivityCompat.checkSelfPermission(
+                        context,
+                        Manifest.permission.ACCESS_FINE_LOCATION
+                    ) == PackageManager.PERMISSION_GRANTED ||
+                    ActivityCompat.checkSelfPermission(
+                        context,
+                        Manifest.permission.ACCESS_COARSE_LOCATION
+                    ) == PackageManager.PERMISSION_GRANTED
+                ) {
+                    fusedLocationClient.lastLocation
+                        .addOnSuccessListener { location ->
+                            location?.let {
+                                val latLng = LatLng(it.latitude, it.longitude)
+                                getLocations(
+                                    Coordinates(
+                                        it.latitude,
+                                        it.longitude
+                                    )
+                                ) // ✅ safe call
+                            }
+                        }
+                        .addOnFailureListener { e ->
+                            Log.e("LocationError", "Failed: ${e.message}")
+                        }
+                }
+            } catch (e: SecurityException) {
+                Log.e("LocationError", "SecurityException: ${e.message}")
+            }
+        } else {
+            permissions.launchMultiplePermissionRequest()
+        }
+    }
 
 	//UI Layout
 	Box(
@@ -191,17 +249,10 @@ fun AuthDetailsScreen(
 				AuthQuesPage1(
 					modifier = Modifier
 						.fillMaxSize(),
-					getStates = getStates,
-					stateListState = stateListState,
-					getDistricts = getDistricts,
-					districtListState = districtListState,
-					getTaluks = getTaluks,
-					talukListState = talukListState,
-					getVillages = getVillages,
-					villageListState = villageListState,
-					getPincode = getPincode,
+
 					onLoadingChanged = { loadingIndicator = it },
 					changePage = { pageCount = it },
+                    locationState = locationState,
 					saveQ1Details = { name, state, district, taluk, village, image ->
 						saveQ1Details(name, state, district, taluk, village, image)
 					}

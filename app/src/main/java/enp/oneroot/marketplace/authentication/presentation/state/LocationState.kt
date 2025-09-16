@@ -1,8 +1,9 @@
 package enp.oneroot.marketplace.authentication.presentation.state
 
+import enp.oneroot.marketplace.authentication.domain.modal.Location
 
-data class LocationListState (
+data class LocationState (
     val loading: Boolean = false,
     val success: Boolean = false,
-    val data: List<String> = emptyList(),
+    val data: Location? = null,
 )

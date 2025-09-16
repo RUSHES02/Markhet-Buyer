@@ -2,12 +2,14 @@ package enp.oneroot.marketplace.authentication.data.remote.networking
 
 import enp.oneroot.marketplace.authentication.data.remote.dto.AuthenticateDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.GetCoordinatesDto
+import enp.oneroot.marketplace.authentication.data.remote.dto.LocationDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.LocationListDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.PincodeDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.RefreshTokenDto
 import enp.oneroot.marketplace.authentication.data.remote.dto.SendOtpDto
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toAuth
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toCoordinates
+import enp.oneroot.marketplace.authentication.data.remote.mapper.toLocation
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toMultipartFormData
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toRefreshToken
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toSendOtp
@@ -18,6 +20,7 @@ import enp.oneroot.marketplace.authentication.data.remote.request.SendOtpRequest
 import enp.oneroot.marketplace.authentication.data.remote.request.SignUpRequest
 import enp.oneroot.marketplace.authentication.data.remote.request.UpdateFcmRequest
 import enp.oneroot.marketplace.authentication.domain.modal.Auth
+import enp.oneroot.marketplace.authentication.domain.modal.Location
 import enp.oneroot.marketplace.authentication.domain.modal.RefreshToken
 import enp.oneroot.marketplace.authentication.domain.modal.SendOtp
 import enp.oneroot.marketplace.core.data.networking.constructUrl
@@ -114,6 +117,17 @@ class AuthDataSource(
 			}
 		}.map { it.toCoordinates() }
 	}
+
+    suspend fun getLocationByCords(lat: Double, long: Double): Result<Location, NetworkError> {
+        return safeCall<LocationDto> {
+            httpClient.get(
+                urlString = constructUrl("/locations/reverse-geocode")
+            ){
+                parameter("lat", lat)
+                parameter("lng", long)
+            }
+        }.map { it.toLocation() }
+    }
 	
 	suspend fun updateFcmToken(id: String, request: UpdateFcmRequest): Result<Unit, NetworkError> {
 		return safeCall {

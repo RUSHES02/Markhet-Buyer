@@ -173,9 +173,6 @@ fun NavGraphBuilder.homeNavGraph(
 			val callState = homeViewModel.callState.collectAsState().value
 			// fetch the arguments of the navigation route.
 			val args = entry.toRoute<CropDetails>()
-			navController.navigate(AuthenticationGraph) {
-				popUpTo(SplashScreen) { inclusive = true }
-			}
 			LaunchedEffect(Unit) {
 				// Disable the bottom bar for this screen
 				showBottomBar(false)

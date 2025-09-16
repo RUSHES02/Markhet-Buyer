@@ -47,34 +47,23 @@ import coil3.compose.rememberAsyncImagePainter
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import enp.oneroot.marketplace.R
-import enp.oneroot.marketplace.authentication.presentation.state.LocationListState
+import enp.oneroot.marketplace.authentication.presentation.state.LocationState
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.core.presentation.components.CustomDropDown
 import enp.oneroot.marketplace.core.presentation.components.CustomTextField
-import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greySecondary4
 import enp.oneroot.marketplace.ui.theme.greyTertiary2
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
-import kotlinx.coroutines.coroutineScope
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import kotlin.text.contains
 
 @Composable
 fun AuthQuesPage1(
     saveQ1Details: (String, String, String, String, String, File?) -> Unit,
     modifier: Modifier = Modifier,
-    getStates: () -> Unit,
-    stateListState: LocationListState,
-    getDistricts: (String) -> Unit,
-    districtListState: LocationListState,
-    getTaluks: (String, String) -> Unit,
-    talukListState: LocationListState,
-    getVillages: (String, String, String) -> Unit,
-    villageListState: LocationListState,
-    getPincode: (String, String, String, String) -> Unit,
+    locationState: LocationState,
     onLoadingChanged: (Boolean) -> Unit,
     changePage: (Int) -> Unit
 ){
@@ -92,64 +81,33 @@ fun AuthQuesPage1(
 
     //location list states
     LaunchedEffect(Unit) {
-        getStates()
     }
 
     var state by remember { mutableStateOf("") }
-    val stateList = remember { mutableListOf<String>() }
-    LaunchedEffect(stateListState.success)  {
-        if (stateListState.success) {
-            stateList.clear()
-            stateList.addAll(stateListState.data)
-        }
-    }
-    LaunchedEffect(stateListState.loading)  {
-        onLoadingChanged(stateListState.loading)
-    }
     var errorState by remember { mutableStateOf("") }
 
     var district by remember { mutableStateOf("") }
-    val districtList = remember {mutableListOf<String>() }
-    LaunchedEffect(districtListState.success)  {
-        if (districtListState.success) {
-            districtList.clear()
-            districtList.addAll(districtListState.data)
-            focusRequester.requestFocus()
-            scrollState.animateScrollTo(scrollState.maxValue)
-        }
-    }
-    LaunchedEffect(districtListState.loading)  {
-        onLoadingChanged(districtListState.loading)
-    }
     var errorDistrict by remember { mutableStateOf("") }
 
     var taluk by remember { mutableStateOf("") }
-    val talukList = remember { mutableListOf<String>() }
-    LaunchedEffect(talukListState.success)  {
-        if (talukListState.success) {
-            talukList.clear()
-            talukList.addAll(talukListState.data)
-            scrollState.animateScrollTo(scrollState.maxValue)
-        }
-    }
-    LaunchedEffect(talukListState.loading)  {
-        onLoadingChanged( talukListState.loading)
-    }
     var errorTaluk by remember { mutableStateOf("") }
 
     var village by remember { mutableStateOf("") }
-    val villageList = remember { mutableListOf<String>() }
-    LaunchedEffect(villageListState.success)  {
-        if (talukListState.success) {
-            villageList.clear()
-            villageList.addAll(villageListState.data)
-            scrollState.animateScrollTo(scrollState.maxValue)
+    var errorVillage by remember { mutableStateOf("") }
+
+    LaunchedEffect(locationState.success) {
+        if (locationState.success) {
+            state = locationState.data?.state ?: ""
+            district = locationState.data?.district ?: ""
+            taluk = locationState.data?.taluk ?: ""
+            village = locationState.data?.village ?: ""
+            onLoadingChanged(false)
         }
     }
-    LaunchedEffect(villageListState.loading)  {
-        onLoadingChanged(villageListState.loading)
+
+    LaunchedEffect(locationState.loading) {
+        onLoadingChanged(locationState.loading)
     }
-    var errorVillage by remember { mutableStateOf("") }
 
     //image picker
     var imageUri by remember { mutableStateOf<Uri?>(null) }
@@ -300,82 +258,49 @@ fun AuthQuesPage1(
                 error = errorName
             )
 
-            //Enable this field if the states list is filled
-            if (stateListState.success) {
-                CustomDropDown(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .focusRequester(focusRequester),
-                    menuList = stateList,
-                    onValueChange = {
-                        state = it
-                    },
-                    label = stringResource(R.string.states),
-                    error = errorState,
-                    onSelectOpt = {
-                        getDistricts(state)
-                    }
-                )
-            }
+            CustomTextField(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusRequester(focusRequester),
+                value = state,
+                onValueChange = { state = it },
+                label = stringResource(R.string.states),
+                placeholder = stringResource(R.string.states),
+                error = errorState
+            )
 
-            //Enable this field if the states list is filled
-            if (districtListState.success) {
-                LaunchedEffect(Unit) {
-                    focusRequester.requestFocus()
-                }
-                CustomDropDown(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .focusRequester(focusRequester),
-                    menuList = districtList,
-                    onValueChange = {
-                        district = it
-                    },
-                    label = stringResource(R.string.district),
-                    error = errorDistrict,
-                    onSelectOpt = {
-                        getTaluks(state, district)
-                    }
-                )
-            }
+            CustomTextField(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusRequester(focusRequester),
+                value = district,
+                onValueChange = { district = it },
+                label = stringResource(R.string.district),
+                placeholder = stringResource(R.string.district),
+                error = errorDistrict
+            )
 
-            //Enable this field if the states list is filled
-            if (talukListState.success) {
-                LaunchedEffect(Unit) {
-                    focusRequester.requestFocus()
-                }
-                CustomDropDown(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .focusRequester(focusRequester),
-                    menuList = talukList,
-                    onValueChange = {
-                        taluk = it
-                    },
-                    label = stringResource(R.string.taluk),
-                    error = errorTaluk,
-                    onSelectOpt = {
-                        getVillages(state, district, taluk)
-                    }
-                )
-            }
+            CustomTextField(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusRequester(focusRequester),
+                value = village,
+                onValueChange = { village = it },
+                label = stringResource(R.string.village),
+                placeholder = stringResource(R.string.village),
+                error = errorVillage
+            )
 
-            if (villageListState.success) {
-                CustomDropDown(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .focusRequester(focusRequester),
-                    menuList = villageList,
-                    onValueChange = {
-                        village = it
-                    },
-                    label = stringResource(R.string.village),
-                    error = errorVillage,
-                    onSelectOpt = {
-                        getPincode(state, district, taluk, village)
-                    }
-                )
-            }
+            CustomTextField(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusRequester(focusRequester),
+                value = taluk,
+                onValueChange = { taluk = it },
+                label = stringResource(R.string.taluk),
+                placeholder = stringResource(R.string.taluk),
+                error = errorTaluk
+            )
 
             //Register button
             CustomButton(
@@ -385,15 +310,10 @@ fun AuthQuesPage1(
                 onClick = {
                     //check if all the field are entered correctly and invoke the onNextClick callback
                     errorName = if (name.isBlank()) context.getString(R.string.error_name) else ""
-                    errorState = if (state.isBlank()) context.getString(R.string.error_state) else ""
-                    errorDistrict = if (district.isBlank()) context.getString(R.string.error_district) else ""
-                    errorTaluk = if (taluk.isBlank()) context.getString(R.string.error_taluk) else ""
-                    errorVillage = if (village.isBlank()) context.getString(R.string.error_village) else ""
 
-                    errorVillage = if (!villageListState.data.contains(village)) context.getString(R.string.error_invalid_input) else ""
 
-                    Log.d("SignUpRequest", "screen: $name $state $district $taluk $village ")
-                    if (errorName.isEmpty() && errorState.isEmpty() && errorDistrict.isEmpty() && errorTaluk.isEmpty() && errorVillage.isEmpty()) {
+                    Log.d("SignUpRequest", "screen: $name")
+                    if (errorName.isEmpty()) {
                         saveQ1Details(name, state, district, taluk, village, imageFile)
                         changePage(2)
                     }

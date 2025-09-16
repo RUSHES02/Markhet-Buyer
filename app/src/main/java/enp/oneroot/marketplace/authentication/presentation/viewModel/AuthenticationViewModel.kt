@@ -10,7 +10,7 @@ import enp.oneroot.marketplace.authentication.domain.modal.Auth
 import enp.oneroot.marketplace.authentication.domain.modal.PincodeInfo
 import enp.oneroot.marketplace.authentication.domain.modal.SendOtp
 import enp.oneroot.marketplace.authentication.presentation.state.AuthenticationState
-import enp.oneroot.marketplace.authentication.presentation.state.LocationListState
+import enp.oneroot.marketplace.authentication.presentation.state.LocationState
 import enp.oneroot.marketplace.authentication.presentation.state.OnBoardingUserSate
 import enp.oneroot.marketplace.authentication.presentation.state.OtpState
 import enp.oneroot.marketplace.authentication.presentation.state.SendOtpState
@@ -23,6 +23,7 @@ import enp.oneroot.marketplace.core.domain.util.onError
 import enp.oneroot.marketplace.core.domain.util.onSuccess
 import enp.oneroot.marketplace.core.presentation.utils.ChatHelper
 import enp.oneroot.marketplace.core.presentation.utils.getCropName
+import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.priceControl.domain.PriceRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -142,11 +143,7 @@ class AuthenticationViewModel(
 		}
 	}
 	
-	// MutableStateFlow to hold the pincode information
-	private val _pincodeInfoList = MutableStateFlow<List<PincodeInfo>>(emptyList())
-	val pincodeInfoList: StateFlow<List<PincodeInfo>> = _pincodeInfoList
 
-	
 	// MutableStateFlow to hold the onboarding user's authentication details
 	private val _onBoardingUserState = MutableStateFlow(OnBoardingUserSate())
 	val onBoardingUserState = _onBoardingUserState.asStateFlow()
@@ -186,159 +183,35 @@ class AuthenticationViewModel(
 		}
 	}
 
-	private val _statesList = MutableStateFlow<LocationListState>(LocationListState())
-	val statesList: StateFlow<LocationListState> = _statesList
+    private val _locationState = MutableStateFlow(LocationState())
+    val locationState = _locationState.asStateFlow()
 
-	fun getStates(){
-		viewModelScope.launch(Dispatchers.IO) { // Runs on IO thread for network call
-			_statesList.update { it.copy(loading = true) }
-			authenticationRepository
-				.getStates()
-				.onSuccess { states ->
-					// if the info is fetched successfully, update the state with the result
-					_statesList.update {
-						it.copy(
-							loading = false,
-							success = true,
-							data = states
-						)
-					}
-				}
-				.onError {
-					// If there's an error, reset data and indicate failure
-					_statesList.update {
-						it.copy(
-							loading = false,
-							success = false,
-							data = emptyList()
-						)
-					}
-				}
-		}
-	}
+    fun getLocationByCords(coordinates: Coordinates) {
+        viewModelScope.launch(Dispatchers.IO) {
+            _locationState.update { it.copy(loading = true) }
+            authenticationRepository
+                .getLocationByCords(coordinates)
+                .onSuccess { location ->
+                    _locationState.update {
+                        it.copy(
+                            loading = false,
+                            success = true,
+                            data = location
+                        )
+                    }
+                }
+                .onError { error ->
+                    _locationState.update {
+                        it.copy(
+                            loading = false,
+                            success = false,
+                            data = null
+                        )
+                    }
+                }
+        }
+    }
 
-	private val _districtList = MutableStateFlow<LocationListState>(LocationListState())
-	val districtList: StateFlow<LocationListState> = _districtList
-
-	fun getDistricts(state: String){
-		viewModelScope.launch(Dispatchers.IO) { // Runs on IO thread for network call
-			_districtList.update { it.copy(loading = true) }
-			authenticationRepository
-				.getDistricts(state = state)
-				.onSuccess { districts ->
-					// if the info is fetched successfully, update the state with the result
-					_districtList.update {
-						it.copy(
-							loading = false,
-							success = true,
-							data = districts
-						)
-					}
-				}
-				.onError {
-					// If there's an error, reset data and indicate failure
-					_districtList.update {
-						it.copy(
-							loading = false,
-							success = false,
-							data = emptyList()
-						)
-					}
-				}
-		}
-	}
-
-	private val _taluksList = MutableStateFlow<LocationListState>(LocationListState())
-	val taluksList: StateFlow<LocationListState> = _taluksList
-
-	fun getTaluks(state: String, district: String){
-		viewModelScope.launch(Dispatchers.IO) { // Runs on IO thread for network call
-			_taluksList.update { it.copy(loading = true) }
-			authenticationRepository
-				.getTaluks(state = state, district = district)
-				.onSuccess { taluks ->
-					// if the info is fetched successfully, update the state with the result
-					_taluksList.update {
-						it.copy(
-							loading = false,
-							success = true,
-							data = taluks
-						)
-					}
-				}
-				.onError {
-					// If there's an error, reset data and indicate failure
-					_taluksList.update {
-						it.copy(
-							loading = false,
-							success = false,
-							data = emptyList()
-						)
-					}
-				}
-		}
-	}
-
-	private val _villagesList = MutableStateFlow<LocationListState>(LocationListState())
-	val villagesList: StateFlow<LocationListState> = _villagesList
-
-	fun getVillages(state: String, district: String, taluk: String){
-		viewModelScope.launch(Dispatchers.IO) { // Runs on IO thread for network call
-			_villagesList.update { it.copy(loading = true) }
-			authenticationRepository
-				.getVillages(state = state, district = district, taluk = taluk)
-				.onSuccess { villages ->
-					// if the info is fetched successfully, update the state with the result
-					_villagesList.update {
-						it.copy(
-							loading = false,
-							success = true,
-							data = villages
-						)
-					}
-				}
-				.onError {
-					// If there's an error, reset data and indicate failure
-					_villagesList.update {
-						it.copy(
-							loading = false,
-							success = false,
-							data = emptyList()
-						)
-					}
-				}
-		}
-	}
-
-	private val _pincodeState = MutableStateFlow<LocationListState>(LocationListState())
-	val pincodeState: StateFlow<LocationListState> = _pincodeState
-
-	fun getPincode(state: String, district: String, taluk: String, village: String){
-		viewModelScope.launch(Dispatchers.IO) { // Runs on IO thread for network call
-			authenticationRepository
-				.getPincode(state = state, district = district, taluk = taluk, village = village)
-				.onSuccess { pincode ->
-					// if the info is fetched successfully, update the state with the result
-					_pincodeState.update {
-						it.copy(
-							loading = false,
-							success = false,
-							data = listOf(pincode)
-						)
-					}
-				}
-				.onError {
-					// If there's an error, reset data and indicate failure
-					_pincodeState.update {
-						it.copy(
-							loading = false,
-							success = false,
-							data = emptyList()
-						)
-					}
-				}
-		}
-	}
 
 	/**
 	 * Saves the user's authentication details, including name, selected crop, pincode, and village.
@@ -370,12 +243,10 @@ class AuthenticationViewModel(
 					taluk = taluk,
 					district = district,
 					village = village,
-					pincode = pincodeState.value.data[0],
 					profileImage = profileImage
 				)
 			)
 		}
-		Log.d("AuthenticationViewModel", "saveQ1details: ${pincodeState.value.data[0]}")
 	}
 
 	fun saveQ2Details(
@@ -564,8 +435,8 @@ class AuthenticationViewModel(
 				getCoordinates("${onBoardingUser.village}, ${onBoardingUser.pincode}")
 				authenticationRepository
 					.signUpUser(
-//						deviceId = onBoardingUser.deviceId,
-						deviceId = "redmi_6Pro",
+						deviceId = onBoardingUser.deviceId,
+//						deviceId = "redmi_6Pro",
 						fcmToken = fcmToken,
 						mobileNumber = onBoardingUser.mobileNumber,
 						name = onBoardingUser.name,
@@ -658,8 +529,8 @@ class AuthenticationViewModel(
 	 * @see ErrorEvent.Error
 	 * @see mixpan-error.track
 	 */
-	private fun getCoordinates(village: String) {
-		viewModelScope.launch(Dispatchers.IO) {
+	private suspend fun getCoordinates(village: String) {
+//		viewModelScope.launch(Dispatchers.IO) {
 			authenticationRepository
 				.getCoordinates(village)
 				.onSuccess {coordinate ->
@@ -681,7 +552,7 @@ class AuthenticationViewModel(
 					_events.send(ErrorEvent.Error(it))
 					analytics.auth.registrationStatus(false, it.message)
 				}
-		}
+//		}
 	}
 	
 	/**
@@ -710,11 +581,11 @@ class AuthenticationViewModel(
 	 * Saves the user's information to the local database for future use.
 	 * This is done for both login and sign up scenarios.
 	 */
-	private fun saveUser(){
-		viewModelScope.launch(Dispatchers.IO) {
+	private suspend fun saveUser(){
+//		viewModelScope.launch(Dispatchers.IO) {
 			authenticationRepository.saveUser(
 				buyer = _authenticationState.value.auth.buyer
 			)
-		}
+//		}
 	}
 }

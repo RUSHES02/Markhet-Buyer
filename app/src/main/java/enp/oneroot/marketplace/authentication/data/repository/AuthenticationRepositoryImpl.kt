@@ -10,6 +10,7 @@ import enp.oneroot.marketplace.authentication.data.remote.request.SignUpRequest
 import enp.oneroot.marketplace.authentication.data.remote.request.UpdateFcmRequest
 import enp.oneroot.marketplace.authentication.domain.AuthenticationRepository
 import enp.oneroot.marketplace.authentication.domain.modal.Auth
+import enp.oneroot.marketplace.authentication.domain.modal.Location
 import enp.oneroot.marketplace.authentication.domain.modal.PincodeInfoList
 import enp.oneroot.marketplace.authentication.domain.modal.SendOtp
 import enp.oneroot.marketplace.core.data.local.dao.BuyerDao
@@ -218,40 +219,49 @@ class AuthenticationRepositoryImpl(
 		return response
 	}
 
-	override suspend fun getStates(): Result<List<String>, NetworkError> {
-		val response = authDataSource.getStates()
-		return response
-	}
+    override suspend fun getLocationByCords(coordinates: Coordinates): Result<Location, NetworkError> {
+        val response = authDataSource.getLocationByCords(
+            lat = coordinates.latitude,
+            long = coordinates.longitude
+        )
 
-	override suspend fun getDistricts(state: String): Result<List<String>, NetworkError> {
-		val response = authDataSource.getDistricts(state = state)
-		return response
-	}
+        return response
+    }
 
-	override suspend fun getTaluks(
-		state: String,
-		district: String
-	): Result<List<String>, NetworkError> {
-		val response = authDataSource.getTaluk(state = state, district = district)
-		return response
-	}
-
-	override suspend fun getVillages(
-		state: String,
-		district: String,
-		taluk: String
-	): Result<List<String>, NetworkError> {
-		val response = authDataSource.getVillages(state = state, district = district, taluk = taluk)
-		return response
-	}
-
-	override suspend fun getPincode(
-		state: String,
-		district: String,
-		taluk: String,
-		village: String
-	): Result<String, NetworkError> {
-		val response = authDataSource.getPincode(state = state, district = district, taluk = taluk, village = village)
-		return response
-	}
+//    override suspend fun getStates(): Result<List<String>, NetworkError> {
+//		val response = authDataSource.getStates()
+//		return response
+//	}
+//
+//	override suspend fun getDistricts(state: String): Result<List<String>, NetworkError> {
+//		val response = authDataSource.getDistricts(state = state)
+//		return response
+//	}
+//
+//	override suspend fun getTaluks(
+//		state: String,
+//		district: String
+//	): Result<List<String>, NetworkError> {
+//		val response = authDataSource.getTaluk(state = state, district = district)
+//		return response
+//	}
+//
+//	override suspend fun getVillages(
+//		state: String,
+//		district: String,
+//		taluk: String
+//	): Result<List<String>, NetworkError> {
+//		val response = authDataSource.getVillages(state = state, district = district, taluk = taluk)
+//		return response
+//	}
+//
+//	override suspend fun getPincode(
+//		state: String,
+//		district: String,
+//		taluk: String,
+//		village: String
+//	): Result<String, NetworkError> {
+//		val response = authDataSource.getPincode(state = state, district = district, taluk = taluk, village = village)
+//		return response
+//	}
 }
