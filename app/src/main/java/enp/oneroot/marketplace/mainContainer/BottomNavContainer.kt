@@ -3,9 +3,11 @@ package enp.oneroot.marketplace.mainContainer
 import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -20,10 +22,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -42,7 +47,9 @@ import enp.oneroot.marketplace.mainContainer.presentation.navigation.BottomNavSc
 import enp.oneroot.marketplace.mainContainer.presentation.navigation.HomeNavGraph
 import enp.oneroot.marketplace.marketPrices.presentation.navigation.ratesNavGraph
 import enp.oneroot.marketplace.profile.presentation.navigation.profileNavGraph
+import enp.oneroot.marketplace.ui.theme.accentColor1
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
+import enp.oneroot.marketplace.ui.theme.greyPrimary2
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
@@ -88,12 +95,12 @@ fun BottomNavContainer(
 			if (navBarVisible) {
 				NavigationBar(
 					modifier = Modifier
-						.fillMaxWidth()
-						.shadow(
-							elevation = 10.dp,
-							clip = true,
-							ambientColor = greyPrimary1
-						),
+                        .fillMaxWidth()
+                        .shadow(
+                            elevation = 10.dp,
+                            clip = true,
+                            ambientColor = greyPrimary1
+                        ),
 					containerColor = surfaceColor,
 				) {
 					val entry by navController.currentBackStackEntryAsState()
@@ -134,6 +141,27 @@ fun BottomNavContainer(
 							)
 						)
 					}
+
+                    Box(
+                        modifier = Modifier
+                            .shadow(elevation = 5.dp)
+                    ) {
+                        Text(
+                            modifier = Modifier
+                                .clip(
+                                    RoundedCornerShape(
+                                        topStart = 20.0f,
+                                        bottomStart = 20.0f,
+                                    )
+                                )
+                                .background(accentColor1)
+                                .padding(8.dp),
+                            text = stringResource(R.string.orders),
+                            style = MaterialTheme.typography.titleSmall.copy(fontStyle = FontStyle.Italic),
+                            color = greyPrimary2,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
 				}
 			}
 		}
