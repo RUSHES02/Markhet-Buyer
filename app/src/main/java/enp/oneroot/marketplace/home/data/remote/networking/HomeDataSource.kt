@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.home.data.remote.networking
 
-import enp.oneroot.marketplace.authentication.data.remote.dto.BuyerDto
 import enp.oneroot.marketplace.authentication.data.remote.mapper.toBuyer
 import enp.oneroot.marketplace.core.data.networking.constructUrl
 import enp.oneroot.marketplace.core.data.networking.cropJson
@@ -12,8 +11,6 @@ import enp.oneroot.marketplace.core.domain.util.map
 import enp.oneroot.marketplace.home.data.remote.dto.GetCropDto
 import enp.oneroot.marketplace.home.data.remote.dto.GetCropsListDto
 import enp.oneroot.marketplace.profile.data.remote.dto.UpdateUserDto
-import enp.oneroot.marketplace.profile.data.remote.mapper.toUpdateUser
-import enp.oneroot.marketplace.profile.domain.modal.UpdateUser
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
