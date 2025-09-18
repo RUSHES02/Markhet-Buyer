@@ -5,6 +5,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.FlowRowOverflow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -39,6 +42,7 @@ import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.secondaryColor2
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans2
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun OrdersOverview(
     modifier: Modifier = Modifier,
@@ -213,7 +217,7 @@ fun OrdersOverview(
                     )
                 }
 
-                if (ordersOverview.moisturePercent != null) {
+                if (ordersOverview.moisturePercent != null && ordersOverview.cropType == CropTypes.MAIZE) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth(),
@@ -226,7 +230,39 @@ fun OrdersOverview(
                             color = greyPrimary2
                         )
                     }
+                }else if (ordersOverview.cropType != CropTypes.MAIZE && ordersOverview.infoList.isNotEmpty()) {
+                    FlowRow  (
+                        modifier = Modifier
+                            .height(IntrinsicSize.Min),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        overflow = FlowRowOverflow.Clip
+                    ) {
+                        ordersOverview.infoList.forEachIndexed { i, info ->
+                            Row(
+                                modifier = Modifier
+                                    .height(IntrinsicSize.Min),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text(
+                                    text = info,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = greyPrimary3
+                                )
+                                // display the divider after each sub-heading except the last one
+                                if (i != ordersOverview.infoList.lastIndex) {
+                                    VerticalDivider(
+                                        thickness = 2.dp,
+                                        color = greyPrimary3,
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
+
+
                 HorizontalDivider(
                     color = secondaryColor2,
                     thickness = 1.dp

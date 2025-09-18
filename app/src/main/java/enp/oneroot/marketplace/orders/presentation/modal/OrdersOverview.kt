@@ -11,6 +11,7 @@ data class OrdersOverview(
     val minQuantity: Float,
     val unit: String,
     val moisturePercent: Float? = null,
+    val infoList: List<String> = emptyList(),
 
     val priceMeasure: String,
     val priceRate: Float,

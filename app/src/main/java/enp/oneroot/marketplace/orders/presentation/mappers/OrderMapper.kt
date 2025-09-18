@@ -5,6 +5,13 @@ import enp.oneroot.marketplace.orders.presentation.modal.CompanyDetails
 import enp.oneroot.marketplace.orders.presentation.modal.OrdersOverview
 
 fun PurchaseOrder.toOrdersOverview(): OrdersOverview {
+    fun getInfoList(): List<String> {
+        val infoList = mutableListOf<String>()
+        cropVariety?.let { infoList.add(it) }
+        quality?.let { infoList.add(it) }
+        return infoList
+    }
+
     return OrdersOverview(
         id = id,
         cropType = cropType,
@@ -13,6 +20,7 @@ fun PurchaseOrder.toOrdersOverview(): OrdersOverview {
         minQuantity = minQuantity,
         unit = unit,
         moisturePercent = moisturePercent,
+        infoList = getInfoList(),
         priceMeasure = priceMeasure,
         priceRate = priceRate,
         expiresAt = expiresAt

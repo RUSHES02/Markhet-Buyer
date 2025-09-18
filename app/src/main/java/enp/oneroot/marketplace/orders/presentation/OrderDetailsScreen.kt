@@ -8,10 +8,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.FlowRowOverflow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -21,6 +25,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -34,6 +39,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -241,6 +247,7 @@ fun OrderDetailsScreen(
 
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun OrderCard(
     modifier: Modifier = Modifier,
@@ -298,7 +305,7 @@ fun OrderCard(
                     modifier = Modifier
                         .clip(RoundedCornerShape(20f))
                         .background(orangeTrans1)
-                        .padding(horizontal = 2.dp),
+                        .padding(horizontal = 4.dp),
                     text = orderOverview.minQuantity.toString(),
                     style = MaterialTheme.typography.bodyLarge,
                     color = greyPrimary2,
@@ -310,7 +317,7 @@ fun OrderCard(
                     modifier = Modifier
                         .clip(RoundedCornerShape(20f))
                         .background(orangeTrans1)
-                        .padding(horizontal = 2.dp),
+                        .padding(horizontal = 4.dp),
                     text = orderOverview.measure.toString(),
                     style = MaterialTheme.typography.bodyLarge,
                     color = greyPrimary2,
@@ -370,6 +377,44 @@ fun OrderCard(
                 )
             }
 
+            if (orderOverview.moisturePercent != null && orderOverview.cropType == CropTypes.MAIZE) {
+                Text(
+                    text = "${stringResource(R.string.moisture)}: ${orderOverview.moisturePercent}%",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = greyPrimary2,
+                    textAlign = TextAlign.Center
+                )
+            }else if (orderOverview.cropType != CropTypes.MAIZE && orderOverview.infoList.isNotEmpty()) {
+                FlowRow  (
+                    modifier = Modifier
+                        .height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    overflow = FlowRowOverflow.Clip
+                ) {
+                    orderOverview.infoList.forEachIndexed { i, info ->
+                        Row(
+                            modifier = Modifier
+                                .height(IntrinsicSize.Min),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(
+                                text = info,
+                                style = MaterialTheme.typography.titleMedium,
+                                color = greyPrimary3
+                            )
+                            // display the divider after each sub-heading except the last one
+                            if (i != orderOverview.infoList.lastIndex) {
+                                VerticalDivider(
+                                    thickness = 2.dp,
+                                    color = greyPrimary3,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
             Text(
                 modifier = Modifier
                     .clip(RoundedCornerShape(50f))
@@ -477,7 +522,7 @@ private fun OrderCardPreview() {
         lngTag = "en",
         orderOverview = OrdersOverview(
             id = "",
-            cropType = CropTypes.TENDER_COCONUT,
+            cropType = CropTypes.MAIZE,
             companyDetails = CompanyDetails(
                 companyName = "Company Name",
                 companyLogo = "",
@@ -492,7 +537,14 @@ private fun OrderCardPreview() {
             moisturePercent = 8.0f,
             priceMeasure = "kg",
             priceRate = 30f,
-            expiresAt = "2023-10-10"
+            expiresAt = "2023-10-10",
+            infoList = listOf(
+                "Info 1",
+                "Info 2",
+                "Info 3",
+                "Info 4",
+                "Info 5",
+            )
         ),
     )
 }
