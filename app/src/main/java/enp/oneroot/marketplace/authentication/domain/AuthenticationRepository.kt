@@ -14,51 +14,49 @@ import java.io.File
  * Interface for auth layer repository
  */
 interface AuthenticationRepository {
-	
-	suspend fun sendOtp(
-		mobileNumber: String
-	): Result<SendOtp, NetworkError>
-	
-	suspend fun checkUser(
-		mobileNumber: String, 
-		otp: String,
-		deviceId: String
-	): Result<Auth, NetworkError>
-	
-	suspend fun signUpUser(
-		deviceId: String,
-		state: String,
-		district: String,
-		taluk: String,
-		village: String,
-		pincode: String,
-		crops: List<String>,
-		fcmToken: String,
-		identity: String,
-		language: String,
-		mobileNumber: String,
-		name: String,
-		coordinates: Coordinates,
-		profileImage: File? = null
-	): Result<Auth, NetworkError>
 
-	suspend fun updateFcmToken(buyerId: String, fcmToken: String): Result<Unit, NetworkError>
-	
-	suspend fun getCoordinates(address: String): Result<Coordinates, NetworkError>
-	
-	suspend fun saveUser(buyer: Buyer)
-	
-	suspend fun updateCoordinates(coordinates: Coordinates, id: String): Result<Unit, NetworkError>
+    suspend fun sendOtp(
+        mobileNumber: String
+    ): Result<SendOtp, NetworkError>
 
-    suspend fun getLocationByCords(coordinates: Coordinates): Result<Location, NetworkError>
+    suspend fun checkUser(
+        mobileNumber: String,
+        otp: String,
+        deviceId: String
+    ): Result<Auth, NetworkError>
 
-//	suspend fun getStates(): Result<List<String>, NetworkError>
-//
-//	suspend fun getDistricts(state: String): Result<List<String>, NetworkError>
-//
-//	suspend fun getTaluks(state: String, district: String): Result<List<String>, NetworkError>
-//
-//	suspend fun getVillages(state: String, district: String, taluk: String): Result<List<String>, NetworkError>
-//
-//	suspend fun getPincode(state: String, district: String, taluk: String, village: String): Result<String, NetworkError>
+    suspend fun signUpUser(
+        deviceId: String,
+        state: String,
+        district: String,
+        taluk: String,
+        village: String,
+        pincode: String,
+        crops: List<String>,
+        fcmToken: String,
+        identity: String,
+        language: String,
+        mobileNumber: String,
+        name: String,
+        coordinates: Coordinates,
+        profileImage: File? = null
+    ): Result<Auth, NetworkError>
+
+    suspend fun updateFcmToken(buyerId: String, fcmToken: String): Result<Unit, NetworkError>
+
+    suspend fun getCoordinates(address: String): Result<Coordinates, NetworkError>
+
+    suspend fun saveUser(buyer: Buyer)
+
+    suspend fun updateCoordinates(coordinates: Coordinates, id: String): Result<Unit, NetworkError>
+
+    suspend fun getStates(): Result<List<String>, NetworkError>
+
+    suspend fun getDistricts(state: String): Result<List<String>, NetworkError>
+
+    suspend fun getTaluks(state: String, district: String): Result<List<String>, NetworkError>
+
+    suspend fun getVillages(state: String, district: String, taluk: String): Result<List<String>, NetworkError>
+
+    suspend fun getPincode(state: String, district: String, taluk: String, village: String): Result<String, NetworkError>
 }

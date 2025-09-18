@@ -101,12 +101,17 @@ fun NavGraphBuilder.authenticationGraph(
 		}
 
 		//Navigation route for auth details screen
-		composable<AuthDetailsScreen> { entry ->
-			val authenticationViewModel: AuthenticationViewModel = entry.sharedViewModel<AuthenticationViewModel>(navController)
-			// Collect authentication-related state values
-			val authState by authenticationViewModel.authenticationState.collectAsState()
-			val locationState by authenticationViewModel.locationState.collectAsState()
-			AuthDetailsScreen(
+        composable<AuthDetailsScreen> { entry ->
+            val authenticationViewModel: AuthenticationViewModel = entry.sharedViewModel<AuthenticationViewModel>(navController)
+            // Collect authentication-related state values
+            val authState by authenticationViewModel.authenticationState.collectAsState()
+            val filteredVillages by authenticationViewModel.pincodeInfoList.collectAsState()
+            val stateListState by authenticationViewModel.statesList.collectAsState()
+            val districtListState by authenticationViewModel.districtList.collectAsState()
+            val talukListState by authenticationViewModel.taluksList.collectAsState()
+            val villageListState by authenticationViewModel.villagesList.collectAsState()
+
+            AuthDetailsScreen(
                 saveQ1Details = { name, state, district, taluk, village, profileImage ->
                     // Save authentication details to the ViewModel
                     authenticationViewModel.saveQ1details(
@@ -126,12 +131,28 @@ fun NavGraphBuilder.authenticationGraph(
                     navController.navigate(AppNavGraph)
                 },
                 authState = authState,
-                locationState = locationState,
-                getLocations = { cords ->
-                    authenticationViewModel.getLocationByCords(cords)
-                }
+                villageList = filteredVillages,
+                getStates = {
+                    authenticationViewModel.getStates()
+                },
+                stateListState = stateListState,
+                getDistricts = { state ->
+                    authenticationViewModel.getDistricts(state)
+                },
+                districtListState = districtListState,
+                getTaluks = { state, district ->
+                    authenticationViewModel.getTaluks(state, district)
+                },
+                talukListState = talukListState,
+                getVillages = { state, district, taluk ->
+                    authenticationViewModel.getVillages(state, district, taluk)
+                },
+                getPincode = { state, district, taluk, village ->
+                    authenticationViewModel.getPincode(state, district, taluk, village)
+                },
+                villageListState = villageListState,
             )
-		}
+        }
 		
 		//Navigation route for wrong user screen
 		composable<WrongUser>{

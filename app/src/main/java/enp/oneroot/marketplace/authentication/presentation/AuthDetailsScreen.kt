@@ -1,8 +1,6 @@
 package enp.oneroot.marketplace.authentication.presentation
 
-import android.Manifest
 import android.content.Context
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Environment
 import android.util.Log
@@ -20,7 +18,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContent
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,18 +38,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.core.app.ActivityCompat
 import androidx.core.content.FileProvider
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
-import com.google.accompanist.permissions.rememberMultiplePermissionsState
-import com.google.android.gms.location.LocationServices
-import com.google.android.gms.maps.model.LatLng
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.authentication.domain.modal.PincodeInfo
 import enp.oneroot.marketplace.authentication.presentation.state.AuthenticationState
-import enp.oneroot.marketplace.authentication.presentation.state.LocationState
+import enp.oneroot.marketplace.authentication.presentation.state.LocationListState
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
-import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greySecondary1
 import enp.oneroot.marketplace.ui.theme.greySecondary4
@@ -86,188 +81,157 @@ import java.util.Date
  * @param villageList A list of `PincodeInfo` objects representing the villages
  *   retrieved for the entered pincode. Defaults to an empty list.
  */
-@OptIn(ExperimentalLayoutApi::class, ExperimentalPermissionsApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AuthDetailsScreen(
     saveQ1Details: (String, String, String, String, String, File?) -> Unit,
     onRegister: (List<CropTypes>) -> Unit,
     onSuccess: () -> Unit,
     authState: AuthenticationState,
-    locationState: LocationState,
-    getLocations: (cords: Coordinates) -> Unit,
+    getStates: () -> Unit,
+    stateListState: LocationListState,
+    getDistricts: (String) -> Unit,
+    districtListState: LocationListState,
+    getTaluks: (String, String) -> Unit,
+    talukListState: LocationListState,
+    getVillages: (String, String, String) -> Unit,
+    villageListState: LocationListState,
+    getPincode: (String, String, String, String) -> Unit,
+    villageList: List<PincodeInfo> = emptyList(),
 ) {
-	val context = LocalContext.current
-	// State variable to track loading state and display loading indicator
-	var loadingIndicator by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    // State variable to track loading state and display loading indicator
+    var loadingIndicator by remember { mutableStateOf(false) }
 
-	//Effect to handle navigation based on authentication state
-	LaunchedEffect(authState) {
-		//if the user is successfully authenticated, navigate to the next screen
-		if (authState.success) {
-			loadingIndicator = false
-			onSuccess()
-		}else{
-			loadingIndicator = false
-		}
-	}
-	//Set the loader if the network call has not returned anything
-	LaunchedEffect(authState.loading) {
-		loadingIndicator = authState.loading
-	}
-
-	//page number counter
-	var pageCount by remember { mutableIntStateOf(1) }
-
-    val fusedLocationClient = remember { LocationServices.getFusedLocationProviderClient(context) }
-
-    // Permissions state
-    val permissions = rememberMultiplePermissionsState(
-        listOf(
-            Manifest.permission.ACCESS_FINE_LOCATION,
-            Manifest.permission.ACCESS_COARSE_LOCATION
-        )
-    )
-
-    LaunchedEffect(permissions.allPermissionsGranted) {
-        if (permissions.allPermissionsGranted) {
-            try {
-                // ✅ Double-check before calling
-                if (ActivityCompat.checkSelfPermission(
-                        context,
-                        Manifest.permission.ACCESS_FINE_LOCATION
-                    ) == PackageManager.PERMISSION_GRANTED ||
-                    ActivityCompat.checkSelfPermission(
-                        context,
-                        Manifest.permission.ACCESS_COARSE_LOCATION
-                    ) == PackageManager.PERMISSION_GRANTED
-                ) {
-                    fusedLocationClient.lastLocation
-                        .addOnSuccessListener { location ->
-                            location?.let {
-                                val latLng = LatLng(it.latitude, it.longitude)
-                                getLocations(
-                                    Coordinates(
-                                        it.latitude,
-                                        it.longitude
-                                    )
-                                ) // ✅ safe call
-                            }
-                        }
-                        .addOnFailureListener { e ->
-                            Log.e("LocationError", "Failed: ${e.message}")
-                        }
-                }
-            } catch (e: SecurityException) {
-                Log.e("LocationError", "SecurityException: ${e.message}")
-            }
-        } else {
-            permissions.launchMultiplePermissionRequest()
+    //Effect to handle navigation based on authentication state
+    LaunchedEffect(authState) {
+        //if the user is successfully authenticated, navigate to the next screen
+        if (authState.success) {
+            loadingIndicator = false
+            onSuccess()
+        }else{
+            loadingIndicator = false
         }
     }
+    //Set the loader if the network call has not returned anything
+    LaunchedEffect(authState.loading) {
+        loadingIndicator = authState.loading
+    }
 
-	//UI Layout
-	Box(
-		modifier = Modifier
-			.fillMaxSize()
-			.background(surfaceColor)
-			.padding(horizontal = 16.dp)
-			.statusBarsPadding()
-			.windowInsetsPadding(WindowInsets.safeContent),
-	) {
-		Column(
-			modifier = Modifier,
-			horizontalAlignment = Alignment.CenterHorizontally,
-			verticalArrangement = Arrangement.spacedBy(16.dp)
-		) {
-			//Header text
-			Text(
-				modifier = Modifier
-					.fillMaxWidth(),
-				text = stringResource(R.string.auth_details_heading),
-				style = MaterialTheme.typography.headlineMedium,
-				color = greyPrimary1,
-				textAlign = TextAlign.Left
-			)
+    //page number counter
+    var pageCount by remember { mutableIntStateOf(1) }
 
-			//Subheading text
-			Text(
-				modifier = Modifier
-					.fillMaxWidth(),
-				text = stringResource(R.string.auth_details_subheading),
-				color = greySecondary4,
-				style = MaterialTheme.typography.headlineSmall,
-				textAlign = TextAlign.Left
-			)
 
-			Column(
-				verticalArrangement = Arrangement.spacedBy(4.dp),
-				horizontalAlignment = Alignment.Start
-			) {
-				Text(
-					text = stringResource(R.string.page_of_2, pageCount),
-					style = MaterialTheme.typography.bodySmall,
-					color = greySecondary1
-				)
-				Row(
-					modifier = Modifier
-						.fillMaxWidth(),
-					horizontalArrangement = Arrangement.spacedBy(8.dp),
-				) {
-					Box(
-						modifier = Modifier
-							.clip(RoundedCornerShape(50f))
-							.background(if (pageCount >= 1) secondaryColor1 else greyTertiary1)
-							.height(8.dp)
-							.weight(1f)
-					)
-					Box(
-						modifier = Modifier
-							.clip(RoundedCornerShape(50f))
-							.background(if (pageCount >= 2) secondaryColor1 else greyTertiary1)
-							.height(8.dp)
-							.weight(1f)
-					)
-				}
-			}
+    //UI Layout
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(surfaceColor)
+            .padding(horizontal = 16.dp)
+            .statusBarsPadding()
+            .windowInsetsPadding(WindowInsets.safeContent),
+    ) {
+        Column(
+            modifier = Modifier,
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            //Header text
+            Text(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                text = stringResource(R.string.auth_details_heading),
+                style = MaterialTheme.typography.headlineMedium,
+                color = greyPrimary1,
+                textAlign = TextAlign.Left
+            )
 
-			if (pageCount == 1){
-				AuthQuesPage1(
-					modifier = Modifier
-						.fillMaxSize(),
+            //Subheading text
+            Text(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                text = stringResource(R.string.auth_details_subheading),
+                color = greySecondary4,
+                style = MaterialTheme.typography.headlineSmall,
+                textAlign = TextAlign.Left
+            )
 
-					onLoadingChanged = { loadingIndicator = it },
-					changePage = { pageCount = it },
-                    locationState = locationState,
-					saveQ1Details = { name, state, district, taluk, village, image ->
-						saveQ1Details(name, state, district, taluk, village, image)
-					}
-				)
-			}else if (pageCount == 2) {
-				AuthQuesPage2(
+            Column(
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalAlignment = Alignment.Start
+            ) {
+                Text(
+                    text = stringResource(R.string.page_of_2, pageCount),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = greySecondary1
+                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50f))
+                            .background(if (pageCount >= 1) secondaryColor1 else greyTertiary1)
+                            .height(8.dp)
+                            .weight(1f)
+                    )
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50f))
+                            .background(if (pageCount >= 2) secondaryColor1 else greyTertiary1)
+                            .height(8.dp)
+                            .weight(1f)
+                    )
+                }
+            }
+
+            if (pageCount == 1){
+                AuthQuesPage1(
+                    modifier = Modifier
+                        .fillMaxSize(),
+                    getStates = getStates,
+                    stateListState = stateListState,
+                    getDistricts = getDistricts,
+                    districtListState = districtListState,
+                    getTaluks = getTaluks,
+                    talukListState = talukListState,
+                    getVillages = getVillages,
+                    villageListState = villageListState,
+                    getPincode = getPincode,
+                    onLoadingChanged = { loadingIndicator = it },
+                    changePage = { pageCount = it },
+                    saveQ1Details = { name, state, district, taluk, village, image ->
+                        saveQ1Details(name, state, district, taluk, village, image)
+                    }
+                )
+            }else if (pageCount == 2) {
+                AuthQuesPage2(
                     modifier = Modifier,
                     onSubmit = { crops ->
-						onRegister(crops)
-					}
+                        onRegister(crops)
+                    }
                 )
-			}
-		}
+            }
+        }
 
-		//Loading indicator overlay
-		LoadingOverlay(isLoading = loadingIndicator)
-	}
+        //Loading indicator overlay
+        LoadingOverlay(isLoading = loadingIndicator)
+    }
 
 }
 
 // Create a file URI for storing the camera image
 fun createImageUri(context: Context): Uri {
-	val timeStamp: String = SimpleDateFormat("yyyyMMdd_HHmmss").format(Date())
-	val storageDir: File? = context.getExternalFilesDir(Environment.DIRECTORY_PICTURES)
-	val file = File.createTempFile("JPEG_${timeStamp}_", ".jpg", storageDir)
-	return FileProvider.getUriForFile(
-		context,
-		"${context.packageName}.provider",
-		file
-	)
+    val timeStamp: String = SimpleDateFormat("yyyyMMdd_HHmmss").format(Date())
+    val storageDir: File? = context.getExternalFilesDir(Environment.DIRECTORY_PICTURES)
+    val file = File.createTempFile("JPEG_${timeStamp}_", ".jpg", storageDir)
+    return FileProvider.getUriForFile(
+        context,
+        "${context.packageName}.provider",
+        file
+    )
 }
 
 @Preview
