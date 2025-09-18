@@ -7,6 +7,7 @@ import enp.oneroot.marketplace.orders.presentation.modal.OrdersOverview
 fun PurchaseOrder.toOrdersOverview(): OrdersOverview {
     return OrdersOverview(
         id = id,
+        cropType = cropType,
         companyDetails = this.toCompanyDetails(),
         measure = measure,
         minQuantity = minQuantity,

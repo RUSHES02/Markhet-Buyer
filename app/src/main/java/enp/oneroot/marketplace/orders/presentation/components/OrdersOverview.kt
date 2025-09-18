@@ -28,6 +28,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.core.presentation.utils.DateCalculator
 import enp.oneroot.marketplace.orders.presentation.modal.CompanyDetails
@@ -262,6 +263,7 @@ private fun OrdersOverviewPreview(){
     OrdersOverview(
         ordersOverview = OrdersOverview(
             id = "",
+            cropType = CropTypes.TENDER_COCONUT,
             companyDetails = CompanyDetails(
                 companyName = "Company Name",
                 companyLogo = "",

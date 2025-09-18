@@ -41,6 +41,8 @@ val colorTransparent = Color(0x00000000)
 val colorGolden = Color(0xFFdaa843)
 val farmerSaidColor = Color(0x80FF8D28)
 
+val orangeTrans1 = Color(0x80FF8D28)
+
 
 
 

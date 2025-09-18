@@ -46,14 +46,17 @@ fun OrdersListScreen(
         mutableStateOf(true)
     }
 
-    val orderList by remember(orderListState) {
+    var orderList by remember(orderListState) {
         mutableStateOf(orderListState.ordersList)
     }
 
-    LaunchedEffect(orderListState) {
+    LaunchedEffect(orderListState.loading) {
         isLoading = orderListState.loading
     }
 
+    LaunchedEffect(orderListState) {
+        orderList = orderListState.ordersList
+    }
     Scaffold(
         topBar = {
             CustomAppBar(

@@ -31,6 +31,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.clevertap.android.sdk.CleverTapAPI
@@ -186,7 +187,9 @@ private fun SavedCropItem(
 			text = getCropName(cropType, lngTag),
 			modifier = Modifier.weight(1f),
 			style = MaterialTheme.typography.labelMedium,
-			color = greyPrimary3
+			color = greyPrimary3,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
 		)
 		
 		IconButton(

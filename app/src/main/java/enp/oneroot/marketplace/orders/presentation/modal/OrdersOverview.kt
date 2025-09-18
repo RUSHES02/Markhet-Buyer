@@ -1,7 +1,10 @@
 package enp.oneroot.marketplace.orders.presentation.modal
 
+import enp.oneroot.marketplace.core.domain.CropTypes
+
 data class OrdersOverview(
     val id: String,
+    val cropType: CropTypes,
     val companyDetails: CompanyDetails,
 
     val measure: String,

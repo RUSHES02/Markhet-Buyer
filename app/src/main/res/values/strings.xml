@@ -198,4 +198,8 @@
     <string name="delivered_at_location">Delivered at location</string>
     <string name="moisture">Moisture</string>
     <string name="check_details">Check Details</string>
+    <string name="read_less">Read less</string>
+    <string name="read_more">Read more</string>
+    <string name="specification">Specification</string>
+    <string name="t_and_c">Terms and Conditions</string>
 </resources>
