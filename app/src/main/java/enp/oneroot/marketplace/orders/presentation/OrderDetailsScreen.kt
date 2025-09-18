@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.FlowRowOverflow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,7 +21,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -47,15 +50,18 @@ import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CircularCropTile
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
+import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.core.presentation.utils.DateCalculator
 import enp.oneroot.marketplace.core.presentation.utils.getCropName
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import enp.oneroot.marketplace.orders.domain.modal.PurchaseOrder
 import enp.oneroot.marketplace.orders.presentation.components.CompanyOverview
+import enp.oneroot.marketplace.orders.presentation.components.InterestedDialogBox
 import enp.oneroot.marketplace.orders.presentation.mappers.toOrdersOverview
 import enp.oneroot.marketplace.orders.presentation.modal.CompanyDetails
 import enp.oneroot.marketplace.orders.presentation.modal.OrdersOverview
+import enp.oneroot.marketplace.orders.presentation.state.InterestedState
 import enp.oneroot.marketplace.orders.presentation.state.OrderDetailState
 import enp.oneroot.marketplace.ui.theme.accentColor1
 import enp.oneroot.marketplace.ui.theme.greyPrimary2
@@ -73,7 +79,9 @@ fun OrderDetailsScreen(
     orderId: String,
     orderDetailState: OrderDetailState,
     getOrders: (String) -> Unit,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onInterested: (qty: Int, days: Int, id: String) -> Unit,
+    interestedState: InterestedState
 ) {
     val context = LocalContext.current
     var isLoading by remember {
@@ -89,6 +97,25 @@ fun OrderDetailsScreen(
     }
 
     val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+
+    var interestedDialog by remember {
+        mutableStateOf(false)
+    }
+    if (interestedDialog){
+        InterestedDialogBox(
+            onDismiss = {
+                interestedDialog = false
+            },
+            onSubmit = { qty, days ->
+                onInterested(qty, days, orderId)
+            },
+            measure = orderDetailState.orderDetail?.measure ?: ""
+        )
+    }
+    LaunchedEffect(interestedState.loading) {
+        isLoading = interestedState.loading
+        interestedDialog = false
+    }
 
     Scaffold(
         topBar = {
@@ -107,7 +134,8 @@ fun OrderDetailsScreen(
             if (orderDetailState.orderDetail != null) {
                 Column(
                     modifier = Modifier
-                        .fillMaxSize(),
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState()),
 //					.background(surfaceColor),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -238,6 +266,17 @@ fun OrderDetailsScreen(
                             }
                         }
                     }
+
+                    Spacer(modifier = Modifier.weight(1f))
+
+                    CustomButton(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        text = "Interested",
+                        onClick = {
+                            interestedDialog = true
+                        }
+                    )
                 }
             }
 
@@ -486,6 +525,7 @@ fun DetailBox(
                 },
                 color = greySecondary1,
                 style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Light
             )
 
             if (isOverflowing || expanded) {
@@ -580,6 +620,10 @@ private fun OrderDetailsScreenPreview() {
             )
         ),
         getOrders = {},
-        onBack = {}
+        onBack = {},
+        onInterested = {a, b, c ->
+
+        },
+        interestedState = InterestedState()
     )
 }

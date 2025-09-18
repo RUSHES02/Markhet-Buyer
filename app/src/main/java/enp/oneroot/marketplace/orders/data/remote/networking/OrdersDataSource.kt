@@ -13,6 +13,7 @@ import enp.oneroot.marketplace.orders.domain.modal.PurchaseOrder
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
+import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 
 class OrdersDataSource(
@@ -41,7 +42,7 @@ class OrdersDataSource(
 
     suspend fun addInterest(request: AddInterestRequest): Result<Unit, NetworkError> {
         return safeCall<Unit> {
-            httpClient.get(
+            httpClient.post(
                 urlString = constructUrl("/po/interest")
             ){
                 setBody(request)

@@ -51,6 +51,7 @@ fun NavGraphBuilder.ordersNavGraph(
         composable<OrdersDetails> { entry ->
             val ordersViewModel: OrdersViewModel = entry.sharedViewModel<OrdersViewModel>(navController)
             val orderDetailsState = ordersViewModel.orderDetailsState.collectAsState().value
+            val interestedState = ordersViewModel.interestedState.collectAsState().value
             LaunchedEffect(Unit) {
                 showBottomBar(false)
             }
@@ -65,6 +66,14 @@ fun NavGraphBuilder.ordersNavGraph(
                 getOrders = { id ->
                     ordersViewModel.getOrderDetails(id)
                 },
+                onInterested = { qty, days, id ->
+                    ordersViewModel.addInterested(
+                        qty = qty,
+                        days = days,
+                        orderId = id
+                    )
+                },
+                interestedState = interestedState
             )
         }
     }

@@ -9,10 +9,12 @@ import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.domain.util.onError
 import enp.oneroot.marketplace.core.domain.util.onSuccess
+import enp.oneroot.marketplace.core.presentation.utils.DateCalculator
 import enp.oneroot.marketplace.core.presentation.utils.DistanceCalculator
 import enp.oneroot.marketplace.core.presentation.utils.DistanceCalculator.roundToTwoDecimalPlaces
 import enp.oneroot.marketplace.home.domain.HomeRepository
 import enp.oneroot.marketplace.orders.domain.OrdersRepository
+import enp.oneroot.marketplace.orders.presentation.state.InterestedState
 import enp.oneroot.marketplace.orders.presentation.state.OrderDetailState
 import enp.oneroot.marketplace.orders.presentation.state.OrdersListState
 import kotlinx.coroutines.Dispatchers
@@ -103,6 +105,33 @@ class OrdersViewModel(
                         loading = false,
                         success = false,
                         orderDetail = null
+                    )
+                }
+        }
+    }
+
+    private val _interestedState = MutableStateFlow(InterestedState())
+    val interestedState = _interestedState.asStateFlow()
+
+    fun addInterested(qty: Int, days: Int, orderId: String){
+        viewModelScope.launch(Dispatchers.IO) {
+            _interestedState.value = InterestedState(loading = true)
+            val commitDate = DateCalculator.addDaysToToday(days.toLong())
+            ordersRepository.addInterest(
+                    quantity = qty,
+                    commitDate = commitDate,
+                    poId = orderId
+                )
+                .onSuccess {
+                    _interestedState.value = InterestedState(
+                        loading = false,
+                        success = true,
+                    )
+                }
+                .onError {
+                    _interestedState.value = InterestedState(
+                        loading = false,
+                        success = false,
                     )
                 }
         }

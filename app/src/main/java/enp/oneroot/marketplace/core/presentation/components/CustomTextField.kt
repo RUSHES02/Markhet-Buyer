@@ -52,27 +52,85 @@ import enp.oneroot.marketplace.ui.theme.surfaceColor
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomTextField(
-	modifier: Modifier = Modifier,
-	label: String,
-	placeholder: String,
-	description: String = "",
-	error: String = "",
-	maxLines: Int = 1,
-	value: String,
-	readOnly: Boolean = false,
-	onValueChange: (String) -> Unit,
-	keyboardOptions: KeyboardOptions? = null,
-	actions: ImeActions = ImeActions.NEXT,
-	onClick: () -> Unit = {},
-	leadingIcon: Int? = null,
-	trailingIcon: Int? = null,
-	trailingIconClick: () -> Unit = {}
+    modifier: Modifier = Modifier,
+    label: String,
+    mandatoryField: Boolean = false,
+    placeholder: String,
+    description: String = "",
+    error: String = "",
+    maxLines: Int = 1,
+    value: String,
+    trailingText: String? = null,
+    leadingText: String? = null,
+    readOnly: Boolean = false,
+    onValueChange: (String) -> Unit,
+    keyboardOptions: KeyboardOptions? = null,
+    actions: ImeActions = ImeActions.NEXT,
+    onClick: () -> Unit = {},
+    leadingIcon: Int? = null,
+    trailingIcon: Int? = null,
+    trailingIconClick: () -> Unit = {}
 ) {
 	// Create a MutableInteractionSource to track clicks on the text filed
 	val source = remember { MutableInteractionSource() }
 	if (source.collectIsPressedAsState().value) {
 		onClick()
 	}
+
+    val leadingContent: @Composable (() -> Unit)? =
+        when {
+            !leadingText.isNullOrBlank() -> {
+                {
+                    Text(
+                        text = leadingText,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = greySecondary1
+                    )
+                }
+            }
+
+            leadingIcon != null -> {
+                {
+                    IconButton(onClick = { trailingIconClick() }) {
+                        Icon(
+                            painter = painterResource(id = leadingIcon),
+                            tint = greySecondary1,
+                            contentDescription = null
+                        )
+                    }
+                }
+            }
+
+            else -> null
+        }
+
+    val trailingContent: @Composable (() -> Unit)? =
+        when {
+            !trailingText.isNullOrBlank() -> {
+                {
+                    Text(
+                        text = trailingText,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = greySecondary1
+                    )
+                }
+            }
+
+            trailingIcon != null -> {
+                {
+                    IconButton(onClick = { trailingIconClick() }) {
+                        Icon(
+                            painter = painterResource(id = trailingIcon),
+                            tint = secondaryColor1,
+                            contentDescription = null
+                        )
+                    }
+                }
+            }
+
+            else -> null
+        }
+
 	Column(
 		modifier = Modifier
 			.clickable{
@@ -123,28 +181,8 @@ fun CustomTextField(
 					color = greyTertiary1
 				)
 			},
-			leadingIcon = leadingIcon?.let {
-				{
-					IconButton(onClick = { trailingIconClick() }) {
-						Icon(
-							painter = painterResource(id = it),
-							tint = greySecondary1,
-							contentDescription = null
-						)
-					}
-				}
-			},
-			trailingIcon = trailingIcon?.let {
-				{
-					IconButton(onClick = { trailingIconClick() }) {
-						Icon(
-							painter = painterResource(id = it),
-							tint = secondaryColor1,
-							contentDescription = null
-						)
-					}
-				}
-			},
+            leadingIcon = leadingContent,
+            trailingIcon = trailingContent,
 			colors = OutlinedTextFieldDefaults.colors(
 				unfocusedContainerColor = surfaceColor,
 				unfocusedBorderColor = greyTertiary1,
