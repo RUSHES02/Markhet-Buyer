@@ -22,6 +22,7 @@ import enp.oneroot.marketplace.core.data.fcm.NotificationRoutes
 import enp.oneroot.marketplace.core.di.appModule
 import enp.oneroot.marketplace.home.di.homeModule
 import enp.oneroot.marketplace.marketPrices.di.marketPriceModule
+import enp.oneroot.marketplace.orders.di.ordersModule
 import enp.oneroot.marketplace.priceControl.di.priceModule
 import enp.oneroot.marketplace.profile.di.profileModule
 import enp.oneroot.marketplace.spalsh.di.splashModule
@@ -52,7 +53,8 @@ class MarkhetBuyerApp: Application(), CTPushAmpListener {
 				splashModule,
 				callsModule,
 				marketPriceModule,
-				analyticsModule
+				analyticsModule,
+                ordersModule
 			)
 		}
 	}

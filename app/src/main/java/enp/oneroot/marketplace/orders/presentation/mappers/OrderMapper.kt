@@ -1,0 +1,28 @@
+package enp.oneroot.marketplace.orders.presentation.mappers
+
+import enp.oneroot.marketplace.orders.domain.modal.PurchaseOrder
+import enp.oneroot.marketplace.orders.presentation.modal.CompanyDetails
+import enp.oneroot.marketplace.orders.presentation.modal.OrdersOverview
+
+fun PurchaseOrder.toOrdersOverview(): OrdersOverview {
+    return OrdersOverview(
+        id = id,
+        companyDetails = this.toCompanyDetails(),
+        measure = measure,
+        minQuantity = minQuantity,
+        unit = unit,
+        moisturePercent = moisturePercent,
+        priceMeasure = priceMeasure,
+        priceRate = priceRate,
+        expiresAt = expiresAt
+    )
+}
+
+fun PurchaseOrder.toCompanyDetails(): CompanyDetails {
+    return CompanyDetails(
+        companyName = companyName,
+        companyLogo = companyLogo,
+        isActive = isActive,
+        location = "${village}, ${taluk}, $district"
+    )
+}

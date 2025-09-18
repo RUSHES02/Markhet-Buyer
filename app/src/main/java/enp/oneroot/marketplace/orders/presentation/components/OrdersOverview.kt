@@ -212,19 +212,20 @@ fun OrdersOverview(
                     )
                 }
 
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "${stringResource(R.string.moisture)}: ${ordersOverview.moisturePercent}%",
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = greyPrimary2
-                    )
+                if (ordersOverview.moisturePercent != null) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "${stringResource(R.string.moisture)}: ${ordersOverview.moisturePercent}%",
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = greyPrimary2
+                        )
+                    }
                 }
-
                 HorizontalDivider(
                     color = secondaryColor2,
                     thickness = 1.dp

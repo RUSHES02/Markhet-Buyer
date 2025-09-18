@@ -14,7 +14,6 @@ data class PurchaseOrderDto(
     val district: String,
     val expiresAt: String,
     val id: String,
-    val interests: List<String> = emptyList(),
     val isActive: Boolean,
     val measure: String,
     val minQuantity: Float,

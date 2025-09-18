@@ -3,31 +3,32 @@ package enp.oneroot.marketplace.orders.presentation.viewmodel
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import enp.oneroot.marketplace.core.data.local.BuyerCoordinateManager
 import enp.oneroot.marketplace.core.data.local.CropTypeManager
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.domain.util.onError
 import enp.oneroot.marketplace.core.domain.util.onSuccess
+import enp.oneroot.marketplace.core.presentation.utils.DistanceCalculator
+import enp.oneroot.marketplace.core.presentation.utils.DistanceCalculator.roundToTwoDecimalPlaces
 import enp.oneroot.marketplace.home.domain.HomeRepository
 import enp.oneroot.marketplace.orders.domain.OrdersRepository
 import enp.oneroot.marketplace.orders.presentation.state.OrderDetailState
 import enp.oneroot.marketplace.orders.presentation.state.OrdersListState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.onStart
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class OrdersViewModel(
     private val ordersRepository: OrdersRepository,
     private val homeRepository: HomeRepository,
+    private val coordinateManager: BuyerCoordinateManager,
     val cropTypeManager: CropTypeManager,
 ): ViewModel() {
 
     var cropType = cropTypeManager.getCropType()
-
+    var buyerCoordinates = coordinateManager.getCoordinates()
     private val _buyerFlow = MutableStateFlow(Buyer())
     val buyerFlow = _buyerFlow.asStateFlow()
     var initialize = MutableStateFlow(true)
@@ -41,27 +42,36 @@ class OrdersViewModel(
     }
 
     private val _ordersList = MutableStateFlow(OrdersListState())
-    val ordersList = _ordersList
-        .onStart {
-            getBuyerDetails()
-        }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000L),
-            initialValue = OrdersListState()
-        )
+    val ordersList = _ordersList.asStateFlow()
+//        .onStart {
+//            getBuyerDetails()
+//        }
+//        .stateIn(
+//            scope = viewModelScope,
+//            started = SharingStarted.WhileSubscribed(5000L),
+//            initialValue = OrdersListState()
+//        )
 
     fun getPurchaseOrderList(selectedCrop: CropTypes? = null){
         cropType = cropTypeManager.getCropType()
+        buyerCoordinates = coordinateManager.getCoordinates()
         viewModelScope.launch(Dispatchers.IO){
             _ordersList.value = OrdersListState(loading = true)
             ordersRepository
                 .getPoList(selectedCrop ?: cropType)
-                .onSuccess {
+                .onSuccess { response ->
                     _ordersList.value = OrdersListState(
                         loading = false,
                         success = true,
-                        ordersList = it
+                        ordersList = response.map { order ->
+                            order.copy(
+                                distance = DistanceCalculator.haversine(
+                                    buyerCoordinates,
+                                    order.coordinates
+                                ).roundToTwoDecimalPlaces()
+                            )
+                        }
+                        .sortedBy { it.distance }
                     )
                 }
                 .onError {

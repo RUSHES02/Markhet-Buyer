@@ -4,6 +4,7 @@ import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -46,7 +47,9 @@ import enp.oneroot.marketplace.core.presentation.utils.getCropType
 import enp.oneroot.marketplace.home.presentation.navigation.homeNavGraph
 import enp.oneroot.marketplace.mainContainer.presentation.navigation.BottomNavScreens
 import enp.oneroot.marketplace.mainContainer.presentation.navigation.HomeNavGraph
+import enp.oneroot.marketplace.mainContainer.presentation.navigation.OrdersNavGraph
 import enp.oneroot.marketplace.marketPrices.presentation.navigation.ratesNavGraph
+import enp.oneroot.marketplace.orders.presentation.navigation.ordersNavGraph
 import enp.oneroot.marketplace.profile.presentation.navigation.profileNavGraph
 import enp.oneroot.marketplace.ui.theme.accentColor1
 import enp.oneroot.marketplace.ui.theme.greyPrimary1
@@ -156,6 +159,15 @@ fun BottomNavContainer(
                                     )
                                 )
                                 .background(accentColor1)
+                                .clickable{
+                                    navController.navigate(OrdersNavGraph){
+                                        popUpTo(navController.graph.findStartDestination().id) {
+                                            saveState = true
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                }
                                 .padding(8.dp),
                             text = stringResource(R.string.orders),
                             style = MaterialTheme.typography.titleSmall.copy(fontStyle = FontStyle.Italic),
@@ -272,6 +284,14 @@ fun BottomNavContainer(
 						navBarVisible = it
 					}
 				)
+
+                ordersNavGraph(
+                    navController = navController,
+                    notificationRoute = notificationRoute,
+                    showBottomBar = {
+                        navBarVisible = it
+                    }
+                )
 			}
 		}
 	}

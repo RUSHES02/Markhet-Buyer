@@ -49,4 +49,12 @@ sealed class BottomNavScreens<T>(
 		selectedIcon = R.drawable.ic_filled_me,
 		route = ProfileNavGraph
 	)
+
+//    @Serializable
+//    data object Orders: BottomNavScreens<OrdersNavGraph>(
+//        name = "Orders",
+//        unselectedIcon = R.drawable.ic_outline_me,
+//        selectedIcon = R.drawable.ic_filled_me,
+//        route = OrdersNavGraph
+//    )
 }
