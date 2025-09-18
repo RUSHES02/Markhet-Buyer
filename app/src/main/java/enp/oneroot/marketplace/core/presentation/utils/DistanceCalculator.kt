@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.core.presentation.utils
 
+import android.util.Log
 import enp.oneroot.marketplace.home.domain.modal.Coordinates
 import java.math.BigDecimal
 import java.math.RoundingMode
@@ -36,6 +37,8 @@ object DistanceCalculator {
 		val a = sin(deltaLat / 2).pow(2) +
 			cos(farmerLatRad) * cos(buyerLatRad) * sin(deltaLon / 2).pow(2)
 		val c = 2 * atan2(sqrt(a), sqrt(1 - a))
+
+            Log.d("distance", "haversine: ${earthRadiusKm * c}")
 		return earthRadiusKm * c
 	}
 	

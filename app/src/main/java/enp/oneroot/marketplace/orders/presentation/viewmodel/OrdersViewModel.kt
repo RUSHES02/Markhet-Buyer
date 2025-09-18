@@ -34,7 +34,6 @@ class OrdersViewModel(
     var buyerCoordinates = coordinateManager.getCoordinates()
     private val _buyerFlow = MutableStateFlow(Buyer())
     val buyerFlow = _buyerFlow.asStateFlow()
-    var initialize = MutableStateFlow(true)
     fun getBuyerDetails(){
         viewModelScope.launch(Dispatchers.IO) {
             homeRepository.getBuyerDetails().collect { buyer ->
@@ -63,18 +62,18 @@ class OrdersViewModel(
             ordersRepository
                 .getPoList(selectedCrop ?: cropType)
                 .onSuccess { response ->
+                    val orderList = response.map { order ->
+                        order.copy(
+                            distance = DistanceCalculator.haversine(
+                                farmerCoordinates = order.coordinates,
+                                buyerCoordinates = buyerCoordinates
+                            ).roundToTwoDecimalPlaces()
+                        )
+                    }
                     _ordersList.value = OrdersListState(
                         loading = false,
                         success = true,
-                        ordersList = response.map { order ->
-                            order.copy(
-                                distance = DistanceCalculator.haversine(
-                                    buyerCoordinates,
-                                    order.coordinates
-                                ).roundToTwoDecimalPlaces()
-                            )
-                        }
-                        .sortedBy { it.distance }
+                        ordersList = orderList.sortedBy { it.distance }
                     )
                     cropType = selectedCrop ?: cropType
                 }
@@ -94,6 +93,7 @@ class OrdersViewModel(
     fun getOrderDetails(orderId: String) {
         viewModelScope.launch(Dispatchers.IO) {
             _orderDetailsState.value = OrderDetailState(loading = true)
+            buyerCoordinates = coordinateManager.getCoordinates()
             ordersRepository.getPo(orderId)
                 .onSuccess { order ->
                     _orderDetailsState.value = OrderDetailState(
@@ -101,8 +101,8 @@ class OrdersViewModel(
                         success = true,
                         orderDetail = order.copy(
                             distance  = DistanceCalculator.haversine(
-                                buyerCoordinates,
-                                order.coordinates
+                                farmerCoordinates = order.coordinates,
+                                buyerCoordinates = buyerCoordinates
                             ).roundToTwoDecimalPlaces()
                         )
                     )

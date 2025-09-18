@@ -23,7 +23,7 @@ fun PurchaseOrder.toOrdersOverview(): OrdersOverview {
         infoList = getInfoList(),
         priceMeasure = priceMeasure,
         priceRate = priceRate,
-        expiresAt = expiresAt
+        expiresAt = expiresAt,
     )
 }
 
@@ -32,6 +32,7 @@ fun PurchaseOrder.toCompanyDetails(): CompanyDetails {
         companyName = companyName,
         companyLogo = companyLogo,
         isActive = isActive,
-        location = "${village}, ${taluk}, $district"
+        location = "${village}, ${taluk}, $district",
+        distance = distance
     )
 }

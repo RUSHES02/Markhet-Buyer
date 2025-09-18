@@ -17,4 +17,5 @@ data class OrdersOverview(
     val priceRate: Float,
 
     val expiresAt: String,
+
 )

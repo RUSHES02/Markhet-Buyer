@@ -2,6 +2,7 @@ package enp.oneroot.marketplace.orders.presentation
 
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -12,35 +13,29 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -59,9 +54,7 @@ import enp.oneroot.marketplace.orders.presentation.mappers.toOrdersOverview
 import enp.oneroot.marketplace.orders.presentation.state.OrdersListState
 import enp.oneroot.marketplace.ui.theme.greyPrimary2
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
-import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2
-import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans2
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -95,6 +88,10 @@ fun OrdersListScreen(
 
     var sliderValue by remember { mutableStateOf(0) }
     val tickValues = listOf(0, 50, 100, 150, 200, 250, 300, 350)
+
+    LaunchedEffect(sliderValue) {
+        Log.d("slider", "sliderValue: ${sliderValue}")
+    }
 
     // Value range is based on your min and max
     val valueRange = tickValues.first().toFloat()..tickValues.last().toFloat()
@@ -180,14 +177,16 @@ fun OrdersListScreen(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         if (!orderList.isEmpty()){
-                            items(orderList.size){
-                                OrdersOverview(
-                                    modifier = Modifier,
-                                    ordersOverview = orderList[it].toOrdersOverview(),
-                                    onClick = { id ->
-                                        getOrderDetails(id)
-                                    }
-                                )
+                            itemsIndexed(orderList){ i, order ->
+                                if (sliderValue == 0 || order.distance <= sliderValue) {
+                                    OrdersOverview(
+                                        modifier = Modifier,
+                                        ordersOverview = order.toOrdersOverview(),
+                                        onClick = { id ->
+                                            getOrderDetails(id)
+                                        }
+                                    )
+                                }
                             }
                         }
 
