@@ -25,6 +25,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.orders.presentation.modal.CompanyDetails
@@ -49,7 +50,7 @@ fun CompanyOverview(
                 model = companyOverview.companyLogo,
                 contentDescription = null,
                 modifier = Modifier
-                    .size(50.dp)
+                    .size(40.dp)
                     .clip(CircleShape)
                     .background(greyTertiary2),
                 placeholder = painterResource(R.drawable.img_user), // local drawable
@@ -72,6 +73,8 @@ fun CompanyOverview(
             ) {
                 if (companyOverview.isVerified) { // if the farmer is verified
                     Icon(
+                        modifier = Modifier
+                            .size(10.dp),
                         imageVector = ImageVector.vectorResource(id = R.drawable.ic_verify),
                         contentDescription = "Verified Company",
                         tint = secondaryColor1
@@ -82,6 +85,7 @@ fun CompanyOverview(
                     text = companyOverview.companyName,
                     style = MaterialTheme.typography.titleMedium,
                     color = greySecondary2,
+                    fontSize = 10.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -94,6 +98,8 @@ fun CompanyOverview(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
+                    modifier = Modifier
+                        .size(12.dp),
                     imageVector = ImageVector.vectorResource(id = R.drawable.ic_location),
                     contentDescription = "Location",
                     tint = secondaryColor1
@@ -103,6 +109,7 @@ fun CompanyOverview(
                     text = companyOverview.location,
                     style = MaterialTheme.typography.titleMedium,
                     color = greySecondary2,
+                    fontSize = 12.sp,
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 1
                 )
@@ -115,6 +122,7 @@ fun CompanyOverview(
                     color = greyPrimary2,
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 1,
+                    fontSize = 10.sp,
                     modifier = Modifier
                         .fillMaxWidth()
                 )

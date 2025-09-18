@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.orders.presentation
 
+import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
@@ -384,7 +385,7 @@ fun OrderCard(
             ) {
                 Text(
                     text = "₹ ${orderOverview.priceRate}",
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.titleMedium,
                     color = greyPrimary2,
                     modifier = Modifier
                         .clip(RoundedCornerShape(20f))

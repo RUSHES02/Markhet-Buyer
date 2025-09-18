@@ -165,7 +165,7 @@ fun OrdersOverview(
                     ) {
                         Text(
                             text = "₹ ${ordersOverview.priceRate}",
-                            style = MaterialTheme.typography.bodySmall,
+                            style = MaterialTheme.typography.titleMedium,
                             color = greyPrimary2,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(20f))
@@ -233,7 +233,8 @@ fun OrdersOverview(
                 }else if (ordersOverview.cropType != CropTypes.MAIZE && ordersOverview.infoList.isNotEmpty()) {
                     FlowRow  (
                         modifier = Modifier
-                            .height(IntrinsicSize.Min),
+                            .height(IntrinsicSize.Min)
+                            .fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                         overflow = FlowRowOverflow.Clip

@@ -209,4 +209,5 @@
     <string name="days_pc">Enter Days here</string>
     <string name="err_qty">Enter Quantity</string>
     <string name="err_days">Enter Days</string>
+    <string name="no_order_des">Looks empty now! Don’t worry, we’ll alert you when orders come in.</string>
 </resources>

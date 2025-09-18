@@ -152,7 +152,7 @@ class AuthDataSource(
 	suspend fun getStates(): Result<List<String>, NetworkError>{
 		return safeCall<LocationListDto> {
 			httpClient.get(
-				urlString = constructUrl("/locations/states")
+				urlString = constructUrl("/newlocations/states")
 			)
 		}.map { it.data }
 	}
@@ -160,7 +160,7 @@ class AuthDataSource(
 	suspend fun getDistricts(state: String): Result<List<String>, NetworkError>{
 		return safeCall<LocationListDto> {
 			httpClient.get(
-				urlString = constructUrl("/locations/districts")
+				urlString = constructUrl("/newlocations/districts")
 			){
 				parameter("state", state)
 			}
@@ -170,7 +170,7 @@ class AuthDataSource(
 	suspend fun getTaluk(state: String, district: String): Result<List<String>, NetworkError>{
 		return safeCall<LocationListDto> {
 			httpClient.get(
-				urlString = constructUrl("/locations/taluks")
+				urlString = constructUrl("/newlocations/taluks")
 			){
 				parameter("state", state)
 				parameter("district", district)
@@ -181,7 +181,7 @@ class AuthDataSource(
 	suspend fun getVillages(state: String, district: String, taluk: String): Result<List<String>, NetworkError>{
 		return safeCall<LocationListDto> {
 			httpClient.get(
-				urlString = constructUrl("/locations/villages")
+				urlString = constructUrl("/newlocations/villages")
 			){
 				parameter("state", state)
 				parameter("district", district)

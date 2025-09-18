@@ -56,7 +56,7 @@ class OrdersViewModel(
 //        )
 
     fun getPurchaseOrderList(selectedCrop: CropTypes? = null){
-        cropType = cropTypeManager.getCropType()
+//        cropType = cropTypeManager.getCropType()
         buyerCoordinates = coordinateManager.getCoordinates()
         viewModelScope.launch(Dispatchers.IO){
             _ordersList.value = OrdersListState(loading = true)
@@ -76,6 +76,7 @@ class OrdersViewModel(
                         }
                         .sortedBy { it.distance }
                     )
+                    cropType = selectedCrop ?: cropType
                 }
                 .onError {
                     _ordersList.value = OrdersListState(
@@ -105,6 +106,7 @@ class OrdersViewModel(
                             ).roundToTwoDecimalPlaces()
                         )
                     )
+                    cropType = order.cropType
                 }
                 .onError {
                     _orderDetailsState.value = OrderDetailState(
