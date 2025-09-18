@@ -35,14 +35,14 @@ import enp.oneroot.marketplace.orders.presentation.modal.OrdersOverview
 import enp.oneroot.marketplace.ui.theme.accentColor1
 import enp.oneroot.marketplace.ui.theme.greyPrimary2
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
-import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans2
 
 @Composable
 fun OrdersOverview(
     modifier: Modifier = Modifier,
-    ordersOverview: OrdersOverview
+    ordersOverview: OrdersOverview,
+    onClick: (String) -> Unit,
 ) {
     Column (
         modifier = modifier
@@ -247,7 +247,9 @@ fun OrdersOverview(
                 modifier = Modifier
                     .fillMaxWidth(),
                 text = stringResource(R.string.check_details),
-                onClick = { }
+                onClick = {
+                    onClick(ordersOverview.id)
+                }
             )
         }
     }
@@ -274,6 +276,7 @@ private fun OrdersOverviewPreview(){
             priceMeasure = "kg",
             priceRate = 30f,
             expiresAt = "2023-10-10"
-        )
+        ),
+        onClick = {a ->}
     )
 }

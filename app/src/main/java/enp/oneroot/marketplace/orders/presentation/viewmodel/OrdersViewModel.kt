@@ -1,9 +1,100 @@
 package enp.oneroot.marketplace.orders.presentation.viewmodel
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import enp.oneroot.marketplace.core.data.local.CropTypeManager
+import enp.oneroot.marketplace.core.domain.CropTypes
+import enp.oneroot.marketplace.core.domain.modal.Buyer
+import enp.oneroot.marketplace.core.domain.util.onError
+import enp.oneroot.marketplace.core.domain.util.onSuccess
+import enp.oneroot.marketplace.home.domain.HomeRepository
 import enp.oneroot.marketplace.orders.domain.OrdersRepository
+import enp.oneroot.marketplace.orders.presentation.state.OrderDetailState
+import enp.oneroot.marketplace.orders.presentation.state.OrdersListState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 class OrdersViewModel(
     private val ordersRepository: OrdersRepository,
+    private val homeRepository: HomeRepository,
+    val cropTypeManager: CropTypeManager,
 ): ViewModel() {
+
+    var cropType = cropTypeManager.getCropType()
+
+    private val _buyerFlow = MutableStateFlow(Buyer())
+    val buyerFlow = _buyerFlow.asStateFlow()
+    var initialize = MutableStateFlow(true)
+    fun getBuyerDetails(){
+        viewModelScope.launch(Dispatchers.IO) {
+            homeRepository.getBuyerDetails().collect { buyer ->
+                _buyerFlow.value = buyer
+                Log.d("ratesViewModel", "cropList: ${buyer.crops}")
+            }
+        }
+    }
+
+    private val _ordersList = MutableStateFlow(OrdersListState())
+    val ordersList = _ordersList
+        .onStart {
+            getBuyerDetails()
+        }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000L),
+            initialValue = OrdersListState()
+        )
+
+    fun getPurchaseOrderList(selectedCrop: CropTypes? = null){
+        cropType = cropTypeManager.getCropType()
+        viewModelScope.launch(Dispatchers.IO){
+            _ordersList.value = OrdersListState(loading = true)
+            ordersRepository
+                .getPoList(selectedCrop ?: cropType)
+                .onSuccess {
+                    _ordersList.value = OrdersListState(
+                        loading = false,
+                        success = true,
+                        ordersList = it
+                    )
+                }
+                .onError {
+                    _ordersList.value = OrdersListState(
+                        loading = false,
+                        success = false,
+                        ordersList = emptyList()
+                    )
+                }
+        }
+    }
+
+    private val _orderDetailsState = MutableStateFlow(OrderDetailState())
+    val orderDetailsState = _orderDetailsState.asStateFlow()
+
+    fun getOrderDetails(orderId: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            _orderDetailsState.value = OrderDetailState(loading = true)
+            ordersRepository.getPo(orderId)
+                .onSuccess {
+                    _orderDetailsState.value = OrderDetailState(
+                        loading = false,
+                        success = true,
+                        orderDetail = it
+                    )
+                }
+                .onError {
+                    _orderDetailsState.value = OrderDetailState(
+                        loading = false,
+                        success = false,
+                        orderDetail = null
+                    )
+                }
+        }
+    }
 }

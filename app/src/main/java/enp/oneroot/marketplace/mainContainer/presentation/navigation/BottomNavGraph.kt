@@ -50,3 +50,6 @@ object BookingsNavGraph
 
 @Serializable
 object ProfileNavGraph
+
+@Serializable
+object OrdersNavGraph

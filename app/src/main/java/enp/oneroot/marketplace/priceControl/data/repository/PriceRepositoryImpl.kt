@@ -12,7 +12,6 @@ import enp.oneroot.marketplace.priceControl.data.remote.request.CreateDailyPrice
 import enp.oneroot.marketplace.priceControl.data.remote.request.UpdatePriceRequest
 import enp.oneroot.marketplace.priceControl.domain.PriceRepository
 import enp.oneroot.marketplace.priceControl.domain.modal.Price
-import enp.oneroot.marketplace.priceControl.domain.modal.PriceList
 import enp.oneroot.marketplace.priceControl.domain.modal.PriceUpdate
 import kotlinx.coroutines.flow.first
 
