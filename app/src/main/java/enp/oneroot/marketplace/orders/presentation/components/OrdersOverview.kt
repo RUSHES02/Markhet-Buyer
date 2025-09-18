@@ -125,7 +125,7 @@ fun OrdersOverview(
                     )
 
                     Text(
-                        text = ordersOverview.minQuantity.toString(),
+                        text = ordersOverview.unit,
                         style = MaterialTheme.typography.labelMedium,
                         fontSize = 16.sp,
                         color = greyPrimary2
