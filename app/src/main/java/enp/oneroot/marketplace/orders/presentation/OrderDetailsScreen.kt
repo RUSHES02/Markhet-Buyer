@@ -114,7 +114,12 @@ fun OrderDetailsScreen(
     }
     LaunchedEffect(interestedState.loading) {
         isLoading = interestedState.loading
-        interestedDialog = false
+    }
+    LaunchedEffect(interestedState.success) {
+        if (interestedState.success){
+            interestedDialog = false
+            onBack()
+        }
     }
 
     Scaffold(

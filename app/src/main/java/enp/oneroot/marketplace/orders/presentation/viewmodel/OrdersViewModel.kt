@@ -20,6 +20,7 @@ import enp.oneroot.marketplace.orders.presentation.state.OrdersListState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class OrdersViewModel(
@@ -93,11 +94,16 @@ class OrdersViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             _orderDetailsState.value = OrderDetailState(loading = true)
             ordersRepository.getPo(orderId)
-                .onSuccess {
+                .onSuccess { order ->
                     _orderDetailsState.value = OrderDetailState(
                         loading = false,
                         success = true,
-                        orderDetail = it
+                        orderDetail = order.copy(
+                            distance  = DistanceCalculator.haversine(
+                                buyerCoordinates,
+                                order.coordinates
+                            ).roundToTwoDecimalPlaces()
+                        )
                     )
                 }
                 .onError {
@@ -134,6 +140,23 @@ class OrdersViewModel(
                         success = false,
                     )
                 }
+        }
+    }
+
+    fun clearOrderDetailsState(){
+        _orderDetailsState.update {
+            it.copy(
+                loading = false,
+                success = false,
+                orderDetail = null
+            )
+        }
+
+        _interestedState.update {
+            it.copy(
+                loading = false,
+                success = false,
+            )
         }
     }
 }

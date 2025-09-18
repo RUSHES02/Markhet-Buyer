@@ -57,9 +57,9 @@ fun NavGraphBuilder.ordersNavGraph(
             }
             val args = entry.toRoute<OrdersDetails>()
             OrderDetailsScreen(
-
                 onBack = {
                     navController.popBackStack()
+                    ordersViewModel.clearOrderDetailsState()
                 },
                 orderId = args.ordersId,
                 orderDetailState = orderDetailsState,
