@@ -1,0 +1,279 @@
+package enp.oneroot.marketplace.orders.presentation.components
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.core.presentation.components.CustomButton
+import enp.oneroot.marketplace.core.presentation.utils.DateCalculator
+import enp.oneroot.marketplace.orders.presentation.modal.CompanyDetails
+import enp.oneroot.marketplace.orders.presentation.modal.OrdersOverview
+import enp.oneroot.marketplace.ui.theme.accentColor1
+import enp.oneroot.marketplace.ui.theme.greyPrimary2
+import enp.oneroot.marketplace.ui.theme.greyPrimary3
+import enp.oneroot.marketplace.ui.theme.secondaryColor1
+import enp.oneroot.marketplace.ui.theme.secondaryColor2
+import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans2
+
+@Composable
+fun OrdersOverview(
+    modifier: Modifier = Modifier,
+    ordersOverview: OrdersOverview
+) {
+    Column (
+        modifier = modifier
+            .clip(RoundedCornerShape(20.0f))
+            .border(
+                border = BorderStroke(
+                    width = 1.dp,
+                    color = secondaryColor2
+                ),
+                shape = RoundedCornerShape(20.0f)
+            )
+            .padding(4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+
+        Row(
+            modifier = Modifier
+                .height(IntrinsicSize.Min),
+            horizontalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .padding(4.dp)
+                    .fillMaxHeight()
+                    .width(IntrinsicSize.Max),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.SpaceEvenly
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    Text(
+                        modifier = Modifier
+                            .wrapContentSize(),
+                        text = stringResource(R.string.minimum_qty),
+                        maxLines = 1,
+                        softWrap = true,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = greyPrimary3
+                    )
+
+                    Text(
+                        text = ordersOverview.minQuantity.toString(),
+                        style = MaterialTheme.typography.labelLarge.copy(fontStyle = FontStyle.Italic),
+                        fontSize = 24.sp,
+                        color = greyPrimary2
+                    )
+
+                    Text(
+                        text = ordersOverview.measure,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = greyPrimary3
+                    )
+                }
+
+                HorizontalDivider(
+                    color = secondaryColor2,
+                    thickness = 1.dp
+                )
+
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    Text(
+                        modifier = Modifier
+                            .wrapContentSize(),
+                        text = stringResource(R.string.total_qty),
+                        maxLines = 1,
+                        softWrap = true,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = greyPrimary3
+                    )
+
+                    Text(
+                        text = ordersOverview.minQuantity.toString(),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontSize = 16.sp,
+                        color = greyPrimary2
+                    )
+
+                    Text(
+                        text = ordersOverview.measure,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = greyPrimary3
+                    )
+                }
+            }
+
+            VerticalDivider(
+                color = secondaryColor2,
+                thickness = 1.dp
+            )
+
+            Column(
+                modifier = Modifier
+                    .padding(4.dp)
+                    .fillMaxHeight()
+                    .width(IntrinsicSize.Max)
+                    .weight(1f),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "₹ ${ordersOverview.priceRate}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = greyPrimary2,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(20f))
+                                .background(secondaryColor2Trans2)
+                                .padding(4.dp)
+                        )
+
+                        Text(
+                            text = "/",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = greyPrimary3
+                        )
+
+                        Text(
+                            text = ordersOverview.priceMeasure,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = greyPrimary2,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(20f))
+                                .background(secondaryColor2Trans2)
+                                .padding(4.dp)
+                        )
+                    }
+
+                    Text(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50f))
+                            .background(accentColor1)
+                            .padding(2.dp),
+                        text = stringResource(
+                            R.string.expires_in_days,
+                            DateCalculator.daysLeft(ordersOverview.expiresAt),
+                        ),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = greyPrimary2
+                    )
+                }
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.delivered_at_location),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = greyPrimary3
+                    )
+                }
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "${stringResource(R.string.moisture)}: ${ordersOverview.moisturePercent}%",
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = greyPrimary2
+                    )
+                }
+
+                HorizontalDivider(
+                    color = secondaryColor2,
+                    thickness = 1.dp
+                )
+
+                CompanyOverview(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    companyOverview = ordersOverview.companyDetails,
+                )
+            }
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            CustomButton(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                text = stringResource(R.string.check_details),
+                onClick = { }
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun OrdersOverviewPreview(){
+    OrdersOverview(
+        ordersOverview = OrdersOverview(
+            id = "",
+            companyDetails = CompanyDetails(
+                companyName = "Company Name",
+                companyLogo = "",
+                isActive = true,
+                isVerified = true,
+                distance = 0.0,
+                location = "Location"
+            ),
+            measure = "Tons",
+            minQuantity = 30f,
+            unit = "7000",
+            moisturePercent = 8.0f,
+            priceMeasure = "kg",
+            priceRate = 30f,
+            expiresAt = "2023-10-10"
+        )
+    )
+}

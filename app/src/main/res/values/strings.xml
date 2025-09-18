@@ -192,4 +192,10 @@
     <string name="will_he_dry_it_and_give">Will he dry it and give</string>
     <string name="variety_of_sunflower">Variety of Sunflower</string>
     <string name="orders">Orders</string>
+    <string name="expires_in_days">Expires in: %1$d days</string>
+    <string name="minimum_qty">Minimum Qty</string>
+    <string name="total_qty">Total Qty</string>
+    <string name="delivered_at_location">Delivered at location</string>
+    <string name="moisture">Moisture</string>
+    <string name="check_details">Check Details</string>
 </resources>
