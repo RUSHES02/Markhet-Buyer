@@ -10,6 +10,7 @@ import androidx.navigation.toRoute
 import enp.oneroot.marketplace.bookings.presentation.navigation.BookingsListScreen
 import enp.oneroot.marketplace.core.data.fcm.NotificationRoutes
 import enp.oneroot.marketplace.core.presentation.navigation.sharedViewModel
+import enp.oneroot.marketplace.home.presentation.navigation.CropDetails
 import enp.oneroot.marketplace.mainContainer.presentation.navigation.OrdersNavGraph
 import enp.oneroot.marketplace.orders.presentation.OrderDetailsScreen
 import enp.oneroot.marketplace.orders.presentation.OrdersListScreen
@@ -19,7 +20,8 @@ import kotlinx.serialization.Serializable
 fun NavGraphBuilder.ordersNavGraph(
     navController: NavHostController,
     notificationRoute: NotificationRoutes? = null,
-    showBottomBar: (Boolean) -> Unit
+    showBottomBar: (Boolean) -> Unit,
+    orderIds: String? = null
 ){
     navigation<OrdersNavGraph>(
         startDestination = OrdersList
@@ -33,6 +35,16 @@ fun NavGraphBuilder.ordersNavGraph(
                 showBottomBar(true)
                 ordersViewModel.getBuyerDetails()
                 ordersViewModel.getPurchaseOrderList()
+                if (ordersViewModel.initialize.value) {
+                    orderIds?.let {
+                        navController.navigate(OrdersDetails(it))
+                        ordersViewModel.initialize.value = false
+                    }
+//					notificationRoute?.let {
+//						if (it == NotificationRoutes.PRICE) navController.navigate(PriceScreen)
+//						homeViewModel.initialize.value = false
+//					}
+                }
             }
 
             OrdersListScreen(

@@ -64,6 +64,7 @@ fun BottomNavContainer(
 	parentNavHost: NavHostController,
 	cropId: String? = null,
 	cropName: String? = null,
+    orderId: String? = null,
 	notificationRoute: NotificationRoutes? = null
 ){
 	val context = LocalContext.current
@@ -226,6 +227,16 @@ fun BottomNavContainer(
 							restoreState = true
 						}
 					}
+
+                    NotificationRoutes.ORDER -> {
+                        navController.navigate(OrdersNavGraph) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
 					null -> {}
 				}
 			}
@@ -288,6 +299,7 @@ fun BottomNavContainer(
                 ordersNavGraph(
                     navController = navController,
                     notificationRoute = notificationRoute,
+                    orderIds = orderId,
                     showBottomBar = {
                         navBarVisible = it
                     }

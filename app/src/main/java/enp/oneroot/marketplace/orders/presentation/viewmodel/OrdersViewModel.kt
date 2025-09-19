@@ -34,6 +34,7 @@ class OrdersViewModel(
     var buyerCoordinates = coordinateManager.getCoordinates()
     private val _buyerFlow = MutableStateFlow(Buyer())
     val buyerFlow = _buyerFlow.asStateFlow()
+    var initialize = MutableStateFlow(true)
     fun getBuyerDetails(){
         viewModelScope.launch(Dispatchers.IO) {
             homeRepository.getBuyerDetails().collect { buyer ->

@@ -76,6 +76,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                         "PROFILE" -> NotificationRoutes.PROFILE
                         "CALLS" -> NotificationRoutes.CALLS
                         "BOOKINGS" -> NotificationRoutes.BOOKINGS
+                        "ORDER" -> NotificationRoutes.ORDER
                         else -> NotificationRoutes.HOME
                     }
             Log.d("FCM", "Page: $page")

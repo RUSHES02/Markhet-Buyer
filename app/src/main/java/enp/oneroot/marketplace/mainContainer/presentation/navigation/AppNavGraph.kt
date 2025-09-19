@@ -21,6 +21,7 @@ import enp.oneroot.marketplace.mainContainer.BottomNavContainer
 import enp.oneroot.marketplace.spalsh.presentation.viewModel.SplashViewModel
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import java.util.Locale
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 fun NavGraphBuilder.appNavGraph(
@@ -36,7 +37,10 @@ fun NavGraphBuilder.appNavGraph(
 				),
 				navDeepLink<MainContainer>(
 					basePath = "https://oneroot.farm/buyer/{page}"
-				)
+				),
+                navDeepLink<MainContainer>(
+                    basePath = "https://oneroot.farm/buyer/order/{order_id}"
+                )
 			),
 		){backStackEntry ->
 			val splashViewModel: SplashViewModel =
@@ -53,8 +57,22 @@ fun NavGraphBuilder.appNavGraph(
 			LaunchedEffect(hasDeepLink) {
 				if (hasDeepLink) {
 					splashViewModel.verifyToken()
-				}
+                    Log.d("DeepLink", "MainContainer: ${args}")
+                }
 			}
+            var notificationRoute =
+                    when(args.notificationRoute?.uppercase(Locale.ROOT)){
+                        "HOME" -> NotificationRoutes.HOME
+                        "PRICE" -> NotificationRoutes.PRICE
+                        "PROFILE" -> NotificationRoutes.PROFILE
+                        "CALLS" -> NotificationRoutes.CALLS
+                        "BOOKINGS" -> NotificationRoutes.BOOKINGS
+                        "ORDER" -> NotificationRoutes.ORDER
+                        else -> null
+                    }
+            if (args.orderId != null){
+                notificationRoute = NotificationRoutes.ORDER
+            }
 
 			when {
 				// If deep link → wait until verification completes
@@ -78,7 +96,8 @@ fun NavGraphBuilder.appNavGraph(
 						parentNavHost = navHostController,
 						cropId = args.cropId,
 						cropName = args.cropName,
-						notificationRoute = args.notificationRoute
+                        orderId = args.orderId,
+						notificationRoute = notificationRoute
 					)
 				}
 			}
@@ -96,6 +115,8 @@ data class MainContainer(
 	val cropId: String? = null,
 	@SerialName("crop_name")
 	val cropName: String? = null,
+    @SerialName("order_id")
+    val orderId: String? = null,
 	@SerialName("page")
-	val notificationRoute: NotificationRoutes? = null,
+	val notificationRoute: String? = null,
 )
