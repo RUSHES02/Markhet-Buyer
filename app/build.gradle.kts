@@ -50,6 +50,7 @@ android {
 		buildConfigField("String", "MAPS_API_KEY", "\"${properties.getProperty("MAPS_API_KEY")}\"")
 		buildConfigField("String", "PINCODE_URL", "\"${properties.getProperty("PINCODE_URL")}\"")
 		buildConfigField("String", "CUS_SER", "\"${properties.getProperty("CUS_SER")}\"")
+        buildConfigField("String", "ORDER_CUS_SER", "\"${properties.getProperty("ORDER_CUS_SER")}\"")
 		buildConfigField("String", "AMPLITUDE", "\"${properties.getProperty("AMPLITUDE")}\"")
 
 		manifestPlaceholders["clevertap_acc_id"] = properties.getProperty("DEBUG_CT_ACC_ID")

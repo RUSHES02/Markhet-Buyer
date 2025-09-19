@@ -54,6 +54,7 @@ import enp.oneroot.marketplace.orders.presentation.mappers.toOrdersOverview
 import enp.oneroot.marketplace.orders.presentation.state.OrdersListState
 import enp.oneroot.marketplace.ui.theme.greyPrimary2
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
+import enp.oneroot.marketplace.ui.theme.greySecondary1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 
@@ -93,8 +94,6 @@ fun OrdersListScreen(
         Log.d("slider", "sliderValue: ${sliderValue}")
     }
 
-    // Value range is based on your min and max
-    val valueRange = tickValues.first().toFloat()..tickValues.last().toFloat()
     Scaffold(
         topBar = {
             CustomAppBar(
@@ -105,7 +104,7 @@ fun OrdersListScreen(
             FloatingActionButton(
                 onClick = {
                     val dialIntent = Intent(Intent.ACTION_DIAL).apply {
-                        data = Uri.parse("tel:${BuildConfig.CUS_SER}")
+                        data = Uri.parse("tel:${BuildConfig.ORDER_CUS_SER}")
                     }
                     context.startActivity(dialIntent)
                 },
@@ -161,13 +160,28 @@ fun OrdersListScreen(
                     }
                 )
 
-                CustomSlider(
-                    tickValues = tickValues,
-                    value = sliderValue,
-                    onValueChange = { sliderValue = it },
-                    showIndicator = false,
-                    showLabel = true
-                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = "${stringResource(R.string.dis_fil_label)}: (0km -350km)",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = greySecondary1
+                    )
+
+                    CustomSlider(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        tickValues = tickValues,
+                        value = sliderValue,
+                        onValueChange = { sliderValue = it },
+                        showIndicator = false,
+                        showLabel = true
+                    )
+                }
+
 
                 if (!orderListState.loading){
                     LazyColumn(

@@ -3,21 +3,29 @@ package enp.oneroot.marketplace.orders.presentation.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.FlowRowOverflow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
@@ -25,7 +33,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -39,7 +49,9 @@ import enp.oneroot.marketplace.orders.presentation.modal.OrdersOverview
 import enp.oneroot.marketplace.ui.theme.accentColor1
 import enp.oneroot.marketplace.ui.theme.greyPrimary2
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
+import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2
+import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans2
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -59,6 +71,9 @@ fun OrdersOverview(
                 ),
                 shape = RoundedCornerShape(20.0f)
             )
+            .clickable {
+                onClick(ordersOverview.id)
+            }
             .padding(4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -73,7 +88,8 @@ fun OrdersOverview(
                 modifier = Modifier
                     .padding(4.dp)
                     .fillMaxHeight()
-                    .width(IntrinsicSize.Max),
+                    .width(IntrinsicSize.Max)
+                    .padding(8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceEvenly
             ) {
@@ -87,7 +103,7 @@ fun OrdersOverview(
                         text = stringResource(R.string.minimum_qty),
                         maxLines = 1,
                         softWrap = true,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.labelSmall,
                         color = greyPrimary3
                     )
 
@@ -101,6 +117,7 @@ fun OrdersOverview(
                     Text(
                         text = ordersOverview.measure,
                         style = MaterialTheme.typography.titleMedium,
+                        fontSize = 12.sp,
                         color = greyPrimary3
                     )
                 }
@@ -151,7 +168,7 @@ fun OrdersOverview(
                     .width(IntrinsicSize.Max)
                     .weight(1f),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(2.dp)
+                verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Row(
                     modifier = Modifier
@@ -159,36 +176,7 @@ fun OrdersOverview(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "₹ ${ordersOverview.priceRate}",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = greyPrimary2,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(20f))
-                                .background(secondaryColor2Trans2)
-                                .padding(4.dp)
-                        )
-
-                        Text(
-                            text = "/",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = greyPrimary3
-                        )
-
-                        Text(
-                            text = ordersOverview.priceMeasure,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = greyPrimary2,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(20f))
-                                .background(secondaryColor2Trans2)
-                                .padding(4.dp)
-                        )
-                    }
+                    Spacer(modifier = Modifier.weight(1f))
 
                     Text(
                         modifier = Modifier
@@ -204,20 +192,7 @@ fun OrdersOverview(
                     )
                 }
 
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = stringResource(R.string.delivered_at_location),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = greyPrimary3
-                    )
-                }
-
-                if (ordersOverview.moisturePercent != null && ordersOverview.cropType == CropTypes.MAIZE) {
+                if ((ordersOverview.cropType == CropTypes.MAIZE || ordersOverview.cropType == CropTypes.SUNFLOWER) && ordersOverview.moisturePercent != null) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth(),
@@ -230,7 +205,7 @@ fun OrdersOverview(
                             color = greyPrimary2
                         )
                     }
-                }else if (ordersOverview.cropType != CropTypes.MAIZE && ordersOverview.infoList.isNotEmpty()) {
+                }else if ((ordersOverview.cropType != CropTypes.MAIZE && ordersOverview.cropType != CropTypes.SUNFLOWER) && ordersOverview.infoList.isNotEmpty()) {
                     FlowRow  (
                         modifier = Modifier
                             .height(IntrinsicSize.Min)
@@ -263,34 +238,97 @@ fun OrdersOverview(
                     }
                 }
 
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "₹ ${ordersOverview.priceRate}",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = greyPrimary2,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(20f))
+                            .background(secondaryColor2Trans2)
+                            .padding(4.dp)
+                    )
 
+                    Text(
+                        text = "/",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = greyPrimary3
+                    )
+
+                    Text(
+                        text = ordersOverview.priceMeasure,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = greyPrimary2,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(20f))
+                            .background(secondaryColor2Trans2)
+                            .padding(4.dp)
+                    )
+                }
                 HorizontalDivider(
                     color = secondaryColor2,
                     thickness = 1.dp
                 )
 
-                CompanyOverview(
+                Row(
                     modifier = Modifier
                         .fillMaxWidth(),
-                    companyOverview = ordersOverview.companyDetails,
-                )
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    CompanyOverview(
+                        modifier = Modifier
+                            .weight(1f),
+                        companyOverview = ordersOverview.companyDetails,
+                    )
+//                    IconButton(
+//                        modifier = Modifier
+//                            .size(24.dp)
+//                            .clip(CircleShape)
+//                            .background(secondaryColor2Trans1),
+//                        onClick = {  }
+//                    ) {
+                    Box(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .size(36.dp)
+                            .background(secondaryColor2Trans1)
+                            .padding(8.dp)
+                            .clickable {
+                                onClick(ordersOverview.id)
+                            },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = ImageVector.vectorResource(id = R.drawable.ic_arrow_right),
+                            contentDescription = null,
+                            tint = secondaryColor1
+                        )
+                    }
+//                    }
+                }
             }
         }
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center,
-        ) {
-            CustomButton(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                text = stringResource(R.string.check_details),
-                onClick = {
-                    onClick(ordersOverview.id)
-                }
-            )
-        }
+//        Row(
+//            modifier = Modifier
+//                .fillMaxWidth(),
+//            horizontalArrangement = Arrangement.Center,
+//        ) {
+//            CustomButton(
+//                modifier = Modifier
+//                    .fillMaxWidth(),
+//                text = stringResource(R.string.check_details),
+//                onClick = {
+//
+//                }
+//            )
+//        }
     }
 }
 
@@ -300,7 +338,7 @@ private fun OrdersOverviewPreview(){
     OrdersOverview(
         ordersOverview = OrdersOverview(
             id = "",
-            cropType = CropTypes.TENDER_COCONUT,
+            cropType = CropTypes.SUNFLOWER,
             companyDetails = CompanyDetails(
                 companyName = "Company Name",
                 companyLogo = "",
@@ -315,7 +353,12 @@ private fun OrdersOverviewPreview(){
             moisturePercent = 8.0f,
             priceMeasure = "kg",
             priceRate = 30f,
-            expiresAt = "2023-10-10"
+            expiresAt = "2023-10-10",
+            infoList = listOf(
+                "Info 1",
+                "Info 2",
+                "Info 3"
+            )
         ),
         onClick = {a ->}
     )

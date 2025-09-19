@@ -30,6 +30,7 @@ import coil3.compose.AsyncImage
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.orders.presentation.modal.CompanyDetails
 import enp.oneroot.marketplace.ui.theme.greyPrimary2
+import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.greyTertiary2
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
@@ -60,7 +61,7 @@ fun CompanyOverview(
 
         Column(
             modifier = Modifier
-                .weight(1f)
+
                 .width(IntrinsicSize.Max)
                 .padding(4.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -86,8 +87,24 @@ fun CompanyOverview(
                     style = MaterialTheme.typography.titleMedium,
                     color = greySecondary2,
                     fontSize = 10.sp,
+                    lineHeight = 10.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(R.string.delivered_at_location),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontSize = 8.sp,
+                    lineHeight = 8.sp,
+                    color = greyPrimary3
                 )
             }
 
@@ -110,6 +127,7 @@ fun CompanyOverview(
                     style = MaterialTheme.typography.titleMedium,
                     color = greySecondary2,
                     fontSize = 12.sp,
+                    lineHeight = 12.sp,
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 1
                 )
@@ -123,8 +141,8 @@ fun CompanyOverview(
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 1,
                     fontSize = 10.sp,
+                    lineHeight = 10.sp,
                     modifier = Modifier
-                        .fillMaxWidth()
                 )
             }
         }

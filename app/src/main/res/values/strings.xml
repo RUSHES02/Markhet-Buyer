@@ -193,9 +193,9 @@
     <string name="variety_of_sunflower">Variety of Sunflower</string>
     <string name="orders">Orders</string>
     <string name="expires_in_days">Expires in: %1$d days</string>
-    <string name="minimum_qty">Minimum Qty</string>
+    <string name="minimum_qty">Min Qty</string>
     <string name="total_qty">Total Qty</string>
-    <string name="delivered_at_location">Delivered at location</string>
+    <string name="delivered_at_location">Delivered at</string>
     <string name="moisture">Moisture</string>
     <string name="check_details">Check Details</string>
     <string name="read_less">Read less</string>
@@ -210,4 +210,5 @@
     <string name="err_qty">Enter Quantity</string>
     <string name="err_days">Enter Days</string>
     <string name="no_order_des">Looks empty now! Don’t worry, we’ll alert you when orders come in.</string>
+    <string name="dis_fil_label">Choose Distance Range</string>
 </resources>

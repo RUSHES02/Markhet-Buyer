@@ -1,6 +1,5 @@
 package enp.oneroot.marketplace.orders.presentation
 
-import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
@@ -410,26 +409,14 @@ fun OrderCard(
                 )
             }
 
-            Row(
-                modifier = Modifier,
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(R.string.delivered_at_location),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = greyPrimary3
-                )
-            }
-
-            if (orderOverview.moisturePercent != null && orderOverview.cropType == CropTypes.MAIZE) {
+            if ((orderOverview.cropType == CropTypes.MAIZE || orderOverview.cropType == CropTypes.SUNFLOWER) && orderOverview.moisturePercent != null) {
                 Text(
                     text = "${stringResource(R.string.moisture)}: ${orderOverview.moisturePercent}%",
                     style = MaterialTheme.typography.labelMedium,
                     color = greyPrimary2,
                     textAlign = TextAlign.Center
                 )
-            }else if (orderOverview.cropType != CropTypes.MAIZE && orderOverview.infoList.isNotEmpty()) {
+            }else if ((orderOverview.cropType != CropTypes.MAIZE && orderOverview.cropType != CropTypes.SUNFLOWER) && orderOverview.infoList.isNotEmpty()) {
                 FlowRow  (
                     modifier = Modifier
                         .height(IntrinsicSize.Min),
