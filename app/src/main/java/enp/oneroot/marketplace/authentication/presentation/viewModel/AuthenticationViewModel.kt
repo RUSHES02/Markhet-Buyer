@@ -370,12 +370,10 @@ class AuthenticationViewModel(
                     taluk = taluk,
                     district = district,
                     village = village,
-                    pincode = pincodeState.value.data[0],
                     profileImage = profileImage
                 )
             )
         }
-        Log.d("AuthenticationViewModel", "saveQ1details: ${pincodeState.value.data[0]}")
     }
 
     fun saveQ2Details(
@@ -564,8 +562,8 @@ class AuthenticationViewModel(
                 getCoordinates("${onBoardingUser.taluk}, ${onBoardingUser.village}, ${onBoardingUser.pincode}")
                 authenticationRepository
                     .signUpUser(
-//						deviceId = onBoardingUser.deviceId,
-                        deviceId = "redmi_6Pro",
+						deviceId = onBoardingUser.deviceId,
+//                        deviceId = "redmi_6Pro",
                         fcmToken = fcmToken,
                         mobileNumber = onBoardingUser.mobileNumber,
                         name = onBoardingUser.name,
