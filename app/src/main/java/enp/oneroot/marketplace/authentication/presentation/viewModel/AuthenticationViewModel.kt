@@ -607,9 +607,9 @@ class AuthenticationViewModel(
                                 id = auth.buyer.id!!
                             )
 
-                        auth.buyer.let { buyer ->
-                            analytics.auth.identifyUser(buyer)
-                        }
+//                        auth.buyer.let { buyer ->
+                            analytics.auth.identifyUser(auth.buyer)
+//                        }
                         analytics.auth.registerForNotification(fcmToken)
                         /* update the loading and success state. This is updated at the last so that
                         the ui changes only after the whole process is done.

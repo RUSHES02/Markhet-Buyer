@@ -47,6 +47,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.analytics.Analytics
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CircularCropTile
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
@@ -73,6 +74,7 @@ import enp.oneroot.marketplace.ui.theme.secondaryColor2
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans2
 import enp.oneroot.marketplace.ui.theme.surfaceColor
+import org.koin.compose.koinInject
 
 @Composable
 fun OrderDetailsScreen(
@@ -84,6 +86,7 @@ fun OrderDetailsScreen(
     interestedState: InterestedState
 ) {
     val context = LocalContext.current
+    val analytics: Analytics = koinInject()
     var isLoading by remember {
         mutableStateOf(true)
     }
@@ -95,7 +98,15 @@ fun OrderDetailsScreen(
     LaunchedEffect(orderDetailState.loading) {
         isLoading = orderDetailState.loading
     }
-
+    LaunchedEffect(orderDetailState.success) {
+        if (orderDetailState.success){
+            analytics.order.trackOrderDetailPage(
+                orderId = orderId,
+                cropName = getCropName(orderDetailState.orderDetail?.cropType!!),
+                companyName = orderDetailState.orderDetail.companyName,
+            )
+        }
+    }
     val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 
     var interestedDialog by remember {
@@ -117,6 +128,11 @@ fun OrderDetailsScreen(
     }
     LaunchedEffect(interestedState.success) {
         if (interestedState.success){
+            analytics.order.trackInterestedSubmitted(
+                orderId = orderId,
+                cropName = getCropName(orderDetailState.orderDetail?.cropType!!),
+                companyName = orderDetailState.orderDetail.companyName,
+            )
             interestedDialog = false
             onBack()
         }
@@ -280,6 +296,11 @@ fun OrderDetailsScreen(
                         text = "Interested",
                         onClick = {
                             interestedDialog = true
+                            analytics.order.trackInterestedClicked(
+                                orderId = orderId,
+                                cropName = getCropName(orderDetailState.orderDetail.cropType),
+                                companyName = orderDetailState.orderDetail.companyName,
+                            )
                         }
                     )
                 }

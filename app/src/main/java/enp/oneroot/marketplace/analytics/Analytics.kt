@@ -14,5 +14,5 @@ class Analytics(
     val reservation = ReservationAnalytics(mixpanel, cleverTap, amplitude)
     val farm = FarmAnalytics(mixpanel, cleverTap, amplitude)
     val profile = ProfileAnalytics(mixpanel, cleverTap, amplitude)
-
+    val order = OrderAnalytics(mixpanel, cleverTap, amplitude)
 }

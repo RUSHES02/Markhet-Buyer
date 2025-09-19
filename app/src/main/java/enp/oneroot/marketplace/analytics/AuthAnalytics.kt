@@ -16,7 +16,7 @@ class AuthAnalytics(
         val userId = buyer.id.orEmpty()
         val mappedBuyer = mapOf(
             "UserType" to "BUYER",
-            "UserId" to buyer.id,
+//            "UserId" to userId,
             "UserName" to buyer.name,
             "MobileNumber" to buyer.mobileNumber,
             "Village" to buyer.village,

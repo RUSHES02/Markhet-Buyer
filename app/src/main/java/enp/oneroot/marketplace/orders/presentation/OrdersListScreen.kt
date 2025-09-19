@@ -44,6 +44,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import enp.oneroot.marketplace.BuildConfig
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.analytics.Analytics
+import enp.oneroot.marketplace.analytics.CallAnalytics
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.components.CropsTabLayout
 import enp.oneroot.marketplace.core.presentation.components.CustomAppBar
@@ -57,6 +59,7 @@ import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2
 import enp.oneroot.marketplace.ui.theme.surfaceColor
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -67,6 +70,12 @@ fun OrdersListScreen(
     orderListState: OrdersListState,
     getOrderDetails: (String) -> Unit,
 ) {
+    val analytics: Analytics = koinInject()
+
+    LaunchedEffect(Unit) {
+        analytics.order.trackOrderListPage()
+    }
+
     var selectedCropType by remember {
         mutableStateOf(cropType)
     }
@@ -103,6 +112,9 @@ fun OrdersListScreen(
         floatingActionButton = {
             FloatingActionButton(
                 onClick = {
+                    analytics.call.trackCustomerService(
+                        source = CallAnalytics.CustomerServiceSource.CALL_LOG
+                    )
                     val dialIntent = Intent(Intent.ACTION_DIAL).apply {
                         data = Uri.parse("tel:${BuildConfig.ORDER_CUS_SER}")
                     }
