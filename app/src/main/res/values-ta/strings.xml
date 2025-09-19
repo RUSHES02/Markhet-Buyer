@@ -191,4 +191,23 @@
     <string name="no">இல்லை</string>
     <string name="will_he_dry_it_and_give">அவர் அதை உலர்த்தி தருவாரா</string>
     <string name="variety_of_sunflower">சூரியகாந்தி வகை</string>
+    <string name="orders">ஆர்டர்கள்</string>
+    <string name="expires_in_days">%1$d நாட்களில் காலாவதி ஆகும்</string>
+    <string name="minimum_qty">குறைந்தபட்ச அளவு</string>
+    <string name="total_qty">மொத்த அளவு</string>
+    <string name="delivered_at_location">இடத்தில் வழங்கப்பட்டது</string>
+    <string name="moisture">ஈரப்பதம்</string>
+    <string name="check_details">விவரங்களை சரிபார்க்கவும்</string>
+    <string name="read_less">குறைவாக படிக்க</string>
+    <string name="read_more">மேலும் படிக்க</string>
+    <string name="specification">விவரக்குறிப்பு</string>
+    <string name="t_and_c">விதிமுறைகள் மற்றும் நிபந்தனைகள்</string>
+    <string name="fill_details">விவரங்களை நிரப்பவும்</string>
+    <string name="orders_qty_label">நீங்கள் எவ்வளவு அளவை வழங்க முடியும்</string>
+    <string name="ordqty_pc">எ.கா. 40</string>
+    <string name="orders_days_label">நீங்கள் எத்தனை நாட்களில் வழங்க முடியும்</string>
+    <string name="days_pc">இங்கே நாட்களை உள்ளிடவும்</string>
+    <string name="err_qty">அளவை உள்ளிடவும்</string>
+    <string name="err_days">நாட்களை உள்ளிடவும்</string>
+    <string name="no_order_des">இப்போது காலியாக உள்ளது! கவலைப்பட வேண்டாம், ஆர்டர்கள் வந்தவுடன் நாங்கள் உங்களை எச்சரிப்போம்.</string>
 </resources>

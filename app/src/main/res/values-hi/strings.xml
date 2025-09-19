@@ -191,4 +191,23 @@
     <string name="no">नहीं</string>
     <string name="will_he_dry_it_and_give">क्या वह इसे सुखाकर देगा</string>
     <string name="variety_of_sunflower">सूरजमुखी की किस्म</string>
+    <string name="orders">ऑर्डर</string>
+    <string name="expires_in_days">%1$d दिनों में समाप्त हो रहा है</string>
+    <string name="minimum_qty">न्यूनतम मात्रा</string>
+    <string name="total_qty">कुल मात्रा</string>
+    <string name="delivered_at_location">स्थान पर डिलीवर किया गया</string>
+    <string name="moisture">नमी</string>
+    <string name="check_details">विवरण देखें</string>
+    <string name="read_less">कम पढ़ें</string>
+    <string name="read_more">और पढ़ें</string>
+    <string name="specification">विशेष विवरण</string>
+    <string name="t_and_c">नियम और शर्तें</string>
+    <string name="fill_details">विवरण भरें</string>
+    <string name="orders_qty_label">आप कितनी मात्रा की आपूर्ति कर सकते हैं</string>
+    <string name="ordqty_pc">उदा. 40</string>
+    <string name="orders_days_label">कितने दिनों में आपूर्ति कर सकते हैं</string>
+    <string name="days_pc">यहां दिन दर्ज करें</string>
+    <string name="err_qty">मात्रा दर्ज करें</string>
+    <string name="err_days">दिन दर्ज करें</string>
+    <string name="no_order_des">अभी खाली है! चिंता न करें, ऑर्डर आने पर हम आपको सूचित करेंगे।</string>
 </resources>

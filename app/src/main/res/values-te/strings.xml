@@ -191,4 +191,23 @@
     <string name="no">కాదు</string>
     <string name="will_he_dry_it_and_give">ఆరబెట్టి ఇస్తారా??</string>
     <string name="variety_of_sunflower">పొద్దు తిరుగుడు వెరైటీ</string>
+    <string name="orders">ఆర్డర్లు</string>
+    <string name="expires_in_days">%1$d రోజుల్లో ముగుస్తుంది</string>
+    <string name="minimum_qty">కనీస పరిమాణం</string>
+    <string name="total_qty">మొత్తం పరిమాణం</string>
+    <string name="delivered_at_location">స్థలంలో డెలివరీ చేయబడింది</string>
+    <string name="moisture">తేమ</string>
+    <string name="check_details">వివరాలు తనిఖీ చేయండి</string>
+    <string name="read_less">తక్కువ చదవండి</string>
+    <string name="read_more">మరింత చదవండి</string>
+    <string name="specification">వివరాలు</string>
+    <string name="t_and_c">నిబంధనలు మరియు షరతులు</string>
+    <string name="fill_details">వివరాలు నమోదు చేయండి</string>
+    <string name="orders_qty_label">మీరు ఎంత పరిమాణం సరఫరా చేయగలరు</string>
+    <string name="ordqty_pc">ఉదా. 40</string>
+    <string name="orders_days_label">మీరు ఎన్ని రోజుల్లో సరఫరా చేయగలరు</string>
+    <string name="days_pc">ఇక్కడ రోజులు నమోదు చేయండి</string>
+    <string name="err_qty">పరిమాణం నమోదు చేయండి</string>
+    <string name="err_days">రోజులు నమోదు చేయండి</string>
+    <string name="no_order_des">ఇప్పుడు ఖాళీగా ఉంది! ఆందోళన చెందకండి, ఆర్డర్లు వచ్చినప్పుడు మేము మీకు తెలియజేస్తాము.</string>
 </resources>

@@ -17,7 +17,7 @@ class CallAnalytics(
         CALL_LOG("CallLog"),
         CALL_HOLDER("CallHolder"),
         BOOKINGS_DETAILS("BookingDetails"),
-        BOOKING_HOLDER("BookingHolder")
+        BOOKING_HOLDER("BookingHolder"),
         // Add more as needed
     }
 
@@ -72,6 +72,7 @@ class CallAnalytics(
         BOOKINGS_DETAILS_SCREEN("BookingsDetailsScreen"),
         CROP_CHANGE("CropChange"),
         PROFILE_PAGE("ProfilePage"),
+        ORDERS_PAGE("OrdersPage"),
         // Add more as needed
     }
 

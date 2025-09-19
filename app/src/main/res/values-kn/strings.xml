@@ -191,4 +191,23 @@
     <string name="no">ಇಲ್ಲ</string>
     <string name="will_he_dry_it_and_give">ನೀವು ಒಣಗಿದ ಜೋಳವನ್ನು ಕೊಡುತ್ತೀರಾ?</string>
     <string name="variety_of_sunflower">ಸೂರ್ಯಕಾಂತಿ ವೆರೈಟಿ</string>
+    <string name="orders">ಆರ್ಡರ್‌ಗಳು</string>
+    <string name="expires_in_days">%1$d ದಿನಗಳಲ್ಲಿ ಅವಧಿ ಮುಗಿಯುತ್ತದೆ</string>
+    <string name="minimum_qty">ಕನಿಷ್ಠ ಪ್ರಮಾಣ</string>
+    <string name="total_qty">ಒಟ್ಟು ಪ್ರಮಾಣ</string>
+    <string name="delivered_at_location">ಸ್ಥಳದಲ್ಲಿ ವಿತರಿಸಲಾಗಿದೆ</string>
+    <string name="moisture">ತೇವಾಂಶ</string>
+    <string name="check_details">ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ</string>
+    <string name="read_less">ಕಡಿಮೆ ಓದಿ</string>
+    <string name="read_more">ಇನ್ನಷ್ಟು ಓದಿ</string>
+    <string name="specification">ವಿಶೇಷಣ</string>
+    <string name="t_and_c">ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು</string>
+    <string name="fill_details">ವಿವರಗಳನ್ನು ತುಂಬಿ</string>
+    <string name="orders_qty_label">ನೀವು ಎಷ್ಟು ಪ್ರಮಾಣವನ್ನು ಪೂರೈಸಬಹುದು</string>
+    <string name="ordqty_pc">ಉದಾ. 40</string>
+    <string name="orders_days_label">ನೀವು ಎಷ್ಟು ದಿನಗಳಲ್ಲಿ ಪೂರೈಸಬಹುದು</string>
+    <string name="days_pc">ಇಲ್ಲಿ ದಿನಗಳನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="err_qty">ಪ್ರಮಾಣ ನಮೂದಿಸಿ</string>
+    <string name="err_days">ದಿನಗಳನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="no_order_des">ಈಗ ಖಾಲಿ ಇದೆ! ಚಿಂತಿಸಬೇಡಿ, ಆರ್ಡರ್‌ಗಳು ಬಂದಾಗ ನಾವು ನಿಮಗೆ ಎಚ್ಚರಿಸುತ್ತೇವೆ.</string>
 </resources>
