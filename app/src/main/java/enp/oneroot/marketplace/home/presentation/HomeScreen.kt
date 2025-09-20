@@ -83,6 +83,7 @@ import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.analytics.Analytics
 import enp.oneroot.marketplace.analytics.CallAnalytics
 import enp.oneroot.marketplace.calls.presentation.state.CreateCallState
+import enp.oneroot.marketplace.core.data.local.mapper.toBuyerEntity
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.domain.modal.UserPlan
@@ -408,6 +409,7 @@ fun HomeScreen(
 			sheetContainerColor = surfaceColor,
 			topBar = {
 				Log.d("HomeScreen", "Filters: $filtersState")
+                Log.d("homeRepository", "HomeScreen: ${buyer?.userPlan}")
 				HomeAppbar(
 					modifier = Modifier
 						.fillMaxWidth(),

@@ -30,6 +30,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import enp.oneroot.marketplace.R
+import enp.oneroot.marketplace.core.data.local.mapper.toBuyerEntity
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.UserPlan
 import enp.oneroot.marketplace.core.presentation.components.CircularCropTile
@@ -81,6 +82,14 @@ fun HomeAppbar(
 		mutableStateOf(false)
 	}
 
+    var userPlanState by remember(userPlan) {
+        mutableStateOf(userPlan)
+    }
+    LaunchedEffect(userPlan) {
+        Log.d("homeRepository", "HomeAppBar: ${userPlan}")
+        userPlanState = userPlan
+    }
+
 	var proPlanDialog by remember {
 		mutableStateOf(false)
 	}
@@ -125,7 +134,7 @@ fun HomeAppbar(
 			horizontalArrangement = Arrangement.SpaceBetween,
 			verticalAlignment = Alignment.CenterVertically
 		) {
-			when (userPlan) {
+			when (userPlanState) {
                 UserPlan.FREE -> {
 					FreePlanIndicator(
 						onClick = {

@@ -9,6 +9,7 @@ import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.data.local.BuyerCoordinateManager
 import enp.oneroot.marketplace.core.data.local.CropTypeManager
 import enp.oneroot.marketplace.core.data.local.LastSessionManager
+import enp.oneroot.marketplace.core.data.local.mapper.toBuyerEntity
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.domain.util.ErrorEvent
@@ -80,14 +81,21 @@ class HomeViewModel (
 
 			homeRepository.getBuyerDetails().collect { buyer ->
 				_buyerFlow.value = buyer
+                Log.d("homeRepository", "VIewModel: ${buyer.userPlan}")
 			}
-			Log.d("homeViewModel", "UpdateBuyer: 3")
-			homeRepository.updateBuyer(buyerFlow.value.id)
+//			Log.d("homeViewModel", "UpdateBuyer: 3")
+//			homeRepository.updateBuyer(buyerFlow.value.id)
 //			homeRepository.getBuyerDetails().collect { buyer ->
 //				_buyerFlow.value = buyer
 //			}
 		}
 	}
+
+    fun updateBuyer(){
+        viewModelScope.launch(Dispatchers.IO) {
+            homeRepository.updateBuyer(buyerFlow.value.id)
+        }
+    }
 	
 	private val _isFirstSession = MutableStateFlow(false)
 	val isFirstSession: StateFlow<Boolean> = _isFirstSession
@@ -135,6 +143,7 @@ class HomeViewModel (
 			getCrops()
 			isFirstSession()
 			setFilterCropType()
+//            updateBuyer()
 		}
 		.stateIn(
 			scope = viewModelScope,

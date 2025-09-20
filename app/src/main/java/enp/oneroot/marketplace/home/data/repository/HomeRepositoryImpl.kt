@@ -30,6 +30,7 @@ import enp.oneroot.marketplace.home.data.remote.networking.HomeDataSource
 import enp.oneroot.marketplace.home.domain.HomeRepository
 import enp.oneroot.marketplace.home.domain.modal.Crop
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 /**
@@ -115,13 +116,22 @@ class HomeRepositoryImpl(
 	 *         The exception is re-thrown to propagate the error to the caller.
 	 */
 	override suspend fun getBuyerDetails(): Flow<Buyer> {
-		return buyerDao.getBuyerDetails().map { entity ->
-			try {
-				entity.toBuyer()
-			} catch (e: NullPointerException) {
-				throw e
-			}
-		}
+        val buyer = buyerDao.getBuyerDetails().map { it.toBuyer() }
+        val buyerResult = homeDataSource.getBuyer(buyer.map { it.id }.first())
+        buyerResult.onSuccess { buyer ->
+            Log.d("homeRepository", "UpdateBuyer: ${buyer.userPlan}")
+            Log.d("homeRepository", "UpdateBuyerEntity: ${buyer.toBuyerEntity().userPlan}")
+            buyerDao.updateBuyer(buyer.toBuyerEntity())
+        }
+
+        return buyer
+//        return buyerDao.getBuyerDetails().map { entity ->
+//			try {
+//				entity.toBuyer()
+//			} catch (e: NullPointerException) {
+//				throw e
+//			}
+//		}
 	}
 
 	override suspend fun updateBuyer(userId: String): Result<Buyer, NetworkError> {

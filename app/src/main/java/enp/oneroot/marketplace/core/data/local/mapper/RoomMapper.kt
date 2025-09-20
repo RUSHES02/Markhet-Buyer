@@ -28,9 +28,23 @@ fun Buyer.toBuyerEntity(): BuyerEntity{
 }
 
 fun BuyerEntity.toBuyer(): Buyer{
-	return Buyer(id = id, crops = crops.map { getCropType(it) }, district = district, isVerified = isVerified, language = language, mobileNumber = mobileNumber, name = name, pincode = pincode, taluk = taluk, village = village, state = state, profileImage = profileImage, score = score, userPlan = when (userPlan) {
+	return Buyer(
+        id = id,
+        crops = crops.map { getCropType(it) },
+        district = district,
+        isVerified = isVerified,
+        language = language,
+        mobileNumber = mobileNumber,
+        name = name,
+        pincode = pincode,
+        taluk = taluk,
+        village = village,
+        state = state,
+        profileImage = profileImage,
+        score = score,
+        userPlan = when (userPlan.uppercase()) {
 			"FREE" -> enp.oneroot.marketplace.core.domain.modal.UserPlan.FREE
-			"PAID" -> enp.oneroot.marketplace.core.domain.modal.UserPlan.PREMIUM
+			"PREMIUM" -> enp.oneroot.marketplace.core.domain.modal.UserPlan.PREMIUM
 			else -> enp.oneroot.marketplace.core.domain.modal.UserPlan.FREE
 		})
 }
