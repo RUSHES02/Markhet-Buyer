@@ -46,6 +46,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.analytics.Analytics
 import enp.oneroot.marketplace.core.domain.CropTypes
@@ -155,140 +156,146 @@ fun OrderDetailsScreen(
             if (orderDetailState.orderDetail != null) {
                 Column(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState()),
-//					.background(surfaceColor),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                        .fillMaxSize(),
+//                    verticalArrangement = Arrangement.SpaceBetween,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    OrderCard(
+                    Column(
                         modifier = Modifier
-                            .fillMaxWidth(),
-                        lngTag = lngTag,
-                        orderOverview = orderDetailState.orderDetail.toOrdersOverview()
-                    )
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState())
+                            .weight(1f),
+                        //					.background(surfaceColor),
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        OrderCard(
+                            modifier = Modifier
+                                .fillMaxWidth(),
+                            lngTag = lngTag,
+                            orderOverview = orderDetailState.orderDetail.toOrdersOverview()
+                        )
 
-                    when (lngTag) {
-                        "en" -> {
-                            orderDetailState.orderDetail.specificationEn?.let { spec ->
-                                DetailBox(
-                                    modifier = Modifier
-                                        .fillMaxWidth(),
-                                    text = spec,
-                                    heading = stringResource(R.string.specification)
-                                )
+                        when (lngTag) {
+                            "en" -> {
+                                orderDetailState.orderDetail.specificationEn?.let { spec ->
+                                    DetailBox(
+                                        modifier = Modifier
+                                            .fillMaxWidth(),
+                                        text = spec,
+                                        heading = stringResource(R.string.specification)
+                                    )
+                                }
+                            }
+
+                            "kn" -> {
+                                orderDetailState.orderDetail.specificationKn?.let { spec ->
+                                    DetailBox(
+                                        modifier = Modifier
+                                            .fillMaxWidth(),
+                                        text = spec,
+                                        heading = stringResource(R.string.specification)
+                                    )
+                                } ?: orderDetailState.orderDetail.specificationEn?.let { spec ->
+                                    DetailBox(
+                                        modifier = Modifier
+                                            .fillMaxWidth(),
+                                        text = spec,
+                                        heading = stringResource(R.string.specification)
+                                    )
+                                }
+                            }
+
+                            "te" -> {
+                                orderDetailState.orderDetail.specificationEn?.let { spec ->
+                                    DetailBox(
+                                        modifier = Modifier
+                                            .fillMaxWidth(),
+                                        text = spec,
+                                        heading = stringResource(R.string.specification)
+                                    )
+                                } ?: orderDetailState.orderDetail.specificationEn?.let { spec ->
+                                    DetailBox(
+                                        modifier = Modifier
+                                            .fillMaxWidth(),
+                                        text = spec,
+                                        heading = stringResource(R.string.specification)
+                                    )
+                                }
+                            }
+
+                            else -> {
+                                orderDetailState.orderDetail.specificationEn?.let { spec ->
+                                    DetailBox(
+                                        modifier = Modifier
+                                            .fillMaxWidth(),
+                                        text = spec,
+                                        heading = stringResource(R.string.specification)
+                                    )
+                                }
                             }
                         }
 
-                        "kn" -> {
-                            orderDetailState.orderDetail.specificationKn?.let { spec ->
-                                DetailBox(
-                                    modifier = Modifier
-                                        .fillMaxWidth(),
-                                    text = spec,
-                                    heading = stringResource(R.string.specification)
-                                )
-                            } ?: orderDetailState.orderDetail.specificationEn?.let { spec ->
-                                DetailBox(
-                                    modifier = Modifier
-                                        .fillMaxWidth(),
-                                    text = spec,
-                                    heading = stringResource(R.string.specification)
-                                )
+                        when (lngTag) {
+                            "en" -> {
+                                orderDetailState.orderDetail.termsAndConditionsEn?.let { terms ->
+                                    DetailBox(
+                                        modifier = Modifier
+                                            .fillMaxWidth(),
+                                        text = terms,
+                                        heading = stringResource(R.string.t_and_c)
+                                    )
+                                }
                             }
-                        }
 
-                        "te" -> {
-                            orderDetailState.orderDetail.specificationEn?.let { spec ->
-                                DetailBox(
-                                    modifier = Modifier
-                                        .fillMaxWidth(),
-                                    text = spec,
-                                    heading = stringResource(R.string.specification)
-                                )
-                            } ?: orderDetailState.orderDetail.specificationEn?.let { spec ->
-                                DetailBox(
-                                    modifier = Modifier
-                                        .fillMaxWidth(),
-                                    text = spec,
-                                    heading = stringResource(R.string.specification)
-                                )
+                            "kn" -> {
+                                orderDetailState.orderDetail.specificationKn?.let { terms ->
+                                    DetailBox(
+                                        modifier = Modifier
+                                            .fillMaxWidth(),
+                                        text = terms,
+                                        heading = stringResource(R.string.t_and_c)
+                                    )
+                                } ?: orderDetailState.orderDetail.specificationEn?.let { terms ->
+                                    DetailBox(
+                                        modifier = Modifier
+                                            .fillMaxWidth(),
+                                        text = terms,
+                                        heading = stringResource(R.string.t_and_c)
+                                    )
+                                }
                             }
-                        }
 
-                        else -> {
-                            orderDetailState.orderDetail.specificationEn?.let { spec ->
-                                DetailBox(
-                                    modifier = Modifier
-                                        .fillMaxWidth(),
-                                    text = spec,
-                                    heading = stringResource(R.string.specification)
-                                )
+                            "te" -> {
+                                orderDetailState.orderDetail.specificationEn?.let { terms ->
+                                    DetailBox(
+                                        modifier = Modifier
+                                            .fillMaxWidth(),
+                                        text = terms,
+                                        heading = stringResource(R.string.t_and_c)
+                                    )
+                                } ?: orderDetailState.orderDetail.specificationEn?.let { terms ->
+                                    DetailBox(
+                                        modifier = Modifier
+                                            .fillMaxWidth(),
+                                        text = terms,
+                                        heading = stringResource(R.string.t_and_c)
+                                    )
+                                }
+                            }
+
+                            else -> {
+                                orderDetailState.orderDetail.specificationEn?.let { terms ->
+                                    DetailBox(
+                                        modifier = Modifier
+                                            .fillMaxWidth(),
+                                        text = terms,
+                                        heading = stringResource(R.string.t_and_c)
+                                    )
+                                }
                             }
                         }
                     }
-
-                    when (lngTag) {
-                        "en" -> {
-                            orderDetailState.orderDetail.termsAndConditionsEn?.let { terms ->
-                                DetailBox(
-                                    modifier = Modifier
-                                        .fillMaxWidth(),
-                                    text = terms,
-                                    heading = stringResource(R.string.t_and_c)
-                                )
-                            }
-                        }
-
-                        "kn" -> {
-                            orderDetailState.orderDetail.specificationKn?.let { terms ->
-                                DetailBox(
-                                    modifier = Modifier
-                                        .fillMaxWidth(),
-                                    text = terms,
-                                    heading = stringResource(R.string.t_and_c)
-                                )
-                            } ?: orderDetailState.orderDetail.specificationEn?.let { terms ->
-                                DetailBox(
-                                    modifier = Modifier
-                                        .fillMaxWidth(),
-                                    text = terms,
-                                    heading = stringResource(R.string.t_and_c)
-                                )
-                            }
-                        }
-
-                        "te" -> {
-                            orderDetailState.orderDetail.specificationEn?.let { terms ->
-                                DetailBox(
-                                    modifier = Modifier
-                                        .fillMaxWidth(),
-                                    text = terms,
-                                    heading = stringResource(R.string.t_and_c)
-                                )
-                            } ?: orderDetailState.orderDetail.specificationEn?.let { terms ->
-                                DetailBox(
-                                    modifier = Modifier
-                                        .fillMaxWidth(),
-                                    text = terms,
-                                    heading = stringResource(R.string.t_and_c)
-                                )
-                            }
-                        }
-
-                        else -> {
-                            orderDetailState.orderDetail.specificationEn?.let { terms ->
-                                DetailBox(
-                                    modifier = Modifier
-                                        .fillMaxWidth(),
-                                    text = terms,
-                                    heading = stringResource(R.string.t_and_c)
-                                )
-                            }
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.weight(1f))
 
                     CustomButton(
                         modifier = Modifier
@@ -326,6 +333,26 @@ fun OrderCard(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
+        Row(
+            modifier = Modifier
+                .wrapContentHeight()
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.End,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(50f))
+                    .background(accentColor1)
+                    .padding(2.dp),
+                text = stringResource(
+                    R.string.expires_in_days,
+                    DateCalculator.daysLeft(orderOverview.expiresAt),
+                ),
+                style = MaterialTheme.typography.labelSmall,
+                color = greyPrimary2
+            )
+        }
         Column(
             modifier = Modifier
                 .width(IntrinsicSize.Max),
@@ -353,6 +380,15 @@ fun OrderCard(
                     overflow = TextOverflow.Ellipsis
                 )
             }
+
+            Text(
+                text = "${orderOverview.unit} ${orderOverview.measure}",
+                style = MaterialTheme.typography.labelLarge,
+                color = greyPrimary2,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+
 
             Row(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -390,14 +426,6 @@ fun OrderCard(
                     overflow = TextOverflow.Ellipsis
                 )
             }
-
-            Text(
-                text = "${orderOverview.unit} ${orderOverview.measure}",
-                style = MaterialTheme.typography.labelLarge,
-                color = greyPrimary2,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
 
             Row(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -468,18 +496,6 @@ fun OrderCard(
                     }
                 }
             }
-            Text(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(50f))
-                    .background(accentColor1)
-                    .padding(2.dp),
-                text = stringResource(
-                    R.string.expires_in_days,
-                    DateCalculator.daysLeft(orderOverview.expiresAt),
-                ),
-                style = MaterialTheme.typography.labelSmall,
-                color = greyPrimary2
-            )
 
             HorizontalDivider(
                 color = secondaryColor2,
@@ -507,29 +523,30 @@ fun DetailBox(
 
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(20f))
-            .border(
-                width = 1.dp,
-                color = secondaryColor2,
-                shape = RoundedCornerShape(20f)
-            )
             .padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
         horizontalAlignment = Alignment.Start
     ) {
         Text(
             text = "${heading}:",
-            style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
+            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
             color = greyPrimary2
         )
 
         Column(
             modifier = modifier
-                .animateContentSize() // smooth expand/collapse
+                .animateContentSize()
+                .clip(RoundedCornerShape(20f))
+                .border(
+                    width = 1.dp,
+                    color = secondaryColor2,
+                    shape = RoundedCornerShape(20f)
+                )
+                .padding(8.dp)// smooth expand/collapse
         ) {
             Text(
                 text = text,
-                maxLines = if (expanded) Int.MAX_VALUE else 5,
+                maxLines = if (expanded) Int.MAX_VALUE else 8,
                 overflow = TextOverflow.Ellipsis,
                 onTextLayout = { result ->
                     textLayoutResult = result
@@ -539,6 +556,7 @@ fun DetailBox(
                 },
                 color = greySecondary1,
                 style = MaterialTheme.typography.labelMedium,
+                fontSize = 14.sp,
                 fontWeight = FontWeight.Light
             )
 

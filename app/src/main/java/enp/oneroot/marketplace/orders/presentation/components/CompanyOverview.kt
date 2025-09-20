@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -68,6 +69,21 @@ fun CompanyOverview(
             horizontalAlignment = Alignment.Start
         ) {
             Row(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(R.string.delivered_at_location),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontSize = 8.sp,
+                    lineHeight = 8.sp,
+                    color = greyPrimary3
+                )
+            }
+
+            Row(
                 modifier = Modifier,
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -95,21 +111,6 @@ fun CompanyOverview(
 
             Row(
                 modifier = Modifier
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(R.string.delivered_at_location),
-                    style = MaterialTheme.typography.labelSmall,
-                    fontSize = 8.sp,
-                    lineHeight = 8.sp,
-                    color = greyPrimary3
-                )
-            }
-
-            Row(
-                modifier = Modifier
                     .height(IntrinsicSize.Min),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -126,8 +127,8 @@ fun CompanyOverview(
                     text = companyOverview.location,
                     style = MaterialTheme.typography.titleMedium,
                     color = greySecondary2,
-                    fontSize = 12.sp,
-                    lineHeight = 12.sp,
+                    fontSize = 10.sp,
+                    lineHeight = 10.sp,
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 1
                 )
@@ -140,8 +141,9 @@ fun CompanyOverview(
                     color = greyPrimary2,
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 1,
-                    fontSize = 10.sp,
-                    lineHeight = 10.sp,
+                    fontWeight = FontWeight.Medium,
+                    fontSize = 12.sp,
+                    lineHeight = 12.sp,
                     modifier = Modifier
                 )
             }

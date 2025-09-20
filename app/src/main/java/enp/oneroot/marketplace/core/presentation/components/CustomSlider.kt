@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -98,7 +99,7 @@ fun CustomSlider(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 8.dp),
+                    .padding(horizontal = 8.dp),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 tickValues.forEach { tick ->
@@ -120,7 +121,7 @@ object CustomSliderDefaults {
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = text,
+                text = "${text} km",
                 color = secondaryColor1,
                 style = MaterialTheme.typography.labelSmall
             )
@@ -131,11 +132,17 @@ object CustomSliderDefaults {
     @Composable
     fun Track(sliderState: SliderState) {
         SliderDefaults.Track(
+            modifier = Modifier
+                .height(4.dp),
             sliderState = sliderState,
             colors = SliderDefaults.colors(
                 activeTrackColor = secondaryColor1,
-                inactiveTrackColor = secondaryColor2Trans2
-            ))
+                inactiveTrackColor = secondaryColor2Trans2,
+                activeTickColor = secondaryColor2Trans2,
+                inactiveTickColor = secondaryColor1,
+            ),
+            thumbTrackGapSize = 1.dp
+        )
     }
 
     @Composable

@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -202,7 +203,8 @@ fun OrdersOverview(
                         Text(
                             text = "${stringResource(R.string.moisture)}: ${ordersOverview.moisturePercent}%",
                             style = MaterialTheme.typography.headlineSmall,
-                            color = greyPrimary2
+                            color = greyPrimary2,
+                            fontWeight = FontWeight.Medium
                         )
                     }
                 }else if ((ordersOverview.cropType != CropTypes.MAIZE && ordersOverview.cropType != CropTypes.SUNFLOWER) && ordersOverview.infoList.isNotEmpty()) {
@@ -248,6 +250,7 @@ fun OrdersOverview(
                         text = "₹ ${ordersOverview.priceRate}",
                         style = MaterialTheme.typography.titleMedium,
                         color = greyPrimary2,
+                        fontWeight = FontWeight.Medium,
                         modifier = Modifier
                             .clip(RoundedCornerShape(20f))
                             .background(secondaryColor2Trans2)

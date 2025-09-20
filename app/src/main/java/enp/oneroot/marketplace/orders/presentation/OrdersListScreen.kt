@@ -16,9 +16,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -33,6 +36,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -57,6 +62,8 @@ import enp.oneroot.marketplace.orders.presentation.state.OrdersListState
 import enp.oneroot.marketplace.ui.theme.greyPrimary2
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary1
+import enp.oneroot.marketplace.ui.theme.primaryColor1
+import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 import org.koin.compose.koinInject
@@ -97,7 +104,7 @@ fun OrdersListScreen(
     }
 
     var sliderValue by remember { mutableStateOf(0) }
-    val tickValues = listOf(0, 50, 100, 150, 200, 250, 300, 350)
+    val tickValues = listOf(0, 50, 100, 150, 200, 250, 300)
 
     LaunchedEffect(sliderValue) {
         Log.d("slider", "sliderValue: ${sliderValue}")
@@ -111,6 +118,8 @@ fun OrdersListScreen(
         },
         floatingActionButton = {
             FloatingActionButton(
+                modifier = Modifier
+                    .wrapContentHeight(),
                 onClick = {
                     analytics.call.trackCustomerService(
                         source = CallAnalytics.CustomerServiceSource.CALL_LOG
@@ -121,8 +130,8 @@ fun OrdersListScreen(
                     context.startActivity(dialIntent)
                 },
                 shape = RoundedCornerShape(20f),
-                contentColor = secondaryColor2,
-                containerColor = secondaryColor2,
+                contentColor = primaryColor1,
+                containerColor = secondaryColor1,
                 content = {
                     Row(
                         modifier = Modifier
@@ -135,12 +144,12 @@ fun OrdersListScreen(
                                 .size(20.dp),
                             imageVector = ImageVector.vectorResource(R.drawable.ic_customer_sup),
                             contentDescription = "",
-                            tint = greyPrimary2
+                            tint = primaryColor1
                         )
 
                         Text(
-                            text = "Help?",
-                            color = greyPrimary2,
+                            text = stringResource(R.string.help),
+                            color = primaryColor1,
                             style = MaterialTheme.typography.labelMedium
                         )
                     }
@@ -172,26 +181,41 @@ fun OrdersListScreen(
                     }
                 )
 
-                Column(
+                Card(
                     modifier = Modifier
-                        .fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = "${stringResource(R.string.dis_fil_label)}: (0km -350km)",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = greySecondary1
-                    )
+                        .fillMaxWidth()
+                        .shadow(5.dp),
+                    shape = RoundedCornerShape(20f),
+                    colors = CardDefaults.cardColors(
+                        containerColor = surfaceColor,
 
-                    CustomSlider(
-                        modifier = Modifier
-                            .fillMaxWidth(),
-                        tickValues = tickValues,
-                        value = sliderValue,
-                        onValueChange = { sliderValue = it },
-                        showIndicator = false,
-                        showLabel = true
                     )
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(20f))
+                            .padding(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = "${stringResource(R.string.dis_fil_label)}: (0km -350km)",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = greySecondary1,
+                            textAlign = TextAlign.Center
+                        )
+
+                        CustomSlider(
+                            modifier = Modifier
+                                .fillMaxWidth(),
+                            tickValues = tickValues,
+                            value = sliderValue,
+                            onValueChange = { sliderValue = it },
+                            showIndicator = true,
+                            showLabel = false
+                        )
+                    }
                 }
 
 
