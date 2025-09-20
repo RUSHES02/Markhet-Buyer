@@ -56,6 +56,8 @@ import enp.oneroot.marketplace.ui.theme.greyPrimary1
 import enp.oneroot.marketplace.ui.theme.greyPrimary2
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
+import enp.oneroot.marketplace.ui.theme.secondaryColor2
+import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
@@ -147,6 +149,8 @@ fun BottomNavContainer(
 						)
 					}
 
+                    val isOrderSelected =
+                        currentDestination?.hierarchy?.any { it.route == OrdersNavGraph::class.qualifiedName } == true
                     Box(
                         modifier = Modifier
                             .shadow(elevation = 5.dp)
@@ -159,7 +163,10 @@ fun BottomNavContainer(
                                         bottomStart = 20.0f,
                                     )
                                 )
-                                .background(accentColor1)
+                                .background(
+                                    if (isOrderSelected) secondaryColor2
+                                    else accentColor1
+                                )
                                 .clickable{
                                     navController.navigate(OrdersNavGraph){
                                         popUpTo(navController.graph.findStartDestination().id) {
