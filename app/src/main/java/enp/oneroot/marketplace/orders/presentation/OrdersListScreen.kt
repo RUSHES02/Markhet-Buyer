@@ -47,6 +47,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import enp.oneroot.marketplace.BuildConfig
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.analytics.Analytics
@@ -203,6 +204,7 @@ fun OrdersListScreen(
                             text = "${stringResource(R.string.dis_fil_label)}: (0km -350km)",
                             style = MaterialTheme.typography.labelMedium,
                             color = greySecondary1,
+                            fontSize = 12.sp,
                             textAlign = TextAlign.Center
                         )
 

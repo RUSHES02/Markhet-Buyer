@@ -121,7 +121,7 @@ object CustomSliderDefaults {
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = "${text} km",
+                text = text,
                 color = secondaryColor1,
                 style = MaterialTheme.typography.labelSmall
             )
@@ -147,7 +147,10 @@ object CustomSliderDefaults {
 
     @Composable
     fun Indicator(indicatorValue: String) {
-        Text(indicatorValue, style = MaterialTheme.typography.labelSmall)
+        Text(
+            text = "$indicatorValue km",
+            style = MaterialTheme.typography.labelSmall
+        )
     }
 
     @Composable

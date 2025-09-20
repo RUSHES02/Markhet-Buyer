@@ -195,7 +195,7 @@
     <string name="expires_in_days">%1$d நாட்களில் காலாவதி ஆகும்</string>
     <string name="minimum_qty">குறைந்தபட்ச அளவு</string>
     <string name="total_qty">மொத்த அளவு</string>
-    <string name="delivered_at_location">இடத்தில் வழங்கப்பட்டது</string>
+    <string name="delivered_at_location">இங்கே வழங்கப்படும்</string>
     <string name="moisture">ஈரப்பதம்</string>
     <string name="check_details">விவரங்களை சரிபார்க்கவும்</string>
     <string name="read_less">குறைவாக படிக்க</string>
@@ -210,4 +210,6 @@
     <string name="err_qty">அளவை உள்ளிடவும்</string>
     <string name="err_days">நாட்களை உள்ளிடவும்</string>
     <string name="no_order_des">இப்போது காலியாக உள்ளது! கவலைப்பட வேண்டாம், ஆர்டர்கள் வந்தவுடன் நாங்கள் உங்களை எச்சரிப்போம்.</string>
+    <string name="dis_fil_label">தூர வரம்பைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="help">உதவி?</string>
 </resources>

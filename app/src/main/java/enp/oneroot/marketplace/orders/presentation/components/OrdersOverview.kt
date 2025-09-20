@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -25,7 +24,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
@@ -43,7 +41,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.core.domain.CropTypes
-import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.core.presentation.utils.DateCalculator
 import enp.oneroot.marketplace.orders.presentation.modal.CompanyDetails
 import enp.oneroot.marketplace.orders.presentation.modal.OrdersOverview
@@ -183,7 +180,7 @@ fun OrdersOverview(
                         modifier = Modifier
                             .clip(RoundedCornerShape(50f))
                             .background(accentColor1)
-                            .padding(2.dp),
+                            .padding(horizontal = 8.dp, vertical = 2.dp),
                         text = stringResource(
                             R.string.expires_in_days,
                             DateCalculator.daysLeft(ordersOverview.expiresAt),

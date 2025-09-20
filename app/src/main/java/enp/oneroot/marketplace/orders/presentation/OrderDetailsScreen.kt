@@ -344,7 +344,7 @@ fun OrderCard(
                 modifier = Modifier
                     .clip(RoundedCornerShape(50f))
                     .background(accentColor1)
-                    .padding(2.dp),
+                    .padding(horizontal = 8.dp, vertical = 2.dp),
                 text = stringResource(
                     R.string.expires_in_days,
                     DateCalculator.daysLeft(orderOverview.expiresAt),

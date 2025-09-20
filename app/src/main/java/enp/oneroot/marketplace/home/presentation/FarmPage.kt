@@ -277,7 +277,7 @@ fun FarmPage(
 					HorizontalDivider()
 					var selectedImage by remember { mutableStateOf<Int>(-1) }
 
-					if (crop?.images?.isNotEmpty() == true) {
+					if (crop?.images?.isNotEmpty() == true && crop?.isImageVarified ?: false) {
 						Text(
 							text = stringResource(R.string.photos),
 							lineHeight = 24.sp,

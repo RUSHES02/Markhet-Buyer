@@ -195,7 +195,7 @@
     <string name="expires_in_days">%1$d ದಿನಗಳಲ್ಲಿ ಅವಧಿ ಮುಗಿಯುತ್ತದೆ</string>
     <string name="minimum_qty">ಕನಿಷ್ಠ ಪ್ರಮಾಣ</string>
     <string name="total_qty">ಒಟ್ಟು ಪ್ರಮಾಣ</string>
-    <string name="delivered_at_location">ಸ್ಥಳದಲ್ಲಿ ವಿತರಿಸಲಾಗಿದೆ</string>
+    <string name="delivered_at_location">ಇಲ್ಲಿ ವಿತರಿಸಲಾಗುವುದು</string>
     <string name="moisture">ತೇವಾಂಶ</string>
     <string name="check_details">ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ</string>
     <string name="read_less">ಕಡಿಮೆ ಓದಿ</string>
@@ -210,4 +210,6 @@
     <string name="err_qty">ಪ್ರಮಾಣ ನಮೂದಿಸಿ</string>
     <string name="err_days">ದಿನಗಳನ್ನು ನಮೂದಿಸಿ</string>
     <string name="no_order_des">ಈಗ ಖಾಲಿ ಇದೆ! ಚಿಂತಿಸಬೇಡಿ, ಆರ್ಡರ್‌ಗಳು ಬಂದಾಗ ನಾವು ನಿಮಗೆ ಎಚ್ಚರಿಸುತ್ತೇವೆ.</string>
+    <string name="dis_fil_label">ದೂರದ ವ್ಯಾಪ್ತಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="help">ಸಹಾಯ?</string>
 </resources>
