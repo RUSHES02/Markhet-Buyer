@@ -207,7 +207,7 @@ fun OrderDetailsScreen(
                             }
 
                             "te" -> {
-                                orderDetailState.orderDetail.specificationEn?.let { spec ->
+                                orderDetailState.orderDetail.specificationTe?.let { spec ->
                                     DetailBox(
                                         modifier = Modifier
                                             .fillMaxWidth(),
@@ -267,7 +267,7 @@ fun OrderDetailsScreen(
                             }
 
                             "te" -> {
-                                orderDetailState.orderDetail.specificationEn?.let { terms ->
+                                orderDetailState.orderDetail.specificationTe?.let { terms ->
                                     DetailBox(
                                         modifier = Modifier
                                             .fillMaxWidth(),
@@ -300,7 +300,7 @@ fun OrderDetailsScreen(
                     CustomButton(
                         modifier = Modifier
                             .fillMaxWidth(),
-                        text = "Interested",
+                        text = stringResource(R.string.interested),
                         onClick = {
                             interestedDialog = true
                             analytics.order.trackInterestedClicked(

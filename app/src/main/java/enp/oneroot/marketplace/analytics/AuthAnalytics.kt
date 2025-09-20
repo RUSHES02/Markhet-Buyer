@@ -34,9 +34,17 @@ class AuthAnalytics(
 
     private fun mixpanelIdentify(userId: String, profile: Map<String, Any?>) {
         mixpanel.identify(userId, true)
-        profile.forEach { (key, value) ->
-            mixpanel.people.set(key, value)
-        }
+        mixpanel.people.set("name", profile["UserName"])
+        mixpanel.people.set("mobileNumber", profile["MobileNumber"])
+        mixpanel.people.set("village", profile["Village"])
+        mixpanel.people.set("language", profile["Language"])
+        mixpanel.people.set("pincode", profile["Pincode"])
+        mixpanel.people.set("district", profile["District"])
+        mixpanel.people.set("taluk", profile["Taluk"])
+        mixpanel.people.set("crops", profile["Crop"])
+//        profile.forEach { (key, value) ->
+//            mixpanel.people.set(key, value)
+//        }
     }
 
     private fun cleverTapIdentify(profile: Map<String, Any?>) {

@@ -11,7 +11,9 @@ import org.koin.dsl.module
 
 val analyticsModule = module {
     single {
-        MixpanelAPI.getInstance(androidContext(), BuildConfig.MIXPANEL, false)
+        MixpanelAPI
+            .getInstance(androidContext(), BuildConfig.MIXPANEL, true)
+//            .setEnableLogging(true)
     }
     single {
         Amplitude(

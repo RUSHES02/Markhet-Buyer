@@ -212,4 +212,5 @@
     <string name="no_order_des">Looks empty now! Don’t worry, we’ll alert you when orders come in.</string>
     <string name="dis_fil_label">Choose Distance Range</string>
     <string name="help">Help?</string>
+    <string name="interested">I am Interested</string>
 </resources>
