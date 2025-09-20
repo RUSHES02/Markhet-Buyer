@@ -706,6 +706,15 @@ private fun MaizeDetails(maize: Maize){
 				)
 			)
 		}
+
+        if (maize.moisturePercent != null) {
+            CropDetailHolder(
+                cropDetail = CropDetail(
+                    label = "${maize.moisturePercent}%",
+                    subHeading = stringResource(R.string.moisture_label)
+                )
+            )
+        }
 	}
 }
 

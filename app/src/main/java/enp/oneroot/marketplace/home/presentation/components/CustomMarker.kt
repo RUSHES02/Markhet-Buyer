@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.home.presentation.components
 
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -27,6 +28,7 @@ import com.google.maps.android.compose.MarkerState
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.presentation.utils.getCropsPic
 import enp.oneroot.marketplace.home.presentation.modals.MapMarkerUi
+import enp.oneroot.marketplace.home.presentation.utils.offsetLatLngRandom
 import enp.oneroot.marketplace.ui.theme.accentColor1
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.primaryColor3
@@ -63,7 +65,9 @@ fun CustomMarker(
 //	val markerState = remember { MarkerState(position = LatLng(12.82880670120039, 77.70202420234358)) }
 	
 	// Create a MarkerState with the provided latitude and longitude
-	val markerState = remember { MarkerState(position = LatLng(mapMarker.latitude, mapMarker.longitude)) }
+    Log.d("CustomMarker", "CustomMarker: $mapMarker")
+    val offsetCord = offsetLatLngRandom(LatLng(mapMarker.latitude, mapMarker.longitude))
+	val markerState = remember { MarkerState(position = LatLng(offsetCord.latitude, offsetCord.longitude)) }
 	//
 	val cropImage = getCropsPic(cropType)
 	

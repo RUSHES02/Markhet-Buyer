@@ -5,6 +5,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class FarmDto(
     val coordinates: CoordinatesDto,
+    val actualCordinates: CoordinatesDto? = null,
     val createdAt: String? = null,
     val district: String? = null,
     val id: String,

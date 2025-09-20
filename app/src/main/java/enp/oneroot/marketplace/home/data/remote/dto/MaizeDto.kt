@@ -33,4 +33,5 @@ data class MaizeDto(
     val willYouDryIt: Boolean? = null,
     val acresExpected: Int? = null,
     val updatedAt: String? = null,
+    val moisturePercent: Float? = null,
 ): CropDto()

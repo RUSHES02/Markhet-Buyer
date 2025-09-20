@@ -120,8 +120,8 @@ data class Banana(
 	
 	override fun toMapMarkerUi(context: Context): MapMarkerUi {
 		return MapMarkerUi(
-			latitude = farmer.coordinates.latitude,
-			longitude = farmer.coordinates.longitude,
+			latitude = farmer.actualCoordinates?.latitude ?: farmer.coordinates.latitude,
+			longitude = farmer.actualCoordinates?.longitude ?: farmer.coordinates.longitude,
 			distance = "$distance km",
 			qty = "${quantity?.toInt() ?: "--"} ${measure ?: ""}",
 			cropId = cropId,

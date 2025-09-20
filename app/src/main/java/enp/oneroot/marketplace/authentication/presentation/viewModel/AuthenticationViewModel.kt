@@ -504,7 +504,7 @@ class AuthenticationViewModel(
             //save the crop selected by the buyer
             cropTypeManager.saveCropType(auth.buyer.crops[0])
             //
-            getCoordinates("${auth.buyer.taluk!!}, ${auth.buyer.village}, ${auth.buyer.pincode}")
+            getCoordinates("${onBoardingUserState.value.user.state!!}, ${auth.buyer.district!!}, ${auth.buyer.taluk!!}, ${auth.buyer.taluk!!}, ${auth.buyer.village}")
 //			priceRepository.getDailyPrice()
             _authenticationState.update {
                 it.copy(
@@ -559,7 +559,7 @@ class AuthenticationViewModel(
             val fcmToken = ChatHelper.getFcmToken()
             _onBoardingUserState.value.user.let { onBoardingUser ->
                 // get the coordinates according to the village
-                getCoordinates("${onBoardingUser.taluk}, ${onBoardingUser.village}, ${onBoardingUser.pincode}")
+                getCoordinates("${onBoardingUser.state!!}, ${onBoardingUser.district!!}, ${onBoardingUser.taluk!!}, ${onBoardingUser.taluk!!}, ${onBoardingUser.village}")
                 authenticationRepository
                     .signUpUser(
 						deviceId = onBoardingUser.deviceId,

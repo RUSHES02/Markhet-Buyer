@@ -213,4 +213,5 @@
     <string name="dis_fil_label">Choose Distance Range</string>
     <string name="help">Help?</string>
     <string name="interested">I am Interested</string>
+    <string name="moisture_label">Crop Moisture Percentage</string>
 </resources>

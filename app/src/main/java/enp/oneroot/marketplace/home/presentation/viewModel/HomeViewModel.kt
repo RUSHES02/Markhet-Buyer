@@ -174,13 +174,13 @@ class HomeViewModel (
 				.onSuccess { items ->
 					val newList = items
 						.map { crop ->
-							Log.d("homeViewModel", "FarmsCheck: ${crop.score} || ${crop.farmer.farmerName} ||  ${crop.isReadyToHarvest} || ${crop.isVerified}")
+                            Log.d("CustomMarker", "CustomMarker: ${crop.farmer.actualCoordinates}, ${crop.farmer.coordinates}")
 
-							crop
+                            crop
 								.setDistance(
 									DistanceCalculator.haversine(
-										buyerCoordinates,
-										crop.farmer.coordinates
+										buyerCoordinates = buyerCoordinates,
+										farmerCoordinates = crop.farmer.actualCoordinates ?: crop.farmer.coordinates
 									).roundToTwoDecimalPlaces()
 								)
 								.setScore()

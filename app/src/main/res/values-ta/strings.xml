@@ -213,4 +213,5 @@
     <string name="dis_fil_label">தூர வரம்பைத் தேர்ந்தெடுக்கவும்</string>
     <string name="help">உதவி?</string>
     <string name="interested">எனக்கு விருப்பம் உள்ளது</string>
+    <string name="moisture_label">பயிர் ஈரப்பதம் சதவீதம்</string>
 </resources>

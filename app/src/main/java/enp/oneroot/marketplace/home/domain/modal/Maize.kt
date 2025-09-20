@@ -35,6 +35,7 @@ data class Maize(
     val willYouDryIt: Boolean? = null,
     val acresExpected: Int? = null,
     val updatedAt: String? = null,
+    val moisturePercent: Float? = null,
 ): Crop(), CropTransformer{
     override fun setDistance(distance: Double): Maize = copy(distance = distance)
 
@@ -79,8 +80,8 @@ data class Maize(
 
     override fun toMapMarkerUi(context: Context): MapMarkerUi {
         return MapMarkerUi(
-            latitude = farmer.coordinates.latitude,
-            longitude = farmer.coordinates.longitude,
+            latitude = farmer.actualCoordinates?.latitude ?: farmer.coordinates.latitude,
+            longitude = farmer.actualCoordinates?.longitude ?: farmer.coordinates.longitude,
             distance = "$distance km",
             qty = "${quantity?.toInt() ?: "--"} ${measure ?: ""}",
             cropId = cropId,

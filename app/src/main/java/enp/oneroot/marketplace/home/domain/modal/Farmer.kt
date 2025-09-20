@@ -3,6 +3,7 @@ package enp.oneroot.marketplace.home.domain.modal
 data class Farmer(
 	val farmId: String,
 	val coordinates: Coordinates,
+    val actualCoordinates: Coordinates? = null,
 	val village: String = "",
 	val taluk: String = "",
 	val district: String = "",

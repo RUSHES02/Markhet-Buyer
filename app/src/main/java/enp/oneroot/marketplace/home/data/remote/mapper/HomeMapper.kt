@@ -197,6 +197,7 @@ fun MaizeDto.toMaize(): Maize {
 		isImageVarified = isImageVarified == true,
         infoTags = meta.map { it.value },
 		willYouDryIt = willYouDryIt,
+        moisturePercent = moisturePercent,
     )
 }
 
@@ -253,7 +254,21 @@ fun OtherCropDto.toOtherCrop(): OtherCrop {
 }
 
 fun FarmDto.toFarmer(): Farmer{
-	return Farmer(farmId = id, coordinates = coordinates.toCoordinates(), village = village ?: "", taluk = taluk ?: "", district = district ?: "", pincode = user?.pincode ?: "", isFarmVerified = isVerified == true, farmerId = user?.id ?: "", isFarmerVerified = user?.isVerified == true, language = user?.language, farmerName = user?.name ?: "", preferredPaymentModes = user?.preferredPaymentModes ?: emptyList(), knownLanguages = user?.knownLanguages ?: emptyList())
+	return Farmer(
+        farmId = id,
+        coordinates = coordinates.toCoordinates(),
+        actualCoordinates = actualCordinates?.toCoordinates(),
+        village = village ?: "",
+        taluk = taluk ?: "",
+        district = district ?: "",
+        pincode = user?.pincode ?: "",
+        isFarmVerified = isVerified == true,
+        farmerId = user?.id ?: "",
+        isFarmerVerified = user?.isVerified == true,
+        language = user?.language,
+        farmerName = user?.name ?: "",
+        preferredPaymentModes = user?.preferredPaymentModes ?: emptyList(),
+        knownLanguages = user?.knownLanguages ?: emptyList())
 }
 
 fun CoordinatesDto.toCoordinates(): Coordinates{

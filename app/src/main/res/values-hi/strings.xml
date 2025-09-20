@@ -213,4 +213,5 @@
     <string name="dis_fil_label">दूरी की सीमा चुनें</string>
     <string name="help">मदद?</string>
     <string name="interested">मुझे रुचि है</string>
+    <string name="moisture_label">फसल की नमी प्रतिशत</string>
 </resources>
