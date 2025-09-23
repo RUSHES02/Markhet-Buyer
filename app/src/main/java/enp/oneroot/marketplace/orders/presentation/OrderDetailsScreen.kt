@@ -249,14 +249,14 @@ fun OrderDetailsScreen(
                             }
 
                             "kn" -> {
-                                orderDetailState.orderDetail.specificationKn?.let { terms ->
+                                orderDetailState.orderDetail.termsAndConditionsKn?.let { terms ->
                                     DetailBox(
                                         modifier = Modifier
                                             .fillMaxWidth(),
                                         text = terms,
                                         heading = stringResource(R.string.t_and_c)
                                     )
-                                } ?: orderDetailState.orderDetail.specificationEn?.let { terms ->
+                                } ?: orderDetailState.orderDetail.termsAndConditionsEn?.let { terms ->
                                     DetailBox(
                                         modifier = Modifier
                                             .fillMaxWidth(),
@@ -267,14 +267,14 @@ fun OrderDetailsScreen(
                             }
 
                             "te" -> {
-                                orderDetailState.orderDetail.specificationTe?.let { terms ->
+                                orderDetailState.orderDetail.termsAndConditionsTe?.let { terms ->
                                     DetailBox(
                                         modifier = Modifier
                                             .fillMaxWidth(),
                                         text = terms,
                                         heading = stringResource(R.string.t_and_c)
                                     )
-                                } ?: orderDetailState.orderDetail.specificationEn?.let { terms ->
+                                } ?: orderDetailState.orderDetail.termsAndConditionsEn?.let { terms ->
                                     DetailBox(
                                         modifier = Modifier
                                             .fillMaxWidth(),
@@ -285,7 +285,7 @@ fun OrderDetailsScreen(
                             }
 
                             else -> {
-                                orderDetailState.orderDetail.specificationEn?.let { terms ->
+                                orderDetailState.orderDetail.termsAndConditionsEn?.let { terms ->
                                     DetailBox(
                                         modifier = Modifier
                                             .fillMaxWidth(),
