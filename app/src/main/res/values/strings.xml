@@ -214,4 +214,5 @@
     <string name="help">Help?</string>
     <string name="interested">I am Interested</string>
     <string name="moisture_label">Crop Moisture Percentage</string>
+    <string name="interested_sccess_msg">Interest added, Our support will contact you soon</string>
 </resources>

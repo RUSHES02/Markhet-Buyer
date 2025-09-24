@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.orders.presentation
 
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
@@ -129,6 +130,8 @@ fun OrderDetailsScreen(
     }
     LaunchedEffect(interestedState.success) {
         if (interestedState.success){
+            Toast.makeText(context,
+                context.getString(R.string.interested_sccess_msg), Toast.LENGTH_SHORT).show()
             analytics.order.trackInterestedSubmitted(
                 orderId = orderId,
                 cropName = getCropName(orderDetailState.orderDetail?.cropType!!),
