@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,9 +21,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -36,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -70,6 +76,7 @@ import enp.oneroot.marketplace.home.domain.modal.Turmeric
 import enp.oneroot.marketplace.home.domain.modal.toCropHolderUi
 import enp.oneroot.marketplace.home.presentation.components.CropDetailHolder
 import enp.oneroot.marketplace.home.presentation.components.CropDetailsLoading
+import enp.oneroot.marketplace.home.presentation.components.ZoomableImage
 import enp.oneroot.marketplace.home.presentation.modals.CropDetail
 import enp.oneroot.marketplace.home.presentation.state.GetCropState
 import enp.oneroot.marketplace.ui.theme.accentColor1
@@ -128,6 +135,52 @@ fun FarmPage(
 		}
 	}
 	val farmUi = crop?.toCropHolderUi(context)
+
+    var selectedImage by remember { mutableStateOf<Int>(-1) }
+    if (selectedImage >= 0) {
+        Dialog(onDismissRequest = { selectedImage = -1 }) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(colorTransparent)
+            ) {
+                val pagerState = rememberPagerState(
+                    initialPage = selectedImage,
+                    pageCount = { crop?.images?.size ?: 0 },
+                )
+
+                Column {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Spacer(modifier = Modifier.weight(1f))
+
+                        Icon(
+                            modifier = Modifier
+                                .clickable { selectedImage = -1 },
+                            imageVector = Icons.Default.Close,
+                            contentDescription = "Close",
+                            tint = Color.White
+                        )
+                    }
+                    HorizontalPager(
+                        state = pagerState,
+                        modifier = Modifier.fillMaxSize()
+                    ) { page ->
+                        ZoomableImage(
+                            imageUrl = crop?.images?.getOrNull(page)
+                        )
+                    }
+
+                }
+            }
+        }
+    }
+
 	Box(
 		modifier = Modifier
 			.fillMaxSize()
@@ -135,24 +188,24 @@ fun FarmPage(
 		if (isLoading) {
 			CropDetailsLoading(
 				modifier = modifier
-					.fillMaxSize()
-					.padding(horizontal = 16.dp)
+                    .fillMaxSize()
+                    .padding(horizontal = 16.dp)
 			)
 		} else {
 			if (farmUi != null) {
 				Column(
 					modifier = modifier
-						.fillMaxSize()
-						.padding(horizontal = 16.dp)
-						.verticalScroll(rememberScrollState()),
+                        .fillMaxSize()
+                        .padding(horizontal = 16.dp)
+                        .verticalScroll(rememberScrollState()),
 					verticalArrangement = Arrangement.spacedBy(8.dp)
 				) {
 					Column(
 						modifier = Modifier
-							.fillMaxWidth()
-							.padding(
-								vertical = 8.dp
-							),
+                            .fillMaxWidth()
+                            .padding(
+                                vertical = 8.dp
+                            ),
 						verticalArrangement = Arrangement.spacedBy(8.dp),
 						 horizontalAlignment = Alignment.CenterHorizontally
 					) {
@@ -163,10 +216,10 @@ fun FarmPage(
                             placeholder = painterResource(R.drawable.ic_outline_me), // local drawable
                             error = painterResource(R.drawable.ic_outline_me),
                             modifier = Modifier
-								.size(100.dp)
-								.clip(CircleShape)
-								.border(2.dp, greyTertiary2, CircleShape)
-								.background(greyTertiary2),
+                                .size(100.dp)
+                                .clip(CircleShape)
+                                .border(2.dp, greyTertiary2, CircleShape)
+                                .background(greyTertiary2),
                             contentScale = ContentScale.Fit,
                             contentDescription = ""
                         )
@@ -275,7 +328,6 @@ fun FarmPage(
 					}
 					
 					HorizontalDivider()
-					var selectedImage by remember { mutableStateOf<Int>(-1) }
 
 					if (crop?.images?.isNotEmpty() == true && crop?.isImageVarified ?: false) {
 						Text(
@@ -297,8 +349,8 @@ fun FarmPage(
 									placeholder = painterResource(R.drawable.ic_outline_me), // local drawable
 									error = painterResource(R.drawable.ic_outline_me),
 									modifier = Modifier
-										.height(130.dp)
-										.aspectRatio(0.5f)
+                                        .height(130.dp)
+                                        .aspectRatio(0.5f)
 //										.border(1.dp, secondaryColor2,)
 										.clickable { selectedImage = i },
 									contentScale = ContentScale.Fit,
@@ -321,55 +373,6 @@ fun FarmPage(
 //									contentDescription = ""
 //								)
 //							}
-						}
-						if (selectedImage >= 0) {
-							Dialog(onDismissRequest = { selectedImage = -1 }) {
-								Box(
-									modifier = Modifier
-										.fillMaxSize()
-										.background(colorTransparent)
-										.clickable { selectedImage = -1 }
-								) {
-									AsyncImage(
-										model = crop?.images[selectedImage],
-										contentDescription = null,
-										contentScale = ContentScale.Fit,
-										modifier = Modifier
-											.fillMaxSize()
-											.align(Alignment.Center)
-									)
-
-									// Left touch area (previous)
-									Box(
-										modifier = Modifier
-											.fillMaxHeight()
-											.fillMaxWidth(0.4f) // 30% width on left
-											.align(Alignment.CenterStart)
-											.clickable(
-												indication = null, // no ripple
-												interactionSource = remember { MutableInteractionSource() }
-											) {
-												if (selectedImage > 0) selectedImage--
-											}
-									)
-
-									// Right touch area (next)
-									Box(
-										modifier = Modifier
-											.fillMaxHeight()
-											.fillMaxWidth(0.4f)
-											.align(Alignment.CenterEnd)
-											.clickable(
-												indication = null, // no ripple
-												interactionSource = remember { MutableInteractionSource() }
-											) {
-												if (selectedImage < (crop?.images?.lastIndex ?: 0)) {
-													selectedImage++
-												}
-											}
-									)
-								}
-							}
 						}
 					}
 
