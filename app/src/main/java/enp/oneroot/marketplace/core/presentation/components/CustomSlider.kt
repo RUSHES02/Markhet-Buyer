@@ -13,20 +13,17 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2
@@ -43,14 +40,14 @@ fun CustomSlider(
     showIndicator: Boolean = false,
     showLabel: Boolean = false,
     enabled: Boolean = true,
-    thumb: @Composable (thumbValue: Int) -> Unit = {
-        CustomSliderDefaults.Thumb(it.toString())
+    thumb: @Composable (thumbValue: String) -> Unit = {
+        CustomSliderDefaults.Thumb(it)
     },
     track: @Composable (sliderState: SliderState) -> Unit = { sliderState ->
         CustomSliderDefaults.Track(sliderState)
     },
     indicator: @Composable (indicatorValue: Int) -> Unit = {
-        CustomSliderDefaults.Indicator(indicatorValue = it.toString())
+        CustomSliderDefaults.Indicator(indicatorValue = it)
     },
     label: @Composable (labelValue: Int) -> Unit = {
         CustomSliderDefaults.Label(labelValue = it.toString())
@@ -60,7 +57,7 @@ fun CustomSlider(
 
     // Map actual value → index
     val currentIndex = tickValues.indexOf(value).coerceAtLeast(0)
-    var sliderIndex by remember { mutableStateOf(currentIndex.toFloat()) }
+    var sliderIndex by remember { mutableFloatStateOf(currentIndex.toFloat()) }
 
     Column(modifier = modifier) {
         // Optional label above thumb
@@ -71,7 +68,9 @@ fun CustomSlider(
                     .padding(bottom = 4.dp),
                 contentAlignment = Alignment.Center
             ) {
-                label(tickValues[sliderIndex.roundToInt()])
+                if (tickValues[sliderIndex.roundToInt()] > 0) {
+                    label(tickValues[sliderIndex.roundToInt()])
+                }
             }
         }
 
@@ -87,7 +86,11 @@ fun CustomSlider(
             steps = tickValues.size - 2,
             enabled = enabled,
             thumb = {
-                thumb(tickValues[sliderIndex.roundToInt()])
+                if (tickValues[sliderIndex.roundToInt()] > 0) {
+                    thumb(tickValues[sliderIndex.roundToInt()].toString())
+                }else {
+                    thumb("")
+                }
             },
             track = { sliderState ->
                 track(sliderState)
@@ -146,15 +149,15 @@ object CustomSliderDefaults {
     }
 
     @Composable
-    fun Indicator(indicatorValue: String) {
+    fun Indicator(indicatorValue: Int) {
         Text(
-            text = "$indicatorValue km",
+            text = if (indicatorValue > 0) "$indicatorValue km" else "",
             style = MaterialTheme.typography.labelSmall
         )
     }
 
     @Composable
     fun Label(labelValue: String) {
-        Text("${labelValue} km", style = MaterialTheme.typography.bodySmall)
+        Text("$labelValue km", style = MaterialTheme.typography.bodySmall)
     }
 }
