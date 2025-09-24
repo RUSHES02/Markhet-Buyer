@@ -71,7 +71,7 @@ fun CircularCropTile(
 			.clickable {
 				onClick(isSelected)
 			}
-			.padding(10.dp),
+			.padding(4.dp),
 		contentAlignment = Alignment.Companion.Center
 	) {
 		Image(

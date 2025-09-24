@@ -10,11 +10,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.FlowRowOverflow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -23,9 +20,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -39,8 +38,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -48,6 +50,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import enp.oneroot.marketplace.R
 import enp.oneroot.marketplace.analytics.Analytics
 import enp.oneroot.marketplace.core.domain.CropTypes
@@ -57,9 +60,6 @@ import enp.oneroot.marketplace.core.presentation.components.CustomButton
 import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.marketplace.core.presentation.utils.DateCalculator
 import enp.oneroot.marketplace.core.presentation.utils.getCropName
-import enp.oneroot.marketplace.home.domain.modal.Coordinates
-import enp.oneroot.marketplace.orders.domain.modal.PurchaseOrder
-import enp.oneroot.marketplace.orders.presentation.components.CompanyOverview
 import enp.oneroot.marketplace.orders.presentation.components.InterestedDialogBox
 import enp.oneroot.marketplace.orders.presentation.mappers.toOrdersOverview
 import enp.oneroot.marketplace.orders.presentation.modal.CompanyDetails
@@ -70,6 +70,8 @@ import enp.oneroot.marketplace.ui.theme.accentColor1
 import enp.oneroot.marketplace.ui.theme.greyPrimary2
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary1
+import enp.oneroot.marketplace.ui.theme.greySecondary2
+import enp.oneroot.marketplace.ui.theme.greyTertiary2
 import enp.oneroot.marketplace.ui.theme.orangeTrans1
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2
@@ -334,38 +336,19 @@ fun OrderCard(
             .background(secondaryColor2Trans1)
             .padding(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.SpaceBetween
     ) {
         Row(
             modifier = Modifier
                 .wrapContentHeight()
                 .fillMaxWidth(),
-            horizontalArrangement = Arrangement.End,
+            horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(50f))
-                    .background(accentColor1)
-                    .padding(horizontal = 8.dp, vertical = 2.dp),
-                text = stringResource(
-                    R.string.expires_in_days,
-                    DateCalculator.daysLeft(orderOverview.expiresAt),
-                ),
-                style = MaterialTheme.typography.labelSmall,
-                color = greyPrimary2
-            )
-        }
-        Column(
-            modifier = Modifier
-                .width(IntrinsicSize.Max),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            Column(
+            Row(
                 modifier = Modifier
                     .wrapContentHeight(),
-                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 CircularCropTile(
                     modifier = Modifier
@@ -384,6 +367,26 @@ fun OrderCard(
                 )
             }
 
+            Text(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(50f))
+                    .background(accentColor1)
+                    .padding(horizontal = 8.dp, vertical = 2.dp),
+                text = stringResource(
+                    R.string.expires_in_days,
+                    DateCalculator.daysLeft(orderOverview.expiresAt),
+                ),
+                style = MaterialTheme.typography.labelSmall,
+                color = greyPrimary2
+            )
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
             Text(
                 text = "${orderOverview.unit} ${orderOverview.measure}",
                 style = MaterialTheme.typography.labelLarge,
@@ -422,7 +425,7 @@ fun OrderCard(
                         .clip(RoundedCornerShape(20f))
                         .background(orangeTrans1)
                         .padding(horizontal = 4.dp),
-                    text = orderOverview.measure.toString(),
+                    text = orderOverview.measure,
                     style = MaterialTheme.typography.bodyLarge,
                     color = greyPrimary2,
                     maxLines = 1,
@@ -431,85 +434,235 @@ fun OrderCard(
             }
 
             Row(
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = "₹ ${orderOverview.priceRate}",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = greyPrimary2,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(20f))
-                        .background(secondaryColor2Trans2)
-                        .padding(4.dp)
-                )
-
-                Text(
-                    text = "/",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = greyPrimary3
-                )
-
-                Text(
-                    text = orderOverview.priceMeasure,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = greyPrimary2,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(20f))
-                        .background(secondaryColor2Trans2)
-                        .padding(4.dp)
-                )
-            }
-
-            if ((orderOverview.cropType == CropTypes.MAIZE || orderOverview.cropType == CropTypes.SUNFLOWER) && orderOverview.moisturePercent != null) {
-                Text(
-                    text = "${stringResource(R.string.moisture)}: ${orderOverview.moisturePercent}%",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = greyPrimary2,
-                    textAlign = TextAlign.Center
-                )
-            }else if ((orderOverview.cropType != CropTypes.MAIZE && orderOverview.cropType != CropTypes.SUNFLOWER) && orderOverview.infoList.isNotEmpty()) {
-                FlowRow  (
-                    modifier = Modifier
-                        .height(IntrinsicSize.Min),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                    overflow = FlowRowOverflow.Clip
-                ) {
-                    orderOverview.infoList.forEachIndexed { i, info ->
-                        Row(
-                            modifier = Modifier
-                                .height(IntrinsicSize.Min),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Text(
-                                text = info,
-                                style = MaterialTheme.typography.titleMedium,
-                                color = greyPrimary3
-                            )
-                            // display the divider after each sub-heading except the last one
-                            if (i != orderOverview.infoList.lastIndex) {
-                                VerticalDivider(
-                                    thickness = 2.dp,
-                                    color = greyPrimary3,
+                if ((orderOverview.cropType == CropTypes.MAIZE || orderOverview.cropType == CropTypes.SUNFLOWER) && orderOverview.moisturePercent != null) {
+                    Text(
+                        text = "${stringResource(R.string.moisture)}: ${orderOverview.moisturePercent}%",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = greyPrimary2,
+                        textAlign = TextAlign.Center
+                    )
+                }else if ((orderOverview.cropType != CropTypes.MAIZE && orderOverview.cropType != CropTypes.SUNFLOWER) && orderOverview.infoList.isNotEmpty()) {
+                    Row (
+                        modifier = Modifier
+                            .height(IntrinsicSize.Min),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        orderOverview.infoList.forEachIndexed { i, info ->
+                            Row(
+                                modifier = Modifier
+                                    .height(IntrinsicSize.Min),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text(
+                                    text = info,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = greyPrimary3
                                 )
+                                // display the divider after each sub-heading except the last one
+                                if (i != orderOverview.infoList.lastIndex) {
+                                    VerticalDivider(
+                                        thickness = 2.dp,
+                                        color = greyPrimary3,
+                                    )
+                                }
                             }
                         }
                     }
                 }
+
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "₹ ${orderOverview.priceRate}",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = greyPrimary2,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(20f))
+                            .background(secondaryColor2Trans2)
+                            .padding(4.dp)
+                    )
+
+                    Text(
+                        text = "/",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = greyPrimary3
+                    )
+
+                    Text(
+                        text = orderOverview.priceMeasure,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = greyPrimary2,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(20f))
+                            .background(secondaryColor2Trans2)
+                            .padding(4.dp)
+                    )
+                }
             }
 
-            HorizontalDivider(
-                color = secondaryColor2,
-                thickness = 1.dp
-            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ) {
+                HorizontalDivider(
+                    color = secondaryColor2,
+                    thickness = 1.dp
+                )
+
+                Text(
+                    text = stringResource(R.string.delivered_at_location),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = greySecondary2,
+                    fontSize = 10.sp,
+                    lineHeight = 10.sp,
+                    overflow = TextOverflow.Ellipsis,
+                    maxLines = 1,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(20f))
+                        .background(secondaryColor2Trans2)
+                        .padding(6.dp)
+                )
+            }
         }
 
-        CompanyOverview(
-            modifier = Modifier,
-            companyOverview = orderOverview.companyDetails
-        )
+        //company details
+        Row(
+            modifier = Modifier
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Row(
+                modifier = modifier
+                    .height(IntrinsicSize.Min)
+                    .weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Column {
+                    AsyncImage(
+                        model = orderOverview.companyDetails.companyLogo,
+                        contentDescription = null,
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .background(greyTertiary2),
+                        placeholder = painterResource(R.drawable.img_user), // local drawable
+                        error = painterResource(R.drawable.img_user), // optional error image
+                    )
+                }
+
+                Column(
+                    modifier = Modifier
+                        .width(IntrinsicSize.Max)
+                        .padding(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Row(
+                        modifier = Modifier,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        if (orderOverview.companyDetails.isVerified) { // if the farmer is verified
+                            Icon(
+                                modifier = Modifier
+                                    .size(10.dp),
+                                imageVector = ImageVector.vectorResource(id = R.drawable.ic_verify),
+                                contentDescription = "Verified Company",
+                                tint = secondaryColor1
+                            )
+                        }
+
+                        Text(
+                            text = orderOverview.companyDetails.companyName,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = greySecondary2,
+                            fontSize = 10.sp,
+                            lineHeight = 10.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+
+                    Row(
+                        modifier = Modifier
+                            .height(IntrinsicSize.Min),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        // village text
+                        Text(
+                            text = orderOverview.companyDetails.location,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = greySecondary2,
+                            fontSize = 10.sp,
+                            lineHeight = 10.sp,
+                            overflow = TextOverflow.Ellipsis,
+                            maxLines = 1
+                        )
+                    }
+                }
+            }
+
+            Column(
+                modifier = Modifier
+                    .width(IntrinsicSize.Max)
+                    .padding(4.dp)
+                    .weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+                horizontalAlignment = Alignment.End
+            ) {
+                Row(
+                    modifier = Modifier
+                        .height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                )  {
+                    Icon(
+                        modifier = Modifier
+                            .size(12.dp),
+                        imageVector = ImageVector.vectorResource(id = R.drawable.ic_location),
+                        contentDescription = "Location",
+                        tint = secondaryColor1
+                    )
+                    Text(
+                        text = "${orderOverview.companyDetails.distance} ${stringResource(R.string.km_away)}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = greyPrimary2,
+                        overflow = TextOverflow.Ellipsis,
+                        maxLines = 1,
+                        fontWeight = FontWeight.Medium,
+                        fontSize = 12.sp,
+                        lineHeight = 12.sp,
+                        modifier = Modifier
+                    )
+                }
+
+                Row(
+                    modifier = Modifier,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "From your location",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontSize = 8.sp,
+                        lineHeight = 8.sp,
+                        color = greyPrimary3
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -624,41 +777,41 @@ private fun OrderCardPreview() {
     )
 }
 
-@Preview
-@Composable
-private fun OrderDetailsScreenPreview() {
-    OrderDetailsScreen(
-        orderId = "1",
-        orderDetailState = OrderDetailState(
-            loading = false,
-            orderDetail = PurchaseOrder(
-                id = "",
-                cropType = CropTypes.TENDER_COCONUT,
-                companyName = "Company Name",
-                companyLogo = "",
-                isActive = true,
-                isVerified = true,
-                distance = 0.0,
-                measure = "Tons",
-                minQuantity = 30f,
-                unit = "7000",
-                moisturePercent = 8.0f,
-                priceMeasure = "kg",
-                priceRate = 30f,
-                expiresAt = "2023-10-10",
-                coordinates = Coordinates(),
-                village = "village",
-                district = "district",
-                taluk = "taluk",
-                createdAt = "TODO()",
-                updatedAt = "TODO()"
-            )
-        ),
-        getOrders = {},
-        onBack = {},
-        onInterested = {a, b, c ->
-
-        },
-        interestedState = InterestedState()
-    )
-}
+//@Preview
+//@Composable
+//private fun OrderDetailsScreenPreview() {
+//    OrderDetailsScreen(
+//        orderId = "1",
+//        orderDetailState = OrderDetailState(
+//            loading = false,
+//            orderDetail = PurchaseOrder(
+//                id = "",
+//                cropType = CropTypes.TENDER_COCONUT,
+//                companyName = "Company Name",
+//                companyLogo = "",
+//                isActive = true,
+//                isVerified = true,
+//                distance = 0.0,
+//                measure = "Tons",
+//                minQuantity = 30f,
+//                unit = "7000",
+//                moisturePercent = 8.0f,
+//                priceMeasure = "kg",
+//                priceRate = 30f,
+//                expiresAt = "2023-10-10",
+//                coordinates = Coordinates(),
+//                village = "village",
+//                district = "district",
+//                taluk = "taluk",
+//                createdAt = "TODO()",
+//                updatedAt = "TODO()"
+//            )
+//        ),
+//        getOrders = {},
+//        onBack = {},
+//        onInterested = {a, b, c ->
+//
+//        },
+//        interestedState = InterestedState()
+//    )
+//}
