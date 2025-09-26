@@ -105,3 +105,59 @@ val Typography = Typography(
 		letterSpacing = 0.sp
 	),
 )
+
+val Typography.inputFieldLabel: TextStyle
+    get() = TextStyle(
+        fontFamily = RobotoFont,
+        fontWeight = FontWeight.Medium,
+        fontSize = 14.sp,
+        lineHeight = 19.sp
+    )
+
+val Typography.labelMedSmall: TextStyle
+    get() = TextStyle(
+        fontFamily = RobotoFont,
+        fontWeight = FontWeight.Medium,
+        fontSize = 10.sp,
+        lineHeight = 10.sp
+    )
+
+val Typography.buttonText: TextStyle
+    get() = TextStyle(
+        fontFamily = RobotoFont,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 16.sp,
+        lineHeight = 16.sp
+    )
+
+val Typography.progressTacker: TextStyle
+    get() = TextStyle(
+        fontFamily = RobotoFont,
+        fontWeight = FontWeight.Medium,
+        fontSize = 12.sp,
+        lineHeight = 12.sp
+    )
+
+val Typography.hintBold: TextStyle
+    get() = TextStyle(
+        fontFamily = RobotoFont,
+        fontWeight = FontWeight.Bold,
+        fontSize = 12.sp,
+        lineHeight = 16.sp
+    )
+
+val Typography.small: TextStyle
+    get() = TextStyle(
+        fontFamily = RobotoFont,
+        fontWeight = FontWeight.Medium,
+        fontSize = 8.sp,
+        lineHeight = 8.sp
+    )
+
+val Typography.switch: TextStyle
+    get() = TextStyle(
+        fontFamily = RobotoFont,
+        fontWeight = FontWeight.Normal,
+        fontSize = 8.sp,
+        lineHeight = 8.sp
+    )

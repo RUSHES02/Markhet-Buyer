@@ -215,4 +215,5 @@
     <string name="interested">I am Interested</string>
     <string name="moisture_label">Crop Moisture Percentage</string>
     <string name="interested_sccess_msg">Interest added, Our support will contact you soon</string>
+    <string name="from_your_location">From your location</string>
 </resources>

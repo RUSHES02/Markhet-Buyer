@@ -47,10 +47,14 @@ import enp.oneroot.marketplace.orders.presentation.modal.OrdersOverview
 import enp.oneroot.marketplace.ui.theme.accentColor1
 import enp.oneroot.marketplace.ui.theme.greyPrimary2
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
+import enp.oneroot.marketplace.ui.theme.inputFieldLabel
+import enp.oneroot.marketplace.ui.theme.labelMedSmall
+import enp.oneroot.marketplace.ui.theme.progressTacker
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans2
+import enp.oneroot.marketplace.ui.theme.small
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -101,7 +105,7 @@ fun OrdersOverview(
                         text = stringResource(R.string.minimum_qty),
                         maxLines = 1,
                         softWrap = true,
-                        style = MaterialTheme.typography.labelSmall,
+                        style = MaterialTheme.typography.labelMedSmall,
                         color = greyPrimary3
                     )
 
@@ -114,7 +118,7 @@ fun OrdersOverview(
 
                     Text(
                         text = ordersOverview.measure,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.progressTacker,
                         fontSize = 12.sp,
                         color = greyPrimary3
                     )
@@ -135,7 +139,7 @@ fun OrdersOverview(
                         text = stringResource(R.string.total_qty),
                         maxLines = 1,
                         softWrap = true,
-                        style = MaterialTheme.typography.labelSmall,
+                        style = MaterialTheme.typography.small,
                         color = greyPrimary3
                     )
 
@@ -148,7 +152,7 @@ fun OrdersOverview(
 
                     Text(
                         text = ordersOverview.measure,
-                        style = MaterialTheme.typography.labelSmall,
+                        style = MaterialTheme.typography.small,
                         color = greyPrimary3
                     )
                 }
@@ -185,7 +189,7 @@ fun OrdersOverview(
                             R.string.expires_in_days,
                             DateCalculator.daysLeft(ordersOverview.expiresAt),
                         ),
-                        style = MaterialTheme.typography.labelSmall,
+                        style = MaterialTheme.typography.labelMedSmall,
                         color = greyPrimary2
                     )
                 }
@@ -199,7 +203,7 @@ fun OrdersOverview(
                     ) {
                         Text(
                             text = "${stringResource(R.string.moisture)}: ${ordersOverview.moisturePercent}%",
-                            style = MaterialTheme.typography.headlineSmall,
+                            style = MaterialTheme.typography.inputFieldLabel,
                             color = greyPrimary2,
                             fontWeight = FontWeight.Medium
                         )
@@ -262,7 +266,7 @@ fun OrdersOverview(
 
                     Text(
                         text = ordersOverview.priceMeasure,
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.progressTacker,
                         color = greyPrimary2,
                         modifier = Modifier
                             .clip(RoundedCornerShape(20f))

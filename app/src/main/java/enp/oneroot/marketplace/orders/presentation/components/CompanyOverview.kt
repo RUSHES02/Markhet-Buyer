@@ -34,7 +34,11 @@ import enp.oneroot.marketplace.ui.theme.greyPrimary2
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.greyTertiary2
+import enp.oneroot.marketplace.ui.theme.hintBold
+import enp.oneroot.marketplace.ui.theme.labelMedSmall
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
+import enp.oneroot.marketplace.ui.theme.small
+import enp.oneroot.marketplace.ui.theme.switch
 
 @Composable
 fun CompanyOverview(
@@ -69,21 +73,6 @@ fun CompanyOverview(
             horizontalAlignment = Alignment.Start
         ) {
             Row(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(R.string.delivered_at_location),
-                    style = MaterialTheme.typography.labelSmall,
-                    fontSize = 8.sp,
-                    lineHeight = 8.sp,
-                    color = greyPrimary3
-                )
-            }
-
-            Row(
                 modifier = Modifier,
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -100,12 +89,25 @@ fun CompanyOverview(
 
                 Text(
                     text = companyOverview.companyName,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.labelMedSmall,
                     color = greySecondary2,
-                    fontSize = 10.sp,
-                    lineHeight = 10.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(R.string.delivered_at_location),
+                    style = MaterialTheme.typography.switch,
+                    fontSize = 8.sp,
+                    lineHeight = 8.sp,
+                    color = greyPrimary3
                 )
             }
 
@@ -125,10 +127,8 @@ fun CompanyOverview(
                 // village text
                 Text(
                     text = companyOverview.location,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.small,
                     color = greySecondary2,
-                    fontSize = 10.sp,
-                    lineHeight = 10.sp,
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 1
                 )
@@ -137,13 +137,10 @@ fun CompanyOverview(
             Row {
                 Text(
                     text = "${companyOverview.distance} ${stringResource(R.string.km_away)}",
-                    style = MaterialTheme.typography.labelSmall,
+                    style = MaterialTheme.typography.labelMedSmall,
                     color = greyPrimary2,
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 1,
-                    fontWeight = FontWeight.Medium,
-                    fontSize = 12.sp,
-                    lineHeight = 12.sp,
                     modifier = Modifier
                 )
             }

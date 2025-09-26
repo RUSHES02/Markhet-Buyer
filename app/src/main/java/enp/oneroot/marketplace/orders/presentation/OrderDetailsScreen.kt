@@ -67,16 +67,22 @@ import enp.oneroot.marketplace.orders.presentation.modal.OrdersOverview
 import enp.oneroot.marketplace.orders.presentation.state.InterestedState
 import enp.oneroot.marketplace.orders.presentation.state.OrderDetailState
 import enp.oneroot.marketplace.ui.theme.accentColor1
+import enp.oneroot.marketplace.ui.theme.buttonText
 import enp.oneroot.marketplace.ui.theme.greyPrimary2
 import enp.oneroot.marketplace.ui.theme.greyPrimary3
 import enp.oneroot.marketplace.ui.theme.greySecondary1
 import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.greyTertiary2
+import enp.oneroot.marketplace.ui.theme.hintBold
+import enp.oneroot.marketplace.ui.theme.inputFieldLabel
+import enp.oneroot.marketplace.ui.theme.labelMedSmall
 import enp.oneroot.marketplace.ui.theme.orangeTrans1
+import enp.oneroot.marketplace.ui.theme.progressTacker
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans2
+import enp.oneroot.marketplace.ui.theme.small
 import enp.oneroot.marketplace.ui.theme.surfaceColor
 import org.koin.compose.koinInject
 
@@ -336,7 +342,7 @@ fun OrderCard(
             .background(secondaryColor2Trans1)
             .padding(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceBetween
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Row(
             modifier = Modifier
@@ -360,7 +366,7 @@ fun OrderCard(
                 Text(
                     text = getCropName(orderOverview.cropType, lngTag),
                     modifier = Modifier,
-                    style = MaterialTheme.typography.labelMedium,
+                    style = MaterialTheme.typography.inputFieldLabel,
                     color = greyPrimary3,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -376,7 +382,7 @@ fun OrderCard(
                     R.string.expires_in_days,
                     DateCalculator.daysLeft(orderOverview.expiresAt),
                 ),
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.inputFieldLabel,
                 color = greyPrimary2
             )
         }
@@ -389,7 +395,7 @@ fun OrderCard(
         ) {
             Text(
                 text = "${orderOverview.unit} ${orderOverview.measure}",
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.buttonText,
                 color = greyPrimary2,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -402,7 +408,7 @@ fun OrderCard(
             ) {
                 Text(
                     text = "Minimum Quantity",
-                    style = MaterialTheme.typography.labelSmall,
+                    style = MaterialTheme.typography.progressTacker,
                     color = greyPrimary2,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -412,9 +418,9 @@ fun OrderCard(
                     modifier = Modifier
                         .clip(RoundedCornerShape(20f))
                         .background(orangeTrans1)
-                        .padding(horizontal = 4.dp),
+                        .padding(4.dp),
                     text = orderOverview.minQuantity.toString(),
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = MaterialTheme.typography.hintBold,
                     color = greyPrimary2,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -424,9 +430,9 @@ fun OrderCard(
                     modifier = Modifier
                         .clip(RoundedCornerShape(20f))
                         .background(orangeTrans1)
-                        .padding(horizontal = 4.dp),
+                        .padding(4.dp),
                     text = orderOverview.measure,
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = MaterialTheme.typography.hintBold,
                     color = greyPrimary2,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -443,7 +449,7 @@ fun OrderCard(
                     Text(
                         text = "${stringResource(R.string.moisture)}: ${orderOverview.moisturePercent}%",
                         style = MaterialTheme.typography.labelMedium,
-                        color = greyPrimary2,
+                        color = greyPrimary3,
                         textAlign = TextAlign.Center
                     )
                 }else if ((orderOverview.cropType != CropTypes.MAIZE && orderOverview.cropType != CropTypes.SUNFLOWER) && orderOverview.infoList.isNotEmpty()) {
@@ -482,7 +488,7 @@ fun OrderCard(
                 ) {
                     Text(
                         text = "₹ ${orderOverview.priceRate}",
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.hintBold,
                         color = greyPrimary2,
                         modifier = Modifier
                             .clip(RoundedCornerShape(20f))
@@ -498,7 +504,7 @@ fun OrderCard(
 
                     Text(
                         text = orderOverview.priceMeasure,
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.progressTacker,
                         color = greyPrimary2,
                         modifier = Modifier
                             .clip(RoundedCornerShape(20f))
@@ -520,10 +526,8 @@ fun OrderCard(
 
                 Text(
                     text = stringResource(R.string.delivered_at_location),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.small,
                     color = greySecondary2,
-                    fontSize = 10.sp,
-                    lineHeight = 10.sp,
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 1,
                     modifier = Modifier
@@ -585,7 +589,7 @@ fun OrderCard(
 
                         Text(
                             text = orderOverview.companyDetails.companyName,
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.hintBold,
                             color = greySecondary2,
                             fontSize = 10.sp,
                             lineHeight = 10.sp,
@@ -603,10 +607,8 @@ fun OrderCard(
                         // village text
                         Text(
                             text = orderOverview.companyDetails.location,
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.labelMedSmall,
                             color = greySecondary2,
-                            fontSize = 10.sp,
-                            lineHeight = 10.sp,
                             overflow = TextOverflow.Ellipsis,
                             maxLines = 1
                         )
@@ -637,13 +639,10 @@ fun OrderCard(
                     )
                     Text(
                         text = "${orderOverview.companyDetails.distance} ${stringResource(R.string.km_away)}",
-                        style = MaterialTheme.typography.labelSmall,
+                        style = MaterialTheme.typography.hintBold,
                         color = greyPrimary2,
                         overflow = TextOverflow.Ellipsis,
                         maxLines = 1,
-                        fontWeight = FontWeight.Medium,
-                        fontSize = 12.sp,
-                        lineHeight = 12.sp,
                         modifier = Modifier
                     )
                 }
@@ -654,8 +653,8 @@ fun OrderCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "From your location",
-                        style = MaterialTheme.typography.labelSmall,
+                        text = stringResource(R.string.from_your_location),
+                        style = MaterialTheme.typography.labelMedSmall,
                         fontSize = 8.sp,
                         lineHeight = 8.sp,
                         color = greyPrimary3
