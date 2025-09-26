@@ -214,4 +214,6 @@
     <string name="help">ಸಹಾಯ?</string>
     <string name="interested">ನನಗೆ ಆಸಕ್ತಿ ಇದೆ</string>
     <string name="moisture_label">ಬೆಳೆ ತೇವಾಂಶ ಶೇಕಡಾವಾರು</string>
+    <string name="interested_sccess_msg">ಆಸಕ್ತಿ ಸೇರಿಸಲಾಗಿದೆ, ನಮ್ಮ ಸಹಾಯ ತಂಡವು ಶೀಘ್ರದಲ್ಲೇ ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸುತ್ತದೆ</string>
+    <string name="from_your_location">ನಿಮ್ಮ ಸ್ಥಳದಿಂದ</string>
 </resources>

@@ -214,4 +214,6 @@
     <string name="help">సాయం?</string>
     <string name="interested">నేను ఈ ఆర్డర్ చేస్తాను.</string>
     <string name="moisture_label">పంట తేమ శాతం</string>
+    <string name="interested_sccess_msg">ఆసక్తి చేర్చబడింది, మా సహాయ బృందం త్వరలోనే మిమ్మల్ని సంప్రదిస్తుంది</string>
+    <string name="from_your_location">మీ స్థానంలో నుండి</string>
 </resources>

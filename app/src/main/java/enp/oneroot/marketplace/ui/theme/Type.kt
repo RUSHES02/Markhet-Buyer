@@ -161,3 +161,11 @@ val Typography.switch: TextStyle
         fontSize = 8.sp,
         lineHeight = 8.sp
     )
+
+val Typography.inputPlaceholder: TextStyle
+    get() = TextStyle(
+        fontFamily = RobotoFont,
+        fontWeight = FontWeight.Normal,
+        fontSize = 14.sp,
+        lineHeight = 16.sp
+    )

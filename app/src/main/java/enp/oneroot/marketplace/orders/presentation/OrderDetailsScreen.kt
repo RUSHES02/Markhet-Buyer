@@ -75,6 +75,7 @@ import enp.oneroot.marketplace.ui.theme.greySecondary2
 import enp.oneroot.marketplace.ui.theme.greyTertiary2
 import enp.oneroot.marketplace.ui.theme.hintBold
 import enp.oneroot.marketplace.ui.theme.inputFieldLabel
+import enp.oneroot.marketplace.ui.theme.inputPlaceholder
 import enp.oneroot.marketplace.ui.theme.labelMedSmall
 import enp.oneroot.marketplace.ui.theme.orangeTrans1
 import enp.oneroot.marketplace.ui.theme.progressTacker
@@ -719,7 +720,7 @@ fun DetailBox(
                 Text(
                     text = if (expanded) stringResource(R.string.read_less) else stringResource(R.string.read_more),
                     color = secondaryColor1,
-                    style = MaterialTheme.typography.labelMedium,
+                    style = MaterialTheme.typography.inputPlaceholder,
                     modifier = Modifier
                         .padding(top = 4.dp)
                         .clickable { expanded = !expanded }

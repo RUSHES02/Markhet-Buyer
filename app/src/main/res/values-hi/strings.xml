@@ -214,4 +214,6 @@
     <string name="help">मदद?</string>
     <string name="interested">मुझे रुचि है</string>
     <string name="moisture_label">फसल की नमी प्रतिशत</string>
+    <string name="interested_sccess_msg">रुचि जोड़ दी गई है, हमारा समर्थन दल जल्द ही आपसे संपर्क करेगा</string>
+    <string name="from_your_location">आपके स्थान से</string>
 </resources>

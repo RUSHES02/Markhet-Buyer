@@ -214,4 +214,6 @@
     <string name="help">உதவி?</string>
     <string name="interested">எனக்கு விருப்பம் உள்ளது</string>
     <string name="moisture_label">பயிர் ஈரப்பதம் சதவீதம்</string>
+    <string name="interested_sccess_msg">ஆர்வம் சேர்க்கப்பட்டது, எங்கள் ஆதரவு குழு விரைவில் உங்களை தொடர்பு கொள்ளும்</string>
+    <string name="from_your_location">உங்கள் இருப்பிடத்திலிருந்து</string>
 </resources>
