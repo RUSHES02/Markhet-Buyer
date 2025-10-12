@@ -25,6 +25,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
+import enp.oneroot.marketplace.ui.theme.colorTransparent
+import enp.oneroot.marketplace.ui.theme.greyPrimary2
 import enp.oneroot.marketplace.ui.theme.secondaryColor1
 import enp.oneroot.marketplace.ui.theme.secondaryColor2
 import enp.oneroot.marketplace.ui.theme.secondaryColor2Trans2
@@ -50,7 +52,7 @@ fun CustomSlider(
         CustomSliderDefaults.Indicator(indicatorValue = it)
     },
     label: @Composable (labelValue: Int) -> Unit = {
-        CustomSliderDefaults.Label(labelValue = it.toString())
+        CustomSliderDefaults.Label(labelValue = it)
     }
 ) {
     require(tickValues.isNotEmpty()) { "tickValues must not be empty" }
@@ -68,9 +70,7 @@ fun CustomSlider(
                     .padding(bottom = 4.dp),
                 contentAlignment = Alignment.Center
             ) {
-                if (tickValues[sliderIndex.roundToInt()] > 0) {
                     label(tickValues[sliderIndex.roundToInt()])
-                }
             }
         }
 
@@ -157,7 +157,11 @@ object CustomSliderDefaults {
     }
 
     @Composable
-    fun Label(labelValue: String) {
-        Text("$labelValue km", style = MaterialTheme.typography.bodySmall)
+    fun Label(labelValue: Int) {
+        Text(
+            text = "$labelValue km",
+            style = MaterialTheme.typography.bodySmall,
+            color = if (labelValue > 0) greyPrimary2 else colorTransparent
+        )
     }
 }

@@ -115,9 +115,9 @@ class HomeRepositoryImpl(
 	 *         This likely indicates a data integrity issue or an unexpected state in the data source.
 	 *         The exception is re-thrown to propagate the error to the caller.
 	 */
-	override suspend fun getBuyerDetails(): Flow<Buyer> {
-        val buyer = buyerDao.getBuyerDetails().map { it.toBuyer() }
-        val buyerResult = homeDataSource.getBuyer(buyer.map { it.id }.first())
+	override suspend fun getBuyerDetails(): Buyer {
+        val buyer = buyerDao.getBuyerDetails().map { it.toBuyer() }.first()
+        val buyerResult = homeDataSource.getBuyer(buyer.id)
         buyerResult.onSuccess { buyer ->
             Log.d("homeRepository", "UpdateBuyer: ${buyer.userPlan}")
             Log.d("homeRepository", "UpdateBuyerEntity: ${buyer.toBuyerEntity().userPlan}")

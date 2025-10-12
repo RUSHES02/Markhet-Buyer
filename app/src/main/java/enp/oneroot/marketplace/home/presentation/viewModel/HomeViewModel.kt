@@ -79,10 +79,8 @@ class HomeViewModel (
 		viewModelScope.launch(Dispatchers.IO) {
 			val isConnected = networkMonitor.isConnected.value
 
-			homeRepository.getBuyerDetails().collect { buyer ->
-				_buyerFlow.value = buyer
-                Log.d("homeRepository", "VIewModel: ${buyer.userPlan}")
-			}
+			val buyer = homeRepository.getBuyerDetails()
+            _buyerFlow.update { buyer }
 //			Log.d("homeViewModel", "UpdateBuyer: 3")
 //			homeRepository.updateBuyer(buyerFlow.value.id)
 //			homeRepository.getBuyerDetails().collect { buyer ->

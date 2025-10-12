@@ -37,10 +37,8 @@ class OrdersViewModel(
     var initialize = MutableStateFlow(true)
     fun getBuyerDetails(){
         viewModelScope.launch(Dispatchers.IO) {
-            homeRepository.getBuyerDetails().collect { buyer ->
-                _buyerFlow.value = buyer
-                Log.d("ratesViewModel", "cropList: ${buyer.crops}")
-            }
+            val buyers = homeRepository.getBuyerDetails()
+            _buyerFlow.update { buyers }
         }
     }
 

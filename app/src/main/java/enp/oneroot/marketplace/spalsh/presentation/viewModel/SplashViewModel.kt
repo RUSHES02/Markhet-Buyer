@@ -35,10 +35,8 @@ class SplashViewModel(
 					}
 
 
-					homeRepository.getBuyerDetails().collect { buyer ->
-						val userId = buyer.id
-						userId?.let { splashRepository.userActivity(userId) }
-					}
+					val buyer = homeRepository.getBuyerDetails()
+                    splashRepository.userActivity(buyer.id)
 				}
 				.onError {error ->
 					_verifyTokenState.update {
