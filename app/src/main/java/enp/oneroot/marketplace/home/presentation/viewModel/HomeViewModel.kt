@@ -9,7 +9,6 @@ import enp.oneroot.marketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.marketplace.core.data.local.BuyerCoordinateManager
 import enp.oneroot.marketplace.core.data.local.CropTypeManager
 import enp.oneroot.marketplace.core.data.local.LastSessionManager
-import enp.oneroot.marketplace.core.data.local.mapper.toBuyerEntity
 import enp.oneroot.marketplace.core.domain.CropTypes
 import enp.oneroot.marketplace.core.domain.modal.Buyer
 import enp.oneroot.marketplace.core.domain.util.ErrorEvent
@@ -77,10 +76,40 @@ class HomeViewModel (
 	var initialize = MutableStateFlow(true)
 	fun getBuyerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {
-			val isConnected = networkMonitor.isConnected.value
-
-			val buyer = homeRepository.getBuyerDetails()
-            _buyerFlow.update { buyer }
+            _buyerFlow.update { it.copy(loading = true) }
+			homeRepository
+                .getBuyerDetails()
+                .onSuccess { buyer ->
+                    _buyerFlow.update {
+                        it.copy(
+                            loading = false,
+                            success = true,
+                            crops = buyer.crops,
+                            id = buyer.id,
+                            isVerified = buyer.isVerified,
+                            identity = buyer.identity,
+                            language = buyer.language,
+                            mobileNumber = buyer.mobileNumber,
+                            name = buyer.name,
+                            pincode = buyer.pincode,
+                            taluk = buyer.pincode,
+                            village = buyer.village,
+                            district = buyer.district,
+                            state = buyer.state,
+                            profileImage = buyer.profileImage,
+                            score = buyer.score,
+                            userPlan = buyer.userPlan,
+                        )
+                    }
+                }
+                .onError {
+                    _buyerFlow.update {
+                        it.copy(
+                            loading = false,
+                            success = false
+                        )
+                    }
+                }
 //			Log.d("homeViewModel", "UpdateBuyer: 3")
 //			homeRepository.updateBuyer(buyerFlow.value.id)
 //			homeRepository.getBuyerDetails().collect { buyer ->
@@ -361,16 +390,17 @@ class HomeViewModel (
 	
 	private val _getCropState = MutableStateFlow(GetCropState<Crop>())
 	val getCropState = _getCropState.asStateFlow()
-	fun getCropById(id: String, selctedCropType: CropTypes){
+	fun getCropById(id: String, selectedCropType: CropTypes){
 		viewModelScope.launch(Dispatchers.IO){
-			if (buyerFlow.value.crops.contains(selctedCropType)) {
-				cropTypeManager.saveCropType(selctedCropType)
+            Log.d("homeViewModel", "getCropById:  $id || $selectedCropType")
+			if (buyerFlow.value.crops.contains(selectedCropType)) {
+				cropTypeManager.saveCropType(selectedCropType)
 				cropType.update {
 					cropTypeManager.getCropType()
 				}
 				_getCropState.update { it.copy(loading = true) }
 				homeRepository
-					.getCropById(id, selctedCropType)
+					.getCropById(id, selectedCropType)
 					.onSuccess { crop ->
 						_getCropState.update {
 							it.copy(

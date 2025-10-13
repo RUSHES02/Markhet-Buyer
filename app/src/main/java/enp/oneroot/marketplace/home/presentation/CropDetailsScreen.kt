@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.home.presentation
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.fillMaxSize
@@ -51,7 +52,8 @@ fun CropDetailsScreen(
 			id = cropId,
 			cropType = cropType,
 			getCropById = { id, cropType ->
-				getCropById(id, cropType)
+                Log.d("CropDetailsScreen", "getCropById:  $id || $cropType")
+                getCropById(id, cropType)
 			},
 			cropState = cropState,
             callState = callState,

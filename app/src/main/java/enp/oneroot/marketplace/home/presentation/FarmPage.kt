@@ -108,6 +108,7 @@ fun FarmPage(
 		mutableStateOf(cropState.crop)
 	}
 	LaunchedEffect(Unit) {
+        Log.d("FarmPage", "getCropById:  $id || $cropType")
 		getCropById(id, cropType)
 	}
 	var isLoading by remember {

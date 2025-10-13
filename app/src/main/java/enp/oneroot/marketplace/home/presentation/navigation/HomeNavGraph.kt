@@ -1,6 +1,7 @@
 package enp.oneroot.marketplace.home.presentation.navigation
 
 import android.os.Build
+import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.LaunchedEffect
@@ -16,8 +17,6 @@ import enp.oneroot.marketplace.bookings.presentation.CreateBookingScreen
 import enp.oneroot.marketplace.bookings.presentation.viewModel.CreateBookingViewModel
 import enp.oneroot.marketplace.core.data.fcm.NotificationRoutes
 import enp.oneroot.marketplace.core.domain.CropTypes
-import enp.oneroot.marketplace.core.presentation.navigation.AuthenticationGraph
-import enp.oneroot.marketplace.core.presentation.navigation.SplashScreen
 import enp.oneroot.marketplace.core.presentation.navigation.sharedViewModel
 import enp.oneroot.marketplace.home.presentation.CropDetailsScreen
 import enp.oneroot.marketplace.home.presentation.FiltersScreen
@@ -46,7 +45,7 @@ fun NavGraphBuilder.homeNavGraph(
 		composable<Home>{ entry ->
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
 			// State variables for the home tab of the app.
-			val buyerDetails = homeViewModel.buyerFlow.value
+			val buyerDetails = homeViewModel.buyerFlow.collectAsState().value
 			val filteredCropsState = homeViewModel.filterCrops.collectAsState().value
 			val isFirstSession = homeViewModel.isFirstSession.collectAsState().value
 			val cropsState = homeViewModel.cropState.collectAsState().value
@@ -54,14 +53,15 @@ fun NavGraphBuilder.homeNavGraph(
 			val cropState = homeViewModel.getCropState.collectAsState().value
 //			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
 			val callState = homeViewModel.callState.collectAsState().value
-			val coordinates = homeViewModel.coordinates.value
+			val coordinates = homeViewModel.coordinates.collectAsState().value
 
-			LaunchedEffect(Unit) {
+			LaunchedEffect(Unit, buyerDetails) {
 				// enable the bottom bar for this screen
 				showBottomBar(true)
 				// if the view model is initialized and a deep link is present, navigate to the farm details screen
-				if (homeViewModel.initialize.value) {
+				if (homeViewModel.initialize.value && buyerDetails.success) {
 					cropId?.let {
+                        Log.d("DeppLink", "cropId: $it")
 						navController.navigate(CropDetails(cropId = it, cropType = cropType!!))
 						homeViewModel.initialize.value = false
 					}
@@ -74,7 +74,7 @@ fun NavGraphBuilder.homeNavGraph(
 			HomeScreen(
 				modifier = Modifier
 					.padding(),
-				cropType = homeViewModel.cropType.value,
+				cropType = homeViewModel.cropType.collectAsState().value,
 				buyer = buyerDetails,
 				isFirstSession = isFirstSession,
 				changeCrop = { cropType ->
@@ -147,7 +147,7 @@ fun NavGraphBuilder.homeNavGraph(
 			}
 			FiltersScreen(
 				navController = navController,
-				cropType = homeViewModel.cropType.value,
+				cropType = homeViewModel.cropType.collectAsState().value,
 				filtersState = filtersState,
 				setFilters = { cnfReady, pakkaReady,farmerReported, districts, taluks, varieties, polished, turmeric ->
 					homeViewModel.setFilters(
@@ -182,7 +182,8 @@ fun NavGraphBuilder.homeNavGraph(
 				cropType = args.cropType,
 				getCropById = { id, cropType ->
 					homeViewModel.getCropById(id, cropType)
-				},
+                    Log.d("homeNavGraph", "getCropById: $id || $cropType")
+                },
 				cropState = cropState,
 				navController = navController,
 				callState = callState,

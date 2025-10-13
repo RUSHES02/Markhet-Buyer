@@ -21,6 +21,9 @@ data class Buyer(
 	val profileImage: String? = null,
 	val score: Int = 0,
 	val userPlan: UserPlan = UserPlan.FREE,
+
+    val loading: Boolean = false,
+    val success: Boolean = false,
 )
 
 enum class UserPlan {

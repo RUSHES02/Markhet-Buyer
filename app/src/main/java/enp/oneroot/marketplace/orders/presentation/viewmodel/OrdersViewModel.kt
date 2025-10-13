@@ -37,8 +37,40 @@ class OrdersViewModel(
     var initialize = MutableStateFlow(true)
     fun getBuyerDetails(){
         viewModelScope.launch(Dispatchers.IO) {
-            val buyers = homeRepository.getBuyerDetails()
-            _buyerFlow.update { buyers }
+            _buyerFlow.update { it.copy(loading = true) }
+            homeRepository
+                .getBuyerDetails()
+                .onSuccess { buyer ->
+                    _buyerFlow.update {
+                        it.copy(
+                            loading = false,
+                            success = true,
+                            crops = buyer.crops,
+                            id = buyer.id,
+                            isVerified = buyer.isVerified,
+                            identity = buyer.identity,
+                            language = buyer.language,
+                            mobileNumber = buyer.mobileNumber,
+                            name = buyer.name,
+                            pincode = buyer.pincode,
+                            taluk = buyer.pincode,
+                            village = buyer.village,
+                            district = buyer.district,
+                            state = buyer.state,
+                            profileImage = buyer.profileImage,
+                            score = buyer.score,
+                            userPlan = buyer.userPlan,
+                        )
+                    }
+                }
+                .onError {
+                    _buyerFlow.update {
+                        it.copy(
+                            loading = false,
+                            success = false
+                        )
+                    }
+                }
         }
     }
 
