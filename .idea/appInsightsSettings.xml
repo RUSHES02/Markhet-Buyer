@@ -31,6 +31,25 @@
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />
               <option name="timeIntervalDays" value="ONE_DAY" />
+              <option name="versions">
+                <list>
+                  <VersionSetting>
+                    <option name="buildVersion" value="61" />
+                    <option name="displayName" value="3.1.0 (61)" />
+                    <option name="displayVersion" value="3.1.0" />
+                  </VersionSetting>
+                  <VersionSetting>
+                    <option name="buildVersion" value="60" />
+                    <option name="displayName" value="3.1.0 (60)" />
+                    <option name="displayVersion" value="3.1.0" />
+                  </VersionSetting>
+                  <VersionSetting>
+                    <option name="buildVersion" value="59" />
+                    <option name="displayName" value="3.1.0 (59)" />
+                    <option name="displayVersion" value="3.1.0" />
+                  </VersionSetting>
+                </list>
+              </option>
               <option name="visibilityType" value="ALL" />
             </InsightsFilterSettings>
           </value>

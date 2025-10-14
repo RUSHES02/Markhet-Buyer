@@ -24,8 +24,8 @@ class BuyerCoordinateManager(
 		val latitude = sharedPreferences.getString(LATITUDE, null)
 		val longitude = sharedPreferences.getString(LONGITUDE, null)
 		return Coordinates(
-			latitude = latitude!!.toDouble(),
-			longitude = longitude!!.toDouble()
+			latitude = latitude?.toDouble() ?: 0.0,
+			longitude = longitude?.toDouble() ?: 0.0
 		)
 	}
 	

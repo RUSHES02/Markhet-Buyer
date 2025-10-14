@@ -19,6 +19,8 @@ sealed class NetworkError(
 	object NoInternet : NetworkError("No internet connection.", ErrorType.NO_INTERNET)
 	object Serialization : NetworkError("Serialization error occurred.", ErrorType.SERIALIZATION)
 	object UnknownError : NetworkError("An unknown error occurred.", ErrorType.UNKNOWN)
+
+    object GatewayTimeout: NetworkError("Gateway timeout.", ErrorType.GATEWAY_TIMEOUT)
 	
 	data class BadRequest(override val message: String) : NetworkError(message, ErrorType.BAD_REQUEST)
 	data class Unauthorized(override val message: String) : NetworkError(message, ErrorType.UNAUTHORIZED)

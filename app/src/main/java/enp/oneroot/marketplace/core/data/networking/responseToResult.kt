@@ -66,6 +66,7 @@ suspend inline fun <reified T> responseToResult(response: HttpResponse): Result<
 				HttpStatusCode.Forbidden -> NetworkError.Forbidden(errorMessage)
 				HttpStatusCode.NotFound -> NetworkError.NotFound(errorMessage)
 				HttpStatusCode.UnprocessableEntity -> NetworkError.UnprocessableEntity(errorMessage)
+                HttpStatusCode.GatewayTimeout -> NetworkError.GatewayTimeout
 				else -> NetworkError.CustomError(errorMessage, ErrorType.UNKNOWN)
 			}
 			
