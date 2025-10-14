@@ -4,7 +4,7 @@ import enp.oneroot.marketplace.orders.domain.modal.PurchaseOrder
 import enp.oneroot.marketplace.orders.presentation.modal.CompanyDetails
 import enp.oneroot.marketplace.orders.presentation.modal.OrdersOverview
 
-fun PurchaseOrder.toOrdersOverview(): OrdersOverview {
+fun PurchaseOrder.toOrdersOverview(userId: String): OrdersOverview {
     fun getInfoList(): List<String> {
         val infoList = mutableListOf<String>()
         cropVariety?.let { infoList.add(it) }
@@ -24,6 +24,7 @@ fun PurchaseOrder.toOrdersOverview(): OrdersOverview {
         priceMeasure = priceMeasure,
         priceRate = priceRate,
         expiresAt = expiresAt,
+        markedInterested = interestedList.contains(userId)
     )
 }
 

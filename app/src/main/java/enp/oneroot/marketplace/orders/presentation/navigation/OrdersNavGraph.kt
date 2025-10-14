@@ -28,7 +28,7 @@ fun NavGraphBuilder.ordersNavGraph(
     ) {
         composable<OrdersList> { entry ->
             val ordersViewModel: OrdersViewModel = entry.sharedViewModel<OrdersViewModel>(navController)
-            val buyerDetails = ordersViewModel.buyerFlow.value
+            val buyerDetails = ordersViewModel.buyerFlow.collectAsState().value
             val orderListState = ordersViewModel.ordersList.collectAsState().value
             LaunchedEffect(Unit) {
                 // enable the bottom bar for this screen
@@ -49,6 +49,7 @@ fun NavGraphBuilder.ordersNavGraph(
 
             OrdersListScreen(
                 cropList = buyerDetails.crops,
+                buyerId = buyerDetails.id,
                 cropType = ordersViewModel.cropType,
                 getOrderList = { cropType ->
                     ordersViewModel.getPurchaseOrderList(cropType)
@@ -64,6 +65,7 @@ fun NavGraphBuilder.ordersNavGraph(
             val ordersViewModel: OrdersViewModel = entry.sharedViewModel<OrdersViewModel>(navController)
             val orderDetailsState = ordersViewModel.orderDetailsState.collectAsState().value
             val interestedState = ordersViewModel.interestedState.collectAsState().value
+            val buyerDetails = ordersViewModel.buyerFlow.collectAsState().value
             LaunchedEffect(Unit) {
                 showBottomBar(false)
             }
@@ -74,6 +76,7 @@ fun NavGraphBuilder.ordersNavGraph(
                     ordersViewModel.clearOrderDetailsState()
                 },
                 orderId = args.ordersId,
+                buyerId = buyerDetails.id,
                 orderDetailState = orderDetailsState,
                 getOrders = { id ->
                     ordersViewModel.getOrderDetails(id)

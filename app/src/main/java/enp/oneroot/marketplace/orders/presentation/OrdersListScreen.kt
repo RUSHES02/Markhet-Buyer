@@ -73,6 +73,7 @@ import org.koin.compose.koinInject
 @Composable
 fun OrdersListScreen(
     cropList: List<CropTypes>,
+    buyerId: String,
     cropType: CropTypes,
     getOrderList: (CropTypes) -> Unit,
     orderListState: OrdersListState,
@@ -231,9 +232,11 @@ fun OrdersListScreen(
                         if (!orderList.isEmpty()){
                             itemsIndexed(orderList){ i, order ->
                                 if (sliderValue == 0 || order.distance <= sliderValue) {
+                                    Log.d("OrdersOverview", "OrdersOverview: ${order.companyName} || ${order.interestedList}")
+
                                     OrdersOverview(
                                         modifier = Modifier,
-                                        ordersOverview = order.toOrdersOverview(),
+                                        ordersOverview = order.toOrdersOverview(buyerId),
                                         onClick = { id ->
                                             getOrderDetails(id)
                                         }

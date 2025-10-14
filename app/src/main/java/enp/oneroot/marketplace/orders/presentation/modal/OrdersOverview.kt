@@ -18,4 +18,5 @@ data class OrdersOverview(
 
     val expiresAt: String,
 
+    val markedInterested: Boolean = false
 )

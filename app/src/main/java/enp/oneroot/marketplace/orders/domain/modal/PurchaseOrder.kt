@@ -38,4 +38,6 @@ data class PurchaseOrder(
     val expiresAt: String,
     val createdAt: String,
     val updatedAt: String,
+
+    val interestedList: List<String> = emptyList(),
 )

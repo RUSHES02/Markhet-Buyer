@@ -30,5 +30,16 @@ data class PurchaseOrderDto(
     val termsAndConditions_te: String? = null,
     val unit: String,
     val updatedAt: String,
-    val village: String
+    val village: String,
+    val interests: List<InterestsDtoItem>? = emptyList()
+)
+
+@Serializable
+data class InterestsDtoItem(
+    val user: UserDto? = null
+)
+
+@Serializable
+data class UserDto(
+    val id: String
 )

@@ -1,5 +1,6 @@
 package enp.oneroot.marketplace.orders.presentation
 
+import android.util.Log
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.animateContentSize
@@ -90,6 +91,7 @@ import org.koin.compose.koinInject
 @Composable
 fun OrderDetailsScreen(
     orderId: String,
+    buyerId: String,
     orderDetailState: OrderDetailState,
     getOrders: (String) -> Unit,
     onBack: () -> Unit,
@@ -166,6 +168,9 @@ fun OrderDetailsScreen(
                 .padding(horizontal = 16.dp)
         ){
             if (orderDetailState.orderDetail != null) {
+                val orderOverview = orderDetailState.orderDetail.toOrdersOverview(buyerId)
+                Log.d("OrdersOverview", "OrdersOverview: ${orderOverview.companyDetails.companyName} || ${orderOverview.markedInterested}")
+
                 Column(
                     modifier = Modifier
                         .fillMaxSize(),
@@ -185,7 +190,7 @@ fun OrderDetailsScreen(
                             modifier = Modifier
                                 .fillMaxWidth(),
                             lngTag = lngTag,
-                            orderOverview = orderDetailState.orderDetail.toOrdersOverview()
+                            orderOverview = orderOverview
                         )
 
                         when (lngTag) {
@@ -313,6 +318,7 @@ fun OrderDetailsScreen(
                         modifier = Modifier
                             .fillMaxWidth(),
                         text = stringResource(R.string.interested),
+                        disabled = orderOverview.markedInterested,
                         onClick = {
                             interestedDialog = true
                             analytics.order.trackInterestedClicked(
